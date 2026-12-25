@@ -25,18 +25,8 @@ class DesignsPage extends StatelessWidget {
       beside: [TagsApi.designs(id)],
       children: (context, pet) => [
         UiWrap([
-          UiButton(
-            t('order.new'),
-            icon: 'printer',
-            tone: ButtonTone.mint,
-            to: '$base/order',
-          ),
-          UiButton(
-            t('common.share'),
-            icon: 'share-2',
-            tone: ButtonTone.soft,
-            onTap: () => context.kernel.device.share(pet.link),
-          ),
+          UiButton(t('order.new'), icon: 'printer', tone: ButtonTone.mint, to: '$base/order'),
+          UiButton(t('common.share'), icon: 'share-2', tone: ButtonTone.soft, onTap: () => context.kernel.device.share(pet.link)),
         ]),
         Load(
           TagsApi.designs(id),
@@ -45,16 +35,7 @@ class DesignsPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 14,
             children: [
-              if (designs.isEmpty)
-                _Design(
-                  pet,
-                  QrDesign({
-                    'id': '',
-                    'name': t('tag.default'),
-                    'look': plainLook(context.kernel.platform).raw,
-                    'is_main': true,
-                  }),
-                ),
+              if (designs.isEmpty) _Design(pet, QrDesign({'id': '', 'name': t('tag.default'), 'look': plainLook(context.kernel.platform).raw, 'is_main': true})),
               for (final row in designs) _Design(pet, row, key: ValueKey(row.id)),
               if (designs.length < most)
                 UiTap(
@@ -67,11 +48,7 @@ class DesignsPage extends StatelessWidget {
                       children: [
                         UiIcon('palette', size: 60, color: Shade.brand),
                         Text(t('tag.new'), style: Letter.heading),
-                        Text(
-                          t('tag.new_body'),
-                          textAlign: TextAlign.center,
-                          style: Letter.note,
-                        ),
+                        Text(t('tag.new_body'), textAlign: TextAlign.center, style: Letter.note),
                       ],
                     ),
                   ),
@@ -95,23 +72,13 @@ class _Design extends StatelessWidget {
   void _main(BuildContext context) => context.kernel.act(
     Verb.post,
     TagsApi.main(pet.id, row.id),
-    ask: Question(
-      context.t('tag.main_ask', {'name': row.name}),
-      yes: context.t('tag.main_yes'),
-      icon: 'star',
-    ),
+    ask: Question(context.t('tag.main_ask', {'name': row.name}), yes: context.t('tag.main_yes'), icon: 'star'),
   );
 
   void _remove(BuildContext context) => context.kernel.act(
     Verb.delete,
     TagsApi.design(pet.id, row.id),
-    ask: Question(
-      context.t('tag.delete_ask', {'name': row.name}),
-      body: context.t('tag.delete_body'),
-      yes: context.t('common.yes_delete'),
-      icon: 'trash-2',
-      tone: Tone.red,
-    ),
+    ask: Question(context.t('tag.delete_ask', {'name': row.name}), body: context.t('tag.delete_body'), yes: context.t('common.yes_delete'), icon: 'trash-2', tone: Tone.red),
   );
 
   @override
@@ -132,35 +99,10 @@ class _Design extends StatelessWidget {
           ],
         ),
         UiWrap([
-          if (kept)
-            UiButton(
-              t('common.edit'),
-              icon: 'palette',
-              tone: ButtonTone.soft,
-              size: ButtonSize.sm,
-              to: '/app/pets/${pet.id}/qr/${row.id}',
-            ),
-          UiButton(
-            t('common.print'),
-            icon: 'printer',
-            tone: ButtonTone.soft,
-            size: ButtonSize.sm,
-            to: '/app/pets/${pet.id}/print${kept ? '?design=${row.id}' : ''}',
-          ),
-          if (kept && !row.isMain)
-            UiButton.icon(
-              'star',
-              label: t('tag.make_main'),
-              size: ButtonSize.sm,
-              onTap: () => _main(context),
-            ),
-          if (kept)
-            UiButton.icon(
-              'trash-2',
-              label: t('common.delete'),
-              size: ButtonSize.sm,
-              onTap: () => _remove(context),
-            ),
+          if (kept) UiButton(t('common.edit'), icon: 'palette', tone: ButtonTone.soft, size: ButtonSize.sm, to: '/app/pets/${pet.id}/qr/${row.id}'),
+          UiButton(t('common.print'), icon: 'printer', tone: ButtonTone.soft, size: ButtonSize.sm, to: '/app/pets/${pet.id}/print${kept ? '?design=${row.id}' : ''}'),
+          if (kept && !row.isMain) UiButton.icon('star', label: t('tag.make_main'), size: ButtonSize.sm, onTap: () => _main(context)),
+          if (kept) UiButton.icon('trash-2', label: t('common.delete'), size: ButtonSize.sm, onTap: () => _remove(context)),
         ]),
       ],
     );

@@ -29,10 +29,7 @@ class _ForgotPageState extends State<ForgotPage> {
       children: [
         UiPanel(
           children: [
-            UiSteps(
-              steps: [(label: t('auth.step_login'), icon: 'user'), (label: t('auth.step_code'), icon: 'key-round')],
-              at: sent == null ? 0 : 1,
-            ),
+            UiSteps(steps: [(label: t('auth.step_login'), icon: 'user'), (label: t('auth.step_code'), icon: 'key-round')], at: sent == null ? 0 : 1),
             ...sent == null ? _where(context) : _change(context, sent.login, sent.receipt),
           ],
         ),
@@ -47,10 +44,7 @@ class _ForgotPageState extends State<ForgotPage> {
         label: t('auth.way'),
         columns: 2,
         value: _way,
-        choices: [
-          (value: 'sms', label: t('auth.by_sms'), icon: 'message-square-more', media: null),
-          (value: 'email', label: t('auth.by_email'), icon: 'mail', media: null),
-        ],
+        choices: [(value: 'sms', label: t('auth.by_sms'), icon: 'message-square-more', media: null), (value: 'email', label: t('auth.by_email'), icon: 'mail', media: null)],
         onChanged: (way) => setState(() => _way = '${way ?? _way}'),
       ),
       UiForm(

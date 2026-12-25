@@ -2200,8 +2200,8 @@
 "messaging.hint.text_field":"كما تسميه الشركة، مثل text",
 "messaging.hint.auth_header":"مثل: Bearer ثم المفتاح",
 "messaging.hint.extra":"بشكل JSON، مثل اسم المرسل",
-"messaging.hint.sender_id":"إعدادات المشروع ← Cloud Messaging",
-"messaging.hint.vapid_key":"Cloud Messaging ← Web Push certificates",
+"messaging.hint.sender_id":"إعدادات المشروع، ثم Cloud Messaging",
+"messaging.hint.vapid_key":"Cloud Messaging، ثم Web Push certificates",
 "messaging.hint.web_api_key":"apiKey من إعدادات تطبيق الويب",
 "messaging.hint.web_app_id":"appId من إعدادات تطبيق الويب",
 "messaging.hint.android_api_key":"يُملأ من google-services.json",
@@ -2228,7 +2228,7 @@
 "messaging.guide.sms_1":"اطلب من شركة الرسائل رابط الإرسال والمفتاح وأسماء الحقول.",
 "messaging.guide.sms_2":"فعّل الخدمة واحفظ. يتوقف الرمز التجريبي فوراً.",
 "messaging.guide.sms_3":"أرسل رسالة تجربة إلى رقمك.",
-"messaging.guide.push_1":"من Firebase: إعدادات المشروع ← حسابات الخدمة ← إنشاء مفتاح جديد، ثم ارفع الملف هنا.",
+"messaging.guide.push_1":"من Firebase: إعدادات المشروع، ثم حسابات الخدمة، ثم إنشاء مفتاح جديد، ثم ارفع الملف هنا.",
 "messaging.guide.push_2":"أضف تطبيق الويب وأندرويد وآيفون إلى المشروع، وانسخ بياناتها هنا.",
 "messaging.guide.push_3":"فعّل الإشعارات على جهازك من صفحة حسابي، ثم أرسل تجربة.",
 "messaging.device.android":"أجهزة أندرويد",
@@ -2558,4 +2558,6 @@
 "phone.newer_title":"نسخة {version} صارت جاهزة",
 "phone.update":"تحديث",
 "phone.stopped_title":"هذه النسخة توقّفت",
-"phone.stopped_body":"نزّل النسخة الجديدة من بيتي لتكمل من حيث وقفت."}
+"phone.stopped_body":"نزّل النسخة الجديدة من بيتي لتكمل من حيث وقفت.",
+"languages.ar":"العربية",
+"languages.en":"English"}

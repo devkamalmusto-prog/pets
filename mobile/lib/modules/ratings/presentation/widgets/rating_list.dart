@@ -37,7 +37,7 @@ class _RatingListState extends State<RatingList> {
           spacing: 9,
           children: [
             PersonLine.of(row.author, sub: context.show.ago(row.createdAt), action: StarRow(row.stars, size: 20)),
-            if (row.words != null) Text(row.words!, style: Letter.body),
+            if (row.words != null) UiWords(row.words!),
             if (row.reply != null)
               DecoratedBox(
                 decoration: BoxDecoration(color: Shade.mintWell, borderRadius: Shade.round(16)),
@@ -47,7 +47,7 @@ class _RatingListState extends State<RatingList> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(t('rating.reply'), style: Letter.tiny.bold.on(Shade.mintInk)),
-                      Text(row.reply!, style: Letter.body),
+                      UiWords(row.reply!),
                     ],
                   ),
                 ),

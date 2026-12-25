@@ -126,7 +126,7 @@ class _About extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
       children: [
-        if (row.about != null) Text(row.about!, style: Letter.body),
+        if (row.about != null) UiWords(row.about!),
         FutureBuilder(
           future: context.kernel.options('services'),
           builder: (context, all) => Column(
@@ -198,7 +198,7 @@ class VetPage extends StatelessWidget {
                 icon: 'id-card',
                 count: 0,
                 children: (_) => [
-                  if (row.about != null) Text(row.about!, style: Letter.body),
+                  if (row.about != null) UiWords(row.about!),
                   UiFacts([
                     (label: t('filters.specialty'), value: row.specialty?.name, icon: 'stethoscope'),
                     (label: t('profile.experience'), value: years > 0 ? t('time.years', const {}, years) : null, icon: 'star'),

@@ -26,6 +26,7 @@ class Kernel {
     required this.live,
     required this.platform,
     required this.words,
+    required this.textsOf,
   }) {
     following = Following(this);
   }
@@ -46,6 +47,9 @@ class Kernel {
 
   /// Follows the language of the person and the texts of the team.
   Words words;
+
+  /// The texts the app came with, in any of its languages.
+  final Future<Words> Function(String language) textsOf;
 
   /// Says what went wrong: the API's own words when it has some, ours when it could not be reached.
   void explain(Object error) {

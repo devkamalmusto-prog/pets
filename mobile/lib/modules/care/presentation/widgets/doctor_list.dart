@@ -28,10 +28,7 @@ class DoctorList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
       children: [
-        UiWrap([
-          UiButton(t('doctors.add'), icon: 'plus', to: '$base/doctors/new'),
-          UiButton(t('doctors.find'), icon: 'search', tone: ButtonTone.soft, to: '/vets'),
-        ]),
+        UiWrap([UiButton(t('doctors.add'), icon: 'plus', to: '$base/doctors/new'), UiButton(t('doctors.find'), icon: 'search', tone: ButtonTone.soft, to: '/vets')]),
         Load(
           care.doctors,
           builder: (context, doctors, _) => doctors.isEmpty

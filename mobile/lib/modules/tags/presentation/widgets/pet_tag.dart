@@ -12,29 +12,14 @@ class PetTag extends StatelessWidget {
   final bool bare;
 
   @override
-  Widget build(BuildContext context) => QrTag(
-    value: pet.link,
-    look: look,
-    name: pet.name,
-    icon: pet.species.icon,
-    photo: pet.photo,
-    bare: bare,
-  );
+  Widget build(BuildContext context) => QrTag(value: pet.link, look: look, name: pet.name, icon: pet.species.icon, photo: pet.photo, bare: bare);
 }
 
 typedef TagOption = ({String value, String label, QrLook look});
 
 /// A choice made by looking: each option shows the real code in that look.
 class TagOptions extends StatelessWidget {
-  const TagOptions(
-    this.options, {
-    super.key,
-    required this.pet,
-    required this.chosen,
-    required this.onPick,
-    this.label,
-    this.bare = false,
-  });
+  const TagOptions(this.options, {super.key, required this.pet, required this.chosen, required this.onPick, this.label, this.bare = false});
 
   final List<TagOption> options;
   final Pet pet;
@@ -70,17 +55,10 @@ class TagOptions extends StatelessWidget {
                   children: [
                     SizedBox(
                       height: bare ? 62 : 84,
-                      child: Center(
-                        child: PetTag(pet, option.look, bare: bare),
-                      ),
+                      child: Center(child: PetTag(pet, option.look, bare: bare)),
                     ),
                     ExcludeSemantics(
-                      child: Text(
-                        option.label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Letter.tiny.on(Shade.ink),
-                      ),
+                      child: Text(option.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.tiny.on(Shade.ink)),
                     ),
                   ],
                 ),

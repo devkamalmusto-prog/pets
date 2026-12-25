@@ -31,6 +31,7 @@ class UiTap extends StatelessWidget {
       side: border ? BorderSide(color: borderColor ?? Shade.line, width: 1.5) : BorderSide.none,
     );
     return Semantics(
+      container: true,
       button: press != null,
       label: label,
       selected: selected,

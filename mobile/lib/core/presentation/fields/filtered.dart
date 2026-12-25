@@ -71,9 +71,6 @@ class _KindsState extends State<Kinds> {
   late String _open = widget.kinds.any((kind) => kind.key == widget.open) ? widget.open! : widget.kinds.first.key;
 
   @override
-  Widget build(BuildContext context) => widget.builder(
-    context,
-    UiTabs(tabs: widget.kinds, open: _open, onOpen: (key) => setState(() => _open = key)),
-    _open == widget.kinds.first.key ? null : _open,
-  );
+  Widget build(BuildContext context) =>
+      widget.builder(context, UiTabs(tabs: widget.kinds, open: _open, onOpen: (key) => setState(() => _open = key)), _open == widget.kinds.first.key ? null : _open);
 }

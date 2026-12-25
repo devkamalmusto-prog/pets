@@ -362,10 +362,7 @@ class BranchPage extends StatelessWidget {
           label: t('directory.hours'),
           icon: 'clock',
           names: const {},
-          fields: (_) => [
-            const HoursField(name: 'working_hours'),
-            if (!(one?.isMain ?? false)) UiToggle(name: 'is_main', icon: 'star', label: t('org.branch_main')),
-          ],
+          fields: (_) => [const HoursField(name: 'working_hours'), if (!(one?.isMain ?? false)) UiToggle(name: 'is_main', icon: 'star', label: t('org.branch_main'))],
         ),
       ],
     );

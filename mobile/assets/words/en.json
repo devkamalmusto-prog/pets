@@ -2558,4 +2558,6 @@
 "phone.newer_title":"Version {version} is ready",
 "phone.update":"Update",
 "phone.stopped_title":"This version has been stopped",
-"phone.stopped_body":"Get the new version of Pety to go on where you left off."}
+"phone.stopped_body":"Get the new version of Pety to go on where you left off.",
+"languages.ar":"العربية",
+"languages.en":"English"}

@@ -32,10 +32,7 @@ class RequestLine extends StatelessWidget {
     when: context.show.ago(request.createdAt),
     to: to,
     warm: warm,
-    state: UiWrap([
-      RequestTag(request.status),
-      UiTag(context.t(request.incoming ? 'requests.incoming' : 'requests.outgoing'), icon: request.incoming ? 'inbox' : 'send'),
-    ]),
+    state: UiWrap([RequestTag(request.status), UiTag(context.t(request.incoming ? 'requests.incoming' : 'requests.outgoing'), icon: request.incoming ? 'inbox' : 'send')]),
     actions: request.isPending ? actions : const [],
   );
 }

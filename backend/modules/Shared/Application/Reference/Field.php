@@ -53,6 +53,12 @@ final class Field
         return $field;
     }
 
+    /** Where a row stands among the others. Left empty, it comes with the first. */
+    public static function position(string $name = 'sort'): self
+    {
+        return self::number($name, max: 999)->default(0);
+    }
+
     /** @param string ...$rules more rules, such as lt:price_usd */
     public static function money(string $name, string ...$rules): self
     {
@@ -149,7 +155,7 @@ final class Field
         return $this;
     }
 
-    /** What a setting holds until someone changes it. */
+    /** What a setting holds until someone changes it, and what a row gets when the input is left empty. */
     public function default(mixed $value): self
     {
         $this->default = $value;
@@ -165,7 +171,12 @@ final class Field
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        $presence = $this->required ? 'required' : 'nullable';
+        // A switch is on or off. It is never left empty.
+        $presence = match (true) {
+            $this->required => 'required',
+            $this->type === 'toggle' => 'sometimes',
+            default => 'nullable',
+        };
         /** @var list<string> $locales */
         $locales = config('app.supported_locales');
 

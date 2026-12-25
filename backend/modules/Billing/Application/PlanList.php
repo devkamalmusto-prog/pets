@@ -43,7 +43,7 @@ final class PlanList extends ReferenceList
             Field::longText('features', 1000),
             Field::toggle('is_featured')->required(),
             Field::toggle('is_active')->required(),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 }

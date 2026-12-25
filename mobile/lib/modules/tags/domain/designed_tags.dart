@@ -47,62 +47,16 @@ const tagIcons = <String, Map<String, String>>{
     'shield': 'shield',
     'capsule': 'badge-check',
   },
-  'line': {
-    'thin': 'minus',
-    'thick': 'square',
-    'dashed': 'scissors',
-    'none': 'ban',
-  },
-  'ornament': {
-    'paw': 'paw-print',
-    'bone': 'bone',
-    'heart': 'heart',
-    'star': 'star',
-    'fish': 'fish',
-    'none': 'ban',
-  },
-  'center': {
-    'none': 'ban',
-    'paw': 'paw-print',
-    'species': 'cat',
-    'photo': 'camera',
-    'picture': 'image',
-    'brand': 'house-heart',
-  },
-  'blend': {
-    'slant': 'trending-up',
-    'down': 'arrow-down',
-    'across': 'arrow-left-right',
-    'ring': 'target',
-    'confetti': 'party-popper',
-  },
+  'line': {'thin': 'minus', 'thick': 'square', 'dashed': 'scissors', 'none': 'ban'},
+  'ornament': {'paw': 'paw-print', 'bone': 'bone', 'heart': 'heart', 'star': 'star', 'fish': 'fish', 'none': 'ban'},
+  'center': {'none': 'ban', 'paw': 'paw-print', 'species': 'cat', 'photo': 'camera', 'picture': 'image', 'brand': 'house-heart'},
+  'blend': {'slant': 'trending-up', 'down': 'arrow-down', 'across': 'arrow-left-right', 'ring': 'target', 'confetti': 'party-popper'},
 };
 
 /// Parts that are chosen by looking at them.
 const tagKinds = <String, List<String>>{
-  'shape': [
-    'card',
-    'round',
-    'bone',
-    'bracelet',
-    'heart',
-    'house',
-    'cat',
-    'paw',
-    'fish',
-    'shield',
-    'capsule',
-  ],
-  'dots': [
-    'square',
-    'round',
-    'soft',
-    'bars',
-    'diamond',
-    'leaf',
-    'heart',
-    'star',
-  ],
+  'shape': ['card', 'round', 'bone', 'bracelet', 'heart', 'house', 'cat', 'paw', 'fish', 'shield', 'capsule'],
+  'dots': ['square', 'round', 'soft', 'bars', 'diamond', 'leaf', 'heart', 'star'],
   'corners': ['square', 'soft', 'round', 'leaf'],
   'pupils': ['square', 'soft', 'round', 'diamond', 'heart', 'star'],
 };
@@ -115,30 +69,10 @@ const tagPaints = <Json>[
   {'ink': '#123c69', 'paper': '#f4f9ff', 'accent': '#f0a23c', 'ink_2': null},
   {'ink': '#7d4300', 'paper': '#fff8ec', 'accent': '#c4204a', 'ink_2': null},
   {'ink': '#1b1b1f', 'paper': '#ffffff', 'accent': '#4dc09c', 'ink_2': null},
-  {
-    'ink': '#5b1a99',
-    'paper': '#fff9fe',
-    'accent': '#f0a23c',
-    'ink_2': '#c2185b',
-  },
-  {
-    'ink': '#0b5f7a',
-    'paper': '#f3fcff',
-    'accent': '#4dc09c',
-    'ink_2': '#5b21b6',
-  },
-  {
-    'ink': '#9a3412',
-    'paper': '#fffaf3',
-    'accent': '#f5b83d',
-    'ink_2': '#be123c',
-  },
-  {
-    'ink': '#14532d',
-    'paper': '#f8fff4',
-    'accent': '#f0a23c',
-    'ink_2': '#0e6a85',
-  },
+  {'ink': '#5b1a99', 'paper': '#fff9fe', 'accent': '#f0a23c', 'ink_2': '#c2185b'},
+  {'ink': '#0b5f7a', 'paper': '#f3fcff', 'accent': '#4dc09c', 'ink_2': '#5b21b6'},
+  {'ink': '#9a3412', 'paper': '#fffaf3', 'accent': '#f5b83d', 'ink_2': '#be123c'},
+  {'ink': '#14532d', 'paper': '#f8fff4', 'accent': '#f0a23c', 'ink_2': '#0e6a85'},
 ];
 
 const tagVeils = [100, 90, 80, 70];

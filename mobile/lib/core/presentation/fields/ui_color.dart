@@ -10,16 +10,11 @@ import 'field.dart';
 
 /// One colour: a swatch that opens three sliders. With [none] it may also be left out, and says what happens then.
 class UiColor extends StatelessWidget {
-  const UiColor({
-    super.key,
-    required this.name,
-    this.label,
-    this.none,
-    this.onChanged,
-  });
+  const UiColor({super.key, required this.name, this.label, this.hint, this.none, this.onChanged});
 
   final String name;
   final String? label;
+  final String? hint;
   final String? none;
   final ValueChanged<String?>? onChanged;
 
@@ -35,16 +30,14 @@ class UiColor extends StatelessWidget {
       return FieldFrame(
         link: link,
         label: label,
+        hint: hint,
         child: Semantics(
           button: true,
           label: label,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () async {
-              final picked = await openSheet<Color>(
-                context,
-                (_) => _ColorSheet(now, title: label ?? ''),
-              );
+              final picked = await openSheet<Color>(context, (_) => _ColorSheet(now, title: label ?? ''));
               if (picked != null) link.change(_hex(picked));
             },
             child: Padding(
@@ -60,26 +53,12 @@ class UiColor extends StatelessWidget {
                       borderRadius: Shade.round(10),
                       border: Border.all(color: Shade.line),
                     ),
-                    child: chosen == null
-                        ? Center(
-                            child: UiIcon('plus', size: 22, color: Shade.brand),
-                          )
-                        : null,
+                    child: chosen == null ? Center(child: UiIcon('plus', size: 22, color: Shade.brand)) : null,
                   ),
                   Expanded(
                     child: chosen == null
-                        ? Text(
-                            none ?? '',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Letter.note,
-                          )
-                        : Text(
-                            link.text,
-                            maxLines: 1,
-                            textDirection: TextDirection.ltr,
-                            style: Letter.note.on(Shade.ink),
-                          ),
+                        ? Text(none ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.note)
+                        : Text(link.text, maxLines: 1, textDirection: TextDirection.ltr, style: Letter.note.on(Shade.ink)),
                   ),
                   if (none != null && chosen != null)
                     GestureDetector(
@@ -90,9 +69,7 @@ class UiColor extends StatelessWidget {
                         label: context.t('common.clear'),
                         child: SizedBox.square(
                           dimension: 36,
-                          child: Center(
-                            child: UiIcon('x', size: 20, color: Shade.mute),
-                          ),
+                          child: Center(child: UiIcon('x', size: 20, color: Shade.mute)),
                         ),
                       ),
                     ),
@@ -119,25 +96,11 @@ class _ColorSheet extends StatefulWidget {
 class _ColorSheetState extends State<_ColorSheet> {
   late HSVColor _now = HSVColor.fromColor(widget.start);
 
-  Widget _slider(
-    String word,
-    double value,
-    double most,
-    ValueChanged<double> move,
-  ) => Row(
+  Widget _slider(String word, double value, double most, ValueChanged<double> move) => Row(
     children: [
-      SizedBox(
-        width: 64,
-        child: Text(context.t('phone.$word'), style: Letter.label),
-      ),
+      SizedBox(width: 64, child: Text(context.t('phone.$word'), style: Letter.label)),
       Expanded(
-        child: Slider(
-          value: value,
-          max: most,
-          activeColor: Shade.brand,
-          inactiveColor: Shade.well,
-          onChanged: (now) => setState(() => move(now)),
-        ),
+        child: Slider(value: value, max: most, activeColor: Shade.brand, inactiveColor: Shade.well, onChanged: (now) => setState(() => move(now))),
       ),
     ],
   );
@@ -160,25 +123,9 @@ class _ColorSheetState extends State<_ColorSheet> {
           ),
         ),
         _slider('hue', _now.hue, 359, (value) => _now = _now.withHue(value)),
-        _slider(
-          'strength',
-          _now.saturation,
-          1,
-          (value) => _now = _now.withSaturation(value),
-        ),
-        _slider(
-          'light',
-          _now.value,
-          1,
-          (value) => _now = _now.withValue(value),
-        ),
-        UiButton(
-          context.t('phone.choose'),
-          icon: 'check',
-          size: ButtonSize.lg,
-          wide: true,
-          onTap: () => Navigator.of(context).pop(_now.toColor()),
-        ),
+        _slider('strength', _now.saturation, 1, (value) => _now = _now.withSaturation(value)),
+        _slider('light', _now.value, 1, (value) => _now = _now.withValue(value)),
+        UiButton(context.t('phone.choose'), icon: 'check', size: ButtonSize.lg, wide: true, onTap: () => Navigator.of(context).pop(_now.toColor())),
       ],
     ),
   );

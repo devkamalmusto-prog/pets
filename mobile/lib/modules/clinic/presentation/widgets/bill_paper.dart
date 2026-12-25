@@ -137,7 +137,7 @@ class _BillPaperState extends State<BillPaper> {
                     if (!bill.isVoid && bill.left > 0) sum('bill.left', bill.left, Letter.strong.on(Shade.red)),
                   ],
                 ),
-                if (bill.notes != null) Text(bill.notes!, style: Letter.body),
+                if (bill.notes != null) UiWords(bill.notes!),
               ],
             ),
           ),

@@ -20,11 +20,7 @@ abstract final class Looks {
     'cancelled': (icon: 'ban', tone: _soft),
   };
 
-  static const review = <String, Look>{
-    'pending': (icon: 'clock', tone: _amber),
-    'approved': (icon: 'badge-check', tone: _mint),
-    'rejected': (icon: 'circle-x', tone: _red),
-  };
+  static const review = <String, Look>{'pending': (icon: 'clock', tone: _amber), 'approved': (icon: 'badge-check', tone: _mint), 'rejected': (icon: 'circle-x', tone: _red)};
 
   static const payment = <String, Look>{
     'pending': (icon: 'clock', tone: _amber),

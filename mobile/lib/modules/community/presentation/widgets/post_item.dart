@@ -131,7 +131,7 @@ class _PostItemState extends State<PostItem> {
         place == null
             ? PersonLine.of(_post.author, sub: sub, action: tools)
             : PersonLine(name: place.name, to: '/directory/${place.slug}', avatar: place.logo, icon: 'building-2', sub: sub, action: tools),
-        Text(_post.body, maxLines: widget.alone ? null : _lines, overflow: widget.alone ? null : TextOverflow.ellipsis, style: Letter.body),
+        UiWords(_post.body, lines: widget.alone ? null : _lines),
         if (_post.photos.isNotEmpty) _photos(context),
         if (_post.pets.isNotEmpty)
           UiWrap([

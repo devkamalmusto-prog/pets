@@ -162,10 +162,7 @@ class _Comment extends StatelessWidget {
                 )
               : UiButton.icon('flag', label: t('social.report'), size: ButtonSize.sm, ink: Shade.mute, to: '/app/report/comment/${comment.id}?post=$post'),
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(start: 62),
-          child: Text(comment.body, style: Letter.body),
-        ),
+        Padding(padding: const EdgeInsetsDirectional.only(start: 62), child: UiWords(comment.body)),
       ],
     );
   }

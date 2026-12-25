@@ -31,11 +31,7 @@ class _StickerBoardState extends State<StickerBoard> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
           children: [
-            UiTabs(
-              tabs: [for (final pack in packs) (key: pack.id, label: pack.name, icon: pack.icon, count: 0)],
-              open: open.id,
-              onOpen: (key) => setState(() => _chosen = key),
-            ),
+            UiTabs(tabs: [for (final pack in packs) (key: pack.id, label: pack.name, icon: pack.icon, count: 0)], open: open.id, onOpen: (key) => setState(() => _chosen = key)),
             Expanded(
               child: GridView.builder(
                 key: ValueKey(open.id),

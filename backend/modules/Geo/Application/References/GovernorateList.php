@@ -37,7 +37,7 @@ final class GovernorateList extends ReferenceList
             Field::reference('country_id', 'countries', 'countries')->required(),
             Field::translated('name')->required(),
             Field::pin('location'),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 

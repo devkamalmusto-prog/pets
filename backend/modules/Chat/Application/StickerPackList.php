@@ -27,6 +27,6 @@ final class StickerPackList extends ReferenceList
 
     public function fields(): array
     {
-        return [Field::translated('name', 40)->required(), Field::icon()->required(), Field::number('sort_order', max: 1000)];
+        return [Field::translated('name', 40)->required(), Field::icon()->required(), Field::position('sort_order')];
     }
 }

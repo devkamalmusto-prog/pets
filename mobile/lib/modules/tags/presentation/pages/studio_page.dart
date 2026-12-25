@@ -26,16 +26,7 @@ class StudioPage extends StatelessWidget {
       title: context.t(isNew ? 'tag.new' : 'tag.edit'),
       beside: [if (!isNew) TagsApi.designs(id)],
       children: (context, pet) => [
-        isNew
-            ? _Studio(pet)
-            : Load(
-                TagsApi.designs(id),
-                fresh: true,
-                builder: (context, designs, _) => _Studio(
-                  pet,
-                  design: designs.where((one) => one.id == design).firstOrNull,
-                ),
-              ),
+        isNew ? _Studio(pet) : Load(TagsApi.designs(id), fresh: true, builder: (context, designs, _) => _Studio(pet, design: designs.where((one) => one.id == design).firstOrNull)),
       ],
     );
   }
@@ -78,11 +69,7 @@ class _StudioState extends State<_Studio> {
     };
   }
 
-  QrLook _lookOf(FormController form) => QrLook({
-    ...form.values,
-    'picture': _picture?.raw,
-    'backdrop': _backdrop?.raw,
-  });
+  QrLook _lookOf(FormController form) => QrLook({...form.values, 'picture': _picture?.raw, 'backdrop': _backdrop?.raw});
 
   @override
   Widget build(BuildContext context) {
@@ -92,21 +79,10 @@ class _StudioState extends State<_Studio> {
       to: (_) => one == null ? TagsApi.add(_pet.id) : TagsApi.design(_pet.id, one.id),
       verb: one == null ? Verb.post : Verb.put,
       initial: _initial,
-      required: {
-        'name',
-        'ink',
-        'paper',
-        'accent',
-        if (_initial['center'] == 'picture') 'picture_id',
-      },
+      required: {'name', 'ink', 'paper', 'accent', if (_initial['center'] == 'picture') 'picture_id'},
       watch: _initial.keys.toSet(),
       accepts: (form) => _lookOf(form).isReadable,
-      ask: (form) => Question(
-        t('tag.save_ask', {'name': form.text('name')}),
-        body: t('tag.save_body'),
-        yes: t('common.yes_save'),
-        icon: 'palette',
-      ),
+      ask: (form) => Question(t('tag.save_ask', {'name': form.text('name')}), body: t('tag.save_body'), yes: t('common.yes_save'), icon: 'palette'),
       send: t('tag.keep'),
       sendIcon: 'check',
       onSaved: (_, _) => context.leave('/app/pets/${_pet.id}/qr'),
@@ -159,10 +135,7 @@ class _StudioState extends State<_Studio> {
   }
 
   Widget _preview(BuildContext context, FormController form, QrLook look) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: Shade.well,
-      borderRadius: Shade.round(22),
-    ),
+    decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(22)),
     child: Padding(
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -175,9 +148,7 @@ class _StudioState extends State<_Studio> {
             children: [
               Flexible(
                 child: UiTag(
-                  context.t(
-                    look.isReadable ? 'tag.readable' : 'tag.unreadable',
-                  ),
+                  context.t(look.isReadable ? 'tag.readable' : 'tag.unreadable'),
                   icon: look.isReadable ? 'scan-line' : 'circle-alert',
                   tone: look.isReadable ? TagTone.mint : TagTone.red,
                 ),
@@ -187,10 +158,7 @@ class _StudioState extends State<_Studio> {
                 icon: 'shuffle',
                 size: ButtonSize.sm,
                 tone: ButtonTone.line,
-                onTap: () => _dress(
-                  form,
-                  QrLook.surprise(tagColors(context.kernel.platform)),
-                ),
+                onTap: () => _dress(form, QrLook.surprise(tagColors(context.kernel.platform))),
               ),
             ],
           ),
@@ -202,21 +170,9 @@ class _StudioState extends State<_Studio> {
   void _dress(FormController form, Json part) => part.forEach(form.change);
 
   /// Every option is drawn with the choices made so far, so what you tap is what you get.
-  Widget _options(
-    BuildContext context,
-    FormController form,
-    QrLook look,
-    String part, {
-    String? label,
-    ValueChanged<String>? onPick,
-  }) => TagOptions(
+  Widget _options(BuildContext context, FormController form, QrLook look, String part, {String? label, ValueChanged<String>? onPick}) => TagOptions(
     [
-      for (final value in tagKinds[part]!)
-        (
-          value: value,
-          label: context.t('tag.$part.$value'),
-          look: look.but({part: value}),
-        ),
+      for (final value in tagKinds[part]!) (value: value, label: context.t('tag.$part.$value'), look: look.but({part: value})),
     ],
     pet: _pet,
     label: label,
@@ -226,51 +182,23 @@ class _StudioState extends State<_Studio> {
   );
 
   /// A short list of words with icons.
-  Widget _choice(
-    BuildContext context,
-    String name, {
-    required String group,
-    String? label,
-    Map<String, String>? icons,
-    int columns = 2,
-    bool small = true,
-  }) => UiChoice(
+  Widget _choice(BuildContext context, String name, {required String group, String? label, Map<String, String>? icons, int columns = 2, bool small = true}) => UiChoice(
     name: name,
     small: small,
     columns: columns,
     label: context.t('tag.${label ?? '${group}_label'}'),
-    choices: [
-      for (final MapEntry(:key, :value) in (icons ?? tagIcons[group]!).entries)
-        (
-          value: key,
-          label: context.t('tag.$group.$key'),
-          icon: value,
-          media: null,
-        ),
-    ],
+    choices: [for (final MapEntry(:key, :value) in (icons ?? tagIcons[group]!).entries) (value: key, label: context.t('tag.$group.$key'), icon: value, media: null)],
   );
 
-  List<Widget> _shapes(
-    BuildContext context,
-    FormController form,
-    QrLook look,
-  ) => [
-    _options(
-      context,
-      form,
-      look,
-      'shape',
-      onPick: (shape) => _pickShape(context, form, shape),
-    ),
+  List<Widget> _shapes(BuildContext context, FormController form, QrLook look) => [
+    _options(context, form, look, 'shape', onPick: (shape) => _pickShape(context, form, shape)),
     _choice(context, 'line', group: 'line'),
     if (qrFrames[look.shape]?.ornament != null) _choice(context, 'ornament', group: 'ornament', columns: 3),
   ];
 
   /// A look keeps the name of its shape until the owner writes another.
   void _pickShape(BuildContext context, FormController form, String shape) {
-    final names = {
-      for (final one in tagKinds['shape']!) context.t('tag.shape.$one'),
-    };
+    final names = {for (final one in tagKinds['shape']!) context.t('tag.shape.$one')};
     if (names.contains(form.text('name'))) form.change('name', context.t('tag.shape.$shape'));
     form.change('shape', shape);
   }
@@ -282,24 +210,12 @@ class _StudioState extends State<_Studio> {
     }
   }
 
-  static const _plainColors = {
-    'ink_3': null,
-    'ink_4': null,
-    'eye': null,
-    'pupil': null,
-    'paper_2': null,
-    'accent_2': null,
-    'lettering': null,
-  };
+  static const _plainColors = {'ink_3': null, 'ink_4': null, 'eye': null, 'pupil': null, 'paper_2': null, 'accent_2': null, 'lettering': null};
 
   List<Widget> _paints(BuildContext context, FormController form, QrLook look) {
     final t = context.t;
-    UiColor color(String name, {String? label, String? none}) => UiColor(
-      name: name,
-      label: label ?? t('tag.$name'),
-      none: none == null ? null : t('tag.$none'),
-      onChanged: name.startsWith('paper') ? (_) => _askDark(form) : null,
-    );
+    UiColor color(String name, {String? label, String? none}) =>
+        UiColor(name: name, label: label ?? t('tag.$name'), none: none == null ? null : t('tag.$none'), onChanged: name.startsWith('paper') ? (_) => _askDark(form) : null);
     return [
       UiGrid(
         columns: 5,
@@ -312,22 +228,13 @@ class _StudioState extends State<_Studio> {
               color: Shade.parse(paint.paper),
               border: true,
               borderColor: Shade.parse(paint.accent),
-              selected: paint.raw.entries.every(
-                (part) => form[part.key] == part.value,
-              ),
+              selected: paint.raw.entries.every((part) => form[part.key] == part.value),
               onTap: () => _dress(form, {...paint.raw, ..._plainColors}),
               child: SizedBox(
                 height: 54,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (final ink in paint.inks)
-                      UiIcon(
-                        'paw-print',
-                        size: paint.inks.length > 1 ? 22 : 32,
-                        color: Shade.parse(ink),
-                      ),
-                  ],
+                  children: [for (final ink in paint.inks) UiIcon('paw-print', size: paint.inks.length > 1 ? 22 : 32, color: Shade.parse(ink))],
                 ),
               ),
             ),
@@ -356,11 +263,7 @@ class _StudioState extends State<_Studio> {
     ];
   }
 
-  List<Widget> _pictures(
-    BuildContext context,
-    FormController form,
-    QrLook look,
-  ) {
+  List<Widget> _pictures(BuildContext context, FormController form, QrLook look) {
     final t = context.t;
     final photo = _pet.photo;
     void behind(Media? media) {
@@ -376,61 +279,16 @@ class _StudioState extends State<_Studio> {
         onChanged: (center) => form.require('picture_id', on: center == 'picture'),
         choices: [
           for (final MapEntry(:key, :value) in tagIcons['center']!.entries)
-            if (key != 'photo' || photo != null)
-              (
-                value: key,
-                label: t('tag.center.$key'),
-                icon: key == 'species' ? _pet.species.icon : value,
-                media: null,
-              ),
+            if (key != 'photo' || photo != null) (value: key, label: t('tag.center.$key'), icon: key == 'species' ? _pet.species.icon : value, media: null),
         ],
       ),
       if (look.center == 'picture')
-        UiPhoto(
-          name: 'picture_id',
-          collection: 'design',
-          icon: 'image',
-          current: _picture,
-          label: t('tag.picture'),
-          onPicked: (media) => setState(() => _picture = media),
-        ),
-      if (look.center != 'none')
-        _choice(
-          context,
-          'center_size',
-          group: 'size',
-          icons: const {
-            'small': 'minus',
-            'medium': 'circle-dot',
-            'large': 'plus',
-          },
-          columns: 3,
-        ),
-      if (look.hasPhoto)
-        _choice(
-          context,
-          'center_edge',
-          group: 'edge',
-          icons: const {'round': 'circle-dot', 'soft': 'square'},
-        ),
-      UiPhoto(
-        name: 'backdrop_id',
-        collection: 'design',
-        icon: 'image',
-        wide: true,
-        current: _backdrop,
-        label: t('tag.backdrop'),
-        hint: t('tag.backdrop_hint'),
-        onPicked: behind,
-      ),
+        UiPhoto(name: 'picture_id', collection: 'design', icon: 'image', current: _picture, label: t('tag.picture'), onPicked: (media) => setState(() => _picture = media)),
+      if (look.center != 'none') _choice(context, 'center_size', group: 'size', icons: const {'small': 'minus', 'medium': 'circle-dot', 'large': 'plus'}, columns: 3),
+      if (look.hasPhoto) _choice(context, 'center_edge', group: 'edge', icons: const {'round': 'circle-dot', 'soft': 'square'}),
+      UiPhoto(name: 'backdrop_id', collection: 'design', icon: 'image', wide: true, current: _backdrop, label: t('tag.backdrop'), hint: t('tag.backdrop_hint'), onPicked: behind),
       if (photo != null && _backdrop?.id != photo.id)
-        UiButton(
-          t('tag.use_photo', {'name': _pet.name}),
-          icon: 'camera',
-          tone: ButtonTone.soft,
-          wide: true,
-          onTap: () => behind(photo),
-        ),
+        UiButton(t('tag.use_photo', {'name': _pet.name}), icon: 'camera', tone: ButtonTone.soft, wide: true, onTap: () => behind(photo)),
       if (_backdrop != null)
         UiChoice(
           small: true,
@@ -442,13 +300,7 @@ class _StudioState extends State<_Studio> {
             _askDark(form);
           },
           choices: [
-            for (final veil in tagVeils)
-              (
-                value: '$veil',
-                label: t('unit.percent', {'n': veil}),
-                icon: 'qr-code',
-                media: null,
-              ),
+            for (final veil in tagVeils) (value: '$veil', label: t('unit.percent', {'n': veil}), icon: 'qr-code', media: null),
           ],
         ),
     ];

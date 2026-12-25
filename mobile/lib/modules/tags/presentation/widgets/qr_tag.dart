@@ -17,12 +17,7 @@ List<QrLook> tagColors(Platform platform) {
   return [
     for (final (at, paint) in tagPaints.indexed)
       QrLook({
-        for (final (name, setting) in const [
-          ('ink', 'ink'),
-          ('paper', 'paper'),
-          ('accent', 'accent'),
-        ])
-          name: set('${setting}_${at + 1}', null) ?? paint[name],
+        for (final (name, setting) in const [('ink', 'ink'), ('paper', 'paper'), ('accent', 'accent')]) name: set('${setting}_${at + 1}', null) ?? paint[name],
         'ink_2': set('mix_${at + 1}', paint['ink_2']),
       }),
   ];
@@ -33,15 +28,7 @@ QrLook plainLook(Platform platform) => QrLook({...plainTag, ...tagColors(platfor
 
 /// A code in the look its owner gave it, ready for a screen or a printer.
 class QrTag extends StatefulWidget {
-  const QrTag({
-    super.key,
-    required this.value,
-    required this.look,
-    required this.name,
-    this.icon = 'paw-print',
-    this.photo,
-    this.bare = false,
-  });
+  const QrTag({super.key, required this.value, required this.look, required this.name, this.icon = 'paw-print', this.photo, this.bare = false});
 
   final String value;
   final QrLook look;
@@ -67,16 +54,9 @@ class _QrTagState extends State<QrTag> {
     final look = widget.look;
     final centered = look.center != 'none';
     // A picture in the middle hides some dots, so the code carries more spare ones.
-    final code = QrCode(
-      payload: QrPayload.fromString(widget.value),
-      errorCorrectLevel: centered ? QrErrorCorrectLevel.high : QrErrorCorrectLevel.quartile,
-    );
+    final code = QrCode(payload: QrPayload.fromString(widget.value), errorCorrectLevel: centered ? QrErrorCorrectLevel.high : QrErrorCorrectLevel.quartile);
     final image = QrImage(code);
-    return QrDots(
-      image.moduleCount,
-      (x, y) => image.isDark(y, x),
-      center: centered ? centerShares[look.centerSize]! : 0,
-    );
+    return QrDots(image.moduleCount, (x, y) => image.isDark(y, x), center: centered ? centerShares[look.centerSize]! : 0);
   }
 
   @override
@@ -140,11 +120,7 @@ class _Picture {
   ui.Image? image;
   String _address = '';
 
-  void follow(
-    BuildContext context,
-    ImageProvider? source,
-    VoidCallback redraw,
-  ) {
+  void follow(BuildContext context, ImageProvider? source, VoidCallback redraw) {
     final address = '$source';
     if (address == _address) return;
     _address = address;
@@ -194,50 +170,23 @@ class _TagPainter extends CustomPainter {
     ..strokeCap = StrokeCap.round;
 
   /// One colour, or two that run into each other between two points.
-  static Paint _paint(String first, String? second, Offset from, Offset to) => second == null
-      ? _fill(_color(first))
-      : (Paint()
-          ..shader = ui.Gradient.linear(from, to, [
-            _color(first),
-            _color(second),
-          ]));
+  static Paint _paint(String first, String? second, Offset from, Offset to) =>
+      second == null ? _fill(_color(first)) : (Paint()..shader = ui.Gradient.linear(from, to, [_color(first), _color(second)]));
 
   Paint get _paper => _paint(look.paper, look.secondPaper, Offset.zero, Offset(0, size.height));
-  Paint get _accent => _paint(
-    look.accent,
-    look.secondAccent,
-    Offset.zero,
-    Offset(size.width, size.height),
-  );
+  Paint get _accent => _paint(look.accent, look.secondAccent, Offset.zero, Offset(size.width, size.height));
 
   /// The dots of a code with many colours, unless they are thrown over it.
   Paint get _ink {
     final colors = [for (final ink in look.inks) _color(ink)];
     if (colors.length == 1 || look.blend == 'confetti') return _fill(colors.first);
     final side = dots.size.toDouble();
-    final stops = [
-      for (var at = 0; at < colors.length; at++) at / (colors.length - 1),
-    ];
+    final stops = [for (var at = 0; at < colors.length; at++) at / (colors.length - 1)];
     return Paint()
       ..shader = switch (look.blend) {
-        'ring' => ui.Gradient.radial(
-          Offset(side / 2, side / 2),
-          side * 0.68,
-          colors,
-          stops,
-        ),
-        'down' => ui.Gradient.linear(
-          Offset.zero,
-          Offset(0, side),
-          colors,
-          stops,
-        ),
-        'across' => ui.Gradient.linear(
-          Offset.zero,
-          Offset(side, 0),
-          colors,
-          stops,
-        ),
+        'ring' => ui.Gradient.radial(Offset(side / 2, side / 2), side * 0.68, colors, stops),
+        'down' => ui.Gradient.linear(Offset.zero, Offset(0, side), colors, stops),
+        'across' => ui.Gradient.linear(Offset.zero, Offset(side, 0), colors, stops),
         _ => ui.Gradient.linear(Offset.zero, Offset(side, side), colors, stops),
       };
   }
@@ -262,21 +211,10 @@ class _TagPainter extends CustomPainter {
       for (final (x, y, radius) in frame.holes) {
         canvas
           ..drawCircle(Offset(x, y), radius, _fill(const Color(0xFFFFFFFF)))
-          ..drawCircle(
-            Offset(x, y),
-            radius,
-            _line(_fill(_color(look.accent)), 2.5),
-          );
+          ..drawCircle(Offset(x, y), radius, _line(_fill(_color(look.accent)), 2.5));
       }
       if (frame.ornament case final place? when look.ornament != 'none') {
-        _icon(
-          canvas,
-          tagIcons['ornament']![look.ornament]!,
-          place,
-          _color(look.accent),
-          1.85,
-          filled: true,
-        );
+        _icon(canvas, tagIcons['ornament']![look.ornament]!, place, _color(look.accent), 1.85, filled: true);
       }
       _words(canvas, frame);
     }
@@ -284,29 +222,15 @@ class _TagPainter extends CustomPainter {
   }
 
   /// A picture behind everything. The ground behind the code keeps it readable over any of them.
-  void _behind(
-    Canvas canvas,
-    ui.Image picture,
-    Path edge,
-    (double, double, double) spot,
-  ) {
+  void _behind(Canvas canvas, ui.Image picture, Path edge, (double, double, double) spot) {
     canvas
       ..save()
       ..clipPath(edge);
-    paintImage(
-      canvas: canvas,
-      rect: Offset.zero & size,
-      image: picture,
-      fit: BoxFit.cover,
-      filterQuality: FilterQuality.medium,
-    );
+    paintImage(canvas: canvas, rect: Offset.zero & size, image: picture, fit: BoxFit.cover, filterQuality: FilterQuality.medium);
     canvas
       ..restore()
       ..drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(spot.$1 - 6, spot.$2 - 6, spot.$3 + 12, spot.$3 + 12),
-          Radius.circular(frame == null ? 0 : 9),
-        ),
+        RRect.fromRectAndRadius(Rect.fromLTWH(spot.$1 - 6, spot.$2 - 6, spot.$3 + 12, spot.$3 + 12), Radius.circular(frame == null ? 0 : 9)),
         _paper..color = _color(look.paper).withValues(alpha: look.veil),
       );
   }
@@ -324,14 +248,7 @@ class _TagPainter extends CustomPainter {
     return path;
   }
 
-  void _icon(
-    Canvas canvas,
-    String icon,
-    (double, double, double) at,
-    Color color,
-    double stroke, {
-    bool filled = false,
-  }) {
+  void _icon(Canvas canvas, String icon, (double, double, double) at, Color color, double stroke, {bool filled = false}) {
     canvas
       ..save()
       ..translate(at.$1, at.$2)
@@ -349,22 +266,11 @@ class _TagPainter extends CustomPainter {
         final text = TextPainter(
           text: TextSpan(
             text: line.text,
-            style: Letter.strong.copyWith(
-              fontSize: line.size,
-              fontWeight: FontWeight.w800,
-              height: 1,
-              foreground: paint,
-            ),
+            style: Letter.strong.copyWith(fontSize: line.size, fontWeight: FontWeight.w800, height: 1, foreground: paint),
           ),
           textDirection: RegExp('[\u0600-\u06FF]').hasMatch(line.text) ? TextDirection.rtl : TextDirection.ltr,
         )..layout();
-        text.paint(
-          canvas,
-          Offset(
-            line.x - text.width / 2,
-            line.y - text.computeDistanceToActualBaseline(TextBaseline.alphabetic),
-          ),
-        );
+        text.paint(canvas, Offset(line.x - text.width / 2, line.y - text.computeDistanceToActualBaseline(TextBaseline.alphabetic)));
       }
 
       if (backdrop != null) write(_line(_fill(_color(look.paper)), 3.5));
@@ -393,10 +299,7 @@ class _TagPainter extends CustomPainter {
       );
       canvas
         ..drawDRRect(box(0, 7, outer), box(1, 5, inner), eye)
-        ..drawPath(
-          heart.shift(Offset(x + QrDots.eye / 2, y + QrDots.eye / 2)),
-          pupil,
-        );
+        ..drawPath(heart.shift(Offset(x + QrDots.eye / 2, y + QrDots.eye / 2)), pupil);
     }
     if (dots.hole > 0) _middle(canvas);
     canvas.restore();
@@ -408,27 +311,17 @@ class _TagPainter extends CustomPainter {
   void _dots(Canvas canvas, Paint ink) {
     final inks = look.inks;
     final thrown = look.blend == 'confetti' && inks.length > 1;
-    final layers = [
-      for (var at = 0; at < (thrown ? inks.length : 1); at++) Path(),
-    ];
+    final layers = [for (var at = 0; at < (thrown ? inks.length : 1); at++) Path()];
     final stamp = dotStamps[look.dots] == null ? null : _form(dotStamps[look.dots]!);
     final standing = look.dots == 'bars';
     final corner = Radius.circular(look.dots == 'square' ? 0 : 0.5);
-    for (final (x, y, length) in dots.bars(
-      apart: stamp != null || look.dots == 'round',
-      standing: standing,
-    )) {
+    for (final (x, y, length) in dots.bars(apart: stamp != null || look.dots == 'round', standing: standing)) {
       final layer = layers[QrDots.thrown(x, y, layers.length)];
       if (stamp != null) {
         layer.addPath(stamp, Offset(x + 0.5, y + 0.5));
       } else {
         final (wide, tall) = standing ? (1.0, length.toDouble()) : (length.toDouble(), 1.0);
-        layer.addRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x.toDouble(), y.toDouble(), wide, tall),
-            corner,
-          ),
-        );
+        layer.addRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x.toDouble(), y.toDouble(), wide, tall), corner));
       }
     }
     for (final (at, layer) in layers.indexed) {
@@ -441,36 +334,14 @@ class _TagPainter extends CustomPainter {
     final (at, side) = (dots.holeAt, dots.hole.toDouble());
     final picture = this.picture;
     if (picture == null) {
-      return _icon(
-        canvas,
-        symbol,
-        (at + side * 0.08, at + side * 0.08, side * 0.84),
-        _color(look.pupil ?? look.eye ?? look.ink),
-        2.2,
-      );
+      return _icon(canvas, symbol, (at + side * 0.08, at + side * 0.08, side * 0.84), _color(look.pupil ?? look.eye ?? look.ink), 2.2);
     }
-    final place = Rect.fromLTWH(
-      at + side * 0.04,
-      at + side * 0.04,
-      side * 0.92,
-      side * 0.92,
-    );
+    final place = Rect.fromLTWH(at + side * 0.04, at + side * 0.04, side * 0.92, side * 0.92);
     canvas.save();
     if (look.hasPhoto) {
-      canvas.clipRRect(
-        RRect.fromRectAndRadius(
-          place,
-          Radius.circular(side * (look.centerEdge == 'round' ? 0.46 : 0.18)),
-        ),
-      );
+      canvas.clipRRect(RRect.fromRectAndRadius(place, Radius.circular(side * (look.centerEdge == 'round' ? 0.46 : 0.18))));
     }
-    paintImage(
-      canvas: canvas,
-      rect: place,
-      image: picture,
-      fit: look.hasPhoto ? BoxFit.cover : BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-    );
+    paintImage(canvas: canvas, rect: place, image: picture, fit: look.hasPhoto ? BoxFit.cover : BoxFit.contain, filterQuality: FilterQuality.medium);
     canvas.restore();
   }
 

@@ -39,11 +39,8 @@ class Answers {
 
   String keyOf(Endpoint<Object?> to, [Json query = const {}]) => '${_locale()}|${to.path}|${query.isEmpty ? '' : jsonEncode(clean(query))}';
 
-  static Answer<T> open<T>(Endpoint<T> to, Json envelope) => Answer(
-    to.read(envelope['data']),
-    message: envelope.maybe('message'),
-    meta: envelope.one('meta', (meta) => meta) ?? const {},
-  );
+  static Answer<T> open<T>(Endpoint<T> to, Json envelope) =>
+      Answer(to.read(envelope['data']), message: envelope.maybe('message'), meta: envelope.one('meta', (meta) => meta) ?? const {});
 
   Answer<T>? peek<T>(Endpoint<T> to, [Json query = const {}]) => switch (_seen[keyOf(to, query)]) {
     null => null,

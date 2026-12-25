@@ -80,10 +80,9 @@ class _Line extends StatelessWidget {
                     spacing: 7,
                     children: [
                       Expanded(
-                        child: Text(
+                        child: UiWords(
                           last?.sender.id == context.kernel.session.me?.id && last != null ? t('chat.you', {'text': words}) : words,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          lines: 1,
                           style: fresh ? Letter.note.bold.on(Shade.ink) : Letter.note,
                         ),
                       ),

@@ -53,18 +53,12 @@ class QrDots {
   List<(int, int)> get eyes => [(0, 0), (size - eye, 0), (0, size - eye)];
 
   bool _free(int x, int y) =>
-      !eyes.any(
-        (at) => x >= at.$1 && x < at.$1 + eye && y >= at.$2 && y < at.$2 + eye,
-      ) &&
-      !(hole > 0 && x >= holeAt && x < holeAt + hole && y >= holeAt && y < holeAt + hole);
+      !eyes.any((at) => x >= at.$1 && x < at.$1 + eye && y >= at.$2 && y < at.$2 + eye) && !(hole > 0 && x >= holeAt && x < holeAt + hole && y >= holeAt && y < holeAt + hole);
 
   bool on(int x, int y) => x < size && y < size && _dark(x, y) && _free(x, y);
 
   /// Neighbours as one bar: its start and how many squares it is long. [apart] keeps every dot alone, [standing] goes down instead of along.
-  Iterable<(int x, int y, int length)> bars({
-    required bool apart,
-    bool standing = false,
-  }) sync* {
+  Iterable<(int x, int y, int length)> bars({required bool apart, bool standing = false}) sync* {
     bool isOn(int line, int step) => standing ? on(line, step) : on(step, line);
     for (var line = 0; line < size; line++) {
       for (var at = 0; at < size; at++) {
@@ -101,11 +95,7 @@ typedef Words = (double x, double y, double width, double size, int lines);
 }
 
 /// The name and a smaller line under it, such as a phone number, each with its place.
-List<({String text, double x, double y, double size})> placeWords(
-  String name,
-  String? note,
-  Words place,
-) {
+List<({String text, double x, double y, double size})> placeWords(String name, String? note, Words place) {
   final (x, y, width, size, most) = place;
   final title = fitWords(name, place);
   final under = note == null ? null : fitWords(note, (x, y, width, size * 0.66, 1));
@@ -116,12 +106,6 @@ List<({String text, double x, double y, double size})> placeWords(
   final last = first + (title.lines.length - 1) * step;
   return [
     for (final (at, line) in title.lines.indexed) (text: line, x: x, y: first + at * step, size: title.size),
-    if (under != null)
-      (
-        text: under.lines.first,
-        x: x,
-        y: last + under.size * 1.45,
-        size: under.size,
-      ),
+    if (under != null) (text: under.lines.first, x: x, y: last + under.size * 1.45, size: under.size),
   ];
 }

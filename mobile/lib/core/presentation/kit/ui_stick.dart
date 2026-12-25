@@ -5,13 +5,7 @@ import 'package:flutter/widgets.dart';
 
 /// Keeps [head] in sight while the long [child] under it scrolls. It only moves on the screen, nothing is built again.
 class UiStick extends StatefulWidget {
-  const UiStick({
-    super.key,
-    required this.head,
-    required this.height,
-    required this.child,
-    this.gap = 14,
-  });
+  const UiStick({super.key, required this.head, required this.height, required this.child, this.gap = 14});
 
   final Widget head;
   final double height;
@@ -43,10 +37,7 @@ class _UiStickState extends State<UiStick> {
     final box = context.findRenderObject();
     if (box is! RenderBox || !box.hasSize || !box.attached) return 0;
     final top = RenderAbstractViewport.of(box).getOffsetToReveal(box, 0).offset;
-    return (position.pixels - top).clamp(
-      0,
-      max(0, box.size.height - widget.height),
-    );
+    return (position.pixels - top).clamp(0, max(0, box.size.height - widget.height));
   }
 
   @override
@@ -65,10 +56,7 @@ class _UiStickState extends State<UiStick> {
           height: widget.height,
           child: ListenableBuilder(
             listenable: Listenable.merge([position, _changed]),
-            builder: (_, head) => Transform.translate(
-              offset: Offset(0, _shift(position)),
-              child: head,
-            ),
+            builder: (_, head) => Transform.translate(offset: Offset(0, _shift(position)), child: head),
             child: RepaintBoundary(child: widget.head),
           ),
         ),

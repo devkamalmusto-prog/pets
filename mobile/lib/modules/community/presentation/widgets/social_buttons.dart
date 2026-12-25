@@ -43,13 +43,7 @@ class _FollowButtonState extends State<FollowButton> {
     listenable: context.kernel.following,
     builder: (context, _) {
       final on = context.kernel.following.has(widget.type, widget.id);
-      return UiButton(
-        context.t(on ? 'social.following' : 'social.follow'),
-        icon: on ? 'check' : 'heart',
-        tone: on ? ButtonTone.mint : ButtonTone.soft,
-        busy: _busy,
-        onTap: _press,
-      );
+      return UiButton(context.t(on ? 'social.following' : 'social.follow'), icon: on ? 'check' : 'heart', tone: on ? ButtonTone.mint : ButtonTone.soft, busy: _busy, onTap: _press);
     },
   );
 }

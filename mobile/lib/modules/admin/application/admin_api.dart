@@ -3,6 +3,7 @@ import '../../../core/domain/json.dart';
 import '../../../core/domain/shared.dart';
 import '../../billing/domain/billing.dart';
 import '../../lost/domain/lost.dart';
+import '../../ratings/domain/rating.dart';
 import '../../tags/domain/tag.dart';
 import '../domain/admin.dart';
 
@@ -24,10 +25,18 @@ abstract final class AdminApi {
   static Endpoint<Account> user(String id) => Endpoint.one('admin/users/$id', Account.new);
   static Endpoint<Account> restoreUser(String id) => Endpoint.one('admin/users/$id/restore', Account.new);
 
+  static final pets = Endpoint.many('admin/pets', ManagedPet.new);
+  static Endpoint<void> pet(String id) => Endpoint.none('admin/pets/$id');
+  static Endpoint<void> restorePet(String id) => Endpoint.none('admin/pets/$id/restore');
+  static final ratings = Endpoint.many('admin/ratings', Rating.new);
+  static Endpoint<void> rating(String id) => Endpoint.none('admin/ratings/$id');
+  static Endpoint<void> restoreRating(String id) => Endpoint.none('admin/ratings/$id/restore');
+
   static final messaging = Endpoint.one('admin/messaging', Messaging.new);
   static Endpoint<Json> channel(String key) => Endpoint.one('admin/messaging/$key', (row) => row);
   static Endpoint<void> testChannel(String key) => Endpoint.none('admin/messaging/$key/test');
   static final kinds = Endpoint.many('admin/notification-kinds', NotificationKind.new);
+  static final kind = Endpoint.none('admin/notification-kinds');
   static final broadcasts = Endpoint.many('admin/broadcasts', Broadcast.new);
   static final audience = Endpoint.one('admin/broadcasts/audience', Audience.new);
 

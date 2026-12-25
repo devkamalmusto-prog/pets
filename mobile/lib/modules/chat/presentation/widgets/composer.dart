@@ -185,6 +185,8 @@ class _ComposerState extends State<Composer> {
                       child: TextField(
                         controller: _text,
                         focusNode: _focus,
+                        textDirection: UiWords.directionOf(_text.text),
+                        textAlign: UiWords.alignOf(context, UiWords.directionOf(_text.text)),
                         minLines: 1,
                         maxLines: 5,
                         maxLength: _length,

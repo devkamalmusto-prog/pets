@@ -1,7 +1,8 @@
 /**
  * Brings what both apps share from the web project, so neither is written twice:
  * the words (assets/words/*.json), the icons (lib/core/presentation/icons/shapes.dart)
- * and how a code is drawn (lib/modules/tags/domain/designed_tags.dart).
+ * how a code is drawn (lib/modules/tags/domain/designed_tags.dart)
+ * and the parts of the admin area (lib/modules/admin/domain/designed_admin.dart).
  *
  *   node tool/sync.mjs            after a change in frontend/layers/*\/i18n or in the icon list
  *
@@ -87,6 +88,36 @@ const eyeForms = <String, (Radii, Radii)>{${Object.entries(qr.QR_EYES).map(([key
 const qrFrames = <String, QrFrame>{
 ${Object.entries(qr.QR_FRAMES).map(([shape, all]) => frame(shape, all)).join('\n')}
 };
+`)
+
+/** What the admin area is made of: its lists, the parts of the control center and what each way of sending needs. */
+const { LIST_ICONS } = await import(new URL('layers/admin/app/utils/list-icons.ts', web))
+const { CONTROL_PARTS, FORM_PARTS, PLACE_ICONS, RELEASE_FIELDS } = await import(new URL('layers/admin/app/utils/control-parts.ts', web))
+const { CHANNELS, NOTICE_SOURCES } = await import(new URL('layers/admin/app/utils/messaging.ts', web))
+const both = (all, open, close, inside) => `${open}${Object.entries(all).map(([key, one]) => `'${key}': ${inside(one)}`).join(', ')}${close}`
+await writeFile(new URL('lib/modules/admin/domain/designed_admin.dart', here), `// Written by tool/sync.mjs from the web project. Do not edit by hand.
+import 'admin.dart';
+
+/// The picture of each managed list.
+const listIcons = <String, String>${dart(LIST_ICONS)};
+
+/// The parts of the control page. Groups the API adds later land in the last one by themselves.
+const controlParts = <String, List<String>>${dart(CONTROL_PARTS)};
+
+/// Long groups open in tabs: the icon of each part, and the fields it holds.
+const formParts = <String, Map<String, (String icon, List<String> fields)>>${both(FORM_PARTS, '{', '}', parts => both(parts, '{', '}', part => `(${dart(part.icon)}, ${dart(part.fields)})`))};
+
+/// Pictures of the places a menu or the first page can show.
+const placeIcons = <String, String>${dart(PLACE_ICONS)};
+
+/// What the team writes about a version of the phone app.
+const releaseFields = <ReferenceField>[${RELEASE_FIELDS.map(field => `ReferenceField(${dart(field)})`).join(', ')}];
+
+/// The parts of the platform that send notifications.
+const noticeSources = <String, String>${dart(NOTICE_SOURCES)};
+
+/// What each way of sending needs, in the order it is filled.
+const channels = <String, (String icon, List<ChannelField> fields)>${both(CHANNELS, '{', '}', one => `(${dart(one.icon)}, [${one.fields.map(field => `(name: ${dart(field.name)}, icon: ${dart(field.icon)}, type: ${dart(field.type ?? 'text')}, choices: ${dart(field.choices ?? [])}, secret: ${!!field.secret}, needed: ${dart(field.needed ?? null)})`).join(', ')}])`)};
 `)
 
 const n = value => Number(value ?? 0)

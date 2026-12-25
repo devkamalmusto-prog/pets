@@ -53,3 +53,29 @@ it('describes each list so one admin screen can draw its form', function () {
     $lists = collect($this->getJson('api/v1/admin/reference')->assertOk()->json('data'));
     expect($lists->pluck('key'))->toContain('governorates', 'cities', 'species', 'breeds', 'roles', 'faqs', 'pages', 'protocols');
 });
+
+it('adds a row to any list when every optional input is left empty', function (string $list) {
+    signedIn(Role::ADMIN);
+    $schema = collect($this->getJson('api/v1/admin/reference')->json('data'))->firstWhere('key', $list);
+    $sample = fn (array $field): mixed => match ($field['type']) {
+        'translated', 'translated_long' => ['ar' => 'تجربة', 'en' => 'Trial'],
+        'number', 'money' => $field['between'][0] ?? 1,
+        'choice' => $field['choices'][0],
+        'choices' => [$field['choices'][0]],
+        'reference' => $this->getJson("api/v1/admin/reference/{$field['options']}")->json('data.0.id'),
+        'picture' => $this->postJson('api/v1/media', ['file' => photo(), 'collection' => 'site'])->json('data.id'),
+        'icon' => 'bird',
+        'color' => '#112233',
+        'date' => '2030-01-01',
+        'link' => 'https://example.com',
+        'place' => '/pricing',
+        default => 'zz',
+    };
+    $values = collect($schema['fields'])->mapWithKeys(fn (array $field): array => [$field['name'] => match (true) {
+        $field['type'] === 'toggle' => true,
+        $field['required'] ?? false => $sample($field),
+        default => null,
+    }]);
+
+    $this->postJson("api/v1/admin/reference/{$list}", $values->all())->assertCreated();
+})->with(['countries', 'governorates', 'cities', 'roles', 'plans', 'payment_methods', 'species', 'breeds', 'search_synonyms', 'specialties', 'services', 'print_products', 'protocols', 'sticker_packs', 'stickers', 'pages', 'faqs', 'site_blocks']);

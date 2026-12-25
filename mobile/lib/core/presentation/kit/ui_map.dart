@@ -86,10 +86,7 @@ class _UiMapState extends State<UiMap> {
           children: [
             TileLayer(urlTemplate: context.kernel.platform.map.tiles, maxNativeZoom: 19, tileProvider: _KeptTiles(), userAgentPackageName: 'app.pety'),
             MarkerLayer(
-              markers: [
-                for (final pin in widget.pins) _marker(pin.at, pin.tone, pin.label, pin.to),
-                if (widget.picked != null) _marker(widget.picked!, Tone.brand, '', null),
-              ],
+              markers: [for (final pin in widget.pins) _marker(pin.at, pin.tone, pin.label, pin.to), if (widget.picked != null) _marker(widget.picked!, Tone.brand, '', null)],
             ),
             Align(
               alignment: Alignment.bottomRight,

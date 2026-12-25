@@ -67,7 +67,7 @@ class Bubble extends StatelessWidget {
           if (_message.sticker?.picture case final picture?)
             UiPicture(picture.url, width: _sticker, height: _sticker, fit: BoxFit.contain, label: _message.sticker!.name, blank: const SizedBox.shrink()),
           if (_message.photos.isNotEmpty) _photos(context),
-          if (_message.body case final body?) Text(body, style: Letter.body.on(ink)),
+          if (_message.body case final body?) UiWords(body, style: Letter.body.on(ink)),
           if (_message.link case final link?)
             UiTap(
               to: link.to,
@@ -168,7 +168,7 @@ class _QuoteBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(quote.name, style: Letter.tiny.bold.on(light ? Shade.white : Shade.ink)),
-        Text(quote.text ?? context.t('chat.a_photo'), maxLines: 2, overflow: TextOverflow.ellipsis, style: Letter.note.on(light ? Shade.white : Shade.mute)),
+        UiWords(quote.text ?? context.t('chat.a_photo'), lines: 2, style: Letter.note.on(light ? Shade.white : Shade.mute)),
       ],
     ),
   );

@@ -23,13 +23,8 @@ class _BrowserState<T> extends State<Browser<T>> {
 
   @override
   Widget build(BuildContext context) {
-    Widget view(String label, String icon, bool map) => UiButton(
-      context.t(label),
-      icon: icon,
-      size: ButtonSize.sm,
-      tone: _map == map ? ButtonTone.brand : ButtonTone.line,
-      onTap: () => setState(() => _map = map),
-    );
+    Widget view(String label, String icon, bool map) =>
+        UiButton(context.t(label), icon: icon, size: ButtonSize.sm, tone: _map == map ? ButtonTone.brand : ButtonTone.line, onTap: () => setState(() => _map = map));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,

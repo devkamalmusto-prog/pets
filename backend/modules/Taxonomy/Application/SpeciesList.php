@@ -32,7 +32,7 @@ final class SpeciesList extends ReferenceList
             Field::translated('name')->required(),
             Field::icon()->required(),
             Field::number('gestation_days', 1, 700),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 

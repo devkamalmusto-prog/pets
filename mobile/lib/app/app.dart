@@ -25,24 +25,17 @@ import 'navigator.dart';
 
 /// Puts the parts of the app together, once. Nothing else knows which part does what behind its port.
 class PetyApp extends ChangeNotifier {
-  static const _languages = ['ar', 'en'];
   static const _languageKey = 'locale';
 
   final Vault _vault = const SafeVault();
   final Device _device = const Phone();
 
-  String locale = _languages.first;
+  String locale = Words.languages.first;
 
   /// The texts the app came with. The team's own go over them.
   late Words _texts;
 
-  late final _gateway = HttpGateway(
-    base: Config.api,
-    app: '${_device.platform}/${Config.version}',
-    locale: () => locale,
-    token: () => session.token,
-    onRefused: _refused,
-  );
+  late final _gateway = HttpGateway(base: Config.api, app: '${_device.platform}/${Config.version}', locale: () => locale, token: () => session.token, onRefused: _refused);
   late final Answers _answers = Answers(_gateway, DiskShelf(), () => locale, () => platform.setup.kept);
   late final Session session = Session(_gateway, _answers, _vault);
   late final Platform platform = Platform(_gateway, DiskShelf('setup'), () => locale);
@@ -60,12 +53,13 @@ class PetyApp extends ChangeNotifier {
     push: Push(FirebasePush(), _gateway, _answers, _vault, onOpened: navigation.open, onArrived: _noticeCame),
     live: live,
     words: _texts,
+    textsOf: _textsOf,
   );
 
   /// Only what is on the phone is read before the first picture. The network is never waited for.
   Future<void> start() async {
     final phone = PlatformDispatcher.instance.locale.languageCode;
-    locale = await _vault.read(_languageKey) ?? (_languages.contains(phone) ? phone : _languages.first);
+    locale = await _vault.read(_languageKey) ?? (Words.languages.contains(phone) ? phone : Words.languages.first);
     await (_read(), session.start(), platform.start()).wait;
     _dress();
     platform.addListener(_dress);
@@ -76,7 +70,9 @@ class PetyApp extends ChangeNotifier {
       ..follow();
   }
 
-  Future<void> _read() async => _texts = Words.parse(locale, await rootBundle.loadString('assets/words/$locale.json', cache: false));
+  Future<void> _read() async => _texts = await _textsOf(locale);
+
+  static Future<Words> _textsOf(String language) async => Words.parse(language, await rootBundle.loadString('assets/words/$language.json', cache: false));
 
   /// Puts the team's colours and texts on.
   void _dress() {
@@ -86,7 +82,7 @@ class PetyApp extends ChangeNotifier {
   }
 
   Future<void> switchLanguage() async {
-    locale = _languages.firstWhere((language) => language != locale);
+    locale = Words.languages.firstWhere((language) => language != locale);
     await (_vault.write(_languageKey, locale), _read()).wait;
     navigation.restart();
     _dress();

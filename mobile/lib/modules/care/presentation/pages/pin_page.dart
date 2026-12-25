@@ -54,13 +54,7 @@ class _PinState extends State<_Pin> {
             child: QrTag(value: widget.pet.link, name: widget.pet.name, look: plainLook(context.kernel.platform), bare: true),
           ),
         ),
-        Row(
-          spacing: 10,
-          children: [
-            _code(t('pet.code'), widget.pet.code),
-            _code(t('owner.pin.pin'), pin?.pin ?? _hidden),
-          ],
-        ),
+        Row(spacing: 10, children: [_code(t('pet.code'), widget.pet.code), _code(t('owner.pin.pin'), pin?.pin ?? _hidden)]),
         if (pin != null)
           UiNotice(icon: 'clock', title: t('owner.pin.until', {'time': context.show.time(pin.expiresAt)}), tone: Tone.mint)
         else

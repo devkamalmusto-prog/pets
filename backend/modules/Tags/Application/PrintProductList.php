@@ -42,7 +42,7 @@ final class PrintProductList extends ReferenceList
             Field::money('offer_usd', 'lt:price_usd'),
             Field::date('offer_ends_on'),
             Field::toggle('is_active')->required(),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 }

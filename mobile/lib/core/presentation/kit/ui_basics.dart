@@ -237,9 +237,7 @@ class UiGrid extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: spacing,
-            children: [
-              for (var at = from; at < from + columns; at++) Expanded(child: at < children.length ? children[at] : const SizedBox.shrink()),
-            ],
+            children: [for (var at = from; at < from + columns; at++) Expanded(child: at < children.length ? children[at] : const SizedBox.shrink())],
           ),
         ),
     ],

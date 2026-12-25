@@ -20,6 +20,20 @@ final class SaveReferenceRequest extends ApiRequest
         return $this->list()->rules($this->route('id'));
     }
 
+    /** An input left empty means what the list starts it with. */
+    public function fields(): array
+    {
+        $values = parent::fields();
+
+        foreach ($this->list()->fields() as $field) {
+            if (array_key_exists($field->name, $values)) {
+                $values[$field->name] ??= $field->initial();
+            }
+        }
+
+        return $values;
+    }
+
     public function list(): ReferenceList
     {
         return app(ReferenceRegistry::class)->get((string) $this->route('list'));

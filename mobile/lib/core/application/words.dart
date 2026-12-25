@@ -9,12 +9,16 @@ class Words {
   /// The same texts with the ones the team rewrote.
   Words over(Map<String, dynamic> changed) => changed.isEmpty ? this : Words(locale, {..._all, for (final MapEntry(:key, :value) in changed.entries) key: '$value'});
 
+  /// The languages of the platform, its own first.
+  static const languages = ['ar', 'en'];
+
   final String locale;
   final Map<String, String> _all;
 
   static final _holes = RegExp(r'\{(\w+)\}');
 
   bool get isArabic => locale == 'ar';
+  Map<String, String> get all => _all;
   bool has(String key) => _all.containsKey(key);
 
   String call(String key, [Map<String, Object?> parts = const {}, num? count]) {

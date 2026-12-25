@@ -177,7 +177,7 @@ class AdoptionPage extends StatelessWidget {
           sub: row.phone == null ? null : Format.ltr(row.phone!),
           action: row.phone == null ? null : UiButton(context.t('common.call'), icon: 'phone', size: ButtonSize.sm, to: Calls.phone(row.phone!)),
         ),
-        Text(row.message, style: Letter.body),
+        UiWords(row.message),
         if (row.incoming && row.isPending) UiWrap(answerButtons(context, ({required yes}) => _answer(context, row, yes: yes), size: ButtonSize.lg)),
       ],
     ),

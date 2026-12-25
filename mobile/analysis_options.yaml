@@ -9,4 +9,4 @@ analyzer:
 
 formatter:
   page_width: 180
-  trailing_commas: preserve
+  trailing_commas: automate

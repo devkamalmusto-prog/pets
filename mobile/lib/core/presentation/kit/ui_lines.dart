@@ -7,7 +7,9 @@ import '../icons/ui_icon.dart';
 import '../theme/letter.dart';
 import '../theme/shade.dart';
 import 'ui_basics.dart';
+import 'ui_button.dart';
 import 'ui_tap.dart';
+import 'ui_words.dart';
 
 /// Lines of a list with a thin rule between them.
 class UiRows extends StatelessWidget {
@@ -60,12 +62,20 @@ class UiRow extends StatelessWidget {
   final String? to;
   final Endpoint<Object?>? warm;
 
-  /// One small thing at the end of the line. [actions] get a line of their own.
+  /// One small thing at the end of the line. [actions] get a line of their own, unless all they are is one icon.
   final Widget? trailing;
   final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
+    final loose =
+        trailing == null &&
+        actions.length == 1 &&
+        switch (actions.single) {
+          UiButton(text: null) => true,
+          _ => false,
+        };
+    final end = loose ? actions.single : trailing;
     final line = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,
@@ -76,18 +86,18 @@ class UiRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 3,
             children: [
-              Text(title, style: Letter.strong),
-              if (sub != null && sub!.isNotEmpty) Text(sub!, style: Letter.note),
+              UiWords(title, style: Letter.strong),
+              if (sub != null && sub!.isNotEmpty) UiWords(sub!, style: Letter.note),
               if (when != null && when!.isNotEmpty) Text(when!, style: Letter.note),
               if (state != null) Padding(padding: const EdgeInsets.only(top: 3), child: state),
-              if (actions.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: UiWrap(actions)),
+              if (actions.isNotEmpty && !loose) Padding(padding: const EdgeInsets.only(top: 6), child: UiWrap(actions)),
             ],
           ),
         ),
-        if (trailing != null) Align(heightFactor: 1, child: trailing),
+        if (end != null) Align(heightFactor: 1, child: end),
       ],
     );
-    return to == null ? line : UiTap(to: to, warm: warm, radius: 14, color: Shade.clear, child: line);
+    return to == null ? Semantics(container: true, child: line) : UiTap(to: to, warm: warm, radius: 14, color: Shade.clear, child: line);
   }
 }
 
@@ -145,25 +155,28 @@ class _FactTile extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: color ?? Shade.page, borderRadius: Shade.round(16)),
-    child: Padding(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        spacing: 10,
-        children: [
-          UiIcon(fact.icon, size: 28, color: Shade.brand),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(fact.label, style: Letter.tiny),
-                Text(fact.value!, style: Letter.label),
-              ],
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: color ?? Shade.page, borderRadius: Shade.round(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          spacing: 10,
+          children: [
+            UiIcon(fact.icon, size: 28, color: Shade.brand),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(fact.label, style: Letter.tiny),
+                  Text(fact.value!, style: Letter.label),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

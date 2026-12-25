@@ -41,10 +41,7 @@ extension type const QrLook(Json raw) {
   static const inkNames = ['ink', 'ink_2', 'ink_3', 'ink_4'];
   static const darkNames = [...inkNames, 'eye', 'pupil'];
 
-  List<String> get inks => [
-    ink,
-    for (final name in inkNames.skip(1)) ?raw.maybe(name),
-  ];
+  List<String> get inks => [ink, for (final name in inkNames.skip(1)) ?raw.maybe(name)];
   bool get hasPhoto => center == 'photo' || center == 'picture';
 
   /// The same look with some of it changed.
@@ -56,11 +53,7 @@ extension type const QrLook(Json raw) {
     final grounds = [
       for (final one in [paper, ?secondPaper]) _light(one, through) + 0.05,
     ];
-    return [...inks, ?eye, ?pupil].every(
-      (dark) => grounds.every(
-        (ground) => ground / (_light(dark) + 0.05) >= _minContrast,
-      ),
-    );
+    return [...inks, ?eye, ?pupil].every((dark) => grounds.every((ground) => ground / (_light(dark) + 0.05) >= _minContrast));
   }
 
   /// Phone cameras need dark dots on a light ground, this many times darker.

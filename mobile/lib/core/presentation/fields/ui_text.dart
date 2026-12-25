@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../context.dart';
 import '../icons/ui_icon.dart';
+import '../kit/ui_words.dart';
 import '../theme/letter.dart';
 import '../theme/shade.dart';
 import 'field.dart';
@@ -93,6 +94,7 @@ class _UiTextState extends State<UiText> {
       _leave = link.leave;
       final many = widget.rows > 1;
       final ltr = _ltr.contains(widget.kind);
+      final direction = ltr ? TextDirection.ltr : UiWords.directionOf(link.text);
       return FieldFrame(
         link: link,
         label: widget.label,
@@ -118,8 +120,8 @@ class _UiTextState extends State<UiText> {
                     minLines: widget.rows,
                     maxLines: many ? widget.rows + 4 : 1,
                     maxLength: widget.length,
-                    textDirection: ltr ? TextDirection.ltr : null,
-                    textAlign: ltr && Directionality.of(context) == TextDirection.rtl ? TextAlign.end : TextAlign.start,
+                    textDirection: direction,
+                    textAlign: UiWords.alignOf(context, direction),
                     keyboardType: switch (widget.kind) {
                       TextKind.email => TextInputType.emailAddress,
                       TextKind.phone => TextInputType.phone,

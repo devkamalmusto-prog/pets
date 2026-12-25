@@ -37,7 +37,7 @@ final class BlockList extends ContentList
             Field::translated('button', 60),
             Field::place('link'),
             Field::toggle('is_shown')->default(true),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 

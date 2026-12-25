@@ -34,7 +34,7 @@ final class PaymentMethodList extends ReferenceList
             Field::icon()->required(),
             Field::toggle('needs_reference')->required(),
             Field::toggle('is_active')->required(),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 

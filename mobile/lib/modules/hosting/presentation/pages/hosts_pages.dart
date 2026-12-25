@@ -155,7 +155,7 @@ class _About extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,
           children: [
-            if (host.about != null) Text(host.about!, style: Letter.body),
+            if (host.about != null) UiWords(host.about!),
             UiFacts([
               (label: t('host.price'), value: priceOf(context, host.price), icon: 'banknote'),
               (label: t('host.max_pets'), value: show.number(host.mostPets), icon: 'paw-print'),

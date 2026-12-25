@@ -178,14 +178,7 @@ class _FamilyTreeState extends State<FamilyTree> {
           ],
         ),
         UiWrap([
-          if (climbs)
-            UiButton(
-              t('family.climb'),
-              icon: 'network',
-              size: ButtonSize.sm,
-              tone: ButtonTone.soft,
-              onTap: () => setState(() => _root = place),
-            ),
+          if (climbs) UiButton(t('family.climb'), icon: 'network', size: ButtonSize.sm, tone: ButtonTone.soft, onTap: () => setState(() => _root = place)),
           if (node?.slug != null) UiButton(t('pet.open_card'), icon: 'id-card', size: ButtonSize.sm, to: '/pets/${node!.slug}'),
           ...?widget.actions?.call(_other == null ? place : null, node),
         ]),

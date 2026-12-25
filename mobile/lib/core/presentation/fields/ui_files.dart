@@ -33,11 +33,7 @@ Future<FileSource?> askSource(BuildContext context, {bool files = false}) => ope
               (FileSource.gallery, 'image-plus', 'gallery'),
               if (files) (FileSource.documents, 'file-text', 'file'),
             ])
-              UiDoor(
-                icon: icon,
-                label: context.t('phone.$word'),
-                onTap: () => Navigator.of(context).pop(source),
-              ),
+              UiDoor(icon: icon, label: context.t('phone.$word'), onTap: () => Navigator.of(context).pop(source)),
           ],
         ),
       ],
@@ -47,17 +43,7 @@ Future<FileSource?> askSource(BuildContext context, {bool files = false}) => ope
 
 /// One picture. It is made smaller, sent at once, and the form keeps only its id.
 class UiPhoto extends StatelessWidget {
-  const UiPhoto({
-    super.key,
-    required this.name,
-    required this.collection,
-    this.label,
-    this.current,
-    this.icon = 'camera',
-    this.wide = false,
-    this.hint,
-    this.onPicked,
-  });
+  const UiPhoto({super.key, required this.name, required this.collection, this.label, this.current, this.icon = 'camera', this.wide = false, this.hint, this.onPicked});
 
   final String name;
   final String collection;
@@ -128,18 +114,13 @@ class _UiFilesState extends State<UiFiles> {
   @override
   void didUpdateWidget(UiFiles old) {
     super.didUpdateWidget(old);
-    final (before, now) = (
-      [for (final file in old.current) file.id],
-      [for (final file in widget.current) file.id],
-    );
+    final (before, now) = ([for (final file in old.current) file.id], [for (final file in widget.current) file.id]);
     if (!listEquals(before, now)) _files = [...widget.current];
   }
 
   void _keep(FieldLink link, List<Media> next) {
     setState(() => _files = next);
-    link.change(
-      widget.single ? next.firstOrNull?.id : [for (final file in next) file.id],
-    );
+    link.change(widget.single ? next.firstOrNull?.id : [for (final file in next) file.id]);
     widget.onPicked?.call(next);
   }
 
@@ -184,20 +165,10 @@ class _UiFilesState extends State<UiFiles> {
                       onTap: widget.single ? () => _add(link) : null,
                       color: Shade.well,
                       child: file.isPicture
-                          ? UiPicture(
-                              file.small,
-                              width: widget.wide ? 260 : side,
-                              height: side,
-                            )
+                          ? UiPicture(file.small, width: widget.wide ? 260 : side, height: side)
                           : SizedBox.square(
                               dimension: side,
-                              child: Center(
-                                child: UiIcon(
-                                  'file-text',
-                                  size: 44,
-                                  color: Shade.brand,
-                                ),
-                              ),
+                              child: Center(child: UiIcon('file-text', size: 44, color: Shade.brand)),
                             ),
                     ),
                   ),
@@ -240,13 +211,7 @@ class _UiFilesState extends State<UiFiles> {
                         color: Shade.brand,
                         spin: _busy,
                       ),
-                      Text(
-                        context.t(
-                          widget.documents ? 'phone.file' : 'form.add_photo',
-                        ),
-                        textAlign: TextAlign.center,
-                        style: Letter.tiny.bold.on(Shade.brand),
-                      ),
+                      Text(context.t(widget.documents ? 'phone.file' : 'form.add_photo'), textAlign: TextAlign.center, style: Letter.tiny.bold.on(Shade.brand)),
                     ],
                   ),
                 ),

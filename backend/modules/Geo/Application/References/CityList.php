@@ -37,7 +37,7 @@ final class CityList extends ReferenceList
             Field::reference('governorate_id', 'governorates', 'governorates')->required(),
             Field::translated('name')->required(),
             Field::pin('location'),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 

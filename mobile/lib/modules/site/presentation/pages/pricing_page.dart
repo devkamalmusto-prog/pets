@@ -38,13 +38,7 @@ class PricingPage extends StatelessWidget {
               label: t('order.products_title'),
               icon: 'printer',
               count: 0,
-              children: (_) => [
-                Load(
-                  TagsApi.products,
-                  waiting: const UiSkeleton(tall: true),
-                  builder: (context, products, _) => cards(products, _ProductCard.new),
-                ),
-              ],
+              children: (_) => [Load(TagsApi.products, waiting: const UiSkeleton(tall: true), builder: (context, products, _) => cards(products, _ProductCard.new))],
             ),
           ],
         ),

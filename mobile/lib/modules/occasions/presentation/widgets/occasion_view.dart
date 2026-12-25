@@ -82,7 +82,7 @@ class OccasionView extends StatelessWidget {
                 icon: 'users',
               ),
             ]),
-            if (occasion.about != null) Text(occasion.about!, style: Letter.body),
+            if (occasion.about != null) UiWords(occasion.about!),
             if (occasion.address.location case final at?) UiMap(pins: [(at: at, label: occasion.title, tone: Tone.brand, to: null)], height: 220),
           ],
         ),

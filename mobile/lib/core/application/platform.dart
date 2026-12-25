@@ -79,7 +79,16 @@ class Platform extends ChangeNotifier {
     notifyListeners();
   }
 
-  Json group(String name) => setup.group(name, designed);
+  Json? _trying;
+
+  /// Shows colours and sizes that are not saved yet, to the one who is choosing them.
+  void preview(Json? look) {
+    if (_trying == look) return;
+    _trying = look;
+    notifyListeners();
+  }
+
+  Json group(String name) => name == 'look' && _trying != null ? _trying! : setup.group(name, designed);
 
   Banner get banner => Banner(group('banner'));
   MapView get map => MapView(group('map'));

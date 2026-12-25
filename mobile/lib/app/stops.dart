@@ -1,15 +1,29 @@
+import '../core/domain/shared.dart';
+import '../modules/account/presentation/pages/contact_page.dart';
 import '../modules/account/presentation/pages/forgot_page.dart';
 import '../modules/account/presentation/pages/login_page.dart';
 import '../modules/account/presentation/pages/notices_page.dart';
+import '../modules/account/presentation/pages/profile_page.dart';
 import '../modules/account/presentation/pages/register_page.dart';
 import '../modules/account/presentation/pages/verify_page.dart';
+import '../modules/admin/presentation/pages/control_pages.dart';
+import '../modules/admin/presentation/pages/lists_pages.dart';
+import '../modules/admin/presentation/pages/messaging_pages.dart';
+import '../modules/admin/presentation/pages/moderation_page.dart';
+import '../modules/admin/presentation/pages/orders_pages.dart';
+import '../modules/admin/presentation/pages/overview_page.dart';
+import '../modules/admin/presentation/pages/payments_pages.dart';
+import '../modules/admin/presentation/pages/releases_pages.dart';
+import '../modules/admin/presentation/pages/reviews_pages.dart';
+import '../modules/admin/presentation/pages/users_pages.dart';
+import '../modules/admin/presentation/pages/words_pages.dart';
 import '../modules/billing/presentation/pages/billing_pages.dart';
 import '../modules/care/presentation/pages/agenda_page.dart';
 import '../modules/care/presentation/pages/care_forms.dart';
 import '../modules/care/presentation/pages/pin_page.dart';
 import '../modules/care/presentation/pages/record_pages.dart';
-import '../modules/community/presentation/pages/feed_page.dart';
-import '../modules/community/presentation/pages/group_pages.dart';
+import '../modules/care/presentation/pages/rx_page.dart';
+import '../modules/care/presentation/pages/vet_pages.dart';
 import '../modules/chat/presentation/pages/chats_page.dart';
 import '../modules/chat/presentation/pages/room_page.dart';
 import '../modules/clinic/presentation/pages/book_page.dart';
@@ -23,22 +37,20 @@ import '../modules/clinic/presentation/pages/desk_report_page.dart';
 import '../modules/clinic/presentation/pages/desk_services_pages.dart';
 import '../modules/clinic/presentation/pages/desk_settings_page.dart';
 import '../modules/clinic/presentation/pages/desks_page.dart';
-import '../modules/account/presentation/pages/contact_page.dart';
-import '../modules/account/presentation/pages/profile_page.dart';
-import '../modules/care/presentation/pages/rx_page.dart';
-import '../modules/care/presentation/pages/vet_pages.dart';
-import '../modules/community/presentation/pages/write_pages.dart';
-import '../modules/directory/presentation/pages/org_pages.dart';
-import '../modules/family/presentation/pages/mating_page.dart';
-import '../modules/hosting/presentation/pages/hosts_pages.dart';
-import '../modules/hosting/presentation/pages/stays_pages.dart';
+import '../modules/community/presentation/pages/feed_page.dart';
+import '../modules/community/presentation/pages/group_pages.dart';
 import '../modules/community/presentation/pages/people_page.dart';
 import '../modules/community/presentation/pages/person_page.dart';
 import '../modules/community/presentation/pages/post_page.dart';
+import '../modules/community/presentation/pages/write_pages.dart';
 import '../modules/directory/presentation/pages/directory_page.dart';
+import '../modules/directory/presentation/pages/org_pages.dart';
 import '../modules/directory/presentation/pages/profile_pages.dart';
 import '../modules/directory/presentation/pages/search_page.dart';
 import '../modules/family/presentation/pages/family_forms.dart';
+import '../modules/family/presentation/pages/mating_page.dart';
+import '../modules/hosting/presentation/pages/hosts_pages.dart';
+import '../modules/hosting/presentation/pages/stays_pages.dart';
 import '../modules/lost/presentation/pages/alert_page.dart';
 import '../modules/lost/presentation/pages/lost_page.dart';
 import '../modules/lost/presentation/pages/report_page.dart';
@@ -60,20 +72,11 @@ import '../modules/tags/presentation/pages/designs_page.dart';
 import '../modules/tags/presentation/pages/order_pages.dart';
 import '../modules/tags/presentation/pages/print_page.dart';
 import '../modules/tags/presentation/pages/studio_page.dart';
-import '../core/domain/shared.dart';
 import 'missing_page.dart';
 import 'visit.dart';
 
 /// Every page of the app.
-final stops = <Stop>[
-  ..._open,
-  ..._account,
-  ..._owner,
-  ..._chat,
-  ..._desk,
-  ..._vet,
-  Stop(missingPath, (_) => const MissingPage()),
-];
+final stops = <Stop>[..._open, ..._account, ..._owner, ..._chat, ..._desk, ..._vet, ..._admin, Stop(missingPath, (_) => const MissingPage())];
 
 /// What a visitor sees without an account.
 final _open = <Stop>[
@@ -112,10 +115,7 @@ final _account = <Stop>[
   Stop('/verify', (at) => VerifyPage(next: at.ask('next')), signedIn: true),
 ];
 
-final _chat = guarded([
-  Stop('/chat', (_) => const ChatsPage()),
-  Stop('/chat/:id', (at) => RoomPage(at['id'])),
-], permission: Permission.write);
+final _chat = guarded([Stop('/chat', (_) => const ChatsPage()), Stop('/chat/:id', (at) => RoomPage(at['id']))], permission: Permission.write);
 
 /// Reception of a clinic or a vet. What each member may open is decided by the desk itself.
 final _desk = guarded([
@@ -216,3 +216,35 @@ final _vet = guarded([
   Stop('/vet/pets/:id/medicines/:medicine', (at) => VetMedicinePage(at['id'], at['medicine'])),
   Stop('/vet/pets/:id/visits/:visit', (at) => VetVisitPage(at['id'], at['visit'])),
 ], permission: Permission.sign);
+
+final _admin = [
+  ...guarded([
+    Stop('/admin', (at) => OverviewPage(tab: at.ask('tab'))),
+    Stop('/admin/moderation', (at) => ModerationPage(tab: at.ask('tab'))),
+    Stop('/admin/lists', (at) => ListsPage(list: at.ask('list'))),
+    Stop('/admin/lists/:list/new', (at) => ListRowPage(at['list'])),
+    Stop('/admin/lists/:list/:row', (at) => ListRowPage(at['list'], row: at['row'])),
+  ], permission: Permission.admin),
+  ...guarded([
+    Stop('/admin/reviews', (at) => ReviewsPage(tab: at.ask('tab'))),
+    Stop('/admin/reviews/:kind/:id', (at) => ReviewPage(at['kind'], at['id'])),
+  ], permission: Permission.directory),
+  ...guarded([
+    Stop('/admin/payments', (at) => PaymentsPage(tab: at.ask('tab'))),
+    Stop('/admin/payments/:id', (at) => PaymentPage(at['id'])),
+    Stop('/admin/orders', (_) => const PrintOrdersPage()),
+    Stop('/admin/orders/:id', (at) => PrintOrderPage(at['id'])),
+  ], permission: Permission.billing),
+  ...guarded([Stop('/admin/users', (at) => UsersPage(tab: at.ask('tab'))), Stop('/admin/users/:id', (at) => UserPage(at['id']))], permission: Permission.users),
+  ...guarded([Stop('/admin/messaging', (at) => MessagingPage(tab: at.ask('tab'))), Stop('/admin/messaging/new', (_) => const BroadcastPage())], permission: Permission.messaging),
+  ...guarded([
+    Stop('/admin/control', (at) => ControlPage(part: at.ask('part'))),
+    Stop('/admin/control/caches', (_) => const CachesPage()),
+    Stop('/admin/control/words', (_) => const WordsPage()),
+    Stop('/admin/control/words/edit', (at) => WordPage(at.ask('scope') ?? 'ui', at.ask('key') ?? '')),
+    Stop('/admin/control/releases', (at) => ReleasesPage(tab: at.ask('tab'))),
+    Stop('/admin/control/releases/new', (at) => ReleasePage(system: at.ask('platform'))),
+    Stop('/admin/control/releases/:id', (at) => ReleasePage(id: at['id'])),
+    Stop('/admin/control/:group', (at) => SettingPage(at['group'], tab: at.ask('tab'))),
+  ], permission: Permission.platform),
+];

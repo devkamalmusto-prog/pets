@@ -10,10 +10,11 @@ import 'field.dart';
 
 /// Parts to show or hide, and their order. The value holds the shown ones from first to last.
 class UiOrder extends StatelessWidget {
-  const UiOrder({super.key, required this.name, required this.options, this.label});
+  const UiOrder({super.key, required this.name, required this.options, this.label, this.hint});
 
   final String name;
   final String? label;
+  final String? hint;
   final List<Option> options;
 
   @override
@@ -40,6 +41,7 @@ class UiOrder extends StatelessWidget {
       return FieldFrame(
         link: link,
         label: label,
+        hint: hint,
         bare: true,
         child: Column(
           spacing: 6,

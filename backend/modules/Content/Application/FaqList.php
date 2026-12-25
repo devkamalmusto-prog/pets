@@ -34,7 +34,7 @@ final class FaqList extends ContentList
         return [
             Field::translated('question', 200)->required(),
             Field::longText('answer', 1500)->required(),
-            Field::number('sort', max: 999),
+            Field::position(),
         ];
     }
 }

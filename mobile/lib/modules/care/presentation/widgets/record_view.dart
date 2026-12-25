@@ -57,7 +57,7 @@ class MedicineLines extends StatelessWidget {
           if (medicine.timesPerDay case final times?) t('medicine.times', const {}, times),
           if (medicine.days case final days?) t('medicine.for_days', const {}, days),
         ]),
-        state: medicine.how == null ? null : Text(medicine.how!, style: Letter.label.on(Shade.brand)),
+        state: medicine.how == null ? null : UiWords(medicine.how!, style: Letter.label.on(Shade.brand)),
       ),
     );
   }

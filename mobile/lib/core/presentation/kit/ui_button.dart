@@ -99,6 +99,7 @@ class UiButton extends StatelessWidget {
     final picture = busy ? 'loader-circle' : icon;
     final drawn = picture == null ? null : UiIcon(picture, size: text == null ? size.icon + 3 : size.icon, color: color, spin: busy);
     return Semantics(
+      container: true,
       button: true,
       enabled: press != null,
       label: label ?? text,

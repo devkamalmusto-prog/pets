@@ -1,26 +1,17 @@
 <script setup lang="ts">
 import type { AppRelease } from '#layers/admin/shared/types/control'
-import type { ReferenceField } from '#layers/admin/shared/types/admin'
 
 /** Publishes a version of the phone app, or changes what an old one may still do. */
 const props = defineProps<{ release: AppRelease | null, platform?: 'android' | 'ios' }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
 
-const FIELDS: ReferenceField[] = [
-  { name: 'notes', type: 'translated_long', required: false },
-  { name: 'platform', type: 'choice', required: true, choices: ['android', 'ios'] },
-  { name: 'version', type: 'text', required: true },
-  { name: 'link', type: 'link', required: false },
-  { name: 'is_required', type: 'toggle', required: false },
-  { name: 'is_stopped', type: 'toggle', required: false },
-]
 const HINTS = new Set(['notes', 'version', 'link', 'is_required', 'is_stopped'])
 const form = useForm<Record<string, unknown>>({
   to: () => props.release ? controlApi.release(props.release.id) : controlApi.releases as never,
   method: props.release ? 'put' : 'post',
-  initial: () => filledFields(FIELDS, props.release ? { ...props.release } : { platform: props.platform ?? 'android' }),
-  required: plainRequired(FIELDS),
+  initial: () => filledFields(RELEASE_FIELDS, props.release ? { ...props.release } : { platform: props.platform ?? 'android' }),
+  required: plainRequired(RELEASE_FIELDS),
 })
 
 async function save() {
@@ -36,7 +27,7 @@ async function save() {
     @submit="save"
   >
     <AdminFields
-      :fields="FIELDS"
+      :fields="RELEASE_FIELDS"
       :label="name => $t(`control.release.field.${name}`)"
       :choice="key => ({ label: $t(`control.release.${key}`) })"
       :hint="({ name }) => HINTS.has(name) ? $t(`control.release.hint.${name}`) : undefined"

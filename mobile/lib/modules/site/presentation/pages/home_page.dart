@@ -13,16 +13,9 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) => Load(
-    SiteApi.site,
-    waiting: _page(context, const Site({})),
-    builder: (context, site, _) => _page(context, site),
-  );
+  Widget build(BuildContext context) => Load(SiteApi.site, waiting: _page(context, const Site({})), builder: (context, site, _) => _page(context, site));
 
-  Widget _page(BuildContext context, Site site) => UiPage(
-    spacing: 28,
-    children: [for (final section in context.kernel.platform.sections) ?_section(context, section, site)],
-  );
+  Widget _page(BuildContext context, Site site) => UiPage(spacing: 28, children: [for (final section in context.kernel.platform.sections) ?_section(context, section, site)]);
 
   Widget? _section(BuildContext context, String name, Site site) => switch (name) {
     'hero' => HomeHero(site),

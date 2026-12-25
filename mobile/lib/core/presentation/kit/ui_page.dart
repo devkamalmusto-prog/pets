@@ -37,7 +37,8 @@ class UiPage extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(side, 16, side, 28),
             itemCount: children.length,
             separatorBuilder: (_, _) => SizedBox(height: spacing * Shade.spacing),
-            itemBuilder: (_, at) => children[at],
+            // A screen reader stops at every part, not once for the whole panel.
+            itemBuilder: (_, at) => Semantics(container: true, explicitChildNodes: true, child: children[at]),
           );
         },
       ),

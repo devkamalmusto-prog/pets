@@ -39,7 +39,7 @@ final class StickerList extends ReferenceList
             Field::reference('pack_id', 'sticker_packs', 'sticker_packs')->required(),
             Field::translated('name', 40)->required(),
             Field::picture('picture_id')->required(),
-            Field::number('sort_order', max: 1000),
+            Field::position('sort_order'),
         ];
     }
 

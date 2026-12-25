@@ -171,10 +171,7 @@ class MyPetsPage extends StatelessWidget {
               query: {...query, 'per_page': 12, if (deleted != null) 'trashed': 1},
               empty: t(deleted == null ? 'pet.none' : 'owner.none_deleted'),
               waiting: const UiSkeleton(tall: true),
-              builder: (context, pets) => cards(
-                pets,
-                (pet) => deleted == null ? PetTile(pet, to: PetSheet.home(pet.id), warm: PetsApi.one(pet.id)) : _DeletedPet(pet),
-              ),
+              builder: (context, pets) => cards(pets, (pet) => deleted == null ? PetTile(pet, to: PetSheet.home(pet.id), warm: PetsApi.one(pet.id)) : _DeletedPet(pet)),
             ),
           ),
         ),

@@ -25,6 +25,7 @@ class UiSelect extends StatefulWidget {
     this.needsParent = false,
     this.only,
     this.many = false,
+    this.locked = false,
     this.value,
     this.onChanged,
     this.onOption,
@@ -45,6 +46,7 @@ class UiSelect extends StatefulWidget {
   /// Leaves out the lines of the list that do not fit here.
   final bool Function(Option option)? only;
   final bool many;
+  final bool locked;
   final Object? value;
   final ValueChanged<Object?>? onChanged;
 
@@ -58,9 +60,9 @@ class UiSelect extends StatefulWidget {
 class _UiSelectState extends State<UiSelect> {
   List<Option> _rows = const [];
 
-  bool get _closed => widget.needsParent && (widget.parent == null || widget.parent!.isEmpty);
+  bool get _closed => widget.locked || widget.needsParent && (widget.parent == null || widget.parent!.isEmpty);
   List<Option> get _all {
-    final rows = widget.options ?? (_closed ? const <Option>[] : _rows);
+    final rows = widget.options ?? (_closed && !widget.locked ? const <Option>[] : _rows);
     return widget.only == null ? rows : rows.where(widget.only!).toList();
   }
 
@@ -116,6 +118,7 @@ class _UiSelectState extends State<UiSelect> {
         label: widget.label,
         icon: widget.icon,
         hint: widget.hint,
+        locked: widget.locked,
         child: Row(
           children: [
             Expanded(
