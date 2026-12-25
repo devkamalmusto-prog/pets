@@ -1,0 +1,102 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import '../core/application/answers.dart';
+import '../core/application/config.dart';
+import '../core/application/gateway.dart';
+import '../core/application/kernel.dart';
+import '../core/application/platform.dart';
+import '../core/application/ports.dart';
+import '../core/application/push.dart';
+import '../core/application/session.dart';
+import '../core/application/words.dart';
+import '../core/infrastructure/disk_shelf.dart';
+import '../core/infrastructure/firebase_push.dart';
+import '../core/infrastructure/http_gateway.dart';
+import '../core/infrastructure/phone.dart';
+import '../core/infrastructure/safe_vault.dart';
+import '../core/presentation/theme/shade.dart';
+import '../core/presentation/voice.dart';
+import 'navigator.dart';
+
+/// Puts the parts of the app together, once. Nothing else knows which part does what behind its port.
+class PetyApp extends ChangeNotifier {
+  static const _languages = ['ar', 'en'];
+  static const _languageKey = 'locale';
+
+  final Vault _vault = const SafeVault();
+  final Device _device = const Phone();
+
+  String locale = _languages.first;
+
+  /// The texts the app came with. The team's own go over them.
+  late Words _texts;
+
+  late final _gateway = HttpGateway(
+    base: Config.api,
+    app: '${_device.platform}/${Config.version}',
+    locale: () => locale,
+    token: () => session.token,
+    onRefused: _refused,
+  );
+  late final Answers _answers = Answers(_gateway, DiskShelf(), () => locale, () => platform.setup.kept);
+  late final Session session = Session(_gateway, _answers, _vault);
+  late final Platform platform = Platform(_gateway, DiskShelf('setup'), () => locale);
+  late final AppNavigation navigation = AppNavigation(session, _device);
+  late final AppVoice voice = AppVoice(() => navigation.context, () => kernel.words('common.done'));
+  late final Kernel kernel = Kernel(
+    gateway: _gateway,
+    answers: _answers,
+    session: session,
+    platform: platform,
+    device: _device,
+    voice: voice,
+    navigation: navigation,
+    push: Push(FirebasePush(), _gateway, _answers, _vault, onOpened: navigation.open, onArrived: _noticeCame),
+    words: _texts,
+  );
+
+  /// Only what is on the phone is read before the first picture. The network is never waited for.
+  Future<void> start() async {
+    final phone = PlatformDispatcher.instance.locale.languageCode;
+    locale = await _vault.read(_languageKey) ?? (_languages.contains(phone) ? phone : _languages.first);
+    await (_read(), session.start(), platform.start()).wait;
+    _dress();
+    platform.addListener(_dress);
+    session.entered.add(() => kernel.push.keep(_device.platform));
+  }
+
+  Future<void> _read() async => _texts = Words.parse(locale, await rootBundle.loadString('assets/words/$locale.json', cache: false));
+
+  /// Puts the team's colours and texts on.
+  void _dress() {
+    Shade.paint(platform.group('look'));
+    kernel.words = _texts.over(platform.setup.words);
+    notifyListeners();
+  }
+
+  Future<void> switchLanguage() async {
+    locale = _languages.firstWhere((language) => language != locale);
+    await (_vault.write(_languageKey, locale), _read()).wait;
+    navigation.restart();
+    _dress();
+    await platform.load().catchError((_) {});
+  }
+
+  /// The person came back to the app after a while.
+  Future<void> wake() async {
+    platform.load().ignore();
+    if (session.token != null) session.load().ignore();
+  }
+
+  void _refused(Failure failure) {
+    if (failure.status != 401) return platform.refuse(failure);
+    final here = navigation.here;
+    session.expire().then((wasIn) => wasIn ? navigation.go(AppNavigation.signIn(here)) : null).ignore();
+  }
+
+  void _noticeCame() {
+    session.load().ignore();
+    voice.say(kernel.words('phone.push_new'), link: (kernel.words('nav.notifications'), '/app/notifications'));
+  }
+}

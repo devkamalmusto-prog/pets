@@ -49,6 +49,10 @@
     "strength": "Strength",
     "light": "Light",
     "choose": "Choose",
-    "refresh": "Pull to refresh"
+    "refresh": "Pull to refresh",
+    "newer_title": "Version {version} is ready",
+    "update": "Update",
+    "stopped_title": "This version has been stopped",
+    "stopped_body": "Get the new version of Pety to go on where you left off."
   }
 }

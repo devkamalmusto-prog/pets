@@ -1,0 +1,85 @@
+/**
+ * Brings what both apps share from the web project, so neither is written twice:
+ * the words (assets/words/*.json) and the icons (lib/core/presentation/icons/shapes.dart).
+ *
+ *   node tool/sync.mjs            after a change in frontend/layers/*\/i18n or in the icon list
+ *
+ * Words that only the phone needs live in the admin layer (i18n/phone), so the team can rewrite them like any other.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+
+const here = new URL('..', import.meta.url)
+const web = new URL('../frontend/', here)
+const json = async url => JSON.parse(await readFile(url, 'utf8'))
+
+const LAYERS = ['core', 'site', 'auth', 'owner', 'vet', 'org', 'admin']
+const flat = (tree, at = '') => Object.entries(tree).flatMap(([key, value]) => typeof value === 'object' ? flat(value, `${at}${key}.`) : [[at + key, value.replaceAll('{\'@\'}', '@')]])
+
+for (const language of ['ar', 'en']) {
+  const files = [...LAYERS.map(layer => new URL(`layers/${layer}/i18n/locales/${language}.json`, web)), new URL(`layers/admin/i18n/phone/${language}.json`, web)]
+  const words = Object.fromEntries((await Promise.all(files.map(json))).flatMap(tree => flat(tree)))
+  await writeFile(new URL(`assets/words/${language}.json`, here), JSON.stringify(words, null, 0).replaceAll('","', '",\n"') + '\n')
+  console.log(language, Object.keys(words).length, 'words')
+}
+
+/** How the platform was designed, and every page a menu may show. What the team changes comes from the API over it. */
+const { DESIGNED } = await import(new URL('layers/core/shared/utils/setup.ts', web))
+const { DOOR_LINKS, MENU_LINKS } = await import(new URL('layers/core/app/utils/links.ts', web))
+const dart = value => Array.isArray(value) ? `[${value.map(dart).join(', ')}]` : value && typeof value === 'object' ? `{${Object.entries(value).map(([key, one]) => `'${key}': ${dart(one)}`).join(', ')}}` : typeof value === 'string' ? `'${value}'` : String(value)
+const places = all => `{\n${Object.entries(all).map(([key, [to, icon]]) => `  '${key}': ('${to}', '${icon}'),`).join('\n')}\n}`
+await writeFile(new URL('lib/core/application/designed.dart', here), `// Written by tool/sync.mjs from the web project. Do not edit by hand.
+import '../domain/json.dart';
+
+const Json designed = {
+${Object.entries(DESIGNED).map(([key, group]) => `  '${key}': <String, dynamic>${dart(group)},`).join('\n')}
+};
+
+const menuLinks = <String, Map<String, (String to, String icon)>>{
+${Object.entries(MENU_LINKS).map(([key, all]) => `'${key}': ${places(all)},`).join('\n')}
+};
+
+const doorLinks = <String, (String to, String icon)>${places(DOOR_LINKS)};
+`)
+
+const n = value => Number(value ?? 0)
+/** Every Lucide shape as one path, so the phone paints an icon with a single stroke. */
+const PATHS = {
+  // A path that opens with "m" starts from nowhere, which is only true while it stands alone.
+  path: a => a.d.trim().replace(/^m\s*(-?[\d.]+)[\s,]*(-?\.?\d*\.?\d*)\s*(?=(.?))/, (_, x, y, next) => `M${x} ${y}${/[-\d.]/.test(next) ? 'l' : ''}`),
+  circle: a => `M${n(a.cx) - n(a.r)} ${n(a.cy)}a${n(a.r)} ${n(a.r)} 0 1 0 ${2 * n(a.r)} 0a${n(a.r)} ${n(a.r)} 0 1 0 ${-2 * n(a.r)} 0z`,
+  ellipse: a => `M${n(a.cx) - n(a.rx)} ${n(a.cy)}a${n(a.rx)} ${n(a.ry)} 0 1 0 ${2 * n(a.rx)} 0a${n(a.rx)} ${n(a.ry)} 0 1 0 ${-2 * n(a.rx)} 0z`,
+  line: a => `M${a.x1} ${a.y1}L${a.x2} ${a.y2}`,
+  polyline: a => 'M' + a.points.trim().split(/[\s,]+/).reduce((all, one, at) => all + (at ? (at % 2 ? ' ' : 'L') : '') + one, ''),
+  polygon: a => `${PATHS.polyline(a)}z`,
+  rect: ({ x, y, width, height, rx, ry }) => {
+    const r = Math.min(n(rx ?? ry), n(width) / 2, n(height) / 2), w = n(width) - 2 * r, h = n(height) - 2 * r
+    const turn = (dx, dy) => r ? `a${r} ${r} 0 0 1 ${dx} ${dy}` : ''
+    return `M${n(x) + r} ${n(y)}h${w}${turn(r, r)}v${h}${turn(-r, r)}h${-w}${turn(-r, -r)}v${-h}${turn(r, -r)}z`
+  },
+}
+
+const registry = await readFile(new URL('layers/core/app/utils/icons.ts', web), 'utf8')
+const names = [...registry.matchAll(/^ {2}'([a-z0-9-]+)': (.+),$/gm)].map(([, name, value]) => ({ name, kind: value.startsWith('createLucideIcon') ? 'lab' : /^[a-z]/.test(value) ? 'drawn' : 'lucide' }))
+const lab = await import(new URL('node_modules/@lucide/lab/dist/esm/lucide-lab.js', web))
+const drawnSource = (await readFile(new URL('layers/core/app/utils/drawn-icons.ts', web), 'utf8')).replace(/^import .*$/m, 'const createLucideIcon = (_, node) => node')
+const drawn = await import(`data:text/javascript,${encodeURIComponent(drawnSource)}`)
+const camel = name => name.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase())
+/** Lucide renames icons now and then and keeps the old names in its index, so the file is looked up there. */
+const index = await readFile(new URL('node_modules/@lucide/vue/dist/esm/lucide-vue.mjs', web), 'utf8')
+const pascal = name => camel(`-${name}`)
+const fileOf = name => index.match(new RegExp(`default as ${pascal(name)}\\b[^}]*\\} from '\\./(icons/[^']+)'`))[1]
+const nodeOf = {
+  lab: name => lab[camel(name)],
+  drawn: name => drawn[camel(name)],
+  lucide: async name => (await import(new URL(`node_modules/@lucide/vue/dist/esm/${fileOf(name)}`, web))).__iconData.node,
+}
+const shapes = await Promise.all(names.map(async ({ name, kind }) => [name, (await nodeOf[kind](name)).map(([tag, attributes]) => PATHS[tag](attributes)).join('')]))
+await mkdir(new URL('lib/core/presentation/icons/', here), { recursive: true })
+await writeFile(new URL('lib/core/presentation/icons/shapes.dart', here), `// Written by tool/sync.mjs from the web project's icon list. Do not edit by hand.
+
+/// Lucide icons as single paths on a grid of 24.
+const Map<String, String> iconShapes = {
+${shapes.map(([name, path]) => `  '${name}': '${path}',`).join('\n')}
+};
+`)
+console.log(shapes.length, 'icons')
