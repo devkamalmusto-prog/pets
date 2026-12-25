@@ -95,7 +95,8 @@ async function save() {
         <UiChoice
           name="kind"
           small
-          :columns="4"
+          :columns="2"
+          :wide="4"
           :label="$t('record.kind')"
           :choices="choicesOf(RECORD_KINDS, kind => $t(`record.kinds.${kind}`))"
         />

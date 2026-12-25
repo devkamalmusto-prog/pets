@@ -74,9 +74,10 @@ async function capture(page, file, size) {
   const { width, height } = size.device.viewport
   const tall = await page.evaluate(() => document.documentElement.scrollHeight)
   const full = Math.min(TALLEST, Math.max(height, tall))
-  const { wide, raw, dead } = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth, raw: document.body.innerText.match(/^[a-z_]+(\.[a-z_]+)+$/gm), dead: [...document.querySelectorAll('*')].filter(one => one instanceof HTMLUnknownElement).map(one => one.localName) }))
+  const { wide, raw, dead, cut } = await page.evaluate(() => ({ cut: [...document.querySelectorAll('button .truncate, button .line-clamp-2')].filter(one => one.scrollWidth > one.clientWidth || one.scrollHeight > one.clientHeight + 2).map(one => one.innerText), wide: document.documentElement.scrollWidth, raw: document.body.innerText.match(/^[a-z_]+(\.[a-z_]+)+$/gm), dead: [...document.querySelectorAll('*')].filter(one => one instanceof HTMLUnknownElement).map(one => one.localName) }))
   if (wide > width) console.warn(`${file.slice(OUT.length + 1)} is ${wide - width}px wider than its screen`)
   if (dead.length) console.warn(`${file.slice(OUT.length + 1)} has parts the browser does not know: ${[...new Set(dead)].join(', ')}`)
+  if (cut.length) console.warn(`${file.slice(OUT.length + 1)} cuts ${cut.join(', ')}`)
   if (raw) console.warn(`${file.slice(OUT.length + 1)} shows ${raw.join(', ')} instead of words`)
   await page.setViewportSize({ width, height: full })
   await painted(page)

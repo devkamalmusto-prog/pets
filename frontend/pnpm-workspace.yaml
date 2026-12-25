@@ -3,3 +3,7 @@ onlyBuiltDependencies:
   - esbuild
   - unrs-resolver
   - vue-demi
+# Build tools that Nitro brings in at versions with published security holes.
+overrides:
+  tar: '>=8.0.2 <9'
+  minimatch@>=7 <11.0.8: '>=11.0.8 <12'

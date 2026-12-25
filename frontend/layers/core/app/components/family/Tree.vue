@@ -5,7 +5,7 @@ import type { Gender } from '#layers/core/shared/types/pets'
 
 /**
  * A family as a tree: grandparents on top, the pet in the middle, its children below.
- * On a phone three generations fit, and choosing a relative climbs from there.
+ * In a narrow place three generations fit, and choosing a relative climbs from there.
  */
 const props = defineProps<{
   chart: FamilyChart
@@ -57,7 +57,7 @@ function climb(path: string) {
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-panel bg-brand p-3 text-white md:p-7">
+  <div class="@container relative overflow-hidden rounded-panel bg-brand p-3 text-white md:p-7">
     <svg
       class="pointer-events-none absolute inset-0 size-full"
       viewBox="0 0 800 600"
@@ -92,7 +92,7 @@ function climb(path: string) {
       >
         <ol
           class="grid"
-          :class="{ 'max-md:hidden': row.up === ROWS }"
+          :class="{ '@max-2xl:hidden': row.up === ROWS }"
           :style="{ gridTemplateColumns: `repeat(${row.places.length}, minmax(0, 1fr))` }"
         >
           <li
@@ -106,6 +106,7 @@ function climb(path: string) {
               :role="pending?.includes(path) ? $t('family.waiting') : roleOf(path)"
               :icon="pet.icon"
               :small="row.up > 1"
+              :tight="row.up === ROWS"
               :active="chosen === path"
               :waiting="pending?.includes(path)"
               :open="canFill(path)"
@@ -115,8 +116,8 @@ function climb(path: string) {
         </ol>
         <svg
           v-if="index < rows.length - 1"
-          class="h-9 w-full md:h-14 rtl:-scale-x-100"
-          :class="{ 'max-md:hidden': row.up === ROWS }"
+          class="h-9 w-full @2xl:h-14 rtl:-scale-x-100"
+          :class="{ '@max-2xl:hidden': row.up === ROWS }"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden="true"

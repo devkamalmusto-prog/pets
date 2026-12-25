@@ -54,7 +54,7 @@ function pick(choice: string) {
           :name="choice.icon"
           :size="small ? 24 : 46"
         />
-        <span class="max-w-full truncate">{{ choice.label }}</span>
+        <span class="line-clamp-2 max-w-full text-balance leading-tight">{{ choice.label }}</span>
       </button>
       <button
         v-if="folded"
