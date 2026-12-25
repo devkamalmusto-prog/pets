@@ -195,11 +195,12 @@ class _WheelsState extends State<_Wheels> {
             spacing: 10,
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: UiButton(t('phone.choose'), icon: 'check', size: ButtonSize.lg, wide: true, enabled: _allowed, onTap: () => Navigator.of(context).pop(_written)),
               ),
               if (widget.clearable)
                 Expanded(
+                  flex: 2,
                   child: UiButton(t('common.clear'), size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, onTap: () => Navigator.of(context).pop('')),
                 ),
             ],

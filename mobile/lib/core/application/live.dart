@@ -69,6 +69,8 @@ class Live {
     if (person == _person && address == _address) return;
     _person = person;
     _address = address;
+    // The open line belongs to whoever was here before.
+    rest();
     wake();
   }
 

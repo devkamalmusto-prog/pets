@@ -72,7 +72,7 @@ class _BookingTimesState extends State<BookingTimes> {
                     spacing: 8,
                     children: [
                       for (final time in times.words(open))
-                        UiButton(show.clock(time), tone: time == widget.value ? ButtonTone.brand : ButtonTone.line, onTap: () => widget.onChanged(time)),
+                        UiButton(show.clock(time), size: ButtonSize.sm, tone: time == widget.value ? ButtonTone.brand : ButtonTone.line, onTap: () => widget.onChanged(time)),
                     ],
                   ),
               ],

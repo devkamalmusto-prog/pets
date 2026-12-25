@@ -183,7 +183,8 @@ class _OptionsSheetState extends State<_OptionsSheet> {
   static final _marks = RegExp('[\u064B-\u065F\u0670\u0640]');
 
   /// Arabic is written many ways; searching should not care which.
-  static String _plain(String word) => word.toLowerCase().replaceAll(_marks, '').replaceAll(RegExp('[أإآٱ]'), 'ا').replaceAll('ى', 'ي').replaceAll('ة', 'ه');
+  static String _plain(String word) =>
+      word.toLowerCase().replaceAll(_marks, '').replaceAll(RegExp('[\u0622\u0623\u0625\u0671]'), '\u0627').replaceAll('\u0649', '\u064A').replaceAll('\u0629', '\u0647');
 
   void _pick(String value) {
     if (!widget.many) return Navigator.of(context).pop([value]);
