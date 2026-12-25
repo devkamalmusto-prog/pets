@@ -109,6 +109,7 @@ final class DemoSeeder extends Seeder
         $this->orders($admin, $sarah, $luna, $rex);
         $this->waiting($sarah, $omar, $luna);
         $this->control($admin);
+        $this->call(DemoLifeSeeder::class);
     }
 
     /** What the team manages from the control center: a section of the first page, versions of the app and a sent message. */
