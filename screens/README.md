@@ -96,6 +96,8 @@
 | [344](owner/README.md#344) | الإبلاغ عن محتوى | [`/app/report/[type]/[id]`](../frontend/layers/owner/app/pages/app/report/%5Btype%5D/%5Bid%5D.vue) | [ويب](owner/web/344-report.webp) | [تابلت](owner/tablet/344-report.webp) | [موبايل](owner/mobile/344-report.webp) |
 | [345](owner/README.md#345) | طلب تبني | [`/app/adopt/[slug]`](../frontend/layers/owner/app/pages/app/adopt/%5Bslug%5D.vue) | [ويب](owner/web/345-adopt.webp) | [تابلت](owner/tablet/345-adopt.webp) | [موبايل](owner/mobile/345-adopt.webp) |
 | [346](owner/README.md#346) | تفاصيل طلب تبني | [`/app/requests/[id]`](../frontend/layers/owner/app/pages/app/requests/%5Bid%5D.vue) | [ويب](owner/web/346-adoption-request.webp) | [تابلت](owner/tablet/346-adoption-request.webp) | [موبايل](owner/mobile/346-adoption-request.webp) |
+| [347](owner/README.md#347) | قائمة الحساب | [`/app`](../frontend/layers/owner/app/pages/app/index.vue) | [ويب](owner/web/347-account-menu.webp) | [تابلت](owner/tablet/347-account-menu.webp) | [موبايل](owner/mobile/347-account-menu.webp) |
+| [348](owner/README.md#348) | رسالة التأكيد قبل أي عملية | [`/app/pets/[id]`](../frontend/layers/owner/app/pages/app/pets/%5Bid%5D/index.vue) | [ويب](owner/web/348-question.webp) | [تابلت](owner/tablet/348-question.webp) | [موبايل](owner/mobile/348-question.webp) |
 
 ## لوحة الطبيب
 
@@ -150,5 +152,6 @@
 | [624](admin/README.md#624) | قائمة الصفحات | [`/admin/lists`](../frontend/layers/admin/app/pages/admin/lists/index.vue) | [ويب](admin/web/624-list-pages.webp) | [تابلت](admin/tablet/624-list-pages.webp) | [موبايل](admin/mobile/624-list-pages.webp) |
 | [625](admin/README.md#625) | قائمة الأسئلة الشائعة | [`/admin/lists`](../frontend/layers/admin/app/pages/admin/lists/index.vue) | [ويب](admin/web/625-list-faqs.webp) | [تابلت](admin/tablet/625-list-faqs.webp) | [موبايل](admin/mobile/625-list-faqs.webp) |
 | [626](admin/README.md#626) | قائمة نصوص الموقع | [`/admin/lists`](../frontend/layers/admin/app/pages/admin/lists/index.vue) | [ويب](admin/web/626-list-site-texts.webp) | [تابلت](admin/tablet/626-list-site-texts.webp) | [موبايل](admin/mobile/626-list-site-texts.webp) |
+| [627](admin/README.md#627) | قائمة الحساب | [`/admin`](../frontend/layers/admin/app/pages/admin/index.vue) | [ويب](admin/web/627-account-menu.webp) | [تابلت](admin/tablet/627-account-menu.webp) | [موبايل](admin/mobile/627-account-menu.webp) |
 
 التصدير من جديد: `pnpm screens` من مجلد `frontend`.

@@ -311,3 +311,13 @@
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
 | <a href="web/626-list-site-texts.webp"><img src="web/626-list-site-texts.webp" width="520" alt=""></a> | <a href="tablet/626-list-site-texts.webp"><img src="tablet/626-list-site-texts.webp" width="300" alt=""></a> | <a href="mobile/626-list-site-texts.webp"><img src="mobile/626-list-site-texts.webp" width="170" alt=""></a> |
+
+<a id="627"></a>
+
+## 627 · قائمة الحساب
+
+الصفحة: [`/admin`](../../frontend/layers/admin/app/pages/admin/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/627-account-menu.webp"><img src="web/627-account-menu.webp" width="520" alt=""></a> | <a href="tablet/627-account-menu.webp"><img src="tablet/627-account-menu.webp" width="300" alt=""></a> | <a href="mobile/627-account-menu.webp"><img src="mobile/627-account-menu.webp" width="170" alt=""></a> |

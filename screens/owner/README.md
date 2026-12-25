@@ -651,3 +651,23 @@
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
 | <a href="web/346-adoption-request.webp"><img src="web/346-adoption-request.webp" width="520" alt=""></a> | <a href="tablet/346-adoption-request.webp"><img src="tablet/346-adoption-request.webp" width="300" alt=""></a> | <a href="mobile/346-adoption-request.webp"><img src="mobile/346-adoption-request.webp" width="170" alt=""></a> |
+
+<a id="347"></a>
+
+## 347 · قائمة الحساب
+
+الصفحة: [`/app`](../../frontend/layers/owner/app/pages/app/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/347-account-menu.webp"><img src="web/347-account-menu.webp" width="520" alt=""></a> | <a href="tablet/347-account-menu.webp"><img src="tablet/347-account-menu.webp" width="300" alt=""></a> | <a href="mobile/347-account-menu.webp"><img src="mobile/347-account-menu.webp" width="170" alt=""></a> |
+
+<a id="348"></a>
+
+## 348 · رسالة التأكيد قبل أي عملية
+
+الصفحة: [`/app/pets/[id]`](../../frontend/layers/owner/app/pages/app/pets/%5Bid%5D/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/348-question.webp"><img src="web/348-question.webp" width="520" alt=""></a> | <a href="tablet/348-question.webp"><img src="tablet/348-question.webp" width="300" alt=""></a> | <a href="mobile/348-question.webp"><img src="mobile/348-question.webp" width="170" alt=""></a> |
