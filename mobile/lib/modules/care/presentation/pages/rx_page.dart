@@ -46,12 +46,16 @@ class _RxPageState extends State<RxPage> {
                       spacing: 12,
                       children: [
                         Expanded(
-                          child: UiRow(
-                            icon: 'stethoscope',
-                            lead: doctor.picture == null ? null : UiAvatar(media: doctor.picture, size: 64),
-                            title: name,
-                            sub: show.dots([doctor.specialty ?? t('directory.vet'), doctor.clinic, doctor.area]),
-                            when: doctor.license == null ? null : '${t('rx.license')} ${Format.ltr(doctor.license!)}',
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 4,
+                            children: [
+                              if (doctor.picture == null) const UiWell('stethoscope', size: 56) else UiAvatar(media: doctor.picture, size: 56),
+                              Text(name, style: Letter.heading),
+                              Text(show.dots([doctor.specialty ?? t('directory.vet'), doctor.clinic]), style: Letter.note),
+                              if (doctor.area != null) Text(doctor.area!, style: Letter.tiny),
+                              if (doctor.license != null) Text('${t('rx.license')} ${Format.ltr(doctor.license!)}', style: Letter.tiny),
+                            ],
                           ),
                         ),
                         Column(

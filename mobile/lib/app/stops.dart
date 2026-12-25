@@ -23,7 +23,12 @@ import '../modules/clinic/presentation/pages/desk_report_page.dart';
 import '../modules/clinic/presentation/pages/desk_services_pages.dart';
 import '../modules/clinic/presentation/pages/desk_settings_page.dart';
 import '../modules/clinic/presentation/pages/desks_page.dart';
+import '../modules/account/presentation/pages/contact_page.dart';
+import '../modules/account/presentation/pages/profile_page.dart';
 import '../modules/care/presentation/pages/rx_page.dart';
+import '../modules/care/presentation/pages/vet_pages.dart';
+import '../modules/community/presentation/pages/write_pages.dart';
+import '../modules/directory/presentation/pages/org_pages.dart';
 import '../modules/family/presentation/pages/mating_page.dart';
 import '../modules/hosting/presentation/pages/hosts_pages.dart';
 import '../modules/hosting/presentation/pages/stays_pages.dart';
@@ -66,6 +71,7 @@ final stops = <Stop>[
   ..._owner,
   ..._chat,
   ..._desk,
+  ..._vet,
   Stop(missingPath, (_) => const MissingPage()),
 ];
 
@@ -148,6 +154,19 @@ final _owner = guarded([
   Stop('/app/stays/new', (at) => NewStayPage(host: at.ask('host'), pet: at.ask('pet'))),
   Stop('/app/stays/home', (_) => const MyHomePage()),
   Stop('/app/stays/:id', (at) => StayDetailsPage(at['id'])),
+  Stop('/app/profile', (at) => ProfilePage(tab: at.ask('tab'))),
+  Stop('/app/profile/contact', (at) => ContactPage(phone: at.ask('kind') == 'phone')),
+  Stop('/app/posts/new', (at) => NewPostPage(group: at.ask('group'), organization: at.ask('organization'))),
+  Stop('/app/posts/:id', (at) => EditPostPage(at['id'])),
+  Stop('/app/groups/new', (_) => const NewGroupPage()),
+  Stop('/app/report/:type/:id', (at) => ReportContentPage(at['type'], at['id'], post: at.ask('post'))),
+  Stop('/app/work', (_) => const WorkPage()),
+  Stop('/org/new', (_) => const NewOrgPage()),
+  Stop('/org/:id', (at) => OrgPage(at['id'], tab: at.ask('tab'))),
+  Stop('/org/:id/branches/new', (at) => BranchPage(at['id'], null)),
+  Stop('/org/:id/branches/:branch', (at) => BranchPage(at['id'], at['branch'])),
+  Stop('/org/:id/team/invite', (at) => InviteMemberPage(at['id'])),
+  Stop('/org/:id/team/:member', (at) => MemberPage(at['id'], at['member'])),
   Stop('/app/people', (at) => PeoplePage(tab: at.ask('list'))),
   Stop('/app/requests', (at) => RequestsPage(tab: at.ask('tab'))),
   Stop('/app/requests/:id', (at) => AdoptionPage(at['id'])),
@@ -185,3 +204,15 @@ final _owner = guarded([
   Stop('/app/pets/:id/qr/order', (at) => OrderPage(at['id'])),
   Stop('/app/pets/:id/qr/:design', (at) => StudioPage(at['id'], at['design'])),
 ]);
+
+/// What a verified vet does with a pet whose owner opened its file.
+final _vet = guarded([
+  Stop('/vet', (at) => VetHomePage(tab: at.ask('tab'))),
+  Stop('/vet/open', (at) => VetOpenPage(code: at.ask('code'))),
+  Stop('/vet/pets/:id', (at) => VetPetPage(at['id'], tab: at.ask('tab'))),
+  Stop('/vet/pets/:id/age', (at) => VetAgePage(at['id'])),
+  Stop('/vet/pets/:id/records/new', (at) => VetNewRecordPage(at['id'], visit: at.ask('visit'), amends: at.ask('amends'))),
+  Stop('/vet/pets/:id/records/:record', (at) => VetRecordPage(at['id'], at['record'])),
+  Stop('/vet/pets/:id/medicines/:medicine', (at) => VetMedicinePage(at['id'], at['medicine'])),
+  Stop('/vet/pets/:id/visits/:visit', (at) => VetVisitPage(at['id'], at['visit'])),
+], permission: Permission.sign);

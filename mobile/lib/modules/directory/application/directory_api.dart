@@ -18,6 +18,7 @@ abstract final class OrgApi {
   static Endpoint<Branch> branch(String id, String branch) => Endpoint.one('org/$id/branches/$branch', Branch.new);
   static Endpoint<List<Member>> members(String id) => Endpoint.many('org/$id/members', Member.new);
   static Endpoint<Member> invite(String id) => Endpoint.one('org/$id/members', Member.new);
+  static Endpoint<Member> change(String id, String member) => Endpoint.one('org/$id/members/$member', Member.new);
   static Endpoint<void> member(String id) => Endpoint.none('org/members/$id');
   static Endpoint<void> accept(String id) => Endpoint.none('org/members/$id/accept');
 }

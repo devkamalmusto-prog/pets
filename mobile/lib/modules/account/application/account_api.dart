@@ -23,5 +23,7 @@ abstract final class AccountApi {
   static Endpoint<Account> removeContact(String kind) => Endpoint.one('me/contact/$kind', Account.new);
   static final notices = Endpoint.many('me/notifications', Notice.new);
   static final read = Endpoint.one<Json>('me/notifications/read', (row) => row);
+  static final blocks = Endpoint.many('me/blocks', Person.new);
+  static Endpoint<void> block(String person) => Endpoint.none('me/blocks/$person');
   static final vet = Endpoint.maybe('me/vet-profile', Vet.new);
 }

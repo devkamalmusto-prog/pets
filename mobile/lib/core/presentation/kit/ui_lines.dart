@@ -82,8 +82,11 @@ class UiFacts extends StatelessWidget {
   final List<Fact> facts;
   final Color? color;
 
-  /// A long value gets the whole width.
+  /// A long value gets the whole width, and so does a long word, such as a phone number, that would break in the middle.
   static const _long = 24;
+  static const _word = 11;
+
+  static bool _wide(Fact fact) => fact.value!.length > _long || fact.value!.split(' ').any((word) => word.length > _word);
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +95,7 @@ class UiFacts extends StatelessWidget {
     for (var at = 0; at < known.length; at++) {
       final fact = known[at];
       final next = at + 1 < known.length ? known[at + 1] : null;
-      if (fact.value!.length > _long || (next != null && next.value!.length > _long) || next == null && rows.isNotEmpty == false && known.length == 1) {
+      if (_wide(fact) || (next != null && _wide(next)) || next == null && rows.isNotEmpty == false && known.length == 1) {
         rows.add(_FactTile(fact, color));
       } else {
         rows.add(
@@ -172,7 +175,7 @@ class UiTotals extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(total.value, style: Letter.title.copyWith(height: 1.15)),
+                      FittedBox(fit: BoxFit.scaleDown, child: Text(total.value, maxLines: 1, style: Letter.title.copyWith(height: 1.15))),
                       Text(total.label, style: Letter.tiny.copyWith(height: 1.3)),
                     ],
                   ),

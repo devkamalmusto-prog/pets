@@ -168,12 +168,40 @@ class _UiSkeletonState extends State<UiSkeleton> with SingleTickerProviderStateM
 typedef TabItem = ({String key, String label, String icon, int count});
 
 /// Tabs with real icons, one swipe wide.
-class UiTabs extends StatelessWidget {
+class UiTabs extends StatefulWidget {
   const UiTabs({super.key, required this.tabs, required this.open, required this.onOpen});
 
   final List<TabItem> tabs;
   final String open;
   final ValueChanged<String> onOpen;
+
+  @override
+  State<UiTabs> createState() => _UiTabsState();
+}
+
+class _UiTabsState extends State<UiTabs> {
+  static const _slide = Duration(milliseconds: 180);
+
+  final _shown = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _reveal(Duration.zero);
+  }
+
+  @override
+  void didUpdateWidget(UiTabs old) {
+    super.didUpdateWidget(old);
+    if (old.open != widget.open) _reveal(_slide);
+  }
+
+  /// A link may open a tab that stands outside the screen.
+  void _reveal(Duration slide) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final tab = _shown.currentContext;
+    if (tab == null) return;
+    Scrollable.of(tab).position.ensureVisible(tab.findRenderObject()!, alignment: 0.5, duration: slide);
+  });
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
@@ -183,7 +211,10 @@ class UiTabs extends StatelessWidget {
       explicitChildNodes: true,
       child: Row(
         spacing: 4,
-        children: [for (final tab in tabs) _Tab(tab, key: ValueKey(tab.key), selected: tab.key == open, onTap: () => onOpen(tab.key))],
+        children: [
+          for (final tab in widget.tabs)
+            _Tab(tab, key: tab.key == widget.open ? _shown : ValueKey(tab.key), selected: tab.key == widget.open, onTap: () => widget.onOpen(tab.key)),
+        ],
       ),
     ),
   );
@@ -208,10 +239,7 @@ class _Tab extends StatelessWidget {
         shape: shape,
         child: InkWell(
           customBorder: shape,
-          onTap: () {
-            onTap();
-            Scrollable.ensureVisible(context, alignment: 0.5, duration: const Duration(milliseconds: 180));
-          },
+          onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(

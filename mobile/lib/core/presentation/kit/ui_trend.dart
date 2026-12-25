@@ -67,11 +67,12 @@ class _UiTrendState extends State<UiTrend> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
+          Text(widget.label, style: Letter.label),
           Row(
+            spacing: 8,
             children: [
-              Expanded(child: Text(widget.label, style: Letter.label)),
               Text(widget.format(now.value), style: Letter.strong),
-              Text(' · ${show.date(now.on, short: true)}', style: Letter.tiny),
+              Text(show.date(now.on, short: true), style: Letter.tiny),
             ],
           ),
           // Time runs left to right in both languages, as on every chart.

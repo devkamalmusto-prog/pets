@@ -11,7 +11,7 @@ import 'ui_page.dart';
 
 /// Reads one address and draws it: at once when it was seen before, then again when a fresh answer or a change arrives.
 class Load<T> extends StatefulWidget {
-  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const [], this.live = const []});
+  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const [], this.live = const [], this.shut});
 
   final Endpoint<T> to;
   final Json query;
@@ -26,6 +26,9 @@ class Load<T> extends StatefulWidget {
 
   /// News that makes the answer old, such as 'message'.
   final List<String> live;
+
+  /// Said in place of the usual words when the API keeps this from the reader.
+  final Widget? shut;
 
   @override
   State<Load<T>> createState() => _LoadState<T>();
@@ -114,6 +117,7 @@ class _LoadState<T> extends State<Load<T>> {
     if (_answer case final answer? when _failure?.status != 404) return widget.builder(context, answer.data, answer.meta);
     return switch (_failure) {
       null => widget.waiting ?? const UiSkeleton(),
+      Failure(status: 403 || 404) when widget.shut != null => widget.shut!,
       Failure(status: 404) => UiEmpty(icon: 'search', title: t('errors.missing_title'), body: t('errors.missing_body')),
       Failure(status: 403) => UiEmpty(icon: 'lock', title: t('errors.load_title'), body: _failure!.message),
       _ => UiEmpty(
@@ -138,7 +142,7 @@ class _LoadState<T> extends State<Load<T>> {
 
 /// The same, with a whole page around it while it is on its way.
 class LoadPage<T> extends StatelessWidget {
-  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}, this.fresh = false, this.beside = const [], this.live = const []});
+  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}, this.fresh = false, this.beside = const [], this.live = const [], this.shut});
 
   final Endpoint<T> to;
   final Json query;
@@ -146,10 +150,12 @@ class LoadPage<T> extends StatelessWidget {
   final bool fresh;
   final List<Endpoint<Object?>> beside;
   final List<String> live;
+  final Widget? shut;
 
   @override
   Widget build(BuildContext context) => Load(
     to,
+    shut: shut == null ? null : UiPage(children: [shut!]),
     live: live,
     query: query,
     fresh: fresh,

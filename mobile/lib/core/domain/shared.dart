@@ -89,6 +89,7 @@ extension type const Account(Json raw) implements Person {
   String get roleKey => raw.need('role', (role) => role).text('key');
   bool get suspended => raw.text('status') == 'suspended';
   bool get verified => raw.flag('verified');
+  bool get takesMessages => raw.need('preferences', (one) => one).flag('messages');
   bool get wantsMail => raw.need('preferences', (one) => one).flag('mail');
   String get createdAt => raw.text('created_at');
   String? get deletedAt => raw.maybe('deleted_at');
