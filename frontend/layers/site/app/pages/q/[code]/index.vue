@@ -18,7 +18,7 @@ const facts = computed(() => card.value
         { label: t('lost.reward'), value: card.value.alert?.reward, icon: 'gift' },
         { label: t('lost.notes'), value: card.value.alert?.notes, icon: 'notebook-pen' },
         { label: t('pet.temperament'), value: card.value.temperament, icon: 'smile' },
-        { label: t('pet.marks'), value: card.value.distinctive_marks, icon: 'sparkle' },
+        { label: t('pet.marks'), value: card.value.distinctive_marks, icon: 'fingerprint-pattern' },
       ],
     }
   : null)

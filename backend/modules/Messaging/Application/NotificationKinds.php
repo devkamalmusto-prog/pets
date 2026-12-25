@@ -46,8 +46,8 @@ final class NotificationKinds implements DeliveryRules
         ['push' => $push, 'mail' => $mail] = $this->rule($key);
 
         return array_values(array_filter([
-            $push && $reader->allows('push') && $this->settings->isOn(Channel::Push) ? 'push' : null,
-            $mail && $reader->email !== null && $reader->allows('mail') && $this->settings->isOn(Channel::Mail) ? 'mail' : null,
+            $push && $this->settings->isOn(Channel::Push) ? 'push' : null,
+            $mail && $reader->wantsMail() && $this->settings->isOn(Channel::Mail) ? 'mail' : null,
         ]));
     }
 

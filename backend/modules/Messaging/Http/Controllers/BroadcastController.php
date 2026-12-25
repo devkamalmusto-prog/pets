@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Messaging\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
+use Modules\Identity\Domain\Role;
 use Modules\Messaging\Application\DeliverBroadcast;
 use Modules\Messaging\Domain\Broadcast;
 use Modules\Messaging\Http\Requests\AudienceRequest;
@@ -22,10 +23,13 @@ final class BroadcastController
         return ApiResponse::page($page, BroadcastResource::class);
     }
 
-    /** How many people a message would reach, before it is sent. */
+    /** How many people a message would reach, and the groups it can be sent to. */
     public function audience(AudienceRequest $request): JsonResponse
     {
-        return ApiResponse::ok(['people' => DeliverBroadcast::audience(new Broadcast($request->validated()))->count()]);
+        return ApiResponse::ok([
+            'people' => DeliverBroadcast::audience(new Broadcast($request->validated()))->count(),
+            'roles' => Role::query()->orderBy('key')->get(['id', 'name'])->map(fn (Role $role): array => ['value' => $role->id, 'label' => $role->name]),
+        ]);
     }
 
     public function store(BroadcastRequest $request): JsonResponse

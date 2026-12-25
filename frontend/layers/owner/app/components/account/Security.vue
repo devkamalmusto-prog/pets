@@ -15,6 +15,7 @@ async function everywhere() {
 
 <template>
   <div class="grid items-start gap-6 md:grid-cols-2">
+    <AccountLogins class="md:col-span-2" />
     <UiForm
       :form="form"
       @submit="save"

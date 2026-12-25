@@ -23,6 +23,7 @@ export function useNav() {
       ...(can('billing.manage') ? [item('/admin/payments', 'credit-card', 'payments'), item('/admin/orders', 'printer', 'printing')] : []),
       ...(can('community.moderate') || can('emergency.monitor') ? [item('/admin/moderation', 'flag', 'moderation')] : []),
       ...(can('users.manage') ? [item('/admin/users', 'users', 'users')] : []),
+      ...(can('messaging.manage') ? [item('/admin/messaging', 'bell', 'messaging')] : []),
       ...(can('reference.manage') || can('content.manage') || can('roles.manage') ? [item('/admin/lists', 'list-checks', 'lists')] : []),
     ],
   })[area.value]())

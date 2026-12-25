@@ -27,8 +27,11 @@ const menu = ref(false)
             :name="item.icon"
             :size="26"
           />
-          <!-- Between a phone and a desk there is room for one label: the open page. -->
-          <span class="max-lg:sr-only group-aria-[current=page]:not-sr-only">{{ item.label }}</span>
+          <!-- Where there is no room for every label, only the open page keeps its own. -->
+          <span
+            class="whitespace-nowrap group-aria-[current=page]:not-sr-only"
+            :class="items.length > 7 ? 'max-[86rem]:sr-only' : 'max-lg:sr-only'"
+          >{{ item.label }}</span>
         </UiLink>
       </nav>
       <div class="ms-auto flex items-center gap-1 md:ms-0">

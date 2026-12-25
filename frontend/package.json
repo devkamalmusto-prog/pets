@@ -11,9 +11,12 @@
     "types": "nuxt typecheck",
     "test": "vitest run",
     "screens": "node scripts/screens.mjs",
+    "gallery": "node scripts/gallery.mjs",
     "check": "pnpm lint && pnpm types && pnpm test"
   },
   "dependencies": {
+    "@firebase/app": "^0.16.8",
+    "@firebase/messaging": "^0.13.4",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/tajawal": "^5.3.1",
     "@lucide/lab": "0.25.0",

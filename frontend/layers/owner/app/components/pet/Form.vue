@@ -168,7 +168,7 @@ async function next() {
           />
           <UiText
             name="distinctive_marks"
-            icon="sparkle"
+            icon="fingerprint-pattern"
             :length="300"
             :label="$t('pet.marks')"
           />

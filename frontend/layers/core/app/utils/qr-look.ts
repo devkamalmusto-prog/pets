@@ -7,7 +7,7 @@ export const DEFAULT_LOOK: QrLook = { shape: 'card', dots: 'round', corners: 'so
 export const QR_SHAPES: Record<QrShape, string> = { card: 'id-card', round: 'circle-dot', bone: 'bone', bracelet: 'link', heart: 'heart', house: 'house' }
 export const QR_DOTS: QrDots[] = ['square', 'round', 'soft', 'diamond']
 export const QR_CORNERS: QrCorners[] = ['square', 'soft', 'round']
-export const QR_CENTERS: Record<QrCenter, string> = { none: 'ban', paw: 'paw-print', species: 'cat', photo: 'camera', brand: 'sparkle' }
+export const QR_CENTERS: Record<QrCenter, string> = { none: 'ban', paw: 'paw-print', species: 'cat', photo: 'camera', brand: 'house-heart' }
 
 /** Colours that a camera reads easily and that look good on a collar. */
 export const QR_COLORS: Pick<QrLook, 'ink' | 'paper' | 'accent'>[] = [

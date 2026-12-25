@@ -7,8 +7,6 @@ const form = useForm({
   method: 'patch',
   initial: () => ({
     name: account.name,
-    email: account.email ?? '',
-    phone: account.phone ?? '',
     bio: account.bio ?? '',
     avatar_id: account.avatar?.id ?? null as string | null,
     emergency_contact_name: account.emergency_contact_name ?? '',
@@ -47,20 +45,6 @@ async function save() {
         autocomplete="name"
         :length="80"
         :label="$t('account.name')"
-      />
-      <UiText
-        name="phone"
-        type="tel"
-        icon="phone"
-        autocomplete="tel"
-        :label="$t('account.phone')"
-      />
-      <UiText
-        name="email"
-        type="email"
-        icon="mail"
-        autocomplete="email"
-        :label="$t('account.email')"
       />
       <UiText
         name="emergency_contact_name"

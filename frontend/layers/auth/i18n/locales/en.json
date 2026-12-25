@@ -26,6 +26,12 @@
     "step_login": "Account",
     "step_code": "Code",
     "send_code": "Send the code",
-    "reset_ask": "Save the new password?"
+    "reset_ask": "Save the new password?",
+    "way": "Where should we send the code?",
+    "by_sms": "Text to my phone",
+    "by_email": "My email",
+    "phone": "Phone number",
+    "email": "Email",
+    "reset_body": "Every device is signed out, then you sign in with the new one."
   }
 }

@@ -131,7 +131,8 @@
     "orders": "Print orders",
     "payments": "Payments",
     "pricing": "Plans",
-    "printing": "Printing"
+    "printing": "Printing",
+    "messaging": "Notifications"
   },
   "pet": {
     "unknown": "Not set",
@@ -624,5 +625,29 @@
     "back_to": "Back to {name}",
     "climb": "Its family",
     "empty_place": "This place is still empty."
+  },
+  "code": {
+    "by_email": "We sent the code to {to}. If you cannot see it, look in your spam folder.",
+    "by_sms": "We sent the code by SMS to {to}",
+    "trial": "SMS is in trial for now. Type this code:"
+  },
+  "push": {
+    "device": "Notifications on this device",
+    "wait": "Checking your device…",
+    "off": "The platform has not turned this on yet",
+    "missing": "This browser cannot show them. On iPhone, add the site to your Home Screen first.",
+    "denied": "Your browser blocks them. Allow them in the browser’s settings for this site.",
+    "ready": "You hear from us even when the site is closed",
+    "on": "On for this device",
+    "on_ask": "Turn on notifications on this device?",
+    "on_body": "Your browser will ask next. Choose Allow.",
+    "on_yes": "Yes, turn on",
+    "off_ask": "Turn off notifications on this device?",
+    "off_yes": "Yes, turn off",
+    "mail": "Important notifications by email",
+    "mail_hint": "Such as a visit coming up, or your lost pet being seen",
+    "mail_none": "Add your email in the Security tab first",
+    "mail_on_ask": "Get important notifications by email?",
+    "mail_off_ask": "Stop notifications by email?"
   }
 }

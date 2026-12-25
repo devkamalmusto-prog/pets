@@ -78,7 +78,7 @@ final class DeliverBroadcast implements ShouldQueue
     /** @param Collection<int, User> $people */
     private function push(Broadcast $broadcast, Collection $people, PushSender $push): int
     {
-        $locales = $people->filter->allows('push')->pluck('locale', 'id');
+        $locales = $people->pluck('locale', 'id');
 
         return Device::query()->whereIn('user_id', $locales->keys())->get()->toBase()
             ->groupBy(fn (Device $device): string => $locales[$device->user_id])
@@ -90,8 +90,8 @@ final class DeliverBroadcast implements ShouldQueue
     /** @param Collection<int, User> $people */
     private function mail(Broadcast $broadcast, Collection $people): void
     {
-        foreach ($people->filter(fn (User $person): bool => $person->email !== null && $person->allows('mail')) as $person) {
-            Mail::to($person->email)->locale($person->locale)->queue(new NoticeMail(
+        foreach ($people->filter(fn (User $person): bool => $person->wantsMail()) as $person) {
+            Mail::to((string) $person->email)->locale($person->locale)->queue(new NoticeMail(
                 __('shared::messages.brand', locale: $person->locale), $broadcast->text->in($person->locale), config('pety.web_url').$broadcast->link,
             ));
         }

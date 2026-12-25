@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import type { CodeReceipt } from '#layers/core/shared/types/people'
+
 definePageMeta({ needs: 'account' })
 const { t } = useI18n()
 const { me } = useSession()
 const welcome = useWelcome()
 const api = useApi()
 const { say, explain } = useToast()
+const receipt = useCodeReceipt()
 const sending = ref(false)
 const form = useForm({ to: () => authApi.verify, initial: () => ({ code: '' }), required: ['code'] })
 
@@ -14,7 +17,10 @@ async function confirm() {
 }
 async function resend() {
   sending.value = true
-  await api.send('post', authApi.resend).then(answer => say(answer.message), explain)
+  await api.send('post', authApi.resend).then((answer) => {
+    receipt.value = answer.meta as unknown as CodeReceipt
+    say(answer.message)
+  }, explain)
   sending.value = false
 }
 usePageSeo(() => ({ title: t('auth.verify_title'), hidden: true }))
@@ -29,6 +35,10 @@ usePageSeo(() => ({ title: t('auth.verify_title'), hidden: true }))
       :form="form"
       @submit="confirm"
     >
+      <UiCodeNote
+        :receipt="receipt"
+        :to="me?.email ?? me?.phone ?? ''"
+      />
       <UiText
         name="code"
         icon="shield-check"

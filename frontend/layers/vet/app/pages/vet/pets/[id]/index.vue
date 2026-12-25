@@ -19,7 +19,7 @@ const facts = computed(() => pet.value
       { label: t('pet.chronic'), value: pet.value.chronic_conditions, icon: 'activity' },
       { label: t('pet.food'), value: pet.value.dietary_notes, icon: 'bone' },
       { label: t('pet.temperament'), value: pet.value.temperament, icon: 'smile' },
-      { label: t('pet.marks'), value: pet.value.distinctive_marks, icon: 'sparkle' },
+      { label: t('pet.marks'), value: pet.value.distinctive_marks, icon: 'fingerprint-pattern' },
       { label: t('vet.emergency'), value: pet.value.emergency_instructions, icon: 'shield-alert' },
     ]
   : [])

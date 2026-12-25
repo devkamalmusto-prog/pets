@@ -21,7 +21,7 @@ final class DirectorySeeder extends Seeder
     private const array SERVICES = [
         ['لقاحات', 'Vaccination', 'syringe'], ['جراحة', 'Surgery', 'scissors'], ['مخبر', 'Lab', 'test-tube'], ['تصوير', 'Imaging', 'scan-line'],
         ['زيارات منزلية', 'Home visits', 'house'], ['مبيت', 'Boarding', 'bed-single'], ['عناية وقص', 'Grooming', 'bath'], ['تدريب', 'Training', 'bone'],
-        ['طوارئ', 'Emergency', 'ambulance'], ['تعقيم', 'Neutering', 'stethoscope'], ['تنظيف أسنان', 'Dental cleaning', 'sparkles'], ['صيدلية', 'Pharmacy', 'pill'],
+        ['طوارئ', 'Emergency', 'ambulance'], ['تعقيم', 'Neutering', 'stethoscope'], ['تنظيف أسنان', 'Dental cleaning', 'brush'], ['صيدلية', 'Pharmacy', 'pill'],
         ['نقل الحيوانات', 'Pet transport', 'truck'], ['شهادات سفر', 'Travel certificates', 'plane'], ['تصوير فوتوغرافي', 'Photography', 'camera'], ['ولادة وتكاثر', 'Birth and breeding', 'baby'],
         ['تبنٍّ', 'Adoption', 'heart-handshake'], ['إنقاذ', 'Rescue', 'siren'], ['زرع شريحة', 'Microchipping', 'nfc'], ['مستلزمات وغذاء', 'Food and supplies', 'shopping-bag'],
     ];

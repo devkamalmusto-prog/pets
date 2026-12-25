@@ -23,7 +23,7 @@ use Modules\Shared\Http\ApiResponse;
 
 final class AuthController
 {
-    public function register(RegisterRequest $request, RegisterUser $register): JsonResponse
+    public function register(RegisterRequest $request, RegisterUser $register, SendCode $send): JsonResponse
     {
         $user = $register->handle(
             $request->validated('name'),
@@ -31,7 +31,7 @@ final class AuthController
             $request->validated('password'),
         );
 
-        return $this->session($request, $user, __('identity::messages.registered'), 201);
+        return $this->session($request, $user, __('identity::messages.registered'), 201, $send->receipt($user->login()));
     }
 
     public function login(SignInRequest $request, SignIn $signIn): JsonResponse
@@ -102,7 +102,8 @@ final class AuthController
         return User::query()->where($login->column, $login->value)->first();
     }
 
-    private function session(Request $request, User $user, string $message, int $status = 200): JsonResponse
+    /** @param array<string, mixed> $meta */
+    private function session(Request $request, User $user, string $message, int $status = 200, array $meta = []): JsonResponse
     {
         $token = $user->createToken(
             mb_substr((string) $request->userAgent(), 0, 120) ?: 'web',
@@ -112,7 +113,8 @@ final class AuthController
         return ApiResponse::ok(
             ['token' => $token->plainTextToken, 'user' => new AccountResource($user->load(AccountResource::RELATIONS))],
             $message,
-            status: $status,
+            $meta,
+            $status,
         );
     }
 }

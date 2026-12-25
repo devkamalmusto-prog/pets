@@ -66,10 +66,10 @@ final class User extends Authenticatable
         return Login::parse((string) ($this->email ?? $this->phone));
     }
 
-    /** A person may switch off messages that leave the platform. They still find everything in the app. */
-    public function allows(string $channel): bool
+    /** Notifications by email can be switched off. Push messages follow the device: each one agrees by itself. */
+    public function wantsMail(): bool
     {
-        return $this->settings[$channel] ?? true;
+        return $this->email !== null && ($this->settings['mail'] ?? true);
     }
 
     public function holds(string $permission): bool

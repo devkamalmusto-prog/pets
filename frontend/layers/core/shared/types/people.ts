@@ -13,7 +13,7 @@ export interface PersonProfile extends Person {
 }
 
 export type Permission = 'pets.manage' | 'community.write' | 'medical.sign' | 'admin.view' | 'users.manage' | 'roles.manage'
-  | 'directory.review' | 'reference.manage' | 'content.manage' | 'community.moderate' | 'emergency.monitor' | 'audit.view' | 'billing.manage'
+  | 'directory.review' | 'reference.manage' | 'content.manage' | 'community.moderate' | 'emergency.monitor' | 'audit.view' | 'billing.manage' | 'messaging.manage'
 
 export interface Account extends Person {
   email: string | null
@@ -27,8 +27,15 @@ export interface Account extends Person {
   status: 'active' | 'suspended'
   locale: string
   verified: boolean
+  preferences: { mail: boolean }
   created_at: string
   deleted_at: string | null
+}
+
+/** What a sent code tells: the way it went, and the trial code while SMS is only simulated. */
+export interface CodeReceipt {
+  channel: 'email' | 'sms'
+  trial_code: string | null
 }
 
 export interface Notice {
@@ -42,3 +49,12 @@ export interface Notice {
 
 export type FollowTarget = 'user' | 'pet' | 'organization' | 'vet'
 export type Following = Partial<Record<FollowTarget, string[]>>
+
+/** What a browser or phone needs to receive push messages. Public by design. */
+export interface PushClient {
+  project_id: string | null
+  sender_id: string | null
+  vapid_key: string | null
+  web_api_key: string | null
+  web_app_id: string | null
+}

@@ -1,7 +1,9 @@
+import type { Option } from '#layers/core/shared/types/api'
 import type { ManagedOrganization, ManagedVet } from '#layers/core/shared/types/directory'
 import type { LostAlert } from '#layers/core/shared/types/pets'
 import type { ExchangeRate, Payment } from '#layers/core/shared/types/billing'
 import type { PrintOrder } from '#layers/core/shared/types/tags'
+import type { Broadcast, ChannelKey, ChannelValues, Messaging, NotificationKind } from '#layers/admin/shared/types/messaging'
 import type { AuditEntry, ManagedAccount, Overview, ReferenceList, ReferenceRow, Report } from '#layers/admin/shared/types/admin'
 
 /** What the platform's team does. Each part asks the API for its own permission. */
@@ -24,6 +26,13 @@ export const adminApi = {
   users: endpoint<ManagedAccount[]>('admin/users'),
   user: (id: string) => endpoint<ManagedAccount>(`admin/users/${id}`),
   restoreUser: (id: string) => endpoint<ManagedAccount>(`admin/users/${id}/restore`),
+  messaging: endpoint<Messaging>('admin/messaging'),
+  channel: (channel: ChannelKey) => endpoint<ChannelValues>(`admin/messaging/${channel}`),
+  testChannel: (channel: ChannelKey) => endpoint<null>(`admin/messaging/${channel}/test`),
+  kinds: endpoint<NotificationKind[]>('admin/notification-kinds'),
+  kind: endpoint<null>('admin/notification-kinds'),
+  broadcasts: endpoint<Broadcast[]>('admin/broadcasts'),
+  audience: endpoint<{ people: number, roles: Option[] }>('admin/broadcasts/audience'),
   lists: endpoint<ReferenceList[]>('admin/reference'),
   rows: (list: string) => endpoint<ReferenceRow[]>(`admin/reference/${list}`),
   addRow: (list: string) => endpoint<ReferenceRow>(`admin/reference/${list}`),

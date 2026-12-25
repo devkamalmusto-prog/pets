@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import type { CodeReceipt } from '#layers/core/shared/types/people'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { set } = useSession()
+const receipt = useCodeReceipt()
 const form = useForm({ to: () => authApi.register, initial: () => ({ name: '', login: '', password: '' }), required: ['name', 'login', 'password'] })
 
 async function create() {
   const answer = await form.submit({ title: t('auth.register_ask'), body: t('auth.register_body'), yes: t('auth.register_yes'), icon: 'user-plus' })
   if (!answer) return
   set(answer.data.user)
+  receipt.value = answer.meta as unknown as CodeReceipt
   await navigateTo(localePath('/verify'))
 }
 usePageSeo(() => ({ title: t('nav.register'), description: t('auth.register_sub') }))

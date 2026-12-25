@@ -17,7 +17,7 @@ const facts = computed(() => [
   { label: t('pet.color'), value: props.card.color, icon: 'palette' },
   { label: t('pet.coat'), value: props.card.coat_type, icon: 'feather' },
   { label: t('pet.neutered'), value: props.card.is_neutered === null ? null : t(props.card.is_neutered ? 'pet.yes' : 'pet.no'), icon: 'scissors' },
-  { label: t('pet.marks'), value: props.card.distinctive_marks, icon: 'sparkle' },
+  { label: t('pet.marks'), value: props.card.distinctive_marks, icon: 'fingerprint-pattern' },
   { label: t('pet.temperament'), value: props.card.temperament, icon: 'smile' },
   { label: t('profile.area'), value: area(props.card.address), icon: 'map-pin' },
 ])

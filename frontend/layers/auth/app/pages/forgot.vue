@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import type { CodeReceipt } from '#layers/core/shared/types/people'
+
 const { t } = useI18n()
 const localePath = useLocalePath()
+
 const step = ref(0)
-const ask = useForm({ to: () => authApi.forgot, initial: () => ({ login: '' }), required: ['login'] })
+const receipt = shallowRef<CodeReceipt | null>(null)
+const way = ref<string | null>('sms')
+const ask = useForm<{ login: string }, null>({ to: () => authApi.forgot, initial: () => ({ login: '' }), required: ['login'] })
 const change = useForm({
   to: () => authApi.reset,
   initial: () => ({ code: '', password: '' }),
@@ -10,13 +15,23 @@ const change = useForm({
   shape: values => ({ ...values, login: ask.values.login }),
 })
 const steps = computed(() => [{ label: t('auth.step_login'), icon: 'user' }, { label: t('auth.step_code'), icon: 'key-round' }])
+const ways = computed(() => [{ value: 'sms', label: t('auth.by_sms'), icon: 'message-square-more' }, { value: 'email', label: t('auth.by_email'), icon: 'mail' }])
+watch(way, () => ask.reset())
 
 async function send() {
-  if (await ask.submit(null)) step.value = 1
+  const answer = await ask.submit(null)
+  if (!answer) return
+  receipt.value = answer.meta as unknown as CodeReceipt
+  step.value = 1
 }
 async function save() {
-  if (await change.submit({ title: t('auth.reset_ask'), yes: t('common.yes_save'), icon: 'key-round' })) await navigateTo(localePath('/login'))
+  if (await change.submit({ title: t('auth.reset_ask'), body: t('auth.reset_body'), yes: t('common.yes_save'), icon: 'key-round' })) await navigateTo(localePath('/login'))
 }
+function again() {
+  change.reset()
+  step.value = 0
+}
+
 usePageSeo(() => ({ title: t('auth.forgot'), hidden: true }))
 </script>
 
@@ -35,12 +50,21 @@ usePageSeo(() => ({ title: t('auth.forgot'), hidden: true }))
       :form="ask"
       @submit="send"
     >
+      <UiChoice
+        :model-value="way"
+        :columns="2"
+        :choices="ways"
+        :label="$t('auth.way')"
+        @update:model-value="way = $event ?? way"
+      />
       <UiText
+        :key="way ?? ''"
         name="login"
-        icon="user"
-        ltr
-        autocomplete="username"
-        :label="$t('auth.login')"
+        :type="way === 'email' ? 'email' : 'tel'"
+        :icon="way === 'email' ? 'at-sign' : 'phone'"
+        :autocomplete="way === 'email' ? 'email' : 'tel'"
+        :label="$t(way === 'email' ? 'auth.email' : 'auth.phone')"
+        :hint="way === 'email' ? undefined : $t('auth.login_hint')"
       />
       <UiButton
         type="submit"
@@ -57,6 +81,10 @@ usePageSeo(() => ({ title: t('auth.forgot'), hidden: true }))
       :form="change"
       @submit="save"
     >
+      <UiCodeNote
+        :receipt="receipt"
+        :to="ask.values.login"
+      />
       <UiText
         name="code"
         icon="shield-check"
@@ -81,6 +109,13 @@ usePageSeo(() => ({ title: t('auth.forgot'), hidden: true }))
         :disabled="!change.ready.value"
       >
         {{ $t('common.save') }}
+      </UiButton>
+      <UiButton
+        tone="ghost"
+        icon="refresh-cw"
+        @click="again"
+      >
+        {{ $t('auth.resend') }}
       </UiButton>
     </UiForm>
   </AuthFrame>

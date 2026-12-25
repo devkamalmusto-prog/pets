@@ -117,7 +117,7 @@ it('adds a phone number with a code, and keeps at least one way to sign in', fun
 it('does not change an email or phone through the profile form', function () {
     $user = signedIn();
     $this->patchJson('api/v1/me', ['name' => 'اسم جديد', 'email' => 'sneaky@example.com', 'preferences' => ['mail' => false]])
-        ->assertOk()->assertJsonPath('data.email', $user->email)->assertJsonPath('data.preferences.mail', false)->assertJsonPath('data.preferences.push', true);
+        ->assertOk()->assertJsonPath('data.email', $user->email)->assertJsonPath('data.preferences.mail', false);
 });
 
 it('keeps channel secrets encrypted and never sends them back', function () {

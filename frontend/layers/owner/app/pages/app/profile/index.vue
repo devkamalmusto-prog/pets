@@ -2,7 +2,7 @@
 definePageMeta({ needs: 'account' })
 const { t } = useI18n()
 const { me } = useSession()
-const TABS = [['details', 'user'], ['security', 'key-round'], ['vet', 'stethoscope'], ['posts', 'message-circle-heart']] as const
+const TABS = [['details', 'user'], ['security', 'key-round'], ['alerts', 'bell'], ['vet', 'stethoscope'], ['posts', 'message-circle-heart']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
 const tabs = computed(() => TABS.map(([key, icon]) => ({ key, icon, label: t(`account.${key}`) })))
 usePageSeo(() => ({ title: t('nav.account'), hidden: true }))
@@ -39,6 +39,7 @@ usePageSeo(() => ({ title: t('nav.account'), hidden: true }))
     />
     <AccountDetails v-if="tab === 'details'" />
     <AccountSecurity v-else-if="tab === 'security'" />
+    <AccountAlerts v-else-if="tab === 'alerts'" />
     <AccountVet v-else-if="tab === 'vet'" />
     <AccountPosts v-else />
   </UiPanel>
