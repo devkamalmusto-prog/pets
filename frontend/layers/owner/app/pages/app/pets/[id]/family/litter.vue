@@ -1,6 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ needs: 'account' })
+const from = String(useRoute().query.mating ?? '')
 const leave = useLeave()
+const mating = useQuery(() => ownerApi.mating(from), { client: true, when: () => !!from })
 </script>
 
 <template>
@@ -12,9 +14,16 @@ const leave = useLeave()
     :title="$t('family.birth')"
     :sub="$t('family.litters_body')"
   >
-    <DeskLitterForm
-      :pet="pet"
-      @saved="leave(`/app/pets/${pet.id}?tab=family`)"
-    />
+    <UiAsync
+      :loading="mating.loading.value"
+      :error="mating.error.value"
+      @retry="mating.refresh"
+    >
+      <DeskLitterForm
+        :pet="pet"
+        :mating="mating.data.value"
+        @saved="leave(`/app/pets/${pet.id}?tab=family`)"
+      />
+    </UiAsync>
   </DeskPage>
 </template>

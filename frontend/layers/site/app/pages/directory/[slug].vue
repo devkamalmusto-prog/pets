@@ -8,9 +8,12 @@ const { public: { siteUrl } } = useRuntimeConfig()
 const { data: row, loading, error, refresh } = useQuery(() => openApi.organization(slug), { vital: true })
 const { options: services } = useOptions(() => 'services')
 
-const TABS = [['about', 'id-card'], ['branches', 'map-pin'], ['team', 'users'], ['pets', 'paw-print'], ['posts', 'message-circle-heart']] as const
+const TABS = [['about', 'id-card'], ['branches', 'map-pin'], ['team', 'users'], ['pets', 'paw-print'], ['posts', 'message-circle-heart'], ['ratings', 'star'], ['card', 'contact']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
 const tabs = computed(() => TABS.map(([key, icon]) => ({ key, icon, label: t(`profile.${key}`) })))
+/** Managers answer ratings from the public page itself. */
+const { me } = useSession()
+const mine = computed(() => row.value?.team.some(member => member.role === 'manager' && member.person.id === me.value?.id) ?? false)
 const main = computed(() => row.value?.branches.find(branch => branch.is_main) ?? row.value?.branches[0])
 const offered = computed(() => services.value.filter(service => row.value?.services.includes(service.value)))
 
@@ -28,6 +31,7 @@ usePageSeo(() => row.value && {
     'telephone': row.value.phone,
     'image': row.value.logo?.url,
     'address': { '@type': 'PostalAddress', 'addressCountry': 'SY', 'addressRegion': main.value?.address.governorate?.name, 'addressLocality': main.value?.address.city?.name, 'streetAddress': main.value?.address.address },
+    ...(row.value.rating ? { aggregateRating: { '@type': 'AggregateRating', 'ratingValue': row.value.rating.stars, 'reviewCount': row.value.rating.count } } : {}),
     ...(main.value?.address.location ? { geo: { '@type': 'GeoCoordinates', 'latitude': main.value.address.location.lat, 'longitude': main.value.address.location.lng } } : {}),
   },
 })
@@ -49,6 +53,7 @@ usePageSeo(() => row.value && {
         :icon="row.icon"
       >
         <template #tags>
+          <RatingStars :rating="row.rating" />
           <UiTag
             v-if="row.verified"
             tone="mint"
@@ -71,11 +76,23 @@ usePageSeo(() => row.value && {
           </UiTag>
         </template>
         <UiButton
+          v-if="row.takes_bookings"
+          :to="`/app/book/organizations/${row.slug}`"
+          tone="mint"
+          icon="calendar-plus"
+        >
+          {{ $t('directory.book') }}
+        </UiButton>
+        <UiButton
           :to="`tel:${row.phone}`"
           icon="phone"
         >
           {{ $t('common.call') }}
         </UiButton>
+        <SocialMessageButton
+          :organization-id="row.id"
+          :name="row.name"
+        />
         <SocialFollowButton
           :id="row.id"
           type="organization"
@@ -166,8 +183,26 @@ usePageSeo(() => row.value && {
           :query="{ organization: row.slug }"
         />
         <SocialPostList
-          v-else
+          v-else-if="tab === 'posts'"
           :query="{ organization: row.slug }"
+        />
+        <RatingList
+          v-else-if="tab === 'ratings'"
+          :id="row.id"
+          kind="organization"
+          :answers="mine"
+        />
+        <CardBusiness
+          v-else
+          :name="row.name"
+          :title="$t(`directory.kind.${row.kind}`)"
+          :path="`/directory/${row.slug}`"
+          :icon="row.icon"
+          :media="row.logo"
+          :phone="row.phone"
+          :email="row.email"
+          :area="area(main?.address)"
+          :proof="row.verified ? $t('directory.verified') : null"
         />
       </UiPanel>
     </template>

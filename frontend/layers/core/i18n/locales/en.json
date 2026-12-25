@@ -96,7 +96,9 @@
     "pin": "Spot on the map",
     "pin_hint": "Press the map to place the pin.",
     "pinned": "The spot is set.",
-    "here": "My location"
+    "here": "My location",
+    "open": "opens",
+    "close": "closes"
   },
   "nav": {
     "main": "Main navigation",
@@ -147,7 +149,19 @@
       "telegram": "Telegram",
       "youtube": "YouTube",
       "phone": "Phone"
-    }
+    },
+    "chat": "Messages",
+    "bookings": "Bookings",
+    "stays": "Stays",
+    "hosts": "Pet hosting",
+    "desk": "Desk",
+    "day": "Today",
+    "patients": "Patients",
+    "bills": "Bills",
+    "services": "Services and prices",
+    "report": "Report",
+    "desk_settings": "Hours and settings",
+    "book": "New booking"
   },
   "pet": {
     "unknown": "Not set",
@@ -222,7 +236,8 @@
       "hotel": "Hotels",
       "grooming": "Grooming",
       "training": "Training"
-    }
+    },
+    "book": "Book a visit"
   },
   "social": {
     "follow": "Follow",
@@ -261,7 +276,16 @@
     "comments": "Comments",
     "new_post_sub": "Share a photo, a question or a tip.",
     "report_title": "Report content",
-    "report_sub": "Moderators review it, and its author does not see your name."
+    "report_sub": "Moderators review it, and its author does not see your name.",
+    "message": "Message",
+    "message_to": "Message {name}",
+    "save": "Save the post",
+    "unsave": "Remove from saved",
+    "saved": "Post saved",
+    "unsaved": "Removed from saved",
+    "see_saved": "Saved posts",
+    "hide": "Not interested",
+    "hidden": "You will not see this post again"
   },
   "filters": {
     "species": "Species",
@@ -270,7 +294,45 @@
     "specialty": "Specialty",
     "emergency": "Emergency",
     "verified": "Verified",
-    "show": "Show results"
+    "show": "Show results",
+    "mark": "Kind",
+    "gender": "Gender",
+    "gender_of": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "age": "Age",
+    "age_of": {
+      "young": "Young (under a year)",
+      "adult": "Adult",
+      "senior": "Senior"
+    },
+    "rating": "Rating",
+    "rating_of": {
+      "4": "4 stars and up",
+      "3": "3 stars and up",
+      "2": "2 stars and up"
+    },
+    "period": "Period",
+    "period_of": {
+      "day": "Today",
+      "week": "This week",
+      "month": "This month",
+      "year": "This year"
+    },
+    "comfort": "What the home offers",
+    "sort": "Order",
+    "sort_of": {
+      "newest": "Newest",
+      "rating": "Best rated",
+      "nearest": "Nearest",
+      "price": "Lowest price"
+    },
+    "open_now": "Open now",
+    "bookable": "Takes bookings",
+    "photos": "With photos",
+    "seeks_mate": "Looking for a mate",
+    "free": "Free"
   },
   "profile": {
     "about": "About",
@@ -290,7 +352,9 @@
       "manager": "Manager",
       "vet": "Vet",
       "staff": "Staff"
-    }
+    },
+    "ratings": "Ratings",
+    "card": "Card"
   },
   "record": {
     "new": "New record",
@@ -341,7 +405,10 @@
     "none_deleted": "No deleted records",
     "delete_ask": "Delete {title}?",
     "delete_body": "It moves to deleted, and you can restore it.",
-    "restore_ask": "Restore {title}?"
+    "restore_ask": "Restore {title}?",
+    "advice": "What to do at home",
+    "advice_hint": "Rest, food, when to come back",
+    "how_hint": "How is it given? Such as: after food"
   },
   "review": {
     "pending": "Under review",
@@ -553,7 +620,8 @@
     "stop": "Stop medicine",
     "stop_ask": "Stop {name}?",
     "stop_yes": "Yes, stop it",
-    "ended": "Ended"
+    "ended": "Ended",
+    "for_days": "for 1 day | for {n} days"
   },
   "occasion": {
     "page_title": "Pet occasions",
@@ -664,5 +732,81 @@
     "mail_none": "Add your email in the Security tab first",
     "mail_on_ask": "Get important notifications by email?",
     "mail_off_ask": "Stop notifications by email?"
+  },
+  "chat": {
+    "arrived": "New message from {name}"
+  },
+  "rating": {
+    "of": "from 1 rating | from {n} ratings",
+    "stars": "1 star | {n} stars",
+    "none": "No ratings yet",
+    "none_body": "Only people who really came here can rate",
+    "reply": "Reply",
+    "reply_add": "Reply",
+    "reply_edit": "Edit the reply",
+    "reply_ask": "Publish this reply?",
+    "reply_body": "It shows under the rating to everyone who visits your page.",
+    "yours": "Your rating",
+    "words": "How was it?",
+    "words_hint": "A few words that help others",
+    "send": "Send the rating",
+    "change": "Change the rating",
+    "ask": "Publish your rating of {name}?",
+    "public": "It shows on their page with your name and photo.",
+    "yes": "Yes, publish"
+  },
+  "mark": {
+    "always_home": "Someone always home",
+    "garden": "Garden or safe balcony",
+    "no_pets": "No other pets",
+    "no_children": "No children",
+    "gives_medicine": "Gives medicine",
+    "picks_up": "Picks up from home",
+    "free": "Free",
+    "bookable": "Takes bookings",
+    "emergency": "Emergency",
+    "photos": "With photos",
+    "lost": "Lost",
+    "for_adoption": "For adoption",
+    "seeks_mate": "Looking for a mate",
+    "male": "Male",
+    "female": "Female",
+    "neutered": "Neutered",
+    "clinic": "Clinic",
+    "shelter": "Shelter",
+    "charity": "Charity",
+    "pharmacy": "Pharmacy",
+    "store": "Store",
+    "hotel": "Hotel",
+    "grooming": "Grooming",
+    "training": "Training",
+    "marriage": "Marriage",
+    "outing": "Outing",
+    "birthday": "Birthday",
+    "show": "Show",
+    "other": "Other"
+  },
+  "card_of": {
+    "alt": "Card of {name}",
+    "contact": "Add to contacts",
+    "save": "Save as a picture",
+    "friend": "Friend of animals"
+  },
+  "contact": {
+    "title": "Reach the keeper now",
+    "owner": "Keeper",
+    "organization": "In the care of",
+    "emergency": "Emergency contact",
+    "hidden": "The keeper did not share a number. Send the place or a message from here.",
+    "seen": "I saw it, send the place",
+    "words": "Hello, I am writing about {name} (card {code})."
+  },
+  "rx": {
+    "open": "Print or share the prescription",
+    "title": "Prescription",
+    "pet": "Patient",
+    "license": "License",
+    "what": "What it suffers from",
+    "next": "Next visit: {date}"
   }
 }

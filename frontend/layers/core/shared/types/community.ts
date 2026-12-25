@@ -16,6 +16,8 @@ export interface Post {
   reactions_count: number
   comments_count: number
   reacted: boolean
+  saved: boolean
+  tags: string[]
   mine: boolean
   created_at: string
   deleted_at: string | null
@@ -26,8 +28,11 @@ export interface PostComment {
   body: string
   person: Person
   mine: boolean
+  replies?: PostComment[]
   created_at: string
 }
+
+export interface PostTag { tag: string, posts: number }
 
 export interface Group extends Named {
   slug: string

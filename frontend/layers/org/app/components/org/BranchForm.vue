@@ -52,7 +52,7 @@ async function save() {
       <UiPlace pin />
     </template>
     <template v-else>
-      <OrgHours />
+      <PlaceHours name="working_hours" />
       <UiToggle
         v-if="!branch?.is_main"
         name="is_main"

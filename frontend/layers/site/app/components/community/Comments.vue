@@ -4,23 +4,18 @@ import type { PostComment } from '#layers/core/shared/types/community'
 const props = defineProps<{ postId: string }>()
 const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
-const { ago } = useFormat()
-const { me } = useSession()
 const act = useAct()
 const signedIn = useSignedIn()
 
 const list = useList(() => openApi.comments(props.postId), { query: () => ({ per_page: 10 }) })
-const form = useForm({ to: () => communityApi.comments(props.postId), initial: () => ({ body: '' }), required: ['body'] })
+const answering = ref<string | null>(null)
+const reply = (id: string) => signedIn(() => answering.value = answering.value === id ? null : id)
 
 function refresh() {
+  answering.value = null
   void list.refresh()
   emit('changed')
 }
-const send = () => signedIn(async () => {
-  if (!await form.submit({ title: t('feed.comment_ask'), yes: t('social.publish_yes'), icon: 'message-circle' })) return
-  form.reset({ body: '' })
-  refresh()
-})
 async function remove(comment: PostComment) {
   const done = await act({ method: 'delete', to: communityApi.comment(comment.id), ask: { title: t('feed.comment_delete'), yes: t('common.yes_delete'), icon: 'trash-2', tone: 'red' } })
   if (done) refresh()
@@ -32,24 +27,10 @@ async function remove(comment: PostComment) {
     :title="$t('social.comments')"
     icon="message-circle"
   >
-    <UiForm
-      :form="form"
-      @submit="send"
-    >
-      <UiArea
-        name="body"
-        :rows="2"
-        :length="600"
-        :label="$t('feed.your_comment')"
-      />
-      <UiButton
-        type="submit"
-        icon="send"
-        :disabled="!!me && !form.ready.value"
-      >
-        {{ $t(me ? 'common.send' : 'feed.sign_in_comment') }}
-      </UiButton>
-    </UiForm>
+    <CommunityWrite
+      :post-id="postId"
+      @sent="refresh"
+    />
     <UiAsync
       :loading="list.loading.value"
       :error="list.error.value"
@@ -62,31 +43,45 @@ async function remove(comment: PostComment) {
         <li
           v-for="comment in list.items.value"
           :key="comment.id"
-          class="flex flex-col gap-2 rounded-tile bg-page p-3.5"
+          class="flex flex-col gap-2.5 rounded-tile bg-page p-3.5"
         >
-          <SocialPersonLine
-            :name="comment.person.name"
-            :to="`/people/${comment.person.slug}`"
-            :avatar="comment.person.avatar"
-            :sub="ago(comment.created_at)"
+          <CommunityComment
+            :comment="comment"
+            :post-id="postId"
+            @remove="remove(comment)"
+          />
+          <ul
+            v-if="comment.replies?.length"
+            class="flex flex-col gap-3 border-s-2 border-well-2 ps-3.5"
           >
-            <UiButton
-              tone="ghost"
-              size="sm"
-              class="ms-auto"
-              :class="{ 'text-red': comment.mine }"
-              :icon="comment.mine ? 'trash-2' : 'flag'"
-              :label="$t(comment.mine ? 'common.delete' : 'social.report')"
-              :to="comment.mine ? undefined : `/app/report/comment/${comment.id}?post=${postId}`"
-              @click="comment.mine && remove(comment)"
-            />
-          </SocialPersonLine>
-          <p
-            dir="auto"
-            class="whitespace-pre-line break-words"
+            <li
+              v-for="one in comment.replies"
+              :key="one.id"
+              class="flex flex-col gap-2"
+            >
+              <CommunityComment
+                :comment="one"
+                :post-id="postId"
+                @remove="remove(one)"
+              />
+            </li>
+          </ul>
+          <CommunityWrite
+            v-if="answering === comment.id"
+            :post-id="postId"
+            :parent="comment.id"
+            @sent="refresh"
+          />
+          <UiButton
+            v-else
+            tone="ghost"
+            size="sm"
+            icon="reply"
+            class="self-start"
+            @click="reply(comment.id)"
           >
-            {{ comment.body }}
-          </p>
+            {{ $t('feed.reply') }}
+          </UiButton>
         </li>
       </ul>
       <UiPager :pager="list.pager" />

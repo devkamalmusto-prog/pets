@@ -11,6 +11,7 @@ use Illuminate\Notifications\Notification;
 use Modules\Identity\Application\Contracts\DeliveryRules;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Infrastructure\Mail\NoticeMail;
+use Modules\Shared\Application\Say;
 
 final class SystemNotification extends Notification implements ShouldQueue
 {
@@ -37,7 +38,7 @@ final class SystemNotification extends Notification implements ShouldQueue
     /** The words in the reader's own language. */
     public function textFor(User $reader): string
     {
-        return __($this->key, $this->params, $reader->locale);
+        return Say::in($this->key, $this->params, $reader->locale);
     }
 
     public function toMail(User $notifiable): Mailable

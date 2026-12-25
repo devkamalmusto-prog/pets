@@ -2,7 +2,7 @@
 import type { OrganizationKind } from '#layers/core/shared/types/directory'
 
 const { t } = useI18n()
-const { filters, query, active, clear } = useFilters(['q', 'governorate_id', 'city_id', 'service_id', 'emergency', 'lat', 'lng', 'km'])
+const { filters, query, active, clear } = useFilters(['q', 'governorate_id', 'city_id', 'service_id', 'rating', 'sort', 'emergency', 'open_now', 'bookable', 'lat', 'lng', 'km'])
 const kinds = Object.keys(ORGANIZATION_KINDS) as OrganizationKind[]
 const kind = useTab<'all' | OrganizationKind>(() => ['all', ...kinds], 'kind')
 const tabs = computed(() => [
@@ -45,6 +45,7 @@ usePageSeo(() => ({ title: kind.value === 'all' ? t('directory.title') : t(`dire
   <UiFilters
     :filters="filters"
     :active="active"
+    :sorts="['rating', 'newest', 'nearest']"
     :placeholder="$t('directory.search')"
     @clear="clear"
   />

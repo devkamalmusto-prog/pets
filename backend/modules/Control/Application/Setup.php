@@ -37,14 +37,16 @@ final class Setup
     {
         $version = PlatformVersion::now();
 
-        return Cache::rememberForever("setup:{$version}:{$locale}", fn (): array => [
+        $kept = Cache::rememberForever("setup:{$version}:{$locale}", fn (): array => [
             'version' => $version,
             'settings' => $this->shared($locale),
             'words' => $this->words->in(EditedWords::SCREENS, $locale),
             'caches' => ['pages' => $this->cache->state(CacheArea::Pages), 'app' => $this->cache->state(CacheArea::App)],
             'downloads' => $this->versions->downloads(),
-            'live' => $this->live->address(),
         ]);
+
+        // The live address belongs to the server, not to the settings, so it is never kept.
+        return [...$kept, 'live' => $this->live->address()];
     }
 
     /** @return array<string, array<string, mixed>> */

@@ -9,7 +9,15 @@ export interface PersonProfile extends Person {
   bio: string | null
   governorate: string | null
   followers_count: number
+  takes_messages: boolean
   joined_at: string
+}
+
+/** Someone to follow or to write to. */
+export interface Acquaintance extends Person {
+  governorate: string | null
+  followers_count: number
+  takes_messages: boolean
 }
 
 export type Permission = 'pets.manage' | 'community.write' | 'medical.sign' | 'admin.view' | 'users.manage' | 'roles.manage'
@@ -27,7 +35,7 @@ export interface Account extends Person {
   status: 'active' | 'suspended'
   locale: string
   verified: boolean
-  preferences: { mail: boolean }
+  preferences: { mail: boolean, messages: boolean }
   created_at: string
   deleted_at: string | null
 }

@@ -45,8 +45,6 @@
     "branch_no_pin": "Not on the map",
     "branch_save": "Save this branch?",
     "branch_delete": "Delete this branch?",
-    "open": "opens",
-    "close": "closes",
     "invite": "Invite a member",
     "invite_login": "Their email or phone",
     "invite_hint": "They need a Pety account",
@@ -59,6 +57,25 @@
     "pet_add": "Add a pet",
     "no_pets": "No animals in care",
     "no_pets_body": "Add the animals you care for, so each gets a card and can be adopted.",
-    "posts_later": "Posting opens once you are verified"
+    "posts_later": "Posting opens once you are verified",
+    "abilities": "Permissions",
+    "manager_all": "A manager can do everything here.",
+    "member_save": "Save the role and permissions of {name}?",
+    "ability": {
+      "desk": "Bookings and patients",
+      "bills": "Bills and reports",
+      "chat": "Client messages",
+      "settings": "Hours and services",
+      "posts": "Posting for the place",
+      "pets": "Pets of the place"
+    },
+    "ability_hint": {
+      "desk": "Confirm and write bookings",
+      "bills": "Write bills and take payments",
+      "chat": "Answer in the name of the place",
+      "settings": "Working times and prices",
+      "posts": "Posts and photos",
+      "pets": "Add, edit and offer for adoption"
+    }
   }
 }

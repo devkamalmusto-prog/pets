@@ -28,26 +28,41 @@ const facts = computed(() => [
       {{ $t(record.sealed ? 'record.sealed_long' : 'record.by_owner') }}
     </UiTag>
     <UiFacts :facts="facts" />
-    <ul
+    <section
       v-if="record.prescriptions.length"
-      class="grid gap-2 md:grid-cols-2"
+      class="flex flex-col gap-2.5"
     >
-      <li
-        v-for="medicine in record.prescriptions"
-        :key="medicine.name"
-        class="flex items-center gap-3 rounded-2xl bg-page p-3"
-      >
+      <h3 class="flex flex-wrap items-center gap-2 text-lg">
+        <span class="flex-1">{{ $t('record.medicines') }}</span>
+        <UiButton
+          v-if="record.rx_url"
+          tone="soft"
+          size="sm"
+          icon="printer"
+          :to="record.rx_url"
+        >
+          {{ $t('rx.open') }}
+        </UiButton>
+      </h3>
+      <RecordMedicines :medicines="record.prescriptions" />
+    </section>
+    <section
+      v-if="record.advice"
+      class="rounded-2xl bg-mint-well p-4"
+    >
+      <h3 class="flex items-center gap-2 text-lg text-mint-ink">
         <UiIcon
-          name="pill"
-          :size="28"
-          class="text-brand"
-        />
-        <div>
-          <b class="block">{{ medicine.name }}</b>
-          <small class="text-sm text-mute">{{ [medicine.dose, medicine.times_per_day && $t('medicine.times', { n: medicine.times_per_day }, medicine.times_per_day), medicine.days && $t('medicine.days', { n: medicine.days }, medicine.days)].filter(Boolean).join(' · ') }}</small>
-        </div>
-      </li>
-    </ul>
+          name="house-heart"
+          :size="26"
+        />{{ $t('record.advice') }}
+      </h3>
+      <p
+        class="mt-1 whitespace-pre-line"
+        dir="auto"
+      >
+        {{ record.advice }}
+      </p>
+    </section>
     <div
       v-if="record.attachments.length"
       class="flex flex-wrap gap-2.5"

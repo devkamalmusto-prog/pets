@@ -95,8 +95,12 @@
       "vet": "Vet",
       "organization": "Place",
       "post": "Post",
-      "group": "Group"
-    }
+      "group": "Group",
+      "occasion": "Occasion",
+      "host": "Host"
+    },
+    "occasion": "Occasions",
+    "host": "Hosts"
   },
   "adopt": {
     "title": "Pets waiting for a home",
@@ -192,7 +196,19 @@
     "sign_in_comment": "Sign in to comment",
     "comment_ask": "Publish this comment?",
     "comment_delete": "Delete this comment?",
-    "no_comments": "Be the first to comment"
+    "no_comments": "Be the first to comment",
+    "for_you": "For you",
+    "latest": "Latest",
+    "top": "Top",
+    "saved": "Saved",
+    "people": "People",
+    "search": "Search posts",
+    "tags": "Active tags",
+    "no_saved": "No saved posts",
+    "no_saved_body": "Tap the bookmark under any post to come back to it.",
+    "reply": "Reply",
+    "your_reply": "Your reply",
+    "reply_ask": "Publish this reply?"
   },
   "groups": {
     "title": "Groups",

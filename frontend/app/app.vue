@@ -18,6 +18,7 @@ const closed = computed(() => service.value.closed && !can('admin.view') && !/\/
   <NuxtLayout v-else>
     <NuxtPage />
   </NuxtLayout>
+  <ShellLive />
   <UiConfirmHost />
   <UiToastHost />
 </template>

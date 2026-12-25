@@ -18,6 +18,9 @@ export interface Settings {
 
 export type BrandPicture = 'mark' | 'mark_white' | 'word' | 'dog' | 'cat' | 'share'
 
+/** Where the live connection answers. An empty host is the address the page came from. */
+export interface LiveAddress { key: string, host: string | null, port: number | null, secure: boolean | null }
+
 export interface CacheState { on: boolean, seconds: number, stamp: string }
 
 export interface Setup {
@@ -28,4 +31,5 @@ export interface Setup {
   caches: { pages: CacheState, app: CacheState }
   /** Where the phone app is found: android, ios. */
   downloads: Record<string, string>
+  live: LiveAddress | null
 }

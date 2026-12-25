@@ -1,4 +1,4 @@
-const PRIVATE_AREAS = ['/api/', '/app', '/vet$', '/vet/', '/org/', '/admin', '/care/', '/q/', '/en/app', '/en/vet$', '/en/vet/', '/en/org/', '/en/admin', '/en/care/', '/en/q/']
+const PRIVATE_AREAS = ['/api/', ...['/app', '/chat', '/desk', '/vet$', '/vet/', '/org/', '/admin', '/care/', '/q/', '/rx/'].flatMap(path => [path, `/en${path}`])]
 
 export default defineEventHandler((event) => {
   setResponseHeader(event, 'Content-Type', 'text/plain; charset=utf-8')

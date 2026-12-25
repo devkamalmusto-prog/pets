@@ -31,6 +31,14 @@ usePageSeo(() => ({ title: row.value?.name ?? t('nav.work'), hidden: true }))
       >
         <UiButton
           v-if="row.status === 'approved'"
+          to="/desk"
+          tone="mint"
+          icon="calendar-check"
+        >
+          {{ $t('nav.desk') }}
+        </UiButton>
+        <UiButton
+          v-if="row.status === 'approved'"
           :to="`/directory/${row.slug}`"
           tone="soft"
           icon="eye"

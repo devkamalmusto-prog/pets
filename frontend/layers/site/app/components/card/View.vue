@@ -68,6 +68,10 @@ const health = computed(() => [
       </UiButton>
     </PetStrip>
   </PetPassport>
+  <PetContacts
+    v-if="card.status === 'lost'"
+    :card="card"
+  />
   <div class="flex flex-wrap items-center gap-2">
     <SocialPersonLine
       v-if="card.owner"
@@ -77,6 +81,12 @@ const health = computed(() => [
       :icon="card.owner.type === 'organization' ? 'building-2' : 'user'"
       :to="card.owner.type === 'organization' ? `/directory/${card.owner.slug}` : `/people/${card.owner.slug}`"
       :sub="$t(card.owner.type === 'organization' ? 'card.kept_by' : 'card.owned_by')"
+    />
+    <SocialMessageButton
+      v-if="card.owner && card.status !== 'lost'"
+      :person-id="card.owner.type === 'person' ? card.owner.id : undefined"
+      :organization-id="card.owner.type === 'organization' ? card.owner.id : undefined"
+      :name="card.owner.name"
     />
     <SocialFollowButton
       :id="card.id"

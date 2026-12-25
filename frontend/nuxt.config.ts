@@ -32,8 +32,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     // Signed-in areas are an app: one small shell, then data only.
-    ...forPages(['/app/**', '/vet/**', '/org/**', '/admin/**', '/verify'], { ssr: false, robots: false, headers: { 'X-Robots-Tag': 'noindex' } }),
-    ...forPages(['/q/**', '/care/**'], { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } }),
+    ...forPages(['/app/**', '/chat/**', '/desk/**', '/vet/**', '/org/**', '/admin/**', '/verify'], { ssr: false, robots: false, headers: { 'X-Robots-Tag': 'noindex' } }),
+    ...forPages(['/q/**', '/care/**', '/rx/**'], { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } }),
     '/brand/**': { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
   },
 

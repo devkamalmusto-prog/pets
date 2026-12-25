@@ -47,10 +47,7 @@ final class DeskController
     public function update(SavePracticeRequest $request, string $practice): JsonResponse
     {
         $desk = $this->access->desk($request->user(), $practice, WorkAbility::Settings);
-        DB::transaction(function () use ($desk, $request): void {
-            $desk->update($request->validated());
-            ($desk->organization ?? $desk->vet)?->update(['takes_bookings' => $desk->is_open]);
-        });
+        DB::transaction(fn () => $desk->update($request->validated()));
 
         return ApiResponse::ok($this->desk($request, $desk), __('shared::messages.updated'));
     }

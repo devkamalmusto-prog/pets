@@ -1,9 +1,12 @@
 import type { Address, Media, Named } from './api'
 import type { Person } from './people'
+import type { Stars } from './ratings'
 
 export type OrganizationKind = 'clinic' | 'shelter' | 'charity' | 'pharmacy' | 'store' | 'hotel' | 'grooming' | 'training'
 export type ReviewStatus = 'pending' | 'approved' | 'rejected'
 export type MemberRole = 'manager' | 'vet' | 'staff'
+/** What a member may do for the organization. Managers may do everything. */
+export type WorkAbility = 'desk' | 'bills' | 'chat' | 'settings' | 'posts' | 'pets'
 export type Weekday = 'sat' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri'
 export type WorkingHours = Partial<Record<Weekday, { open: string, close: string }>>
 
@@ -16,7 +19,7 @@ export interface Branch {
   address: Address
 }
 
-export interface Member { id: string, role: MemberRole, accepted: boolean, person: Person }
+export interface Member { id: string, role: MemberRole, abilities: WorkAbility[], accepted: boolean, person: Person }
 
 export interface Organization extends Named {
   kind: OrganizationKind
@@ -33,6 +36,8 @@ export interface Organization extends Named {
   is_emergency: boolean
   verified: boolean
   followers_count: number
+  rating: Stars | null
+  takes_bookings: boolean
   branches: Branch[]
   distance_km: number | null
 }
@@ -53,6 +58,7 @@ export interface ManagedOrganization extends Organization, UnderReview { deleted
 export interface Membership {
   id: string
   role: MemberRole
+  abilities: WorkAbility[]
   accepted: boolean
   organization: Named & { slug: string, kind: OrganizationKind, icon: string, status: ReviewStatus }
 }
@@ -67,6 +73,8 @@ export interface Vet {
   experience_years: number | null
   verified: boolean
   followers_count: number
+  rating: Stars | null
+  takes_bookings: boolean
   address: Address
   works_at: { name: string, slug: string }[]
   distance_km: number | null
@@ -74,7 +82,7 @@ export interface Vet {
 
 export interface ManagedVet extends Vet, UnderReview {}
 
-export type SearchType = 'pet' | 'vet' | 'organization' | 'post' | 'group'
+export type SearchType = 'pet' | 'vet' | 'organization' | 'post' | 'group' | 'occasion' | 'host'
 
 export interface SearchHit {
   id: string
@@ -85,5 +93,8 @@ export interface SearchHit {
   icon: string
   image: Media | null
   verified: boolean
+  rating: number | null
+  /** Short facts by their key: open at night, takes cats, free. */
+  marks: string[]
   distance_km: number | null
 }

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Mating } from '#layers/core/shared/types/family'
 import type { Gender, Pet } from '#layers/core/shared/types/pets'
 
 /** A birth registers every newborn with its own card at once. */
-const props = defineProps<{ pet: Pet }>()
+const props = defineProps<{ pet: Pet, /** An agreed mating already names the father. */ mating?: Mating | null }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
 const { join } = useFormat()
@@ -11,7 +12,7 @@ const act = useAct()
 interface Newborn { name: string, gender: Gender | null }
 const form = useForm({
   to: () => ownerApi.litters(props.pet.id),
-  initial: () => ({ born_on: dayFrom(), sire_code: '', newborns: [{ name: '', gender: null }] as Newborn[], accept_kinship: false }),
+  initial: () => ({ born_on: props.mating?.expected_on && props.mating.expected_on < dayFrom() ? props.mating.expected_on : dayFrom(), mating_id: props.mating?.id ?? null, sire_code: '', newborns: [{ name: '', gender: null }] as Newborn[], accept_kinship: false }),
   required: ['born_on'],
 })
 const { values } = form
@@ -51,7 +52,18 @@ async function save() {
         :max="dayFrom()"
         :label="$t('family.born_on')"
       />
+      <p
+        v-if="mating"
+        class="flex items-center gap-3 self-center rounded-2xl bg-page p-3 font-bold"
+      >
+        <UiAvatar
+          :media="mating.male.photo"
+          :icon="mating.male.species.icon"
+          :size="48"
+        />{{ $t('family.father', { name: mating.male.name }) }}
+      </p>
       <UiText
+        v-else
         name="sire_code"
         icon="qr-code"
         ltr

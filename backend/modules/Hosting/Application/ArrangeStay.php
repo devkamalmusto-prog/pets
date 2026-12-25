@@ -16,6 +16,7 @@ use Modules\Identity\Domain\User;
 use Modules\Pets\Application\CloseCareStays;
 use Modules\Pets\Application\OpenCareStay;
 use Modules\Pets\Domain\Pet;
+use Modules\Shared\Application\Say;
 use Modules\Shared\Domain\BusinessException;
 
 /** From the first question to the day the pet is back home. The two agree on the details in their conversation. */
@@ -135,7 +136,7 @@ final class ArrangeStay
         $this->send->handle($from, $this->conversations->side($from, $conversation->id), [
             'key' => Str::uuid()->toString(),
             'body' => $fields['message'] ?? null,
-            'link' => ['to' => "/app/stays/{$stay->id}", 'title' => __("hosting::messages.card_{$word}", ['pet' => $pet->name, 'from' => $stay->starts_on->toDateString(), 'to' => $stay->ends_on->toDateString()])],
+            'link' => ['to' => "/app/stays/{$stay->id}", 'title' => Say::in("hosting::messages.card_{$word}", ['pet' => $pet->name, 'from' => $stay->starts_on->toDateString(), 'to' => $stay->ends_on->toDateString()])],
         ]);
         $this->tell($to, $word, $stay, 'house');
 

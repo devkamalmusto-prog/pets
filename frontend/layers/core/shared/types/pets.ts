@@ -19,6 +19,7 @@ export interface PetSummary extends Named {
   is_age_verified: boolean
   photo: Media | null
   status: PetStatus
+  seeks_mate: boolean
   address?: Address
 }
 
@@ -64,6 +65,9 @@ export interface Pet extends PetSummary, PetTraits {
   created_at: string
 }
 
+/** Whom to call about a lost pet. */
+export interface CardContact { role: 'organization' | 'owner' | 'emergency', name: string | null, phone: string }
+
 export interface CardVaccine { title: string, recorded_on: string, sealed: boolean }
 
 /** The card other people see. What the keeper hides arrives as null. */
@@ -73,8 +77,9 @@ export interface PetCard extends PetSummary, PetTraits {
   followers_count: number
   updated_at: string
   address: Address
-  owner: { type: 'person' | 'organization', name: string, slug: string, avatar: Media | null } | null
+  owner: { id: string, type: 'person' | 'organization', name: string, slug: string, avatar: Media | null } | null
   phone: string | null
+  contacts: CardContact[]
   health: { vaccines: CardVaccine[], doctor?: { name: string, clinic_name: string | null, phone: string | null } | null } | null
   alert: CardAlert | null
   look: QrLook | null
@@ -130,7 +135,7 @@ export interface Doctor extends Named {
 }
 
 /** With times and days, the medicine also joins the pet's schedule. */
-export interface Prescription { name: string, dose: string | null, times_per_day?: number | null, days?: number | null }
+export interface Prescription { name: string, dose: string | null, how?: string | null, times_per_day?: number | null, days?: number | null }
 
 export interface MedicalRecord {
   id: string
@@ -145,6 +150,10 @@ export interface MedicalRecord {
   diagnosis: string | null
   notes: string | null
   prescriptions: Prescription[]
+  /** What the vet asks the keeper to do at home. */
+  advice: string | null
+  /** The address of the written prescription, for sharing and printing. */
+  rx_url: string | null
   weight_kg: number | null
   temperature: number | null
   doctor: Doctor | null

@@ -10,6 +10,7 @@ use Modules\Chat\Application\Conversations;
 use Modules\Chat\Application\SendMessage;
 use Modules\Chat\Domain\Message;
 use Modules\Chat\Domain\Participant;
+use Modules\Chat\Http\Requests\ConversationsRequest;
 use Modules\Chat\Http\Requests\MessagesRequest;
 use Modules\Chat\Http\Requests\MuteRequest;
 use Modules\Chat\Http\Requests\OpenChatRequest;
@@ -20,17 +21,18 @@ use Modules\Directory\Domain\Organization;
 use Modules\Identity\Domain\User;
 use Modules\Shared\Application\Live;
 use Modules\Shared\Http\ApiResponse;
-use Modules\Shared\Http\ListRequest;
 
 final class ChatController
 {
     public function __construct(private readonly Conversations $conversations, private readonly Live $live) {}
 
-    public function index(ListRequest $request): JsonResponse
+    public function index(ConversationsRequest $request): JsonResponse
     {
         $page = Participant::query()->of($request->user()->id)->select('conversation_participants.*')
             ->join('conversations', 'conversations.id', '=', 'conversation_participants.conversation_id')
             ->whereNull('hidden_at')->whereNotNull('conversations.last_at')
+            // The inbox of one organization, for the people who answer in its name.
+            ->when($request->input('place'), fn ($q, string $place) => $q->where('for_place', true)->where('conversations.organization_id', $place))
             ->when($request->input('status') === 'unread', fn ($q) => $q->where('unread', '>', 0))
             ->when($request->term(), function ($q, string $term) use ($request): void {
                 $like = '%'.addcslashes($term, '%_\\').'%';

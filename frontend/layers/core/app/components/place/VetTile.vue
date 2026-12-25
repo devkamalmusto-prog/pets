@@ -30,6 +30,7 @@ const { area, distance } = useFormat()
       </div>
     </div>
     <div class="flex flex-wrap gap-1.5">
+      <RatingStars :rating="row.rating" />
       <UiTag
         tone="mint"
         icon="badge-check"
@@ -54,6 +55,15 @@ const { area, distance } = useFormat()
       <span class="truncate">{{ area(row.address) }}</span>
     </p>
     <div class="mt-auto flex gap-2">
+      <UiButton
+        v-if="row.takes_bookings"
+        :to="`/app/book/vets/${row.slug}`"
+        tone="mint"
+        size="sm"
+        icon="calendar-plus"
+      >
+        {{ $t('directory.book') }}
+      </UiButton>
       <UiButton
         :to="`/vets/${row.slug}`"
         tone="soft"

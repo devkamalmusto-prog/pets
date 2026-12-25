@@ -2,9 +2,8 @@
 definePageMeta({ needs: 'account' })
 const id = String(useRoute().params.id)
 const { t } = useI18n()
-const ROLES = { manager: 'settings', vet: 'stethoscope', staff: 'user' } as const
 const leave = useLeave()
-const form = useForm({ to: () => orgApi.invite(id), initial: () => ({ login: '', role: 'staff' }), required: ['login', 'role'] })
+const form = useForm({ to: () => orgApi.invite(id), initial: () => ({ login: '', role: 'staff', abilities: ['desk', 'chat'] }), required: ['login', 'role'] })
 async function invite() {
   if (await form.submit({ title: t('org.invite_ask'), body: t('org.invite_body'), yes: t('common.yes_send'), icon: 'user-plus' })) await leave(`/org/${id}?tab=team`)
 }
@@ -13,6 +12,7 @@ async function invite() {
 <template>
   <OrgPage
     tab="team"
+    wide
     icon="user-plus"
     :title="$t('org.invite')"
   >
@@ -31,8 +31,9 @@ async function invite() {
         name="role"
         :columns="3"
         :label="$t('org.role')"
-        :choices="choicesOf(ROLES, role => $t(`profile.role.${role}`))"
+        :choices="choicesOf(MEMBER_ROLES, role => $t(`profile.role.${role}`))"
       />
+      <OrgAbilities />
       <UiActions
         icon="send"
         :ready="form.ready.value"

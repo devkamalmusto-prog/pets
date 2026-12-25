@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const { filters, query, active, clear } = useFilters(['species_id', 'breed_id', 'gender', 'governorate_id', 'city_id', 'lat', 'lng', 'km'])
+const { filters, query, active, clear } = useFilters(['q', 'species_id', 'breed_id', 'gender', 'age', 'photos', 'governorate_id', 'city_id', 'lat', 'lng', 'km'])
 usePageSeo(() => ({ title: t('adopt.title'), description: t('adopt.description') }))
 </script>
 

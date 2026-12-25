@@ -3,7 +3,7 @@ const slug = String(useRoute().params.slug)
 const { t } = useI18n()
 const { date } = useFormat()
 const { data: person, loading, error, refresh } = useQuery(() => openApi.person(slug), { vital: true })
-const TABS = [['pets', 'paw-print'], ['posts', 'message-circle-heart']] as const
+const TABS = [['pets', 'paw-print'], ['posts', 'message-circle-heart'], ['card', 'contact']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
 const tabs = computed(() => TABS.map(([key, icon]) => ({ key, icon, label: t(`profile.${key}`) })))
 
@@ -46,6 +46,11 @@ usePageSeo(() => person.value && {
             {{ $t('profile.followers', { n: person.followers_count }, person.followers_count) }}
           </UiTag>
         </template>
+        <SocialMessageButton
+          v-if="person.takes_messages"
+          :person-id="person.id"
+          :name="person.name"
+        />
         <SocialFollowButton
           :id="person.id"
           type="user"
@@ -64,8 +69,17 @@ usePageSeo(() => person.value && {
           :query="{ owner: person.slug }"
         />
         <SocialPostList
-          v-else
+          v-else-if="tab === 'posts'"
           :query="{ author: person.slug }"
+        />
+        <CardBusiness
+          v-else
+          :name="person.name"
+          :title="person.bio?.slice(0, 40) || $t('card_of.friend')"
+          :path="`/people/${person.slug}`"
+          icon="user"
+          :media="person.avatar"
+          :area="person.governorate"
         />
       </UiPanel>
     </template>

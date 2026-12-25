@@ -1,6 +1,6 @@
-import type { Account, Notice } from '#layers/core/shared/types/people'
+import type { Account, Notice, Person } from '#layers/core/shared/types/people'
 import type { MySubscription, Payment } from '#layers/core/shared/types/billing'
-import type { Pedigree, WrittenRelative } from '#layers/core/shared/types/family'
+import type { Mating, Pedigree, WrittenRelative } from '#layers/core/shared/types/family'
 import type { Occasion } from '#layers/core/shared/types/occasions'
 import type { Agenda } from '#layers/core/shared/types/schedule'
 import type { PrintOrder, QrDesign } from '#layers/core/shared/types/tags'
@@ -38,6 +38,12 @@ export const ownerApi = {
   writeRelative: (id: string) => endpoint<WrittenRelative>(`${pet(id)}/relatives`),
   relative: (id: string, relative: string) => endpoint<WrittenRelative>(`${pet(id)}/relatives/${relative}`),
   litters: (id: string) => endpoint<null>(`${pet(id)}/litters`),
+  matings: endpoint<Mating[]>('owner/matings'),
+  addMating: (id: string) => endpoint<Mating>(`${pet(id)}/matings`),
+  mating: (id: string) => endpoint<Mating>(`owner/matings/${id}`),
+  answerMating: (id: string) => endpoint<Mating>(`owner/matings/${id}/respond`),
+  children: (id: string) => endpoint<null>(`${pet(id)}/children`),
+  child: (id: string, child: string) => endpoint<null>(`${pet(id)}/children/${child}`),
   claims: endpoint<PedigreeClaim[]>('owner/pedigree-verifications'),
   answerClaim: (id: string) => endpoint<null>(`owner/pedigree-verifications/${id}/respond`),
 
@@ -87,6 +93,8 @@ export const accountApi = {
   password: endpoint<null>('me/password'),
   everywhere: endpoint<null>('auth/logout-everywhere'),
   contact: endpoint<null>('me/contact'),
+  blocks: endpoint<Person[]>('me/blocks'),
+  block: (id: string) => endpoint<null>(`me/blocks/${id}`),
   confirmContact: endpoint<Account>('me/contact/confirm'),
   removeContact: (kind: 'email' | 'phone') => endpoint<Account>(`me/contact/${kind}`),
   notices: endpoint<Notice[]>('me/notifications'),

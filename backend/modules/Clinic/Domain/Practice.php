@@ -53,6 +53,16 @@ final class Practice extends Model
         ];
     }
 
+    /** The directory and the search say who takes bookings, so they always hear about it from here. */
+    protected static function booted(): void
+    {
+        self::saved(function (self $practice): void {
+            if ($practice->wasRecentlyCreated || $practice->wasChanged('is_open')) {
+                ($practice->organization ?? $practice->vet)?->update(['takes_bookings' => $practice->is_open]);
+            }
+        });
+    }
+
     public function name(): string
     {
         return $this->organization->name ?? (string) $this->vet?->user->name;

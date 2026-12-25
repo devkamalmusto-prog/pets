@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Notification;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Infrastructure\Notifications\SystemNotification;
 use Modules\Shared\Application\Live;
+use Modules\Shared\Application\Say;
 
 /** The one door for telling people something. Text is stored as a key, so each reader gets their own language. */
 final class Notify
@@ -25,7 +26,7 @@ final class Notify
         $people = $people instanceof User ? [$people] : [...$people];
         Notification::send($people, new SystemNotification($key, $params, $link, $icon));
         foreach (collect($people)->groupBy('locale') as $locale => $readers) {
-            $this->live->tell(array_values($readers->map(static fn (User $reader): string => $reader->id)->all()), 'notice', ['text' => __($key, $params, (string) $locale), 'link' => $link, 'icon' => $icon]);
+            $this->live->tell(array_values($readers->map(static fn (User $reader): string => $reader->id)->all()), 'notice', ['text' => Say::in($key, $params, (string) $locale), 'link' => $link, 'icon' => $icon]);
         }
     }
 
@@ -47,7 +48,7 @@ final class Notify
             return;
         }
         $line->forceFill(['data' => ['key' => $many, 'params' => $params, 'link' => $link, 'icon' => $icon], 'created_at' => now()])->save();
-        $this->live->tell([$person->id], 'notice', ['text' => __($many, $params, $person->locale), 'link' => $link, 'icon' => $icon]);
+        $this->live->tell([$person->id], 'notice', ['text' => Say::in($many, $params, $person->locale), 'link' => $link, 'icon' => $icon]);
     }
 
     /**

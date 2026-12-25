@@ -119,7 +119,9 @@
       "public": "Public card",
       "public_hint": "Shown in search and on your page",
       "add_ask": "Add {name}?",
-      "edit_ask": "Save {name}'s details?"
+      "edit_ask": "Save {name}'s details?",
+      "seeks_mate": "Looking for a mate",
+      "seeks_mate_hint": "Keepers of the same kind can find it"
     }
   },
   "doctors": {
@@ -209,9 +211,50 @@
     "add": {
       "sibling": "Add a sibling",
       "child": "Add offspring",
-      "mate": "Add a mate"
+      "mate": "Add a mate",
+      "mating": "Add a mating"
     },
-    "edit_title": "Edit {name}"
+    "edit_title": "Edit {name}",
+    "matings": "Matings",
+    "mating": "Add a mating",
+    "mating_sub": "A past mating or a planned one. It shows in both trees.",
+    "mating_ask": "Add this mating?",
+    "mating_body": "When the other pet has another keeper, we ask them first.",
+    "mating_edit": "Save the changes?",
+    "mating_edit_title": "Edit the mating",
+    "mating_yes": "Agree to this mating?",
+    "mating_yes_body": "It shows in both trees, and births can follow.",
+    "mating_no": "Decline this mating?",
+    "mating_no_body": "It shows in neither tree.",
+    "mating_delete": "Delete this mating?",
+    "mating_delete_body": "It leaves both trees.",
+    "couple": "{male} and {female}",
+    "expected": "Birth expected {date}",
+    "no_date": "No date",
+    "planned": "Planned",
+    "married": "Mated",
+    "litters_n": "1 birth | {n} births",
+    "born": "1 newborn | {n} newborns",
+    "with": "With {name}",
+    "father": "Father: {name}",
+    "met_on": "Date of the mating",
+    "met_on_hint": "Past or planned. Leave it empty if you do not know",
+    "mate": "Mate",
+    "mate_code": "Code of the mate's card",
+    "mate_by": {
+      "code": "By card code",
+      "mine": "My pets",
+      "find": "Looking for a mate"
+    },
+    "no_mate_mine": "None of your pets fits",
+    "no_mate_find": "Nobody of its kind is looking right now",
+    "child_title": "Add a child",
+    "child_sub": "A child with a card here, yours or someone else's.",
+    "child_code": "Code of the child's card",
+    "child_ask": "Link it as a child of {name}?",
+    "child_written": "It has no card, I will write it",
+    "disown_ask": "Remove {name} from the family?",
+    "disown_body": "The pet and its card stay. Only the link goes, from both trees."
   },
   "report": {
     "title": "Report {name} lost",
@@ -293,7 +336,10 @@
     "dam_of": "Is {parent} the mother of {name}?",
     "litter_of": "Is {parent} the father of {name}'s newborn? | Is {parent} the father of {name}'s {n} newborns?",
     "claim_yes": "Confirm this link?",
-    "claim_no": "Decline this link?"
+    "claim_no": "Decline this link?",
+    "family": "Matings",
+    "none_family": "No matings yet",
+    "none_family_body": "Add one from the family tab of your pet. It shows in both trees."
   },
   "notices": {
     "none": "No notifications",
@@ -346,7 +392,14 @@
     "contact_save": "Use the new one",
     "remove_email": "Remove the email from your account?",
     "remove_phone": "Remove the phone number from your account?",
-    "remove_body": "You will no longer be able to sign in with it."
+    "remove_body": "You will no longer be able to sign in with it.",
+    "blocks": "People you blocked",
+    "unblock": "Unblock",
+    "unblock_ask": "Unblock {name}?",
+    "messages": "Receive messages",
+    "messages_hint": "Without it nobody can start a new conversation with you",
+    "messages_on_ask": "Let people write to you?",
+    "messages_off_ask": "Stop new conversations?"
   },
   "vet_profile": {
     "intro": "Are you a vet? Send your licence to appear in the directory and seal medical records.",
@@ -377,5 +430,20 @@
   },
   "adopt": {
     "form_title": "Adopt {name}"
+  },
+  "people": {
+    "title": "Animal friends",
+    "sub": "Follow and write to people you like",
+    "suggested": "Suggested",
+    "find": "Find",
+    "following": "Following",
+    "followers": "Followers",
+    "search": "Search by name",
+    "start": "Type a name",
+    "start_body": "At least two letters.",
+    "none_suggested": "No suggestions right now",
+    "none_find": "Nobody by this name",
+    "none_following": "You follow nobody yet",
+    "none_followers": "No followers yet"
   }
 }

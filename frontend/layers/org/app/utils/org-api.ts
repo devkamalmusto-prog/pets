@@ -9,6 +9,7 @@ export const orgApi = {
   branch: (id: string, branch: string) => endpoint<Branch>(`org/${id}/branches/${branch}`),
   members: (id: string) => endpoint<Member[]>(`org/${id}/members`),
   invite: (id: string) => endpoint<Member>(`org/${id}/members`),
+  change: (id: string, member: string) => endpoint<Member>(`org/${id}/members/${member}`),
   member: (id: string) => endpoint<null>(`org/members/${id}`),
   accept: (id: string) => endpoint<null>(`org/members/${id}/accept`),
 }

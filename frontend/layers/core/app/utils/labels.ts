@@ -1,5 +1,6 @@
-import type { OrganizationKind, ReviewStatus, Weekday } from '#layers/core/shared/types/directory'
+import type { MemberRole, OrganizationKind, ReviewStatus, Weekday, WorkAbility } from '#layers/core/shared/types/directory'
 import type { PaymentStatus } from '#layers/core/shared/types/billing'
+import type { Comfort } from '#layers/core/shared/types/hosting'
 import type { OccasionKind } from '#layers/core/shared/types/occasions'
 import type { OrderStatus } from '#layers/core/shared/types/tags'
 import type { PetStatus, RecordKind, RequestStatus } from '#layers/core/shared/types/pets'
@@ -88,3 +89,9 @@ export const choicesOf = <T extends string>(looks: Record<T, string | Look>, lab
     const look = looks[value]
     return { value, label: label(value), icon: typeof look === 'string' ? look : look.icon }
   })
+
+/** What a home that takes pets in can offer. */
+export const COMFORTS: readonly (readonly [Comfort, string])[] = [['always_home', 'house'], ['garden', 'trees'], ['no_pets', 'paw-print'], ['no_children', 'user'], ['gives_medicine', 'pill'], ['picks_up', 'car']]
+
+export const MEMBER_ROLES: Record<MemberRole, string> = { manager: 'settings', vet: 'stethoscope', staff: 'user' }
+export const WORK_ABILITIES: Record<WorkAbility, string> = { desk: 'calendar-check', bills: 'receipt', chat: 'message-circle', settings: 'settings', posts: 'message-circle-heart', pets: 'paw-print' }

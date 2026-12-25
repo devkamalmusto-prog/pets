@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { items, isOpen } = useNav()
-const { me, ready, unread } = useSession()
+const { me, ready, unread, can } = useSession()
+const { count: chats } = useUnreadChats()
 const { locale } = useI18n()
 const switchTo = useSwitchLocalePath()
 const other = computed(() => locale.value === 'ar' ? 'en' : 'ar')
@@ -52,18 +53,19 @@ const menu = ref(false)
           {{ $t('nav.language') }}
         </NuxtLink>
         <template v-if="me">
-          <span class="relative">
-            <UiButton
-              to="/app/notifications"
-              tone="ghost"
-              icon="bell"
-              :label="$t('nav.notifications')"
-            />
-            <span
-              v-if="unread"
-              class="pointer-events-none absolute end-2.5 top-2.5 size-3 rounded-full border-2 border-card bg-red"
-            />
-          </span>
+          <ShellAlert
+            v-if="can('community.write')"
+            to="/chat"
+            icon="message-circle"
+            :label="$t('nav.chat')"
+            :count="chats"
+          />
+          <ShellAlert
+            to="/app/notifications"
+            icon="bell"
+            :label="$t('nav.notifications')"
+            :count="unread"
+          />
           <button
             type="button"
             :aria-label="$t('nav.menu')"

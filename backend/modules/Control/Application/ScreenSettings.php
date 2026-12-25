@@ -21,13 +21,13 @@ final class ScreenSettings
 
     private const array SECTIONS = ['hero', 'doors', 'card', 'app', 'blocks', 'tags', 'steps', 'plans', 'syria', 'faq'];
 
-    private const array DOORS = ['vets', 'clinics', 'shelters', 'stores', 'adopt', 'community', 'pharmacies', 'grooming', 'hotels', 'training', 'lost', 'occasions'];
+    private const array DOORS = ['vets', 'clinics', 'shelters', 'stores', 'adopt', 'community', 'pharmacies', 'grooming', 'hotels', 'training', 'lost', 'occasions', 'hosts'];
 
-    private const array SITE = ['home', 'directory', 'lost', 'adopt', 'occasions', 'community', 'pricing', 'vets', 'search'];
+    private const array SITE = ['home', 'directory', 'lost', 'adopt', 'occasions', 'community', 'pricing', 'vets', 'search', 'hosts'];
 
-    private const array OWNER = ['home', 'my_pets', 'agenda', 'occasions', 'requests', 'directory', 'community', 'orders', 'billing', 'notifications'];
+    private const array OWNER = ['home', 'my_pets', 'agenda', 'bookings', 'requests', 'directory', 'community', 'occasions', 'stays', 'chat', 'orders', 'billing', 'notifications'];
 
-    private const array VET = ['overview', 'open_visit', 'directory', 'community'];
+    private const array VET = ['overview', 'open_visit', 'desk', 'chat', 'directory', 'community'];
 
     /** @return list<SettingGroup> */
     public static function groups(): array
@@ -58,7 +58,7 @@ final class ScreenSettings
                 Field::order('site', self::SITE)->default(array_slice(self::SITE, 0, 7)),
                 Field::order('owner', self::OWNER)->default(array_slice(self::OWNER, 0, 7)),
                 Field::order('vet', self::VET)->default(self::VET),
-                Field::order('footer', self::SITE)->default(['directory', 'vets', 'adopt', 'lost', 'community', 'occasions', 'pricing']),
+                Field::order('footer', self::SITE)->default(['directory', 'vets', 'adopt', 'lost', 'community', 'hosts', 'occasions', 'pricing']),
             ], shared: true),
             new SettingGroup('banner', 'megaphone', fn (): array => [
                 Field::toggle('on')->default(false),

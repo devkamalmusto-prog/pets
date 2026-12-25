@@ -10,9 +10,9 @@ export const DESIGNED: Settings = {
   },
   menus: {
     site: ['home', 'directory', 'lost', 'adopt', 'occasions', 'community', 'pricing'],
-    owner: ['home', 'my_pets', 'agenda', 'occasions', 'requests', 'directory', 'community'],
-    vet: ['overview', 'open_visit', 'directory', 'community'],
-    footer: ['directory', 'vets', 'adopt', 'lost', 'community', 'occasions', 'pricing'],
+    owner: ['home', 'my_pets', 'agenda', 'bookings', 'requests', 'directory', 'community'],
+    vet: ['overview', 'open_visit', 'desk', 'chat', 'directory', 'community'],
+    footer: ['directory', 'vets', 'adopt', 'lost', 'community', 'hosts', 'occasions', 'pricing'],
   },
   banner: { on: false, text: null, link: null },
   contact: {},
@@ -28,6 +28,7 @@ export const NO_SETUP: Setup = {
   words: {},
   caches: { pages: { on: true, seconds: 60, stamp: '0' }, app: { on: true, seconds: 604800, stamp: '0' } },
   downloads: {},
+  live: null,
 }
 
 const CORNERS = { 'lg': 8, 'xl': 12, '2xl': 16, '3xl': 24, 'control': 14, 'tile': 22, 'panel': 28 }

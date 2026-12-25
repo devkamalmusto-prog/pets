@@ -35,6 +35,7 @@ const main = computed(() => props.row.branches.find(branch => branch.is_main) ??
       </div>
     </div>
     <div class="flex flex-wrap gap-1.5">
+      <RatingStars :rating="row.rating" />
       <UiTag
         v-if="row.verified"
         tone="mint"
@@ -67,6 +68,15 @@ const main = computed(() => props.row.branches.find(branch => branch.is_main) ??
       <span class="truncate">{{ area(main.address) }}</span>
     </p>
     <div class="mt-auto flex gap-2">
+      <UiButton
+        v-if="row.takes_bookings"
+        :to="`/app/book/organizations/${row.slug}`"
+        tone="mint"
+        size="sm"
+        icon="calendar-plus"
+      >
+        {{ $t('directory.book') }}
+      </UiButton>
       <UiButton
         :to="`/directory/${row.slug}`"
         tone="soft"

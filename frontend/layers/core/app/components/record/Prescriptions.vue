@@ -19,7 +19,7 @@ const count = (value: unknown) => Number.parseInt(String(value ?? '')) || null
       :key="index"
       class="flex items-start gap-2"
     >
-      <div class="grid flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1fr_1fr]">
+      <div class="grid flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1fr_1fr] rounded-2xl bg-page p-2.5">
         <UiText
           :model-value="row.name"
           icon="pill"
@@ -49,6 +49,14 @@ const count = (value: unknown) => Number.parseInt(String(value ?? '')) || null
           icon="calendar-days"
           :placeholder="$t('medicine.days_label')"
           @update:model-value="edit(index, { days: count($event) })"
+        />
+        <UiText
+          :model-value="row.how ?? ''"
+          icon="hand-heart"
+          :length="200"
+          class="sm:col-span-2 lg:col-span-4"
+          :placeholder="$t('record.how_hint')"
+          @update:model-value="edit(index, { how: String($event ?? '') })"
         />
       </div>
       <UiButton

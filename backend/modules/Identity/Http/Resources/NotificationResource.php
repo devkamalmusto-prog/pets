@@ -7,6 +7,7 @@ namespace Modules\Identity\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Notifications\DatabaseNotification;
+use Modules\Shared\Application\Say;
 use Modules\Shared\Domain\ValueObjects\TranslatedText;
 
 /** @property DatabaseNotification $resource */
@@ -20,7 +21,7 @@ final class NotificationResource extends JsonResource
 
         return [
             'id' => $this->resource->id,
-            'text' => isset($data['text']) ? (string) new TranslatedText($data['text']) : __($data['key'] ?? '', $data['params'] ?? []),
+            'text' => isset($data['text']) ? (string) new TranslatedText($data['text']) : Say::in($data['key'] ?? '', $data['params'] ?? []),
             'link' => $data['link'],
             'icon' => $data['icon'],
             'read' => $this->resource->getAttribute('read_at') !== null,

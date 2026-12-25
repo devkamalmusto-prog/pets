@@ -15,6 +15,6 @@ return [
     'live' => [
         'host' => env('LIVE_HOST') ?: null,
         'port' => env('LIVE_PORT') ? (int) env('LIVE_PORT') : null,
-        'secure' => env('LIVE_SECURE'),
+        'secure' => env('LIVE_SECURE') === '' ? null : env('LIVE_SECURE'),
     ],
 ];

@@ -4,6 +4,8 @@ declare module '#app' {
   interface PageMeta {
     /** The page belongs to a signed-in area. A permission name narrows it further. */
     needs?: 'account' | Permission
+    /** Names the part of the address that makes this page fill a phone's screen, without the bar below. */
+    full?: string
   }
 }
 

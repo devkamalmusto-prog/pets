@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const slug = String(useRoute().params.slug)
 const { t } = useI18n()
+const { me } = useSession()
 const { area, join } = useFormat()
 const { public: { siteUrl } } = useRuntimeConfig()
 const { data: row, loading, error, refresh } = useQuery(() => openApi.vet(slug), { vital: true })
 
-const TABS = [['about', 'id-card'], ['posts', 'message-circle-heart']] as const
+const TABS = [['about', 'id-card'], ['posts', 'message-circle-heart'], ['ratings', 'star'], ['card', 'contact']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
 const tabs = computed(() => TABS.map(([key, icon]) => ({ key, icon, label: t(`profile.${key}`) })))
 const title = computed(() => row.value ? t('directory.doctor', { name: row.value.person.name }) : '')
@@ -43,6 +44,7 @@ usePageSeo(() => row.value && {
         icon="stethoscope"
       >
         <template #tags>
+          <RatingStars :rating="row.rating" />
           <UiTag
             tone="mint"
             icon="badge-check"
@@ -57,12 +59,24 @@ usePageSeo(() => row.value && {
           </UiTag>
         </template>
         <UiButton
+          v-if="row.takes_bookings"
+          :to="`/app/book/vets/${row.slug}`"
+          tone="mint"
+          icon="calendar-plus"
+        >
+          {{ $t('directory.book') }}
+        </UiButton>
+        <UiButton
           v-if="row.phone"
           :to="`tel:${row.phone}`"
           icon="phone"
         >
           {{ $t('common.call') }}
         </UiButton>
+        <SocialMessageButton
+          :person-id="row.person.id"
+          :name="title"
+        />
         <SocialFollowButton
           :id="row.id"
           type="vet"
@@ -105,8 +119,25 @@ usePageSeo(() => row.value && {
           />
         </template>
         <SocialPostList
-          v-else
+          v-else-if="tab === 'posts'"
           :query="{ author: row.person.slug }"
+        />
+        <RatingList
+          v-else-if="tab === 'ratings'"
+          :id="row.id"
+          kind="vet"
+          :answers="me?.id === row.person.id"
+        />
+        <CardBusiness
+          v-else
+          :name="title"
+          :title="[row.specialty?.name ?? $t('directory.vet'), row.works_at[0]?.name].filter(Boolean).join(' · ')"
+          :path="`/vets/${row.slug}`"
+          icon="stethoscope"
+          :media="row.person.avatar"
+          :phone="row.phone"
+          :area="area(row.address)"
+          :proof="$t('profile.licensed')"
         />
       </UiPanel>
     </template>

@@ -33,6 +33,7 @@ const form = useForm({
     visit_reason: from?.visit_reason ?? '',
     symptoms: from?.symptoms ?? '',
     diagnosis: from?.diagnosis ?? '',
+    advice: from?.advice ?? '',
     notes: from?.notes ?? '',
     prescriptions: (from?.prescriptions ?? []).map(row => ({ ...row })),
     weight_kg: from?.weight_kg ?? null as number | null,
@@ -193,7 +194,16 @@ async function save() {
             :label="$t('record.temperature')"
           />
         </div>
-        <RecordPrescriptions v-if="clinical" />
+        <template v-if="clinical">
+          <RecordPrescriptions />
+          <UiArea
+            name="advice"
+            :rows="2"
+            :length="1000"
+            :label="$t('record.advice')"
+            :placeholder="$t('record.advice_hint')"
+          />
+        </template>
         <UiArea
           name="notes"
           :rows="2"

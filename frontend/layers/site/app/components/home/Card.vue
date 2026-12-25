@@ -20,6 +20,7 @@ const sample = computed<PetSummary>(() => ({
   is_age_verified: true,
   photo: picture(kind.value),
   status: lost.value ? 'lost' : 'active',
+  seeks_mate: false,
 }))
 const points = ['identity', 'health', 'family', 'lost'] as const
 const ICONS = { identity: 'qr-code', health: 'syringe', family: 'git-fork', lost: 'siren' }

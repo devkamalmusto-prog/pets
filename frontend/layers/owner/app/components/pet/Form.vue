@@ -35,6 +35,7 @@ const form = useForm({
     dietary_notes: pet?.dietary_notes ?? '',
     emergency_instructions: pet?.emergency_instructions ?? '',
     is_public: pet?.is_public ?? true,
+    seeks_mate: pet?.seeks_mate ?? false,
   }),
   required: ['name', 'species_id'],
   shape: ({ address: _street, location: _spot, ...values }) => ({ ...values, ...(pet ? {} : { organization_id: props.organizationId }) }),
@@ -221,6 +222,13 @@ async function next() {
           :length="500"
           :label="$t('owner.form.emergency')"
           :hint="$t('owner.form.emergency_hint')"
+        />
+        <UiToggle
+          v-if="!values.is_neutered"
+          name="seeks_mate"
+          icon="heart"
+          :label="$t('owner.form.seeks_mate')"
+          :hint="$t('owner.form.seeks_mate_hint')"
         />
         <UiToggle
           name="is_public"

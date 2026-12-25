@@ -5,7 +5,7 @@ import type { Pet } from '#layers/core/shared/types/pets'
 /** The tree the owner builds: cards linked by their code, and relatives they write themselves. */
 const props = defineProps<{ pet: Pet }>()
 const { t } = useI18n()
-const { date, join } = useFormat()
+const { date } = useFormat()
 const act = useAct()
 const { data: tree, loading, error, refresh } = useQuery(() => ownerApi.pedigree(props.pet.id), { client: true })
 const chosen = ref<string | null>(null)
@@ -29,7 +29,14 @@ const erase = (node: FamilyNode) => act({
   chosen.value = null
   void refresh()
 })
-const more = [['sibling', 'users'], ['child', 'baby'], ['mate', 'heart']] as const
+/** A child with a card of its own leaves the family from either side. */
+const isChild = (node: FamilyNode) => !node.written && !!tree.value?.offspring.some(one => one.id === node.id)
+const disown = (node: FamilyNode) => act({
+  method: 'delete',
+  to: ownerApi.child(props.pet.id, node.id),
+  ask: { title: t('family.disown_ask', { name: node.name }), body: t('family.disown_body'), yes: t('family.unlink_yes'), icon: 'unlink', tone: 'red' },
+}).then(done => done && refresh())
+const more = [['relatives/new?kind=sibling', 'users', 'sibling'], ['relatives/new?kind=mate', 'user-plus', 'mate'], ['child', 'baby', 'child'], ['mating', 'heart', 'mating']] as const
 </script>
 
 <template>
@@ -96,18 +103,27 @@ const more = [['sibling', 'users'], ['child', 'baby'], ['mate', 'heart']] as con
           >
             {{ $t('family.unlink') }}
           </UiButton>
+          <UiButton
+            v-else-if="node && isChild(node)"
+            size="sm"
+            tone="line"
+            icon="unlink"
+            @click="disown(node)"
+          >
+            {{ $t('family.unlink') }}
+          </UiButton>
         </template>
       </FamilyTree>
-      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
         <UiButton
-          v-for="[kind, icon] in more"
-          :key="kind"
+          v-for="[path, icon, name] in more"
+          :key="name"
           tone="soft"
           size="lg"
           :icon="icon"
-          :to="`${base}/relatives/new?kind=${kind}`"
+          :to="`${base}/${path}`"
         >
-          {{ $t(`family.add.${kind}`) }}
+          {{ $t(`family.add.${name}`) }}
         </UiButton>
         <UiButton
           v-if="pet.gender !== 'male'"
@@ -118,12 +134,45 @@ const more = [['sibling', 'users'], ['child', 'baby'], ['mate', 'heart']] as con
           {{ $t('family.birth') }}
         </UiButton>
       </div>
-      <p
-        v-if="tree.litters.length"
-        class="text-[0.9375rem] text-mute"
-      >
-        {{ $t('family.litters') }}: {{ join(tree.litters.map(litter => `${date(litter.born_on, 'medium')} (${litter.count})${litter.confirmed ? '' : ` ${$t('family.waiting')}`}`)) }}
-      </p>
+      <section v-if="tree.matings.length">
+        <h3 class="text-xl">
+          {{ $t('family.matings') }}
+        </h3>
+        <UiRows>
+          <FamilyMating
+            v-for="row in tree.matings"
+            :key="row.id"
+            :mating="row"
+            :pet-id="pet.id"
+            @changed="refresh"
+          />
+        </UiRows>
+      </section>
+      <section v-if="tree.litters.length">
+        <h3 class="text-xl">
+          {{ $t('family.litters') }}
+        </h3>
+        <UiRows>
+          <UiRow
+            v-for="litter in tree.litters"
+            :key="litter.id"
+            icon="baby"
+            tone="mint"
+            :title="litter.names.join($t('common.comma'))"
+            :sub="litter.mate ? $t('family.with', { name: litter.mate }) : undefined"
+            :when="date(litter.born_on)"
+          >
+            <template #state>
+              <UiTag
+                :tone="litter.confirmed ? 'mint' : 'amber'"
+                :icon="litter.confirmed ? 'circle-check' : 'clock'"
+              >
+                {{ litter.confirmed ? $t('family.born', { n: litter.count }, litter.count) : $t('family.waiting') }}
+              </UiTag>
+            </template>
+          </UiRow>
+        </UiRows>
+      </section>
     </template>
   </UiAsync>
 </template>

@@ -12,6 +12,11 @@ async function toggleMail() {
   const answer = await act({ method: 'patch', to: accountApi.me, body: { preferences: { mail: on } }, ask: { title: t(on ? 'push.mail_on_ask' : 'push.mail_off_ask'), yes: t('common.yes_save'), icon: 'mail' } })
   if (answer) set(answer.data)
 }
+async function toggleMessages() {
+  const on = !me.value?.preferences.messages
+  const answer = await act({ method: 'patch', to: accountApi.me, body: { preferences: { messages: on } }, ask: { title: t(on ? 'account.messages_on_ask' : 'account.messages_off_ask'), yes: t('common.yes_save'), icon: 'message-circle' } })
+  if (answer) set(answer.data)
+}
 </script>
 
 <template>
@@ -31,6 +36,13 @@ async function toggleMail() {
       :label="$t('push.mail')"
       :hint="$t(me?.email ? 'push.mail_hint' : 'push.mail_none')"
       @update:model-value="toggleMail"
+    />
+    <UiToggle
+      icon="message-circle"
+      :model-value="me?.preferences.messages"
+      :label="$t('account.messages')"
+      :hint="$t('account.messages_hint')"
+      @update:model-value="toggleMessages"
     />
   </div>
 </template>

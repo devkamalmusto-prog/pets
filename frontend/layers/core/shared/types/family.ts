@@ -1,5 +1,6 @@
 import type { Media, Named } from './api'
-import type { Gender, PetStatus } from './pets'
+import type { Person } from './people'
+import type { Gender, PetStatus, PetSummary, RequestStatus } from './pets'
 
 export type RelativeKind = 'ancestor' | 'sibling' | 'child' | 'mate'
 
@@ -26,7 +27,29 @@ export interface FamilyChart {
 
 export interface Pedigree extends FamilyChart {
   pending: ('sire' | 'dam')[]
-  litters: { id: string, born_on: string, count: number, confirmed: boolean }[]
+  matings: Mating[]
+  litters: Litter[]
+}
+
+export interface Litter { id: string, born_on: string, count: number, confirmed: boolean, mate: string | null, names: string[] }
+
+/** Two pets that met or will meet. It stands in the tree of both once both keepers agree. */
+export interface Mating {
+  id: string
+  male: PetSummary
+  female: PetSummary
+  male_owner: Person
+  female_owner: Person
+  /** Who wrote it down. */
+  person: Person
+  status: RequestStatus
+  incoming: boolean
+  met_on: string | null
+  planned: boolean
+  expected_on: string | null
+  note: string | null
+  litters: number
+  created_at: string
 }
 
 export interface WrittenRelative extends Named {

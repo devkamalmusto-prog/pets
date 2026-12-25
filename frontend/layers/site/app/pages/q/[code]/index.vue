@@ -84,11 +84,13 @@ usePageSeo(() => card.value && { title: card.value.name, hidden: true, image: ca
         </div>
       </section>
       <div class="flex flex-col gap-4">
-        <div class="grid grid-cols-2 gap-2.5">
+        <div
+          v-if="!card.alert"
+          class="grid grid-cols-2 gap-2.5"
+        >
           <UiButton
             v-if="card.phone"
             :to="`tel:${card.phone}`"
-            :tone="card.alert ? 'red' : 'brand'"
             class="min-h-32 flex-col gap-2 whitespace-normal! text-balance text-center text-lg/tight md:text-xl/tight"
           >
             <UiIcon
@@ -108,8 +110,12 @@ usePageSeo(() => card.value && { title: card.value.name, hidden: true, image: ca
             />{{ $t('scan.send_place') }}
           </UiButton>
         </div>
+        <PetContacts
+          v-if="card.alert"
+          :card="card"
+        />
         <SocialPersonLine
-          v-if="card.owner"
+          v-else-if="card.owner"
           class="rounded-tile bg-card p-3.5 line-inset"
           :name="card.owner.name"
           :avatar="card.owner.avatar"

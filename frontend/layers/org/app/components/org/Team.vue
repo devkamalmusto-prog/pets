@@ -48,7 +48,22 @@ const remove = (member: Member) => act({ method: 'delete', to: orgApi.member(mem
           >
             {{ $t(member.accepted ? 'org.member_in' : 'org.member_waiting') }}
           </UiTag>
+          <UiTag
+            v-for="one in member.role === 'manager' ? [] : member.abilities"
+            :key="one"
+            :icon="WORK_ABILITIES[one]"
+          >
+            {{ $t(`org.ability.${one}`) }}
+          </UiTag>
         </template>
+        <UiButton
+          v-if="member.person.id !== me?.id"
+          tone="soft"
+          size="sm"
+          icon="shield-check"
+          :label="$t('org.abilities')"
+          :to="`/org/${organizationId}/team/${member.id}`"
+        />
         <UiButton
           v-if="member.person.id !== me?.id"
           tone="ghost"

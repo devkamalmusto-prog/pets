@@ -2,14 +2,15 @@
 import type { Weekday, WorkingHours } from '#layers/core/shared/types/directory'
 
 /** Opening hours of the week. A day that is switched off is a day off. */
+const props = defineProps<{ name: string }>()
 const form = inject(FORM)!
 const { weekday } = useFormat()
-const hours = computed(() => (form.values.working_hours ?? {}) as WorkingHours)
+const hours = computed(() => (form.values[props.name] ?? {}) as WorkingHours)
 const days = Object.keys(WEEK) as Weekday[]
 
 function set(day: Weekday, value: WorkingHours[Weekday] | null) {
   const { [day]: _old, ...rest } = hours.value
-  form.change('working_hours', value ? { ...rest, [day]: value } : rest)
+  form.change(props.name, value ? { ...rest, [day]: value } : rest)
 }
 const first = computed(() => Object.values(hours.value)[0] ?? { open: '09:00', close: '18:00' })
 </script>
@@ -42,7 +43,7 @@ const first = computed(() => Object.values(hours.value)[0] ?? { open: '09:00', c
           type="time"
           dir="ltr"
           :value="hours[day]![part]"
-          :aria-label="`${weekday(WEEK[day])} ${$t(`org.${part}`)}`"
+          :aria-label="`${weekday(WEEK[day])} ${$t(`place.${part}`)}`"
           class="h-11 w-28 rounded-xl bg-card px-2 text-center font-bold line-inset"
           @change="set(day, { ...hours[day]!, [part]: ($event.target as HTMLInputElement).value })"
         >
