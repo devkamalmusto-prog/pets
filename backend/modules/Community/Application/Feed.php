@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Community\Application;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\DB;
 use Modules\Community\Domain\Post;
 use Modules\Community\Domain\Visibility;
 use Modules\Identity\Domain\User;
@@ -50,15 +49,20 @@ final class Feed
                     ->where('user_id', $reader->id)->where('target_type', 'user')->whereColumn('target_id', 'posts.author_id')));
     }
 
-    /** @param Builder<Post> $query */
+    /**
+     * Posts by people, organizations, pets and groups the reader follows. Each list is read once, as an array,
+     * so every branch can use an index.
+     *
+     * @param  Builder<Post>  $query
+     */
     private function followedBy(Builder $query, string $userId): void
     {
-        $targets = static fn (string $type) => DB::table('follows')->select('target_id')->where('user_id', $userId)->where('target_type', $type);
+        $followed = 'ANY(ARRAY(SELECT target_id FROM follows WHERE user_id = ? AND target_type = ?))';
 
         $query->where(fn (Builder $q) => $q
-            ->whereIn('author_id', $targets('user'))
-            ->orWhereIn('organization_id', $targets('organization'))
-            ->orWhereIn('posts.id', fn ($pets) => $pets->select('post_id')->from('post_pets')->whereIn('pet_id', $targets('pet')))
-            ->orWhereIn('group_id', fn ($groups) => $groups->select('group_id')->from('group_members')->where('user_id', $userId)));
+            ->whereRaw("posts.author_id = {$followed}", [$userId, 'user'])
+            ->orWhereRaw("posts.organization_id = {$followed}", [$userId, 'organization'])
+            ->orWhereRaw("posts.id = ANY(ARRAY(SELECT post_id FROM post_pets WHERE pet_id = {$followed}))", [$userId, 'pet'])
+            ->orWhereRaw('posts.group_id = ANY(ARRAY(SELECT group_id FROM group_members WHERE user_id = ?))', [$userId]));
     }
 }

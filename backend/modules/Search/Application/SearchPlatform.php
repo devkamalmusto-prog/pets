@@ -6,6 +6,7 @@ namespace Modules\Search\Application;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 use Modules\Search\Domain\SearchDocument;
 use Modules\Shared\Application\TextNormalizer;
 use Modules\Shared\Domain\ValueObjects\GeoPoint;
@@ -13,6 +14,9 @@ use Modules\Shared\Domain\ValueObjects\GeoPoint;
 /** Word prefixes find exact matches, trigrams forgive typos, and distance breaks ties when a place is given. */
 final class SearchPlatform
 {
+    /** A very common word matches a great many rows. Only this many are scored, which keeps the slowest search fast. */
+    private const int MAX_SCORED = 3000;
+
     /**
      * @param  array<string, mixed>  $filters
      * @return Collection<int, SearchDocument> up to one row more than asked, to tell whether another page exists
@@ -20,16 +24,19 @@ final class SearchPlatform
     public function page(string $term, array $filters, int $page, int $perPage): Collection
     {
         $words = TextNormalizer::normalize($term);
-        $query = $this->matching($words, $filters)
+        $center = GeoPoint::fromArray($filters);
+        $candidates = $this->matching($words, $filters)
             ->when($filters['type'] ?? null, fn (Builder $q, string $type) => $q->where('type', $type))
-            ->with('image')
-            ->select('search_documents.*');
+            ->when($center, fn (Builder $q, GeoPoint $c) => $q->orderByRaw('location <-> ST_GeogFromText(?)', [$c->toEwkt()]))
+            ->limit(self::MAX_SCORED)
+            ->select('id');
+        $query = SearchDocument::query()->whereIn('id', $candidates)->with('image')->select('search_documents.*');
 
         if ($words !== '') {
             $query->selectRaw('ts_rank(vector, to_tsquery(\'simple\', ?)) * 2 + word_similarity(?, normalized) + is_verified::int * 0.1 AS score', [$this->prefixes($words), $words])
                 ->orderByDesc('score');
         }
-        if ($center = GeoPoint::fromArray($filters)) {
+        if ($center !== null) {
             $query->selectRaw('ROUND((ST_Distance(location, ST_GeogFromText(?)) / 1000)::numeric, 1)::float AS distance_km', [$center->toEwkt()])
                 ->orderByRaw('distance_km ASC NULLS LAST');
         }
@@ -45,9 +52,13 @@ final class SearchPlatform
      */
     public function counts(string $term, array $filters): array
     {
-        return $this->matching(TextNormalizer::normalize($term), $filters)
+        $words = TextNormalizer::normalize($term);
+        unset($filters['type'], $filters['page'], $filters['per_page'], $filters['q']);
+        ksort($filters);
+
+        return Cache::flexible('search-counts:'.sha1($words.json_encode($filters)), [30, 300], fn (): array => $this->matching($words, $filters)
             ->toBase()->selectRaw('type, COUNT(*) AS total')->groupBy('type')->pluck('total', 'type')
-            ->map(fn (mixed $total): int => (int) $total)->all();
+            ->map(fn (mixed $total): int => (int) $total)->all());
     }
 
     /**

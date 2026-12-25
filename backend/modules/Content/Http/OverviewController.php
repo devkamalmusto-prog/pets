@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Content\Http;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Modules\Shared\Http\ApiResponse;
 
@@ -14,6 +15,14 @@ final class OverviewController
     private const int DAYS = 30;
 
     public function __invoke(): JsonResponse
+    {
+        return ApiResponse::ok(Cache::flexible('overview:'.app()->getLocale(), [30, 600], fn (): array => [
+            ...$this->totals(), 'growth' => $this->growth(), 'by_governorate' => $this->byGovernorate(),
+        ]));
+    }
+
+    /** @return array{totals: array<string, int>, waiting: array<string, int>} */
+    private function totals(): array
     {
         $row = (array) DB::selectOne(<<<'SQL'
             SELECT (SELECT COUNT(*) FROM users WHERE deleted_at IS NULL) AS users,
@@ -27,18 +36,30 @@ final class OverviewController
                    (SELECT COUNT(*) FROM lost_pet_alerts WHERE status = 'active' AND deleted_at IS NULL) AS active_alerts
             SQL);
 
-        return ApiResponse::ok([
-            'totals' => array_slice($row, 0, 5),
-            'waiting' => array_slice($row, 5),
-            'growth' => DB::select(<<<'SQL'
-                SELECT d::date AS day,
-                       (SELECT COUNT(*) FROM users WHERE created_at >= d AND created_at < d + interval '1 day' AND deleted_at IS NULL) AS users,
-                       (SELECT COUNT(*) FROM pets WHERE created_at >= d AND created_at < d + interval '1 day' AND deleted_at IS NULL) AS pets
-                FROM generate_series(current_date - ?::int, current_date, interval '1 day') AS d ORDER BY d
-                SQL, [self::DAYS - 1]),
-            'by_governorate' => DB::table('pets')->join('governorates', 'governorates.id', '=', 'pets.governorate_id')->whereNull('pets.deleted_at')
-                ->selectRaw('governorates.name->>? AS name, COUNT(*) AS total', [app()->getLocale()])->groupBy('governorates.id', 'governorates.name')
-                ->orderByDesc('total')->limit(14)->get(),
-        ]);
+        return ['totals' => array_slice($row, 0, 5), 'waiting' => array_slice($row, 5)];
+    }
+
+    /** @return list<array{day: string, users: int, pets: int}> */
+    private function growth(): array
+    {
+        $from = today()->subDays(self::DAYS - 1);
+        [$users, $pets] = array_map(static fn (string $table) => DB::table($table)->where('created_at', '>=', $from)->whereNull('deleted_at')
+            ->selectRaw('created_at::date AS day, COUNT(*) AS total')->groupBy('day')->pluck('total', 'day'), ['users', 'pets']);
+
+        return array_map(static function (int $offset) use ($from, $users, $pets): array {
+            $day = $from->addDays($offset)->toDateString();
+
+            return ['day' => $day, 'users' => (int) ($users[$day] ?? 0), 'pets' => (int) ($pets[$day] ?? 0)];
+        }, range(0, self::DAYS - 1));
+    }
+
+    /** @return list<array{name: string, total: int}> */
+    private function byGovernorate(): array
+    {
+        $rows = DB::table('pets')->join('governorates', 'governorates.id', '=', 'pets.governorate_id')->whereNull('pets.deleted_at')
+            ->selectRaw('governorates.name->>? AS name, COUNT(*) AS total', [app()->getLocale()])->groupBy('governorates.id', 'governorates.name')
+            ->orderByDesc('total')->limit(14)->pluck('total', 'name');
+
+        return array_map(static fn (string $name): array => ['name' => $name, 'total' => (int) $rows[$name]], array_map(strval(...), array_keys($rows->all())));
     }
 }

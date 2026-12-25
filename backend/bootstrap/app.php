@@ -24,7 +24,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(append: [HandlePrecognitiveRequests::class]);
         $middleware->alias(['account.verified' => EnsureAccountVerified::class]);
         $middleware->redirectGuestsTo(fn () => null);
-        $middleware->trustProxies(at: array_filter(explode(',', (string) env('TRUSTED_PROXIES', ''))));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn () => true);

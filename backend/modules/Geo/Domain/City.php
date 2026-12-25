@@ -11,6 +11,7 @@ use Modules\Shared\Domain\ValueObjects\TranslatedText;
 /**
  * An area inside a governorate.
  *
+ * @property string $governorate_id
  * @property string $slug
  * @property TranslatedText $name
  * @property GeoPoint|null $location

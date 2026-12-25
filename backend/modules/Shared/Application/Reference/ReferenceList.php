@@ -54,8 +54,9 @@ abstract class ReferenceList
         return [$this->label() => 'asc'];
     }
 
-    /** Values the server fills in, never the form. */
     /**
+     * Values the server fills in, never the form.
+     *
      * @param  array<string, mixed>  $fields
      * @return array<string, mixed>
      */

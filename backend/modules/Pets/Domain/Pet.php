@@ -127,11 +127,12 @@ final class Pet extends Model implements HasDependents
     #[Scope]
     protected function managedBy(Builder $query, User $user): void
     {
+        // ANY(ARRAY(...)) runs the inner query once, so both sides of the OR can use their index.
         $query->where(fn (Builder $q) => $q
             ->where($this->qualifyColumn('owner_id'), $user->id)
-            ->orWhereIn($this->qualifyColumn('organization_id'), fn ($members) => $members
-                ->select('organization_id')->from('organization_members')
-                ->where('user_id', $user->id)->where('role', MemberRole::Manager)->whereNotNull('accepted_at')->whereNull('deleted_at')));
+            ->orWhereRaw('pets.organization_id = ANY(ARRAY(
+                SELECT organization_id FROM organization_members
+                WHERE user_id = ? AND role = ? AND accepted_at IS NOT NULL AND deleted_at IS NULL))', [$user->id, MemberRole::Manager->value]));
     }
 
     /** @return BelongsTo<User, $this> */
