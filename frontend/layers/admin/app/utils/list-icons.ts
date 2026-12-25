@@ -16,4 +16,7 @@ export const LIST_ICONS: Record<string, string> = {
   plans: 'badge-percent',
   payment_methods: 'credit-card',
   print_products: 'printer',
+  search_synonyms: 'search',
+  sticker_packs: 'folder-open',
+  stickers: 'sticker',
 }

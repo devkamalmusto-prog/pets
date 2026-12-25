@@ -31,6 +31,9 @@ final class OverviewController
                    (SELECT COUNT(*) FROM organizations WHERE status = 'approved' AND deleted_at IS NULL) AS organizations,
                    (SELECT COUNT(*) FROM vet_profiles WHERE status = 'approved' AND deleted_at IS NULL) AS vets,
                    (SELECT COUNT(*) FROM posts WHERE deleted_at IS NULL) AS posts,
+                   (SELECT COUNT(*) FROM practice_bookings WHERE deleted_at IS NULL) AS bookings,
+                   (SELECT COUNT(*) FROM host_stays WHERE status IN ('accepted', 'returned') AND deleted_at IS NULL) AS stays,
+                   (SELECT COUNT(*) FROM conversations) AS conversations,
                    (SELECT COUNT(*) FROM organizations WHERE status = 'pending' AND deleted_at IS NULL) AS waiting_organizations,
                    (SELECT COUNT(*) FROM vet_profiles WHERE status = 'pending' AND deleted_at IS NULL) AS waiting_vets,
                    (SELECT COUNT(*) FROM content_reports WHERE status = 'open' AND deleted_at IS NULL) AS open_reports,
@@ -39,7 +42,7 @@ final class OverviewController
                    (SELECT COUNT(*) FROM print_orders WHERE status IN ('paid', 'printing') AND deleted_at IS NULL) AS open_orders
             SQL);
 
-        return ['totals' => array_slice($row, 0, 5), 'waiting' => array_slice($row, 5)];
+        return ['totals' => array_slice($row, 0, 8), 'waiting' => array_slice($row, 8)];
     }
 
     /** @return list<array{day: string, users: int, pets: int}> */

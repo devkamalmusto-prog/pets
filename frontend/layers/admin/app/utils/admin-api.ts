@@ -2,9 +2,10 @@ import type { Option } from '#layers/core/shared/types/api'
 import type { ManagedOrganization, ManagedVet } from '#layers/core/shared/types/directory'
 import type { LostAlert } from '#layers/core/shared/types/pets'
 import type { ExchangeRate, Payment } from '#layers/core/shared/types/billing'
+import type { Rating } from '#layers/core/shared/types/ratings'
 import type { PrintOrder } from '#layers/core/shared/types/tags'
 import type { Broadcast, ChannelKey, ChannelValues, Messaging, NotificationKind } from '#layers/admin/shared/types/messaging'
-import type { AuditEntry, ManagedAccount, Overview, ReferenceList, ReferenceRow, Report } from '#layers/admin/shared/types/admin'
+import type { AuditEntry, ManagedAccount, ManagedPet, Overview, ReferenceList, ReferenceRow, Report } from '#layers/admin/shared/types/admin'
 
 /** What the platform's team does. Each part asks the API for its own permission. */
 export const adminApi = {
@@ -26,6 +27,12 @@ export const adminApi = {
   users: endpoint<ManagedAccount[]>('admin/users'),
   user: (id: string) => endpoint<ManagedAccount>(`admin/users/${id}`),
   restoreUser: (id: string) => endpoint<ManagedAccount>(`admin/users/${id}/restore`),
+  pets: endpoint<ManagedPet[]>('admin/pets'),
+  pet: (id: string) => endpoint<null>(`admin/pets/${id}`),
+  restorePet: (id: string) => endpoint<null>(`admin/pets/${id}/restore`),
+  ratings: endpoint<Rating[]>('admin/ratings'),
+  rating: (id: string) => endpoint<null>(`admin/ratings/${id}`),
+  restoreRating: (id: string) => endpoint<null>(`admin/ratings/${id}/restore`),
   messaging: endpoint<Messaging>('admin/messaging'),
   channel: (channel: ChannelKey) => endpoint<ChannelValues>(`admin/messaging/${channel}`),
   testChannel: (channel: ChannelKey) => endpoint<null>(`admin/messaging/${channel}/test`),

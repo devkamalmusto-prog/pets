@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\PetStatus;
@@ -122,4 +123,17 @@ it('re-encodes photos as WebP and keeps medical files private', function () {
     $private = $this->postJson('api/v1/media', ['collection' => 'medical', 'file' => photo()])->assertCreated()->json('data.url');
     expect($private)->toContain('expiration=');
     $this->postJson('api/v1/media', ['collection' => 'pet', 'file' => UploadedFile::fake()->createWithContent('x.jpg', '<?php echo 1;')])->assertUnprocessable();
+});
+
+it('lets the team find any pet, remove it and bring it back', function () {
+    $pet = pet(signedIn(), ['name' => 'برقوق']);
+    $this->getJson('api/v1/admin/pets')->assertForbidden();
+
+    signedIn(Role::ADMIN);
+    $this->getJson('api/v1/admin/pets?q='.$pet->qr->code)->assertOk()->assertJsonPath('data.0.name', 'برقوق')->assertJsonPath('data.0.owner.name', $pet->owner->name);
+    $this->deleteJson("api/v1/admin/pets/{$pet->id}")->assertOk();
+    $this->getJson("api/v1/public/pets/{$pet->slug}")->assertNotFound();
+    $this->getJson('api/v1/admin/pets?trashed=1&q=برقوق')->assertJsonCount(1, 'data');
+    $this->postJson("api/v1/admin/pets/{$pet->id}/restore")->assertOk();
+    $this->getJson("api/v1/public/pets/{$pet->slug}")->assertOk();
 });

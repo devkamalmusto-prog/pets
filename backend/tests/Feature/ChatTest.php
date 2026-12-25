@@ -113,6 +113,8 @@ it('lets the whole team of a clinic answer its clients, and nobody after they le
 
     actAs($clerk);
     $this->getJson('/api/v1/chat')->assertJsonPath('data.0.name', $client->name)->assertJsonPath('data.0.as_place.name', 'عيادة الرفق');
+    $this->getJson("/api/v1/chat?place={$place->id}")->assertJsonCount(1, 'data');
+    $this->getJson('/api/v1/chat?place='.Str::uuid())->assertJsonCount(0, 'data');
     say($chat, ['body' => 'نعم، أهلاً بك'])->assertCreated()->assertJsonPath('data.for_place', true);
     actAs($client);
     $this->getJson('/api/v1/chat')->assertJsonPath('data.0.unread', 1);

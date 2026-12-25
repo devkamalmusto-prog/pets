@@ -11,7 +11,10 @@
       "pets": "Pets",
       "organizations": "Organizations",
       "vets": "Vets",
-      "posts": "Posts"
+      "posts": "Posts",
+      "bookings": "Clinic bookings",
+      "stays": "Stays",
+      "conversations": "Conversations"
     },
     "growth": "Growth",
     "map": "By governorate",
@@ -101,7 +104,10 @@
       "plans": "Plans",
       "payment_methods": "Payment methods",
       "print_products": "Print products",
-      "site_blocks": "First page sections"
+      "site_blocks": "First page sections",
+      "search_synonyms": "Search synonyms",
+      "sticker_packs": "Sticker packs",
+      "stickers": "Stickers"
     },
     "field": {
       "name": "Name",
@@ -145,7 +151,11 @@
       "picture_id": "Picture",
       "button": "Button words",
       "link": "Where the button leads",
-      "is_shown": "Shown on the first page"
+      "is_shown": "Shown on the first page",
+      "gestation_days": "Days of pregnancy",
+      "pack_id": "Pack",
+      "sort_order": "Order",
+      "words": "Words with the same meaning"
     },
     "key": {
       "hero_title": "Home title",
@@ -214,7 +224,38 @@
       "site_block": "First page section",
       "setting": "Platform settings",
       "edited_word": "Rewritten text",
-      "app_release": "App version"
+      "app_release": "App version",
+      "adoption_request": "Adoption request",
+      "booking": "Booking",
+      "bill": "Bill",
+      "receipt": "Payment received",
+      "practice": "Desk settings",
+      "offer": "Service and price",
+      "branch": "Branch",
+      "member": "Team member",
+      "care_stay": "Care stay",
+      "host": "Host",
+      "host_stay": "Stay",
+      "mating": "Mating",
+      "rating": "Rating",
+      "conversation": "Conversation",
+      "message": "Message",
+      "media": "File",
+      "device": "Device",
+      "medicine_dose": "Medicine dose",
+      "occasion_guest": "Occasion guest",
+      "ownership": "Ownership",
+      "participant": "Conversation member",
+      "pet_doctor": "Pet's doctor",
+      "qr_design": "Code design",
+      "qr_scan": "Code scan",
+      "qr_token": "QR code",
+      "reminder": "Reminder",
+      "sighting": "Sighting",
+      "sticker": "Sticker",
+      "sticker_pack": "Sticker pack",
+      "synonym": "Search synonyms",
+      "verification_code": "Confirmation code"
     },
     "waiting_payments": "Payments to confirm",
     "open_orders": "Print orders",
@@ -247,7 +288,17 @@
     "order_ask": "Move the order to \"{status}\"?",
     "order_body": "The buyer is notified.",
     "order_next": "Move to: {status}",
-    "place_hint": "A page of the site such as /pricing, or a full link"
+    "place_hint": "A page of the site such as /pricing, or a full link",
+    "accounts": "Accounts",
+    "pets": "Pets",
+    "ratings": "Ratings",
+    "pet_hidden": "Hidden card",
+    "pet_delete": "Delete {name}?",
+    "pet_delete_body": "Its card leaves the platform. You can bring it back from the deleted ones.",
+    "pet_restore": "Restore {name}?",
+    "rating_low": "2 stars and less",
+    "rating_delete": "Delete the rating by {name}?",
+    "rating_restore": "Restore this rating?"
   },
   "messaging": {
     "tab": {
@@ -434,7 +485,10 @@
       "tags": "Code designs",
       "family": "Family tree",
       "billing": "Subscriptions",
-      "lists": "Every list"
+      "lists": "Every list",
+      "clinic": "Clinics and bookings",
+      "chat": "Conversations",
+      "feed": "Order of the feed"
     },
     "about": {
       "look": "Every colour of the site and the app, and the size of letters, icons and corners",
@@ -462,7 +516,10 @@
       "tags": "How many designs a pet can have",
       "family": "How many written relatives a pet can have",
       "billing": "When the renewal reminder goes out",
-      "lists": "Governorates, species, breeds, plans, questions, roles and more"
+      "lists": "Governorates, species, breeds, plans, questions, roles and more",
+      "clinic": "Open bookings per person at one place",
+      "chat": "How fast one person can write",
+      "feed": "How much each reason counts when posts are ordered"
     },
     "tab": {
       "identity": "Identity",
@@ -559,7 +616,19 @@
       "pets_per_post": "Pets in a post",
       "photos_per_post": "Photos in a post",
       "designs_per_pet": "Code designs for each pet",
-      "written_per_pet": "Written relatives for each pet"
+      "written_per_pet": "Written relatives for each pet",
+      "open_bookings": "Open bookings per person",
+      "per_minute": "Messages per minute",
+      "fresh": "How new it is",
+      "talk": "Likes and comments",
+      "follows": "People the reader follows",
+      "kind": "Same kind as the reader's pets",
+      "near": "Near the reader",
+      "photos": "Has photos",
+      "seen": "Less for posts already seen",
+      "spread": "Less for the same author again",
+      "half_life_hours": "Hours until newness counts half",
+      "window_days": "Days a post stays in the running"
     },
     "hint": {
       "tiles": "A link with {'{z} {x} {y}'} from the map provider",

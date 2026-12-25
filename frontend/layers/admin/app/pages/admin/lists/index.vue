@@ -78,6 +78,16 @@ usePageSeo(() => ({ title: t('nav.lists'), hidden: true }))
             :title="name === 'site_texts' ? $t(`admin.key.${row.key}`) : row.label"
             :sub="(row.name as { en?: string } | undefined)?.en"
           >
+            <template
+              v-if="row.pictures"
+              #lead
+            >
+              <UiAvatar
+                :media="Object.values(row.pictures)[0]"
+                :size="56"
+                icon="image"
+              />
+            </template>
             <template v-if="row.deleted_at">
               <UiButton
                 tone="soft"

@@ -1,8 +1,9 @@
 import type { Media } from '#layers/core/shared/types/api'
 import type { Account, Person } from '#layers/core/shared/types/people'
+import type { PetSummary } from '#layers/core/shared/types/pets'
 
 export interface Overview {
-  totals: Record<'users' | 'pets' | 'organizations' | 'vets' | 'posts', number>
+  totals: Record<'users' | 'pets' | 'organizations' | 'vets' | 'posts' | 'bookings' | 'stays' | 'conversations', number>
   waiting: Record<'waiting_organizations' | 'waiting_vets' | 'open_reports' | 'active_alerts' | 'waiting_payments' | 'open_orders', number>
   growth: { day: string, users: number, pets: number }[]
   by_governorate: { name: string, total: number }[]
@@ -10,7 +11,7 @@ export interface Overview {
 
 export interface Report {
   id: string
-  type: 'post' | 'comment'
+  type: 'post' | 'comment' | 'message' | 'user'
   reason: 'spam' | 'abuse' | 'cruelty' | 'sale' | 'other'
   note: string | null
   status: 'open' | 'removed' | 'dismissed'
@@ -39,3 +40,6 @@ export interface ReferenceList { key: string, label: string, parent: string | nu
 export interface ReferenceRow { id: string, label: string, deleted_at: string | null, pictures?: Record<string, Media>, [field: string]: unknown }
 
 export type ManagedAccount = Account
+
+/** Any pet of the platform, with who keeps it. */
+export interface ManagedPet extends PetSummary { owner: Person, is_public: boolean, created_at: string, deleted_at: string | null }

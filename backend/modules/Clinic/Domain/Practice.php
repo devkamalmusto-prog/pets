@@ -58,7 +58,7 @@ final class Practice extends Model
     {
         self::saved(function (self $practice): void {
             if ($practice->wasRecentlyCreated || $practice->wasChanged('is_open')) {
-                ($practice->organization ?? $practice->vet)?->update(['takes_bookings' => $practice->is_open]);
+                ($practice->organization ?? $practice->vet)?->update(['takes_bookings' => (bool) $practice->is_open]);
             }
         });
     }

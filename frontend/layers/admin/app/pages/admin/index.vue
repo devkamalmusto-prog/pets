@@ -12,7 +12,7 @@ const WAITING = [
   ['open_reports', 'flag', '/admin/moderation'],
   ['active_alerts', 'siren', '/admin/moderation?tab=alerts'],
 ] as const
-const TOTALS = [['users', 'users'], ['pets', 'paw-print'], ['organizations', 'hospital'], ['vets', 'stethoscope'], ['posts', 'message-circle-heart']] as const
+const TOTALS = [['users', 'users'], ['pets', 'paw-print'], ['organizations', 'hospital'], ['vets', 'stethoscope'], ['posts', 'message-circle-heart'], ['bookings', 'calendar-check'], ['stays', 'house-heart'], ['conversations', 'messages-square']] as const
 
 const waiting = computed(() => data.value ? WAITING.map(([key, icon, to]) => ({ icon, to, label: t(`admin.${key}`), value: number(data.value!.waiting[key]), alert: data.value!.waiting[key] > 0 })) : [])
 const totals = computed(() => data.value ? TOTALS.map(([key, icon]) => ({ icon, label: t(`admin.total.${key}`), value: number(data.value!.totals[key]) })) : [])
@@ -42,7 +42,8 @@ usePageSeo(() => ({ title: t('nav.admin_area'), hidden: true }))
     <h2 class="text-xl">
       {{ $t('admin.platform') }}
     </h2>
-    <UiTotals :totals="totals" />
+    <UiTotals :totals="totals.slice(0, 4)" />
+    <UiTotals :totals="totals.slice(4)" />
     <UiPanel v-if="data">
       <UiTabs
         v-model="tab"

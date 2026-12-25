@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Pets\Http\Controllers\AdoptionController;
 use Modules\Pets\Http\Controllers\CareStayController;
+use Modules\Pets\Http\Controllers\PetAdminController;
 use Modules\Pets\Http\Controllers\PetController;
 use Modules\Pets\Http\Controllers\PublicPetController;
 use Modules\Pets\Http\Controllers\TransferController;
@@ -45,4 +46,10 @@ Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUu
         Route::post('adoption-requests/{id}/accept', [AdoptionController::class, 'accept']);
         Route::post('adoption-requests/{id}/decline', [AdoptionController::class, 'decline']);
     });
+});
+
+Route::prefix('admin/pets')->middleware(['auth:sanctum', 'can:users.manage'])->whereUuid('id')->controller(PetAdminController::class)->group(function (): void {
+    Route::get('/', 'index');
+    Route::delete('{id}', 'destroy');
+    Route::post('{id}/restore', 'restore');
 });

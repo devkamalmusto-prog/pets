@@ -15,7 +15,7 @@ const facts = computed(() => row.value
       { label: t('stay.starts_on'), value: day(row.value.starts_on), icon: 'calendar-check' },
       { label: t('stay.ends_on'), value: day(row.value.ends_on), icon: 'calendar-days' },
       { label: t('stay.length'), value: t('stay.days', { n: row.value.days }, row.value.days), icon: 'moon' },
-      { label: t('host.price'), value: row.value.price_per_day === null ? t('host.free') : t('host.per_day', { price: syp(row.value.price_per_day) }), icon: 'banknote' },
+      { label: t('host.price'), value: row.value.price_per_day === null ? t('host.free') : syp(row.value.price_per_day), icon: 'banknote' },
       { label: t('stay.total'), value: row.value.total === null ? null : syp(row.value.total), icon: 'calculator' },
       { label: t('profile.area'), value: row.value.area, icon: 'map-pin' },
       { label: t('stay.phone'), value: other.value?.phone, icon: 'phone', ltr: true },

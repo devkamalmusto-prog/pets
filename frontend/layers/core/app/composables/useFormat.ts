@@ -6,6 +6,7 @@ const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [['year', 365 * DAY], ['m
 /** Dates, ages, numbers and places in the reader's language, with the same digits everywhere. */
 export function useFormat() {
   const { locale, t } = useI18n()
+  const now = useNow()
   const tag = computed(() => locale.value === 'ar' ? 'ar-SY-u-nu-latn' : 'en-GB')
   /** A plain date stands for its noon, so no time zone can move it to another day. */
   const parse = (value: string) => new Date(value.length === 10 ? `${value}T12:00:00Z` : value.replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00'))
@@ -18,7 +19,7 @@ export function useFormat() {
     value ? show(value, { day: 'numeric', month: style === 'long' ? 'long' : 'short', year: 'numeric' }) : ''
 
   function ago(value: string) {
-    const distance = parse(value).getTime() - Date.now()
+    const distance = parse(value).getTime() - now.value
     const [unit, size] = STEPS.find(([, step]) => Math.abs(distance) >= step) ?? ['minute', DAY / 1440]
     return Math.abs(distance) < DAY / 1440 ? t('time.now') : new Intl.RelativeTimeFormat(tag.value, { numeric: 'auto' }).format(Math.round(distance / size), unit)
   }

@@ -40,7 +40,7 @@ const menu = ref(false)
           to="/search"
           tone="ghost"
           icon="search"
-          class="hidden md:inline-flex"
+          class="max-md:hidden"
           :label="$t('nav.search')"
         />
         <!-- The other language is a page of its own: its words, direction and texts arrive together. -->

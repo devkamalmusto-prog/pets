@@ -20,13 +20,14 @@ const first = computed(() => Object.values(hours.value)[0] ?? { open: '09:00', c
     <li
       v-for="day in days"
       :key="day"
-      class="flex min-h-15 items-center gap-2 rounded-2xl bg-page px-3 py-1.5"
+      class="flex min-h-15 flex-wrap items-center justify-end gap-2 rounded-2xl bg-page px-3 py-1.5"
     >
       <button
         type="button"
         role="switch"
         :aria-checked="!!hours[day]"
-        class="flex min-h-11 flex-1 items-center gap-3 text-start font-bold"
+        class="flex min-h-11 grow items-center gap-3 text-start font-bold"
+        :class="{ 'max-sm:basis-full': hours[day] }"
         @click="set(day, hours[day] ? null : { ...first })"
       >
         <UiIcon
@@ -44,7 +45,7 @@ const first = computed(() => Object.values(hours.value)[0] ?? { open: '09:00', c
           dir="ltr"
           :value="hours[day]![part]"
           :aria-label="`${weekday(WEEK[day])} ${$t(`place.${part}`)}`"
-          class="h-11 w-28 rounded-xl bg-card px-2 text-center font-bold line-inset"
+          class="h-11 w-30 rounded-xl max-sm:grow bg-card px-2 text-center font-bold line-inset"
           @change="set(day, { ...hours[day]!, [part]: ($event.target as HTMLInputElement).value })"
         >
       </template>

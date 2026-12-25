@@ -8,6 +8,8 @@ const status = ref<string | null>('open')
 const list = useList(() => adminApi.reports, { client: true, query: () => ({ status: status.value, per_page: 10 }) })
 const STATES = { open: 'clock', removed: 'trash-2', dismissed: 'circle-check' } as const
 
+const KINDS = { post: 'message-circle-heart', comment: 'message-circle', message: 'messages-square', user: 'user' } as const
+
 const decide = (row: Report, decision: 'removed' | 'dismissed') => act({
   method: 'post',
   to: adminApi.report(row.id),
@@ -37,7 +39,7 @@ const decide = (row: Report, decision: 'removed' | 'dismissed') => act({
       <UiRow
         v-for="row in list.items.value"
         :key="row.id"
-        :icon="row.type === 'post' ? 'message-circle-heart' : 'message-circle'"
+        :icon="KINDS[row.type]"
         :title="row.text ?? $t('admin.gone')"
         :sub="[row.reporter.name, row.note].filter(Boolean).join(' · ')"
         :when="ago(row.created_at)"

@@ -14,16 +14,16 @@ defineProps<{ totals: { icon: string, label: string, value: string | number, to?
       <component
         :is="total.to ? UiLink : 'div'"
         :to="total.to"
-        class="flex h-full items-center gap-3 rounded-tile bg-card p-4 line-inset md:gap-4 md:p-5"
+        class="flex h-full items-center gap-3 rounded-tile bg-card p-3.5 line-inset md:gap-4 md:p-5"
         :class="{ 'hover:bg-well': total.to }"
       >
         <UiWell
           :icon="total.icon"
-          :size="56"
+          :size="52"
           :tone="total.alert ? 'amber' : 'brand'"
         />
         <span class="min-w-0">
-          <b class="block text-2xl leading-tight tabular-nums md:text-3xl">{{ total.value }}</b>
+          <b class="block text-[clamp(1.0625rem,5.2vw,1.5rem)] leading-tight tabular-nums md:text-[clamp(1.25rem,2.3vw,1.875rem)]">{{ total.value }}</b>
           <small class="block text-sm leading-snug text-mute">{{ total.label }}</small>
         </span>
       </component>
