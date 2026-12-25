@@ -29,7 +29,7 @@ final class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
-        $response->headers->remove('X-Powered-By');
+        header_remove('X-Powered-By');
 
         return $response;
     }

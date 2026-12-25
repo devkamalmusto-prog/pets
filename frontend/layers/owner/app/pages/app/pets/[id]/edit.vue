@@ -16,14 +16,8 @@ usePageSeo(() => ({ title: t('common.edit'), hidden: true }))
       <UiPageHead
         :title="$t('owner.edit', { name: pet.name })"
         icon="pencil"
-      >
-        <UiButton
-          :to="`/app/pets/${id}`"
-          tone="ghost"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
-      </UiPageHead>
+        :back="`/app/pets/${id}`"
+      />
       <PetForm :pet="pet" />
     </template>
   </UiAsync>

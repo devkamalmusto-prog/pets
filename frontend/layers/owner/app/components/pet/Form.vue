@@ -229,25 +229,14 @@ async function next() {
           :hint="$t('owner.form.public_hint')"
         />
       </template>
-      <div class="flex gap-2">
-        <UiButton
-          v-if="at > 0"
-          tone="line"
-          size="lg"
-          @click="go(at - 1)"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
-        <UiButton
-          type="submit"
-          size="lg"
-          class="flex-1 md:ms-auto md:min-w-60 md:flex-none"
-          :icon="at === 2 ? 'check' : undefined"
-          :disabled="at === 2 ? !form.ready.value : !open"
-        >
-          {{ $t(at === 2 ? 'common.save' : 'common.next') }}
-        </UiButton>
-      </div>
+      <UiActions
+        :back="at > 0"
+        :icon="at === 2 ? 'check' : undefined"
+        :ready="at === 2 ? form.ready.value : open"
+        :busy="form.busy.value"
+        :label="$t(at === 2 ? 'common.save' : 'common.next')"
+        @back="go(at - 1)"
+      />
     </UiForm>
   </UiPanel>
 </template>

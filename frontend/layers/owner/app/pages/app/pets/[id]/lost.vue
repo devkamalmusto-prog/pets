@@ -19,14 +19,8 @@ usePageSeo(() => ({ title: t('lost.report'), hidden: true }))
         :title="$t(alert.data.value ? 'report.open_title' : 'report.title', { name: pet.name })"
         :sub="alert.data.value ? undefined : $t('report.sub')"
         icon="siren"
-      >
-        <UiButton
-          :to="`/app/pets/${id}`"
-          tone="ghost"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
-      </UiPageHead>
+        :back="`/app/pets/${id}`"
+      />
       <ReportOpen
         v-if="alert.data.value"
         :alert="alert.data.value"

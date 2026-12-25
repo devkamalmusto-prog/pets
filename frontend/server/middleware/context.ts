@@ -2,6 +2,7 @@
 export default defineEventHandler((event) => {
   event.context.clientIp ??= getRequestIP(event, { xForwardedFor: useRuntimeConfig(event).trustProxy })
 
+  if (getRequestProtocol(event, { xForwardedProto: true }) === 'https') setResponseHeader(event, 'Strict-Transport-Security', 'max-age=31536000')
   setResponseHeaders(event, {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',

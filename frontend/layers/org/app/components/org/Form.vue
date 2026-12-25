@@ -169,24 +169,13 @@ async function next() {
         :label="$t('org.emergency')"
       />
     </template>
-    <div class="flex gap-2 md:justify-end">
-      <UiButton
-        v-if="!one && at > 0"
-        tone="line"
-        size="lg"
-        @click="at--"
-      >
-        {{ $t('common.back') }}
-      </UiButton>
-      <UiButton
-        type="submit"
-        size="lg"
-        class="flex-1 md:min-w-60 md:flex-none"
-        :icon="one ? 'check' : at === 2 ? 'send' : undefined"
-        :disabled="one ? !form.ready.value || !form.dirty.value : at === 2 ? !form.ready.value : !form.stepReady(FIELDS[at]!)"
-      >
-        {{ $t(one ? 'common.save' : at === 2 ? 'common.send' : 'common.next') }}
-      </UiButton>
-    </div>
+    <UiActions
+      :back="!one && at > 0"
+      :icon="one ? 'check' : at === 2 ? 'send' : undefined"
+      :ready="one ? form.ready.value && form.dirty.value : at === 2 ? form.ready.value : form.stepReady(FIELDS[at]!)"
+      :busy="form.busy.value"
+      :label="$t(one ? 'common.save' : at === 2 ? 'common.send' : 'common.next')"
+      @back="at--"
+    />
   </UiForm>
 </template>
