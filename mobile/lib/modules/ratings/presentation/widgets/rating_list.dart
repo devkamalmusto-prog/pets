@@ -45,7 +45,10 @@ class _RatingListState extends State<RatingList> {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [Text(t('rating.reply'), style: Letter.tiny.bold.on(Shade.mintInk)), Text(row.reply!, style: Letter.body)],
+                    children: [
+                      Text(t('rating.reply'), style: Letter.tiny.bold.on(Shade.mintInk)),
+                      Text(row.reply!, style: Letter.body),
+                    ],
                   ),
                 ),
               ),
@@ -54,7 +57,13 @@ class _RatingListState extends State<RatingList> {
                   ? _ReplyForm(row, onSaved: () => setState(() => _answering = null))
                   : Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: UiButton(t(row.reply == null ? 'rating.reply_add' : 'rating.reply_edit'), icon: 'reply', size: ButtonSize.sm, tone: ButtonTone.soft, onTap: () => setState(() => _answering = row.id)),
+                      child: UiButton(
+                        t(row.reply == null ? 'rating.reply_add' : 'rating.reply_edit'),
+                        icon: 'reply',
+                        size: ButtonSize.sm,
+                        tone: ButtonTone.soft,
+                        onTap: () => setState(() => _answering = row.id),
+                      ),
                     ),
           ],
         ),

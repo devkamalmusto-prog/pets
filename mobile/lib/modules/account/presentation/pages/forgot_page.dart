@@ -89,7 +89,14 @@ class _ForgotPageState extends State<ForgotPage> {
         onSaved: (_, _) => context.leave('/login'),
         builder: (context, _) => [
           UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('auth.code'), autofill: const [AutofillHints.oneTimeCode]),
-          UiText(name: 'password', kind: TextKind.password, icon: 'key-round', label: t('auth.new_password'), hint: t('auth.password_hint'), autofill: const [AutofillHints.newPassword]),
+          UiText(
+            name: 'password',
+            kind: TextKind.password,
+            icon: 'key-round',
+            label: t('auth.new_password'),
+            hint: t('auth.password_hint'),
+            autofill: const [AutofillHints.newPassword],
+          ),
         ],
       ),
       UiButton(t('auth.resend'), icon: 'refresh-cw', tone: ButtonTone.ghost, wide: true, onTap: () => setState(() => _sent = null)),

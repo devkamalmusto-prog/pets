@@ -167,7 +167,19 @@ class LoadPage<T> extends StatelessWidget {
 
 /// A list with previous and next pages. Works with the API's cursor lists and its page lists.
 class Listing<T> extends StatefulWidget {
-  const Listing(this.to, {super.key, this.query = const {}, required this.builder, required this.empty, this.waiting, this.icon = 'paw-print', this.body, this.emptyActions = const [], this.onMeta, this.live = const []});
+  const Listing(
+    this.to, {
+    super.key,
+    this.query = const {},
+    required this.builder,
+    required this.empty,
+    this.waiting,
+    this.icon = 'paw-print',
+    this.body,
+    this.emptyActions = const [],
+    this.onMeta,
+    this.live = const [],
+  });
 
   final Endpoint<List<T>> to;
   final Json query;

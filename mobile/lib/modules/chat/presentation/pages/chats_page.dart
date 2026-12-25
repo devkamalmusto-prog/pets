@@ -8,7 +8,11 @@ class ChatsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => UiPage(
     children: [
-      UiHead(context.t('chat.title'), icon: 'messages-square', actions: [UiButton(context.t('chat.new'), icon: 'user-plus', tone: ButtonTone.soft, to: '/app/people')]),
+      UiHead(
+        context.t('chat.title'),
+        icon: 'messages-square',
+        actions: [UiButton(context.t('chat.new'), icon: 'user-plus', tone: ButtonTone.soft, to: '/app/people')],
+      ),
       const ChatList(),
     ],
   );

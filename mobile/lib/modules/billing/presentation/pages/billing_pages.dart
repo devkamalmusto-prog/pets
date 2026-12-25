@@ -25,7 +25,15 @@ class BillingPage extends StatelessWidget {
             panel: false,
             tabs: [
               (key: 'plans', label: t('billing.plans'), icon: 'badge-percent', count: 0, children: (_) => [Plans(member: true, current: mine.current?.planId)]),
-              (key: 'payments', label: t('billing.payments'), icon: 'receipt', count: 0, children: (_) => const [UiPanel(children: [_Payments()])]),
+              (
+                key: 'payments',
+                label: t('billing.payments'),
+                icon: 'receipt',
+                count: 0,
+                children: (_) => const [
+                  UiPanel(children: [_Payments()]),
+                ],
+              ),
             ],
           ),
         ],
@@ -92,8 +100,15 @@ class _Payments extends StatelessWidget {
         (row) => UiRow(
           icon: row.isPrint ? 'printer' : 'badge-check',
           title: row.title,
-          sub: show.dots([t('pay.number', {'n': row.number}), row.method, show.date(row.createdAt, short: true)]),
-          when: [show.dots([if (row.syp != null) show.syp(row.syp!), show.usd(row.usd)]), ?row.note].join('\n'),
+          sub: show.dots([
+            t('pay.number', {'n': row.number}),
+            row.method,
+            show.date(row.createdAt, short: true),
+          ]),
+          when: [
+            show.dots([if (row.syp != null) show.syp(row.syp!), show.usd(row.usd)]),
+            ?row.note,
+          ].join('\n'),
           state: UiTag.look(t('pay.status.${row.status}'), Looks.payment[row.status]!),
           trailing: row.isPending ? UiButton.icon('x', label: t('pay.cancel'), size: ButtonSize.sm, onTap: () => _cancel(context, row)) : null,
         ),

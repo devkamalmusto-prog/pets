@@ -60,7 +60,10 @@ class _RxPageState extends State<RxPage> {
                         ),
                         Column(
                           children: [
-                            SizedBox.square(dimension: _codeSide, child: QrTag(bare: true, value: rx.link, look: plainLook(context.kernel.platform), name: t('rx.title'))),
+                            SizedBox.square(
+                              dimension: _codeSide,
+                              child: QrTag(bare: true, value: rx.link, look: plainLook(context.kernel.platform), name: t('rx.title')),
+                            ),
                             Text(Format.ltr(rx.code), style: Letter.tiny),
                           ],
                         ),
@@ -76,13 +79,21 @@ class _RxPageState extends State<RxPage> {
                     if (rx.medicines.isNotEmpty) ...[UiHeading(t('record.medicines'), icon: 'pill'), MedicineLines(rx.medicines)],
                     if (rx.advice != null) Advice(rx.advice!),
                     if (rx.nextDueOn != null) UiHint(t('rx.next', {'date': show.date(rx.nextDueOn)}), icon: 'calendar-clock'),
-                    if (rx.sealed) Align(alignment: AlignmentDirectional.centerStart, child: UiTag(t('record.sealed_long'), icon: 'shield-check', tone: TagTone.mint)),
+                    if (rx.sealed)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: UiTag(t('record.sealed_long'), icon: 'shield-check', tone: TagTone.mint),
+                      ),
                   ],
                 ),
               ),
             ),
             UiWrap([
-              UiButton(t('common.print'), icon: 'printer', onTap: () => _shot.currentState!.share('${t('rx.title')} ${rx.code}', millimetres: _millimetres)),
+              UiButton(
+                t('common.print'),
+                icon: 'printer',
+                onTap: () => _shot.currentState!.share('${t('rx.title')} ${rx.code}', millimetres: _millimetres),
+              ),
               UiButton(t('common.share'), icon: 'share-2', tone: ButtonTone.soft, onTap: () => context.kernel.device.share(rx.link)),
               if (doctor.phone != null) UiButton(t('common.call'), icon: 'phone', tone: ButtonTone.soft, to: Calls.phone(doctor.phone!)),
               if (doctor.personId != null) MessageButton(person: doctor.personId, name: name),

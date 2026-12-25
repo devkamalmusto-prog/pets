@@ -50,7 +50,10 @@ class UiDate extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: () async {
             FocusManager.instance.primaryFocus?.unfocus();
-            final picked = await openSheet<String>(context, (_) => _Wheels(kind: kind, value: link.text, min: min, max: max, clearable: !link.isRequired && link.text.isNotEmpty, title: label ?? ''));
+            final picked = await openSheet<String>(
+              context,
+              (_) => _Wheels(kind: kind, value: link.text, min: min, max: max, clearable: !link.isRequired && link.text.isNotEmpty, title: label ?? ''),
+            );
             picked == null ? link.leave?.call() : link.change(picked.isEmpty ? null : picked);
           },
           child: Padding(
@@ -116,7 +119,11 @@ class _WheelsState extends State<_Wheels> {
 
   String get _written {
     final text = _now.toIso8601String();
-    return switch (widget.kind) { DateKind.day => text.substring(0, 10), DateKind.minute => text.substring(0, 16), DateKind.time => text.substring(11, 16) };
+    return switch (widget.kind) {
+      DateKind.day => text.substring(0, 10),
+      DateKind.minute => text.substring(0, 16),
+      DateKind.time => text.substring(11, 16),
+    };
   }
 
   bool get _allowed => widget.kind == DateKind.time || (widget.min == null || _written.compareTo(widget.min!) >= 0) && (widget.max == null || _written.compareTo(widget.max!) <= 0);
@@ -141,13 +148,45 @@ class _WheelsState extends State<_Wheels> {
               spacing: 6,
               children: [
                 if (widget.kind != DateKind.time) ...[
-                  _Wheel(label: t('calendar.day'), count: _days, at: _now.day - 1, text: (at) => '${at + 1}', onAt: (at) => _set(day: at + 1)),
-                  _Wheel(flex: 2, label: t('calendar.month'), count: 12, at: _now.month - 1, text: (at) => show.month(at + 1), onAt: (at) => _set(month: at + 1)),
-                  _Wheel(label: t('calendar.year'), count: _lastYear - _firstYear + 1, at: _now.year - _firstYear, text: (at) => '${_firstYear + at}', onAt: (at) => _set(year: _firstYear + at)),
+                  _Wheel(
+                    label: t('calendar.day'),
+                    count: _days,
+                    at: _now.day - 1,
+                    text: (at) => '${at + 1}',
+                    onAt: (at) => _set(day: at + 1),
+                  ),
+                  _Wheel(
+                    flex: 2,
+                    label: t('calendar.month'),
+                    count: 12,
+                    at: _now.month - 1,
+                    text: (at) => show.month(at + 1),
+                    onAt: (at) => _set(month: at + 1),
+                  ),
+                  _Wheel(
+                    label: t('calendar.year'),
+                    count: _lastYear - _firstYear + 1,
+                    at: _now.year - _firstYear,
+                    text: (at) => '${_firstYear + at}',
+                    onAt: (at) => _set(year: _firstYear + at),
+                  ),
                 ],
                 if (hours) ...[
-                  _Wheel(flex: 2, label: t('calendar.hour'), count: 24, at: _now.hour, text: (at) => show.clockOf(DateTime.utc(2000, 1, 1, at)).replaceFirst(':00', ''), onAt: (at) => _set(hour: at)),
-                  _Wheel(label: t('calendar.minute'), count: 60 ~/ _minuteStep, at: _now.minute ~/ _minuteStep, text: (at) => '${at * _minuteStep}'.padLeft(2, '0'), onAt: (at) => _set(minute: at * _minuteStep)),
+                  _Wheel(
+                    flex: 2,
+                    label: t('calendar.hour'),
+                    count: 24,
+                    at: _now.hour,
+                    text: (at) => show.clockOf(DateTime.utc(2000, 1, 1, at)).replaceFirst(':00', ''),
+                    onAt: (at) => _set(hour: at),
+                  ),
+                  _Wheel(
+                    label: t('calendar.minute'),
+                    count: 60 ~/ _minuteStep,
+                    at: _now.minute ~/ _minuteStep,
+                    text: (at) => '${at * _minuteStep}'.padLeft(2, '0'),
+                    onAt: (at) => _set(minute: at * _minuteStep),
+                  ),
                 ],
               ],
             ),
@@ -155,8 +194,14 @@ class _WheelsState extends State<_Wheels> {
           Row(
             spacing: 10,
             children: [
-              Expanded(flex: 2, child: UiButton(t('phone.choose'), icon: 'check', size: ButtonSize.lg, wide: true, enabled: _allowed, onTap: () => Navigator.of(context).pop(_written))),
-              if (widget.clearable) Expanded(child: UiButton(t('common.clear'), size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, onTap: () => Navigator.of(context).pop(''))),
+              Expanded(
+                flex: 2,
+                child: UiButton(t('phone.choose'), icon: 'check', size: ButtonSize.lg, wide: true, enabled: _allowed, onTap: () => Navigator.of(context).pop(_written)),
+              ),
+              if (widget.clearable)
+                Expanded(
+                  child: UiButton(t('common.clear'), size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, onTap: () => Navigator.of(context).pop('')),
+                ),
             ],
           ),
         ],
@@ -197,7 +242,10 @@ class _WheelState extends State<_Wheel> {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Container(height: 44, decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(12))),
+          Container(
+            height: 44,
+            decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(12)),
+          ),
           ListWheelScrollView.useDelegate(
             controller: _scroll,
             itemExtent: 44,

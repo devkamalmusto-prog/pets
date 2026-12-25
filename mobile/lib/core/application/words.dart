@@ -29,7 +29,13 @@ class Words {
     final n = count.abs();
     if (!isArabic) return forms[n == 1 ? 0 : forms.length - 1];
     final rest = n % 100;
-    final at = n == 1 ? 0 : n == 2 ? 1 : rest >= 3 && rest <= 10 ? 2 : 3;
+    final at = n == 1
+        ? 0
+        : n == 2
+        ? 1
+        : rest >= 3 && rest <= 10
+        ? 2
+        : 3;
     return forms[at < forms.length ? at : forms.length - 1];
   }
 }

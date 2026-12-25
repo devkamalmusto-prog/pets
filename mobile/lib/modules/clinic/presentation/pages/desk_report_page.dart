@@ -53,7 +53,12 @@ class _DeskReportPageState extends State<DeskReportPage> {
                       if (report.byDay.isEmpty)
                         UiEmpty(icon: 'hand-coins', title: t('report.no_money'))
                       else ...[
-                        UiTrend(points: [for (final day in report.byDay.keys) (on: day, value: report.byDay.number(day)!)], label: t('report.by_day'), format: show.syp, fromZero: true),
+                        UiTrend(
+                          points: [for (final day in report.byDay.keys) (on: day, value: report.byDay.number(day)!)],
+                          label: t('report.by_day'),
+                          format: show.syp,
+                          fromZero: true,
+                        ),
                         lines(
                           report.byMethod.keys.toList(),
                           (method) => UiRow(
@@ -91,7 +96,13 @@ class _DeskReportPageState extends State<DeskReportPage> {
                           spacing: 8,
                           children: [
                             for (final row in report.top)
-                              Row(spacing: 10, children: [Expanded(child: Text(row.text('title'), style: Letter.body)), Text(show.number(row.whole('n')), style: Letter.strong)]),
+                              Row(
+                                spacing: 10,
+                                children: [
+                                  Expanded(child: Text(row.text('title'), style: Letter.body)),
+                                  Text(show.number(row.whole('n')), style: Letter.strong),
+                                ],
+                              ),
                           ],
                         ),
                       ],

@@ -77,7 +77,13 @@ class StayDetailsPage extends StatelessWidget {
       icon: 'house-heart',
       back: row.isStranger ? '/hosts?tab=calls' : '/app/stays',
       children: [
-        UiRow(title: pet.name, sub: pet.kind, to: '/pets/${pet.slug}', lead: UiAvatar(media: pet.photo, icon: pet.species.icon, size: 76, ring: Shade.mint), state: StayTag(row.status)),
+        UiRow(
+          title: pet.name,
+          sub: pet.kind,
+          to: '/pets/${pet.slug}',
+          lead: UiAvatar(media: pet.photo, icon: pet.species.icon, size: 76, ring: Shade.mint),
+          state: StayTag(row.status),
+        ),
         if (row.message != null) UiHint(row.message!, icon: 'message-circle'),
         UiFacts([
           (label: t('stay.starts_on'), value: show.day(row.startsOn), icon: 'calendar-check'),
@@ -99,7 +105,13 @@ class StayDetailsPage extends StatelessWidget {
               ],
             ),
           ),
-        if (row.myTurn) UiNotice(icon: 'bell-ring', title: t(row.isHost ? 'stay.turn_host' : 'stay.turn_owner'), tone: Tone.mint, child: UiWrap(stayAnswers(context, row, page: id))),
+        if (row.myTurn)
+          UiNotice(
+            icon: 'bell-ring',
+            title: t(row.isHost ? 'stay.turn_host' : 'stay.turn_owner'),
+            tone: Tone.mint,
+            child: UiWrap(stayAnswers(context, row, page: id)),
+          ),
         if (row.isOwner && (row.status == 'open' || row.status == 'settled')) ...[
           UiHeading(t('stay.offers_title')),
           if (row.answers.isEmpty)
@@ -119,7 +131,8 @@ class StayDetailsPage extends StatelessWidget {
             ),
         ],
         if (row.isStranger && row.status == 'open') _OfferForm(row),
-        if (row.isOwner && row.status == 'returned' && row.host != null) RatingForm(key: ValueKey(row.rating?.id), to: HostingApi.rating(id), mine: row.rating, name: row.host!.name),
+        if (row.isOwner && row.status == 'returned' && row.host != null)
+          RatingForm(key: ValueKey(row.rating?.id), to: HostingApi.rating(id), mine: row.rating, name: row.host!.name),
         UiWrap([
           if (row.guide != null) UiButton(t('stay.guide'), icon: 'notebook-pen', to: row.guide),
           if (row.isOwner && row.status == 'accepted')
@@ -190,9 +203,7 @@ class NewStayPage extends StatelessWidget {
   final String? pet;
 
   @override
-  Widget build(BuildContext context) => host == null
-      ? _page(context, null)
-      : LoadPage(HostingApi.host(host!), beside: [PetsApi.mine], builder: _page);
+  Widget build(BuildContext context) => host == null ? _page(context, null) : LoadPage(HostingApi.host(host!), beside: [PetsApi.mine], builder: _page);
 
   Widget _page(BuildContext context, Host? host) {
     final t = context.t;
@@ -206,7 +217,11 @@ class NewStayPage extends StatelessWidget {
           PetsApi.mine,
           query: const {'per_page': 50},
           builder: (context, pets, _) => pets.isEmpty
-              ? UiEmpty(icon: 'paw-print', title: t('stay.no_pets'), actions: [UiButton(t('nav.add'), icon: 'plus', to: '/app/pets/new')])
+              ? UiEmpty(
+                  icon: 'paw-print',
+                  title: t('stay.no_pets'),
+                  actions: [UiButton(t('nav.add'), icon: 'plus', to: '/app/pets/new')],
+                )
               : _form(context, host, pets),
         ),
       ],
@@ -318,7 +333,12 @@ class MyHomePage extends StatelessWidget {
                 UiCount(name: 'max_pets', max: _mostPets, label: t('host.max_pets')),
               ],
             ),
-            FormStep(label: t('host.step.place'), icon: 'map-pin', names: const {'governorate_id'}, fields: (_) => [UiPlace(pin: true, street: true, pinLabel: t('host.pin'))]),
+            FormStep(
+              label: t('host.step.place'),
+              icon: 'map-pin',
+              names: const {'governorate_id'},
+              fields: (_) => [UiPlace(pin: true, street: true, pinLabel: t('host.pin'))],
+            ),
             FormStep(
               label: t('host.step.photos'),
               icon: 'camera',

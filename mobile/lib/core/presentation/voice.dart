@@ -32,8 +32,7 @@ class AppVoice implements Voice {
   Timer? _timer;
 
   @override
-  Future<bool> ask(Question question, [Future<void> Function()? run]) async =>
-      await openSheet<bool>(_root(), (_) => _QuestionSheet(question, run ?? () async {})) ?? false;
+  Future<bool> ask(Question question, [Future<void> Function()? run]) async => await openSheet<bool>(_root(), (_) => _QuestionSheet(question, run ?? () async {})) ?? false;
 
   @override
   void say(String? text, {bool bad = false, Future<void> Function()? undo, (String, String)? link}) {
@@ -107,7 +106,14 @@ class _QuestionSheetState extends State<_QuestionSheet> {
                 ),
                 Expanded(
                   flex: 2,
-                  child: UiButton(context.t('common.cancel'), size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, enabled: !_busy, onTap: () => Navigator.of(context).pop(false)),
+                  child: UiButton(
+                    context.t('common.cancel'),
+                    size: ButtonSize.lg,
+                    wide: true,
+                    tone: ButtonTone.soft,
+                    enabled: !_busy,
+                    onTap: () => Navigator.of(context).pop(false),
+                  ),
                 ),
               ],
             ),
@@ -135,7 +141,10 @@ class ToastHost extends StatelessWidget {
         bottom: MediaQuery.paddingOf(context).bottom + 92,
         child: ValueListenableBuilder(
           valueListenable: voice.note,
-          builder: (context, note, _) => AnimatedSwitcher(duration: const Duration(milliseconds: 180), child: note == null ? const SizedBox.shrink() : _Toast(note, voice, key: ObjectKey(note))),
+          builder: (context, note, _) => AnimatedSwitcher(
+            duration: const Duration(milliseconds: 180),
+            child: note == null ? const SizedBox.shrink() : _Toast(note, voice, key: ObjectKey(note)),
+          ),
         ),
       ),
     ],

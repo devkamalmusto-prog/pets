@@ -21,17 +21,31 @@ class PricingPage extends StatelessWidget {
         UiTabbed(
           panel: false,
           tabs: [
-            (key: 'plans', label: t('home.plans'), icon: 'credit-card', count: 0, children: (_) => [
-              const Plans(),
-              UiPanel(children: [for (final MapEntry(:key, value: icon) in _notes.entries) HomePoint(icon: icon, title: t('price.note.$key'), body: t('price.note.${key}_body'))]),
-            ]),
-            (key: 'prints', label: t('order.products_title'), icon: 'printer', count: 0, children: (_) => [
-              Load(
-                TagsApi.products,
-                waiting: const UiSkeleton(tall: true),
-                builder: (context, products, _) => cards(products, _ProductCard.new),
-              ),
-            ]),
+            (
+              key: 'plans',
+              label: t('home.plans'),
+              icon: 'credit-card',
+              count: 0,
+              children: (_) => [
+                const Plans(),
+                UiPanel(
+                  children: [for (final MapEntry(:key, value: icon) in _notes.entries) HomePoint(icon: icon, title: t('price.note.$key'), body: t('price.note.${key}_body'))],
+                ),
+              ],
+            ),
+            (
+              key: 'prints',
+              label: t('order.products_title'),
+              icon: 'printer',
+              count: 0,
+              children: (_) => [
+                Load(
+                  TagsApi.products,
+                  waiting: const UiSkeleton(tall: true),
+                  builder: (context, products, _) => cards(products, _ProductCard.new),
+                ),
+              ],
+            ),
           ],
         ),
       ],
@@ -55,7 +69,7 @@ class _ProductCard extends StatelessWidget {
           children: [
             SizedBox(
               width: 112,
-              child: QrTag(value: Config.site, look: QrLook({...plainLook(kernel.platform).raw, 'shape': product.shape}), name: t('home.sample.cat'), icon: 'cat'),
+              child: QrTag(value: Config.site, look: plainLook(kernel.platform).but({'shape': product.shape}), name: t('home.sample.cat'), icon: 'cat'),
             ),
             Expanded(
               child: Column(

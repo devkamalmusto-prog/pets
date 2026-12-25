@@ -44,7 +44,11 @@ class HostsPage extends StatelessWidget {
                   placeholder: t('host.search'),
                   builder: (context, query) => Listing(
                     HostingApi.hosts,
-                    query: {...{...query}..remove('comfort'), 'comforts[0]': ?query['comfort'], 'per_page': 12},
+                    query: {
+                      ...{...query}..remove('comfort'),
+                      'comforts[0]': ?query['comfort'],
+                      'per_page': 12,
+                    },
                     icon: 'house-heart',
                     empty: t('host.none'),
                     body: t('host.none_body'),
@@ -121,7 +125,9 @@ class HostPage extends StatelessWidget {
               label: t('profile.card'),
               icon: 'contact',
               count: 0,
-              children: (_) => [BusinessCard(name: person.name, title: t('host.one'), path: '/hosts/${person.slug}', icon: 'house-heart', media: person.avatar, area: show.area(row.address))],
+              children: (_) => [
+                BusinessCard(name: person.name, title: t('host.one'), path: '/hosts/${person.slug}', icon: 'house-heart', media: person.avatar, area: show.area(row.address)),
+              ],
             ),
           ],
         ),
@@ -141,7 +147,10 @@ class _About extends StatelessWidget {
     return FutureBuilder(
       future: context.kernel.options('species'),
       builder: (context, species) {
-        final taken = [for (final one in species.data ?? const <Option>[]) if (host.species.contains(one.value)) one.label];
+        final taken = [
+          for (final one in species.data ?? const <Option>[])
+            if (host.species.contains(one.value)) one.label,
+        ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,

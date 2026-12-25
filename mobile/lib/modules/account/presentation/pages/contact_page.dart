@@ -39,13 +39,21 @@ class _ContactPageState extends State<ContactPage> {
             to: (_) => AccountApi.contact,
             initial: const {'login': '', 'password': ''},
             required: const {'login', 'password'},
-            ask: (form) => Question(t('account.contact_ask'), body: t('account.contact_body', {'to': Format.ltr(form.text('login')!)}), yes: t('account.contact_yes'), icon: 'send'),
+            ask: (form) =>
+                Question(t('account.contact_ask'), body: t('account.contact_body', {'to': Format.ltr(form.text('login')!)}), yes: t('account.contact_yes'), icon: 'send'),
             send: t('account.contact_send'),
             sendIcon: 'send',
             onSaved: (envelope, form) => setState(() => _sent = (login: form.text('login')!, receipt: CodeReceipt.of(envelope.need('meta', (row) => row)))),
             builder: (context, _) => [
               UiText(name: 'login', kind: widget.phone ? TextKind.phone : TextKind.email, icon: icon, label: t('account.new_$kind')),
-              UiText(name: 'password', kind: TextKind.password, icon: 'lock', autofill: const [AutofillHints.password], label: t('account.current_password'), hint: t('account.contact_password_hint')),
+              UiText(
+                name: 'password',
+                kind: TextKind.password,
+                icon: 'lock',
+                autofill: const [AutofillHints.password],
+                label: t('account.current_password'),
+                hint: t('account.contact_password_hint'),
+              ),
             ],
           )
         else ...[
@@ -61,7 +69,9 @@ class _ContactPageState extends State<ContactPage> {
               kernel.session.update(AccountApi.confirmContact.read(envelope['data']));
               kernel.navigation.leave(_back);
             },
-            builder: (context, _) => [UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('account.code'), autofill: const [AutofillHints.oneTimeCode])],
+            builder: (context, _) => [
+              UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('account.code'), autofill: const [AutofillHints.oneTimeCode]),
+            ],
           ),
           UiButton(t('common.back'), tone: ButtonTone.line, wide: true, onTap: () => setState(() => _sent = null)),
         ],

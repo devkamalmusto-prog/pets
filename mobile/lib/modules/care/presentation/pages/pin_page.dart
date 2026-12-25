@@ -49,7 +49,10 @@ class _PinState extends State<_Pin> {
       spacing: 16,
       children: [
         Center(
-          child: SizedBox(width: _qr, child: QrTag(value: widget.pet.link, name: widget.pet.name, look: plainLook(context.kernel.platform), bare: true)),
+          child: SizedBox(
+            width: _qr,
+            child: QrTag(value: widget.pet.link, name: widget.pet.name, look: plainLook(context.kernel.platform), bare: true),
+          ),
         ),
         Row(
           spacing: 10,
@@ -67,12 +70,22 @@ class _PinState extends State<_Pin> {
               children: [
                 DecoratedBox(
                   decoration: BoxDecoration(color: Shade.brand, borderRadius: Shade.round(12)),
-                  child: SizedBox.square(dimension: 34, child: Center(child: Text('${at + 1}', style: Letter.strong.on(Shade.card)))),
+                  child: SizedBox.square(
+                    dimension: 34,
+                    child: Center(child: Text('${at + 1}', style: Letter.strong.on(Shade.card))),
+                  ),
                 ),
                 Expanded(child: Text(t('owner.pin.$step'), style: Letter.body)),
               ],
             ),
-        UiButton(t(pin == null ? 'owner.pin.make' : 'owner.pin.again'), icon: 'key-round', size: ButtonSize.lg, wide: true, tone: pin == null ? ButtonTone.brand : ButtonTone.soft, onTap: _issue),
+        UiButton(
+          t(pin == null ? 'owner.pin.make' : 'owner.pin.again'),
+          icon: 'key-round',
+          size: ButtonSize.lg,
+          wide: true,
+          tone: pin == null ? ButtonTone.brand : ButtonTone.soft,
+          onTap: _issue,
+        ),
       ],
     );
   }

@@ -15,7 +15,12 @@ class OccasionsPage extends StatelessWidget {
     final t = context.t;
     return UiPage(
       children: [
-        UiHead(t('occasion.page_title'), sub: t('occasion.sub'), icon: 'party-popper', actions: [UiButton(t('occasion.new'), icon: 'plus', to: '/app/occasions/new')]),
+        UiHead(
+          t('occasion.page_title'),
+          sub: t('occasion.sub'),
+          icon: 'party-popper',
+          actions: [UiButton(t('occasion.new'), icon: 'plus', to: '/app/occasions/new')],
+        ),
         Kinds(
           open: start('kind'),
           kinds: [

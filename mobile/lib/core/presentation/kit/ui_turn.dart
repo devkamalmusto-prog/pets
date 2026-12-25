@@ -24,7 +24,10 @@ class UiTurn extends StatelessWidget {
     children: [
       UiButton.icon('chevron-left', label: before, tone: ButtonTone.soft, onTap: canBefore ? () => onTurn(-1) : null),
       Expanded(
-        child: Semantics(liveRegion: true, child: Text(text, textAlign: TextAlign.center, style: Letter.strong)),
+        child: Semantics(
+          liveRegion: true,
+          child: Text(text, textAlign: TextAlign.center, style: Letter.strong),
+        ),
       ),
       UiButton.icon('chevron-right', label: after, tone: ButtonTone.soft, onTap: canAfter ? () => onTurn(1) : null),
     ],

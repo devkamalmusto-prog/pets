@@ -167,7 +167,10 @@ class DeskMovePage extends StatelessWidget {
           builder: (context, row, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 14,
-            children: [UiHint(whenOf(context, row.startsAt), icon: 'clock'), MoveForm(row, to: api.booking(booking), daysAhead: desk.daysAhead, leave: home, doctors: desk.doctors)],
+            children: [
+              UiHint(whenOf(context, row.startsAt), icon: 'clock'),
+              MoveForm(row, to: api.booking(booking), daysAhead: desk.daysAhead, leave: home, doctors: desk.doctors),
+            ],
           ),
         ),
       ],

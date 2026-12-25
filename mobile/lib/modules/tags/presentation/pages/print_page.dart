@@ -5,6 +5,7 @@ import '../../../pets/domain/pet.dart';
 import '../../../pets/presentation/widgets/pet_photo.dart';
 import '../../../pets/presentation/widgets/pet_sheet.dart';
 import '../../application/tags_api.dart';
+import '../../domain/designed_tags.dart';
 import '../../domain/tag.dart';
 import '../widgets/pet_tag.dart';
 import '../widgets/qr_tag.dart';
@@ -30,7 +31,7 @@ class PrintPage extends StatelessWidget {
         builder: (context, designs, _) {
           final chosen = designs.where((one) => one.id == design).firstOrNull ?? designs.where((one) => one.isMain).firstOrNull;
           final look = chosen?.look ?? plainLook(context.kernel.platform);
-          final (small, large) = QrLook.sizes[look.shape]!;
+          final (small, large) = qrFrames[look.shape]!.printed;
           return UiTabbed(
             open: tab,
             panel: false,
@@ -42,8 +43,19 @@ class PrintPage extends StatelessWidget {
                 count: 0,
                 children: (context) => [
                   for (final size in [small, large])
-                    _Sheet(name: '${pet.slug}-$size', caption: context.t('print.size', {'n': size}), millimetres: size, share: size / large, child: PetTag(pet, look)),
-                  _Sheet(name: '${pet.slug}-card', caption: context.t('print.wallet'), millimetres: _Wallet.width, child: _Wallet(pet, look)),
+                    _Sheet(
+                      name: '${pet.slug}-$size',
+                      caption: context.t('print.size', {'n': size}),
+                      millimetres: size,
+                      share: size / large,
+                      child: PetTag(pet, look),
+                    ),
+                  _Sheet(
+                    name: '${pet.slug}-card',
+                    caption: context.t('print.wallet'),
+                    millimetres: _Wallet.width,
+                    child: _Wallet(pet, look),
+                  ),
                 ],
               ),
               (
@@ -51,7 +63,14 @@ class PrintPage extends StatelessWidget {
                 label: context.t('print.passport'),
                 icon: 'plane',
                 count: 0,
-                children: (context) => [_Sheet(name: '${pet.slug}-passport', caption: context.t('print.passport_title'), millimetres: _Passport.width, child: _Passport(pet, look))],
+                children: (context) => [
+                  _Sheet(
+                    name: '${pet.slug}-passport',
+                    caption: context.t('print.passport_title'),
+                    millimetres: _Passport.width,
+                    child: _Passport(pet, look),
+                  ),
+                ],
               ),
             ],
           );
@@ -63,7 +82,13 @@ class PrintPage extends StatelessWidget {
 
 /// One thing to print, with the button that hands its picture over.
 class _Sheet extends StatefulWidget {
-  const _Sheet({required this.name, required this.caption, required this.millimetres, required this.child, this.share = 1});
+  const _Sheet({
+    required this.name,
+    required this.caption,
+    required this.millimetres,
+    required this.child,
+    this.share = 1,
+  });
 
   final String name;
   final String caption;
@@ -83,7 +108,10 @@ class _SheetState extends State<_Sheet> {
 
   Future<void> _share() async {
     setState(() => _busy = true);
-    await _shot.currentState!.share(widget.name, millimetres: widget.millimetres.toDouble());
+    await _shot.currentState!.share(
+      widget.name,
+      millimetres: widget.millimetres.toDouble(),
+    );
     if (mounted) setState(() => _busy = false);
   }
 
@@ -91,10 +119,20 @@ class _SheetState extends State<_Sheet> {
   Widget build(BuildContext context) => UiPanel(
     children: [
       Center(
-        child: FractionallySizedBox(widthFactor: widget.share, child: UiShot(key: _shot, child: widget.child)),
+        child: FractionallySizedBox(
+          widthFactor: widget.share,
+          child: UiShot(key: _shot, child: widget.child),
+        ),
       ),
       Text(widget.caption, textAlign: TextAlign.center, style: Letter.note),
-      UiButton(context.t('tag.save'), icon: 'download', tone: ButtonTone.soft, wide: true, busy: _busy, onTap: _share),
+      UiButton(
+        context.t('tag.save'),
+        icon: 'download',
+        tone: ButtonTone.soft,
+        wide: true,
+        busy: _busy,
+        onTap: _share,
+      ),
     ],
   );
 }
@@ -113,7 +151,10 @@ class _Wallet extends StatelessWidget {
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: width / _height,
     child: DecoratedBox(
-      decoration: BoxDecoration(color: Shade.brand, borderRadius: Shade.round(18)),
+      decoration: BoxDecoration(
+        color: Shade.brand,
+        borderRadius: Shade.round(18),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Row(
@@ -128,11 +169,26 @@ class _Wallet extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(pet.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.title.on(Shade.white)),
-                      Text(pet.kind, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.note.on(Shade.white.withValues(alpha: 0.85))),
+                      Text(
+                        pet.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Letter.title.on(Shade.white),
+                      ),
+                      Text(
+                        pet.kind,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Letter.note.on(
+                          Shade.white.withValues(alpha: 0.85),
+                        ),
+                      ),
                     ],
                   ),
-                  Text(context.t('print.found_me'), style: Letter.tiny.on(Shade.mint)),
+                  Text(
+                    context.t('print.found_me'),
+                    style: Letter.tiny.on(Shade.mint),
+                  ),
                 ],
               ),
             ),
@@ -140,7 +196,12 @@ class _Wallet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 6,
               children: [
-                Expanded(child: ClipRRect(borderRadius: Shade.round(12), child: PetTag(pet, look, bare: true))),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: Shade.round(12),
+                    child: PetTag(pet, look, bare: true),
+                  ),
+                ),
                 Text(Format.ltr(pet.code), style: Letter.label.on(Shade.white)),
               ],
             ),
@@ -190,7 +251,16 @@ class _Passport extends StatelessWidget {
             Row(
               spacing: 12,
               children: [
-                ClipRRect(borderRadius: Shade.round(16), child: PetPhoto(pet, width: _photo, height: _photo, full: true, icon: 48)),
+                ClipRRect(
+                  borderRadius: Shade.round(16),
+                  child: PetPhoto(
+                    pet,
+                    width: _photo,
+                    height: _photo,
+                    full: true,
+                    icon: 48,
+                  ),
+                ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +281,10 @@ class _Passport extends StatelessWidget {
               waiting: const SizedBox.shrink(),
               builder: (context, vaccines, _) => vaccines.isEmpty ? const SizedBox.shrink() : _vaccines(context, vaccines),
             ),
-            Text(t('print.note', {'date': show.date(Calendar.day())}), style: Letter.tiny),
+            Text(
+              t('print.note', {'date': show.date(Calendar.day())}),
+              style: Letter.tiny,
+            ),
           ],
         ),
       ),
@@ -230,7 +303,16 @@ class _Passport extends StatelessWidget {
     final (t, show) = (context.t, context.show);
     TableRow row(List<String> cells, {bool head = false}) => TableRow(
       decoration: BoxDecoration(color: head ? Shade.well : null),
-      children: [for (final cell in cells) Padding(padding: const EdgeInsets.all(5), child: Text(cell, style: head ? Letter.tiny.on(Shade.brand) : Letter.tiny.on(Shade.ink)))],
+      children: [
+        for (final cell in cells)
+          Padding(
+            padding: const EdgeInsets.all(5),
+            child: Text(
+              cell,
+              style: head ? Letter.tiny.on(Shade.brand) : Letter.tiny.on(Shade.ink),
+            ),
+          ),
+      ],
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -240,9 +322,19 @@ class _Passport extends StatelessWidget {
         Table(
           columnWidths: const {0: FlexColumnWidth(1.4)},
           children: [
-            row([t('record.title'), t('record.on'), t('record.next_on'), t('print.seal')], head: true),
+            row([
+              t('record.title'),
+              t('record.on'),
+              t('record.next_on'),
+              t('print.seal'),
+            ], head: true),
             for (final one in rows)
-              row([one.title, show.date(one.recordedOn, short: true), show.date(one.nextDueOn, short: true), one.sealed ? one.doctor?.name ?? t('record.sealed') : t('record.by_owner')]),
+              row([
+                one.title,
+                show.date(one.recordedOn, short: true),
+                show.date(one.nextDueOn, short: true),
+                one.sealed ? one.doctor?.name ?? t('record.sealed') : t('record.by_owner'),
+              ]),
           ],
         ),
       ],

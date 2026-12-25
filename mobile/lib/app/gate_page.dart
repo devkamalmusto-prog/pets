@@ -48,7 +48,8 @@ class _GatePageState extends State<GatePage> {
                   title: t(stopped ? 'phone.stopped_title' : 'errors.closed_title'),
                   body: platform.reason ?? t(stopped ? 'phone.stopped_body' : 'errors.closed_body'),
                   actions: [
-                    if (stopped && platform.link != null) UiButton(t('phone.update'), icon: 'download', size: ButtonSize.lg, onTap: () => context.kernel.device.open(platform.link!)),
+                    if (stopped && platform.link != null)
+                      UiButton(t('phone.update'), icon: 'download', size: ButtonSize.lg, onTap: () => context.kernel.device.open(platform.link!)),
                     UiButton(t('common.retry'), icon: 'rotate-cw', size: ButtonSize.lg, tone: ButtonTone.soft, busy: _busy, onTap: _retry),
                     if (!stopped) UiButton(t('nav.login'), icon: 'log-in', size: ButtonSize.lg, tone: ButtonTone.ghost, onTap: widget.onTeam),
                   ],

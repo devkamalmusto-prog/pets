@@ -27,7 +27,10 @@ class UiShotState extends State<UiShot> {
     final image = await drawn.toImage(pixelRatio: millimetres * _dotsPerMillimetre / drawn.size.width);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     image.dispose();
-    await device.share(name, file: FileToSend(name: '$name.png', bytes: bytes!.buffer.asUint8List(), mime: 'image/png'));
+    await device.share(
+      name,
+      file: FileToSend(name: '$name.png', bytes: bytes!.buffer.asUint8List(), mime: 'image/png'),
+    );
   }
 
   @override

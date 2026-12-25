@@ -47,7 +47,10 @@ class OccasionCard extends StatelessWidget {
                   if (occasion.picture case final photo?)
                     UiPicture(photo.url, height: 170, label: occasion.title)
                   else
-                    ColoredBox(color: Shade.well, child: Center(child: UiIcon(occasion.icon, size: 84, color: Shade.brand))),
+                    ColoredBox(
+                      color: Shade.well,
+                      child: Center(child: UiIcon(occasion.icon, size: 84, color: Shade.brand)),
+                    ),
                   PositionedDirectional(
                     start: 12,
                     top: 12,
@@ -78,7 +81,10 @@ class OccasionCard extends StatelessWidget {
                   if (area.isNotEmpty) line('map-pin', area),
                   line(
                     'paw-print',
-                    show.dots([t('occasion.host_line', {'name': occasion.host.name}), if (occasion.guestsCount > 0) t('occasion.guests_n', const {}, occasion.guestsCount)]),
+                    show.dots([
+                      t('occasion.host_line', {'name': occasion.host.name}),
+                      if (occasion.guestsCount > 0) t('occasion.guests_n', const {}, occasion.guestsCount),
+                    ]),
                   ),
                 ],
               ),

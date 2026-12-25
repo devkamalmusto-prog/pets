@@ -96,5 +96,11 @@ extension type const Account(Json raw) implements Person {
   bool can(Permission permission) => raw.words('permissions').contains(permission.key);
 
   /// The first page after signing in: where this person works.
-  String get home => !verified ? '/verify' : can(Permission.admin) ? '/admin' : can(Permission.sign) ? '/vet' : '/app';
+  String get home => !verified
+      ? '/verify'
+      : can(Permission.admin)
+      ? '/admin'
+      : can(Permission.sign)
+      ? '/vet'
+      : '/app';
 }

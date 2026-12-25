@@ -50,7 +50,11 @@ class DeskBookingRow extends StatelessWidget {
     final (pet, doctor) = (booking.pet, booking.doctor);
     return UiRow(
       title: booking.visitor,
-      sub: show.dots([booking.title, booking.clientName, if (doctor != null) context.t('directory.doctor', {'name': doctor.person.name})]),
+      sub: show.dots([
+        booking.title,
+        booking.clientName,
+        if (doctor != null) context.t('directory.doctor', {'name': doctor.person.name}),
+      ]),
       when: hour ? show.clock(booking.startsAt) : show.time(booking.startsAt),
       to: '/desk/$desk/bookings/${booking.id}',
       icon: booking.icon,

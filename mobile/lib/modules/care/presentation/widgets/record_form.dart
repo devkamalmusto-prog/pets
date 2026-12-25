@@ -40,7 +40,9 @@ class RecordForm extends StatelessWidget {
       'diagnosis': from?.diagnosis ?? '',
       'advice': from?.advice ?? '',
       'notes': from?.notes ?? '',
-      'prescriptions': [...?from?.prescriptions.map((row) => {...row.raw})],
+      'prescriptions': [
+        ...?from?.prescriptions.map((row) => {...row.raw}),
+      ],
       'weight_kg': from?.weight,
       'temperature': from?.temperature,
       'attachments': [...?from?.attachments.map((file) => file.id)],
@@ -50,7 +52,10 @@ class RecordForm extends StatelessWidget {
 
   Json _shape(Json values) => {
     ...values,
-    'prescriptions': [for (final row in values['prescriptions'] as List) if ((row as Json).text('name').trim().isNotEmpty) row],
+    'prescriptions': [
+      for (final row in values['prescriptions'] as List)
+        if ((row as Json).text('name').trim().isNotEmpty) row,
+    ],
     'appointment_id': ?start?.visitId,
     if (_isVet) 'amends_id': ?amends?.id else if (values['doctor_id'] != null) 'doctor_name': null,
   };
@@ -138,8 +143,20 @@ class RecordForm extends StatelessWidget {
           inputs: (_, row, edit) => [
             UiText(icon: 'pill', length: 120, placeholder: t('record.medicine'), value: row.text('name'), onChanged: (now) => edit({'name': now})),
             UiText(icon: 'clock', length: 120, placeholder: t('record.dose'), value: row.text('dose'), onChanged: (now) => edit({'dose': now})),
-            UiText(kind: TextKind.whole, icon: 'alarm-clock-check', placeholder: t('medicine.times_label'), value: row.text('times_per_day'), onChanged: (now) => edit({'times_per_day': int.tryParse(now)})),
-            UiText(kind: TextKind.whole, icon: 'calendar-days', placeholder: t('medicine.days_label'), value: row.text('days'), onChanged: (now) => edit({'days': int.tryParse(now)})),
+            UiText(
+              kind: TextKind.whole,
+              icon: 'alarm-clock-check',
+              placeholder: t('medicine.times_label'),
+              value: row.text('times_per_day'),
+              onChanged: (now) => edit({'times_per_day': int.tryParse(now)}),
+            ),
+            UiText(
+              kind: TextKind.whole,
+              icon: 'calendar-days',
+              placeholder: t('medicine.days_label'),
+              value: row.text('days'),
+              onChanged: (now) => edit({'days': int.tryParse(now)}),
+            ),
             UiText(icon: 'circle-help', length: 200, placeholder: t('record.how_hint'), value: row.text('how'), onChanged: (now) => edit({'how': now})),
           ],
         ),

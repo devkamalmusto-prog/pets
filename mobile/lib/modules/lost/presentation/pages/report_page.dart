@@ -127,7 +127,10 @@ class _Alert extends StatelessWidget {
           title: t('report.sightings'),
           icon: 'eye',
           children: [
-            if (alert.sightings.isEmpty) UiEmpty(icon: 'eye', title: t('report.no_sightings'), body: t('report.no_sightings_body')) else lines(alert.sightings, (row) => _sighting(context, row)),
+            if (alert.sightings.isEmpty)
+              UiEmpty(icon: 'eye', title: t('report.no_sightings'), body: t('report.no_sightings_body'))
+            else
+              lines(alert.sightings, (row) => _sighting(context, row)),
           ],
         ),
         if (start != null || alert.sightings.isNotEmpty)

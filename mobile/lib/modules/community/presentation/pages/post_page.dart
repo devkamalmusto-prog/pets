@@ -70,7 +70,9 @@ class _CommentsState extends State<_Comments> {
                     _Comment(comment, post: widget.post),
                     if (comment.replies.isNotEmpty)
                       Container(
-                        decoration: BoxDecoration(border: BorderDirectional(start: BorderSide(color: Shade.wellDark, width: 2))),
+                        decoration: BoxDecoration(
+                          border: BorderDirectional(start: BorderSide(color: Shade.wellDark, width: 2)),
+                        ),
                         padding: const EdgeInsetsDirectional.only(start: 12),
                         child: cards(comment.replies, (reply) => _Comment(reply, post: widget.post)),
                       ),
@@ -160,7 +162,10 @@ class _Comment extends StatelessWidget {
                 )
               : UiButton.icon('flag', label: t('social.report'), size: ButtonSize.sm, ink: Shade.mute, to: '/app/report/comment/${comment.id}?post=$post'),
         ),
-        Padding(padding: const EdgeInsetsDirectional.only(start: 62), child: Text(comment.body, style: Letter.body)),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 62),
+          child: Text(comment.body, style: Letter.body),
+        ),
       ],
     );
   }

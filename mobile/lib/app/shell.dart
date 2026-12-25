@@ -65,7 +65,10 @@ class _Top extends StatelessWidget {
     final session = context.kernel.session;
     final t = context.t;
     return DecoratedBox(
-      decoration: BoxDecoration(color: Shade.card, border: Border(bottom: BorderSide(color: Shade.line))),
+      decoration: BoxDecoration(
+        color: Shade.card,
+        border: Border(bottom: BorderSide(color: Shade.line)),
+      ),
       child: SafeArea(
         bottom: false,
         child: SizedBox(
@@ -123,7 +126,12 @@ class _Alert extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: count,
-    builder: (context, count, button) => Stack(children: [button!, if (count > 0) const PositionedDirectional(end: 9, top: 9, child: _Dot())]),
+    builder: (context, count, button) => Stack(
+      children: [
+        button!,
+        if (count > 0) const PositionedDirectional(end: 9, top: 9, child: _Dot()),
+      ],
+    ),
     child: UiButton.icon(icon, label: label, to: to),
   );
 }
@@ -136,7 +144,11 @@ class _Dot extends StatelessWidget {
     child: Container(
       width: 13,
       height: 13,
-      decoration: BoxDecoration(color: Shade.red, shape: BoxShape.circle, border: Border.all(color: Shade.card, width: 2)),
+      decoration: BoxDecoration(
+        color: Shade.red,
+        shape: BoxShape.circle,
+        border: Border.all(color: Shade.card, width: 2),
+      ),
     ),
   );
 }
@@ -220,7 +232,10 @@ class _Bar extends StatelessWidget {
     final (links, main) = (barOf(area, kernel, path), mainOf(area, kernel, path));
     final half = main == null ? links.length : (links.length / 2).ceil();
     return DecoratedBox(
-      decoration: BoxDecoration(color: Shade.card, border: Border(top: BorderSide(color: Shade.line))),
+      decoration: BoxDecoration(
+        color: Shade.card,
+        border: Border(top: BorderSide(color: Shade.line)),
+      ),
       child: SafeArea(
         top: false,
         child: SizedBox(

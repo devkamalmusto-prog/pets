@@ -17,7 +17,9 @@ class NewPostPage extends StatelessWidget {
     back: '/community',
     title: context.t('social.new_post'),
     sub: context.t('social.new_post_sub'),
-    children: [_PostForm(fixed: {'group_id': group, 'organization_id': organization})],
+    children: [
+      _PostForm(fixed: {'group_id': group, 'organization_id': organization}),
+    ],
   );
 }
 
@@ -64,15 +66,28 @@ class _PostForm extends StatelessWidget {
       },
       required: const {'body'},
       shape: (values) => {...values, ...fixed},
-      ask: (_) => Question(t(post == null ? 'social.publish_ask' : 'social.edit_ask'), yes: t(post == null ? 'social.publish_yes' : 'common.yes_save'), icon: 'message-circle-heart'),
+      ask: (_) =>
+          Question(t(post == null ? 'social.publish_ask' : 'social.edit_ask'), yes: t(post == null ? 'social.publish_yes' : 'common.yes_save'), icon: 'message-circle-heart'),
       send: t(post == null ? 'social.publish' : 'common.save'),
       sendIcon: 'send',
       onSaved: (envelope, _) => context.leave('/community/${envelope.need('data', Post.new).id}'),
       builder: (context, _) => [
         UiText(name: 'body', rows: 4, length: 2000, label: t('social.body'), placeholder: t('social.body_hint')),
-        UiFiles(name: 'attachments', collection: 'post', most: kernel.platform.group('community').whole('photos_per_post'), current: post?.photos ?? const [], label: t('social.photos')),
+        UiFiles(
+          name: 'attachments',
+          collection: 'post',
+          most: kernel.platform.group('community').whole('photos_per_post'),
+          current: post?.photos ?? const [],
+          label: t('social.photos'),
+        ),
         if (pets.isNotEmpty)
-          UiSelect(name: 'pet_ids', icon: 'paw-print', many: true, options: [for (final pet in pets) Option.of(pet.id, pet.name, icon: pet.species.icon)], label: t('social.pets')),
+          UiSelect(
+            name: 'pet_ids',
+            icon: 'paw-print',
+            many: true,
+            options: [for (final pet in pets) Option.of(pet.id, pet.name, icon: pet.species.icon)],
+            label: t('social.pets'),
+          ),
         UiChoice(name: 'visibility', small: true, columns: 2, choices: choicesOf(_audiences, (key) => t('social.$key')), label: t('social.audience')),
       ],
     );
@@ -127,7 +142,11 @@ class ReportContentPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final back = switch (type) { 'post' => '/community/$id', 'comment' => '/community/${post ?? ''}', _ => '/chat' };
+    final back = switch (type) {
+      'post' => '/community/$id',
+      'comment' => '/community/${post ?? ''}',
+      _ => '/chat',
+    };
     return UiSheet(
       icon: 'flag',
       back: back,

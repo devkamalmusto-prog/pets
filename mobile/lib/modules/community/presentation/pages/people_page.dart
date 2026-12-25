@@ -54,7 +54,10 @@ class _PeoplePageState extends State<PeoplePage> {
                       spacing: 10,
                       children: [
                         PersonLine.of(row, sub: show.dots([row.governorate, row.followers > 0 ? t('profile.followers', const {}, row.followers) : null])),
-                        UiWrap([FollowButton(type: 'user', id: row.id, name: row.name), if (row.takesMessages) MessageButton(person: row.id, name: row.name, tone: ButtonTone.line)]),
+                        UiWrap([
+                          FollowButton(type: 'user', id: row.id, name: row.name),
+                          if (row.takesMessages) MessageButton(person: row.id, name: row.name, tone: ButtonTone.line),
+                        ]),
                       ],
                     ),
                   ),

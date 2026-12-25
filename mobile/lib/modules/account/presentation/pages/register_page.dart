@@ -35,7 +35,14 @@ class RegisterPage extends StatelessWidget {
               builder: (context, _) => [
                 UiText(name: 'name', icon: 'user', length: 80, label: t('auth.name'), autofill: const [AutofillHints.name]),
                 UiText(name: 'login', kind: TextKind.email, icon: 'mail', label: t('auth.login'), hint: t('auth.login_hint'), autofill: const [AutofillHints.newUsername]),
-                UiText(name: 'password', kind: TextKind.password, icon: 'key-round', label: t('auth.password'), hint: t('auth.password_hint'), autofill: const [AutofillHints.newPassword]),
+                UiText(
+                  name: 'password',
+                  kind: TextKind.password,
+                  icon: 'key-round',
+                  label: t('auth.password'),
+                  hint: t('auth.password_hint'),
+                  autofill: const [AutofillHints.newPassword],
+                ),
               ],
             ),
           ],

@@ -145,7 +145,9 @@ class UiFormState extends State<UiForm> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 14,
-      children: widget.steps == null ? [...widget.builder!(context, form), if (widget.send != null) UiSubmit(widget.send!, icon: widget.sendIcon, tone: widget.tone)] : _stepFields(context, widget.steps!),
+      children: widget.steps == null
+          ? [...widget.builder!(context, form), if (widget.send != null) UiSubmit(widget.send!, icon: widget.sendIcon, tone: widget.tone)]
+          : _stepFields(context, widget.steps!),
     ),
   );
 
@@ -160,7 +162,10 @@ class UiFormState extends State<UiForm> {
         builder: (context, _) => Row(
           spacing: 10,
           children: [
-            if (_step > 0) Expanded(child: UiButton(context.t('common.back'), size: ButtonSize.lg, wide: true, tone: ButtonTone.line, onTap: () => _move(-1))),
+            if (_step > 0)
+              Expanded(
+                child: UiButton(context.t('common.back'), size: ButtonSize.lg, wide: true, tone: ButtonTone.line, onTap: () => _move(-1)),
+              ),
             Expanded(
               flex: 2,
               child: last

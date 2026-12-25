@@ -76,7 +76,14 @@ class _SecurityTabState extends State<SecurityTab> {
           onSaved: (_, _) => setState(() => _form++),
           builder: (context, _) => [
             UiText(name: 'current_password', kind: TextKind.password, icon: 'lock', autofill: const [AutofillHints.password], label: t('account.current_password')),
-            UiText(name: 'password', kind: TextKind.password, icon: 'key-round', autofill: const [AutofillHints.newPassword], label: t('account.new_password'), hint: t('account.password_hint')),
+            UiText(
+              name: 'password',
+              kind: TextKind.password,
+              icon: 'key-round',
+              autofill: const [AutofillHints.newPassword],
+              label: t('account.new_password'),
+              hint: t('account.password_hint'),
+            ),
           ],
         ),
         UiNotice(
@@ -119,7 +126,11 @@ class _Blocks extends StatelessWidget {
                         icon: 'user-check',
                         tone: ButtonTone.soft,
                         size: ButtonSize.sm,
-                        onTap: () => context.kernel.act(Verb.delete, AccountApi.block(one.id), ask: Question(t('account.unblock_ask', {'name': one.name}), yes: t('account.unblock'), icon: 'user-check')),
+                        onTap: () => context.kernel.act(
+                          Verb.delete,
+                          AccountApi.block(one.id),
+                          ask: Question(t('account.unblock_ask', {'name': one.name}), yes: t('account.unblock'), icon: 'user-check'),
+                        ),
                       ),
                     ],
                   ),

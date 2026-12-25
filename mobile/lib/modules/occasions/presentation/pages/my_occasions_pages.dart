@@ -53,7 +53,13 @@ class NewOccasionPage extends StatelessWidget {
     back: '/app/occasions',
     title: context.t('occasion.new'),
     sub: context.t('occasion.new_sub'),
-    children: [Load(PetsApi.mine, query: _myPets, builder: (context, pets, _) => pets.isEmpty ? const _NoPets() : OccasionForm(pets: pets))],
+    children: [
+      Load(
+        PetsApi.mine,
+        query: _myPets,
+        builder: (context, pets, _) => pets.isEmpty ? const _NoPets() : OccasionForm(pets: pets),
+      ),
+    ],
   );
 }
 
@@ -80,8 +86,11 @@ class _NoPets extends StatelessWidget {
   const _NoPets();
 
   @override
-  Widget build(BuildContext context) =>
-      UiEmpty(icon: 'paw-print', title: context.t('occasion.no_pets'), actions: [UiButton(context.t('nav.add'), icon: 'plus', to: '/app/pets/new')]);
+  Widget build(BuildContext context) => UiEmpty(
+    icon: 'paw-print',
+    title: context.t('occasion.no_pets'),
+    actions: [UiButton(context.t('nav.add'), icon: 'plus', to: '/app/pets/new')],
+  );
 }
 
 /// The occasion as its host and its guests see it, with the answers that wait for them.
@@ -114,7 +123,13 @@ class MyOccasionPage extends StatelessWidget {
   void _cancel(BuildContext context, Occasion occasion) => context.kernel.act(
     Verb.post,
     OccasionsApi.cancel(id),
-    ask: Question(context.t('occasion.cancel_ask', {'title': occasion.title}), body: context.t('occasion.cancel_body'), yes: context.t('occasion.cancel_yes'), icon: 'ban', tone: Tone.red),
+    ask: Question(
+      context.t('occasion.cancel_ask', {'title': occasion.title}),
+      body: context.t('occasion.cancel_body'),
+      yes: context.t('occasion.cancel_yes'),
+      icon: 'ban',
+      tone: Tone.red,
+    ),
   );
 
   @override
@@ -123,7 +138,10 @@ class MyOccasionPage extends StatelessWidget {
     builder: (context, occasion) {
       final t = context.t;
       final mine = occasion.hosting && !occasion.cancelled;
-      final guests = [for (final guest in occasion.guests) if (occasion.hosting || guest.mine || guest.status == 'pending') guest];
+      final guests = [
+        for (final guest in occasion.guests)
+          if (occasion.hosting || guest.mine || guest.status == 'pending') guest,
+      ];
       return UiPage(
         children: [
           UiHead(
@@ -155,7 +173,9 @@ class MyOccasionPage extends StatelessWidget {
     sub: context.t(guest.asked ? 'occasion.asked' : 'occasion.invited'),
     state: _waitsForMe(occasion, guest) ? null : RequestTag(guest.status),
     actions: _waitsForMe(occasion, guest) ? answerButtons(context, ({required yes}) => _answer(context, guest, yes: yes)) : const [],
-    trailing: _waitsForMe(occasion, guest) || occasion.cancelled ? null : UiButton.icon('log-out', label: context.t('occasion.leave'), size: ButtonSize.sm, onTap: () => _drop(context, guest)),
+    trailing: _waitsForMe(occasion, guest) || occasion.cancelled
+        ? null
+        : UiButton.icon('log-out', label: context.t('occasion.leave'), size: ButtonSize.sm, onTap: () => _drop(context, guest)),
   );
 }
 

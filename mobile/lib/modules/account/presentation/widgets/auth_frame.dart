@@ -23,9 +23,14 @@ class AuthFrame extends StatelessWidget {
   Widget build(BuildContext context) => UiPage(
     children: [
       Center(
-        child: ClipOval(child: UiBrand.photo(picture, width: _picture, height: _picture)),
+        child: ClipOval(
+          child: UiBrand.photo(picture, width: _picture, height: _picture),
+        ),
       ),
-      Semantics(header: true, child: Text(title, textAlign: TextAlign.center, style: Letter.hero)),
+      Semantics(
+        header: true,
+        child: Text(title, textAlign: TextAlign.center, style: Letter.hero),
+      ),
       if (sub != null) Text(sub!, textAlign: TextAlign.center, style: Letter.body.on(Shade.mute)),
       ...children,
     ],

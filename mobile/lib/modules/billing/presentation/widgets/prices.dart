@@ -68,7 +68,10 @@ class Plans extends StatelessWidget {
     BillingApi.plans,
     waiting: const UiSkeleton(tall: true),
     builder: (context, plans, _) {
-      final shown = [for (final plan in plans) if (!member || !plan.isFree) plan];
+      final shown = [
+        for (final plan in plans)
+          if (!member || !plan.isFree) plan,
+      ];
       if (shown.isEmpty) return UiEmpty(icon: 'badge-percent', title: context.t('price.none'));
       return cards(shown, (plan) => _PlanCard(plan, isCurrent: plan.id == current));
     },
@@ -87,7 +90,11 @@ class _PlanCard extends StatelessWidget {
     final strong = plan.isFeatured;
     final (ink, soft, mark) = strong ? (Shade.white, Shade.white.withValues(alpha: 0.85), Shade.mint) : (Shade.ink, Shade.mute, Shade.brand);
     final size = plan.petLimit == null ? t('price.any_pets') : t('price.pets', const {}, plan.petLimit);
-    final per = plan.months == 1 ? t('price.month') : plan.months == 12 ? t('price.year') : t('price.months', const {}, plan.months);
+    final per = plan.months == 1
+        ? t('price.month')
+        : plan.months == 12
+        ? t('price.year')
+        : t('price.months', const {}, plan.months);
     return UiPanel(
       color: strong ? Shade.brand : null,
       children: [
@@ -103,7 +110,15 @@ class _PlanCard extends StatelessWidget {
                 ],
               ),
             ),
-            UiIcon(plan.petLimit == 1 ? 'paw-print' : plan.petLimit == null ? 'house-heart' : 'heart-handshake', size: 44, color: mark),
+            UiIcon(
+              plan.petLimit == 1
+                  ? 'paw-print'
+                  : plan.petLimit == null
+                  ? 'house-heart'
+                  : 'heart-handshake',
+              size: 44,
+              color: mark,
+            ),
           ],
         ),
         PriceTag(plan.price, per: plan.isFree ? null : per, ink: ink),
@@ -122,7 +137,13 @@ class _PlanCard extends StatelessWidget {
         ),
         if (isCurrent) UiTag(t('price.current'), icon: 'circle-check', tone: TagTone.solid),
         UiButton(
-          t(isCurrent ? 'price.renew' : plan.isFree ? 'price.start_free' : 'price.choose'),
+          t(
+            isCurrent
+                ? 'price.renew'
+                : plan.isFree
+                ? 'price.start_free'
+                : 'price.choose',
+          ),
           icon: plan.isFree ? 'paw-print' : 'credit-card',
           size: ButtonSize.lg,
           wide: true,
@@ -143,8 +164,10 @@ class BestOffer extends StatelessWidget {
     BillingApi.plans,
     waiting: const SizedBox.shrink(),
     builder: (context, plans, _) {
-      final offers = [for (final plan in plans) if (plan.price.saving > 0) plan]
-        ..sort((a, b) => a.isFeatured != b.isFeatured ? (a.isFeatured ? -1 : 1) : b.price.saving - a.price.saving);
+      final offers = [
+        for (final plan in plans)
+          if (plan.price.saving > 0) plan,
+      ]..sort((a, b) => a.isFeatured != b.isFeatured ? (a.isFeatured ? -1 : 1) : b.price.saving - a.price.saving);
       final best = offers.firstOrNull;
       if (best == null) return const SizedBox.shrink();
       final show = context.show;
@@ -165,7 +188,10 @@ class BestOffer extends StatelessWidget {
                     Text.rich(
                       TextSpan(
                         children: [
-                          TextSpan(text: show.usd(best.price.listUsd), style: const TextStyle(decoration: TextDecoration.lineThrough)),
+                          TextSpan(
+                            text: show.usd(best.price.listUsd),
+                            style: const TextStyle(decoration: TextDecoration.lineThrough),
+                          ),
                           TextSpan(text: '  ${show.dots([show.usd(best.price.usd), if (best.price.syp != null) show.syp(best.price.syp!)])}'),
                         ],
                       ),

@@ -26,7 +26,10 @@ class UiTap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final press = onTap ?? (to == null ? null : () => context.kernel.navigation.open(to!));
-    final shape = RoundedRectangleBorder(borderRadius: Shade.round(radius), side: border ? BorderSide(color: borderColor ?? Shade.line, width: 1.5) : BorderSide.none);
+    final shape = RoundedRectangleBorder(
+      borderRadius: Shade.round(radius),
+      side: border ? BorderSide(color: borderColor ?? Shade.line, width: 1.5) : BorderSide.none,
+    );
     return Semantics(
       button: press != null,
       label: label,

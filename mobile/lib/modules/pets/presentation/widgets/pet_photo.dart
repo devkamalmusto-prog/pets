@@ -15,7 +15,12 @@ class PetPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final blank = ColoredBox(color: Shade.well, child: Center(child: UiIcon(pet.species.icon, size: icon, color: Shade.brand)));
+    final blank = ColoredBox(
+      color: Shade.well,
+      child: Center(
+        child: UiIcon(pet.species.icon, size: icon, color: Shade.brand),
+      ),
+    );
     final photo = pet.photo;
     return SizedBox(
       width: width,

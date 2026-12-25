@@ -43,7 +43,8 @@ class DirectoryPage extends StatelessWidget {
               pins: (rows) => [
                 for (final row in rows)
                   for (final branch in row.branches)
-                    if (branch.address.location case final at?) (at: at, label: [row.name, branch.name].where((part) => part.isNotEmpty).join(' - '), tone: Tone.brand, to: '/directory/${row.slug}'),
+                    if (branch.address.location case final at?)
+                      (at: at, label: [row.name, branch.name].where((part) => part.isNotEmpty).join(' - '), tone: Tone.brand, to: '/directory/${row.slug}'),
               ],
             ),
           ),
@@ -64,7 +65,11 @@ class VetsPage extends StatelessWidget {
     final t = context.t;
     return UiPage(
       children: [
-        UiHead(t('directory.vets_title'), icon: 'stethoscope', actions: [UiButton(t('directory.places'), icon: 'hospital', tone: ButtonTone.soft, to: '/directory')]),
+        UiHead(
+          t('directory.vets_title'),
+          icon: 'stethoscope',
+          actions: [UiButton(t('directory.places'), icon: 'hospital', tone: ButtonTone.soft, to: '/directory')],
+        ),
         Filtered(
           const ['q', 'governorate_id', 'city_id', 'specialty_id', 'rating', 'sort', 'open_now', 'bookable', 'lat', 'lng', 'km'],
           sorts: const ['newest', 'rating', 'nearest'],

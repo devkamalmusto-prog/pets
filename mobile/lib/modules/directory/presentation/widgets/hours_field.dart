@@ -46,7 +46,13 @@ class HoursField extends StatelessWidget {
                       children: [
                         for (final part in const ['open', 'close'])
                           Expanded(
-                            child: UiDate(kind: DateKind.time, icon: 'clock', label: t('place.$part'), value: now.text(part), onChanged: (time) => set(day, {...now, part: time ?? _usual[part]})),
+                            child: UiDate(
+                              kind: DateKind.time,
+                              icon: 'clock',
+                              label: t('place.$part'),
+                              value: now.text(part),
+                              onChanged: (time) => set(day, {...now, part: time ?? _usual[part]}),
+                            ),
                           ),
                       ],
                     ),

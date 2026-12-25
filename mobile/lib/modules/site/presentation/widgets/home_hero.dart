@@ -15,7 +15,10 @@ class HomeHero extends StatelessWidget {
     final (t, show) = (context.t, context.show);
     final white = Shade.white;
     // Real totals only. A number that is still zero is not shown.
-    final totals = [for (final MapEntry(:key, value: icon) in _totals.entries) if (site.totals.whole(key) > 0) (key: key, icon: icon, count: site.totals.whole(key))];
+    final totals = [
+      for (final MapEntry(:key, value: icon) in _totals.entries)
+        if (site.totals.whole(key) > 0) (key: key, icon: icon, count: site.totals.whole(key)),
+    ];
     return Waves(
       color: Shade.brand,
       radius: 30,
@@ -42,7 +45,9 @@ class HomeHero extends StatelessWidget {
                   spacing: 10,
                   children: [
                     UiIcon('search', size: 28, color: Shade.brand),
-                    Expanded(child: Text(t('home.search'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.note)),
+                    Expanded(
+                      child: Text(t('home.search'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.note),
+                    ),
                   ],
                 ),
               ),

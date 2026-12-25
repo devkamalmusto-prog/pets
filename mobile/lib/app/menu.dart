@@ -44,11 +44,17 @@ bool _inside(String path, String root) => path == root || path.startsWith('$root
 const _adminRoots = {'/admin', '/admin/reviews', '/admin/payments', '/admin/orders', '/admin/moderation', '/admin/users', '/admin/control', '/admin/messaging', '/admin/lists'};
 
 /// The first page of every link a menu may show.
-final _roots = {'/', ..._adminRoots, for (final places in menuLinks.values) for (final (to, _) in places.values) to};
+final _roots = {
+  '/',
+  ..._adminRoots,
+  for (final places in menuLinks.values)
+    for (final (to, _) in places.values) to,
+};
 
 bool isRoot(String path) => _roots.contains(path) || deskLinks.any((link) => path == '/desk/${deskOf(path)}${link.$1}');
 
-bool isMarked(NavItem item, String path) => Area.values.any((area) => area.home == item.to) || item.to == '/desk/${deskOf(item.to)}' ? path == item.to : [item.to, ...item.holds].any((root) => _inside(path, root));
+bool isMarked(NavItem item, String path) =>
+    Area.values.any((area) => area.home == item.to) || item.to == '/desk/${deskOf(item.to)}' ? path == item.to : [item.to, ...item.holds].any((root) => _inside(path, root));
 
 /// The links of an area, as the team ordered them, for what this person may do.
 List<NavItem> linksOf(Area area, Kernel kernel, [String path = '']) {
@@ -122,6 +128,8 @@ List<NavItem> tilesOf(Area area, Kernel kernel, [String path = '']) {
     item('/app/profile', 'settings', 'account'),
     item('/', 'globe', 'back_to_site'),
   ];
-  final shown = {for (final item in [...barOf(area, kernel, path), ?mainOf(area, kernel, path), ...tiles]) item.to};
+  final shown = {
+    for (final item in [...barOf(area, kernel, path), ?mainOf(area, kernel, path), ...tiles]) item.to,
+  };
   return [...linksOf(area, kernel, path).where((item) => !shown.contains(item.to)), ...tiles];
 }

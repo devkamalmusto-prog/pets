@@ -12,7 +12,13 @@ class DoctorList extends StatelessWidget {
   void _remove(BuildContext context, Doctor doctor) => context.kernel.act(
     Verb.delete,
     care.doctor(doctor.id),
-    ask: Question(context.t('doctors.delete_ask', {'name': doctor.name}), body: context.t('doctors.delete_body'), yes: context.t('common.yes_delete'), icon: 'trash-2', tone: Tone.red),
+    ask: Question(
+      context.t('doctors.delete_ask', {'name': doctor.name}),
+      body: context.t('doctors.delete_body'),
+      yes: context.t('common.yes_delete'),
+      icon: 'trash-2',
+      tone: Tone.red,
+    ),
   );
 
   @override

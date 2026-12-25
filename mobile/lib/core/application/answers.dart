@@ -45,7 +45,10 @@ class Answers {
     meta: envelope.one('meta', (meta) => meta) ?? const {},
   );
 
-  Answer<T>? peek<T>(Endpoint<T> to, [Json query = const {}]) => switch (_seen[keyOf(to, query)]) { null => null, final Json seen => open(to, seen) };
+  Answer<T>? peek<T>(Endpoint<T> to, [Json query = const {}]) => switch (_seen[keyOf(to, query)]) {
+    null => null,
+    final Json seen => open(to, seen),
+  };
 
   /// What an earlier visit left on the phone. Administration never leaves anything there.
   Future<Answer<T>?> recall<T>(Endpoint<T> to, [Json query = const {}]) async {
@@ -57,7 +60,10 @@ class Answers {
     return age > rule.longest ? null : open(to, kept['answer'] as Json);
   }
 
-  bool _isNew(String key) => switch (_asked[key]) { (final at, final version) => version == this.version.value && DateTime.now().difference(at) < _new, null => false };
+  bool _isNew(String key) => switch (_asked[key]) {
+    (final at, final version) => version == this.version.value && DateTime.now().difference(at) < _new,
+    null => false,
+  };
 
   /// Asks the API. Two askers of the same thing share one request. With [now] even a young answer is too old.
   Future<Answer<T>> fetch<T>(Endpoint<T> to, [Json query = const {}, bool now = false]) async {

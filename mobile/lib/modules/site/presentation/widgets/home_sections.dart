@@ -18,7 +18,9 @@ class HomeSection extends StatelessWidget {
       Row(
         spacing: 10,
         children: [
-          Expanded(child: Semantics(header: true, child: Text(title, style: Letter.title))),
+          Expanded(
+            child: Semantics(header: true, child: Text(title, style: Letter.title)),
+          ),
           ?action,
         ],
       ),
@@ -45,7 +47,10 @@ class HomePoint extends StatelessWidget {
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text(title, style: Letter.strong), Text(body, style: Letter.note)],
+          children: [
+            Text(title, style: Letter.strong),
+            Text(body, style: Letter.note),
+          ],
         ),
       ),
     ],
@@ -136,7 +141,11 @@ class _HomeFaqState extends State<HomeFaq> {
                   spacing: 10,
                   children: [
                     Expanded(child: Text(faq.question, style: Letter.strong)),
-                    AnimatedRotation(turns: _open == at ? 0.5 : 0, duration: const Duration(milliseconds: 160), child: UiIcon('chevron-down', size: 28, color: Shade.brand)),
+                    AnimatedRotation(
+                      turns: _open == at ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 160),
+                      child: UiIcon('chevron-down', size: 28, color: Shade.brand),
+                    ),
                   ],
                 ),
                 if (_open == at) Text(faq.answer, style: Letter.body.on(Shade.mute)),

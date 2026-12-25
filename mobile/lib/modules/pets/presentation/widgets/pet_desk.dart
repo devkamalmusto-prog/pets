@@ -29,7 +29,11 @@ class PetDesk extends StatelessWidget {
       PetsApi.one(id),
       beside: [due],
       waiting: waiting,
-      builder: (context, pet, _) => Load(due, waiting: waiting, builder: (context, reminders, _) => _Desk(pet, reminders, tab: tab)),
+      builder: (context, pet, _) => Load(
+        due,
+        waiting: waiting,
+        builder: (context, reminders, _) => _Desk(pet, reminders, tab: tab),
+      ),
     );
   }
 }
@@ -103,7 +107,11 @@ class _DeskState extends State<_Desk> {
       UiDoor(icon: 'clipboard-plus', label: t('owner.quick.record'), to: '$_base/records/new'),
       UiDoor(icon: 'qr-code', label: t('owner.quick.qr'), to: '$_base/qr'),
       UiDoor(icon: 'key-round', label: t('owner.quick.pin'), to: '$_base/pin'),
-      UiDoor(icon: 'hospital', label: t('owner.quick.clinic'), to: '${Uri(path: '/directory', queryParameters: near)}'),
+      UiDoor(
+        icon: 'hospital',
+        label: t('owner.quick.clinic'),
+        to: '${Uri(path: '/directory', queryParameters: near)}',
+      ),
       UiDoor(icon: _pet.isLost ? 'heart-handshake' : 'siren', label: t(_pet.isLost ? 'owner.quick.lost_open' : 'owner.quick.lost'), ink: Shade.red, to: '$_base/lost'),
     ];
   }
@@ -111,7 +119,8 @@ class _DeskState extends State<_Desk> {
   List<TabView> _tabs(BuildContext context) {
     final t = context.t;
     final care = CareApi(Door.owner, _pet.id);
-    TabView tab(String key, String icon, List<Widget> Function() children, {int count = 0}) => (key: key, label: t('owner.tabs.$key'), icon: icon, count: count, children: (_) => children());
+    TabView tab(String key, String icon, List<Widget> Function() children, {int count = 0}) =>
+        (key: key, label: t('owner.tabs.$key'), icon: icon, count: count, children: (_) => children());
     return [
       tab(
         'next',

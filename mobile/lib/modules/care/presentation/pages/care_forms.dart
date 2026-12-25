@@ -27,7 +27,11 @@ class VisitPage extends StatelessWidget {
           care.doctors,
           builder: (context, doctors, _) => visit == fresh
               ? VisitForm(care, doctors: doctors, onSaved: leave)
-              : Load(care.appointment(visit), fresh: true, builder: (context, one, _) => VisitForm(care, visit: one, doctors: doctors, onSaved: leave)),
+              : Load(
+                  care.appointment(visit),
+                  fresh: true,
+                  builder: (context, one, _) => VisitForm(care, visit: one, doctors: doctors, onSaved: leave),
+                ),
         ),
       ],
     );
@@ -52,7 +56,11 @@ class MedicinePage extends StatelessWidget {
       children: (context, _) => [
         medicine == fresh
             ? MedicineForm(care, onSaved: leave)
-            : Load(care.medicine(medicine), fresh: true, builder: (context, one, _) => MedicineForm(care, medicine: one, onSaved: leave)),
+            : Load(
+                care.medicine(medicine),
+                fresh: true,
+                builder: (context, one, _) => MedicineForm(care, medicine: one, onSaved: leave),
+              ),
       ],
     );
   }

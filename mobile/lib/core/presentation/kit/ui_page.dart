@@ -158,7 +158,10 @@ class _UiSkeletonState extends State<UiSkeleton> with SingleTickerProviderStateM
         spacing: 12,
         children: [
           for (var row = 0; row < widget.rows; row++)
-            Container(height: widget.tall ? 130 : 68, decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(20))),
+            Container(
+              height: widget.tall ? 130 : 68,
+              decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(20)),
+            ),
         ],
       ),
     ),
@@ -212,8 +215,7 @@ class _UiTabsState extends State<UiTabs> {
       child: Row(
         spacing: 4,
         children: [
-          for (final tab in widget.tabs)
-            _Tab(tab, key: tab.key == widget.open ? _shown : ValueKey(tab.key), selected: tab.key == widget.open, onTap: () => widget.onOpen(tab.key)),
+          for (final tab in widget.tabs) _Tab(tab, key: tab.key == widget.open ? _shown : ValueKey(tab.key), selected: tab.key == widget.open, onTap: () => widget.onOpen(tab.key)),
         ],
       ),
     ),
@@ -252,7 +254,11 @@ class _Tab extends StatelessWidget {
                     constraints: const BoxConstraints(minWidth: 24),
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(color: Shade.brand, borderRadius: Shade.round(12)),
-                    child: Text('${tab.count}', textAlign: TextAlign.center, style: Letter.tiny.copyWith(color: Shade.card, fontWeight: FontWeight.w700, height: 1.4)),
+                    child: Text(
+                      '${tab.count}',
+                      textAlign: TextAlign.center,
+                      style: Letter.tiny.copyWith(color: Shade.card, fontWeight: FontWeight.w700, height: 1.4),
+                    ),
                   ),
               ],
             ),
@@ -330,15 +336,26 @@ class UiSteps extends StatelessWidget {
         Expanded(
           child: Builder(
             builder: (_) {
-              final (bar, ink) = index < at ? (Shade.mint, Shade.mintInk) : index == at ? (Shade.brand, Shade.brand) : (Shade.well, Shade.mute);
+              final (bar, ink) = index < at
+                  ? (Shade.mint, Shade.mintInk)
+                  : index == at
+                  ? (Shade.brand, Shade.brand)
+                  : (Shade.well, Shade.mute);
               return Semantics(
                 selected: index == at,
                 child: Column(
                   spacing: 6,
                   children: [
-                    Container(height: 5, decoration: BoxDecoration(color: bar, borderRadius: Shade.round(3))),
+                    Container(
+                      height: 5,
+                      decoration: BoxDecoration(color: bar, borderRadius: Shade.round(3)),
+                    ),
                     UiIcon(index < at ? 'check' : step.icon, size: 24, color: ink),
-                    Text(step.label, textAlign: TextAlign.center, style: Letter.tiny.copyWith(color: ink, fontWeight: FontWeight.w700, height: 1.25)),
+                    Text(
+                      step.label,
+                      textAlign: TextAlign.center,
+                      style: Letter.tiny.copyWith(color: ink, fontWeight: FontWeight.w700, height: 1.25),
+                    ),
                   ],
                 ),
               );

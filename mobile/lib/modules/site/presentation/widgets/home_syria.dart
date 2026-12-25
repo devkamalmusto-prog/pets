@@ -56,7 +56,10 @@ class _HomeSyriaState extends State<HomeSyria> {
             width: _pin.width,
             height: _pin.height,
             // A name moves above its pin when a neighbour sits right below it.
-            child: _Pin(place, raised: spots.any((other) => other != spots[at] && (other.dx - spots[at].dx).abs() < 0.2 && other.dy >= spots[at].dy && other.dy - spots[at].dy < 0.12)),
+            child: _Pin(
+              place,
+              raised: spots.any((other) => other != spots[at] && (other.dx - spots[at].dx).abs() < 0.2 && other.dy >= spots[at].dy && other.dy - spots[at].dy < 0.12),
+            ),
           ),
       ],
     );

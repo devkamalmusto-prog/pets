@@ -54,10 +54,18 @@ class Bubble extends StatelessWidget {
       children: [
         if (named) Text(_message.sender.name, style: Letter.tiny.bold.on(quiet)),
         if (_message.removed)
-          Row(mainAxisSize: MainAxisSize.min, spacing: 7, children: [UiIcon('ban', size: 19, color: quiet), Flexible(child: Text(t('chat.removed'), style: Letter.note.on(quiet)))])
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 7,
+            children: [
+              UiIcon('ban', size: 19, color: quiet),
+              Flexible(child: Text(t('chat.removed'), style: Letter.note.on(quiet))),
+            ],
+          )
         else ...[
           if (_message.answers case final quote?) _QuoteBox(quote, light: mine && !plain),
-          if (_message.sticker?.picture case final picture?) UiPicture(picture.url, width: _sticker, height: _sticker, fit: BoxFit.contain, label: _message.sticker!.name, blank: const SizedBox.shrink()),
+          if (_message.sticker?.picture case final picture?)
+            UiPicture(picture.url, width: _sticker, height: _sticker, fit: BoxFit.contain, label: _message.sticker!.name, blank: const SizedBox.shrink()),
           if (_message.photos.isNotEmpty) _photos(context),
           if (_message.body case final body?) Text(body, style: Letter.body.on(ink)),
           if (_message.link case final link?)
@@ -83,7 +91,16 @@ class Bubble extends StatelessWidget {
           children: [
             Text(context.show.clock(_message.createdAt), style: Letter.tiny.on(quiet).copyWith(fontSize: 12.5)),
             if (mine && !_message.removed)
-              UiIcon(switch (row.state) { SendState.wait => 'clock', SendState.failed => 'circle-alert', null => seen ? 'check-check' : 'check' }, size: 17, color: quiet, label: t('chat.state.${row.state?.name ?? (seen ? 'seen' : 'sent')}')),
+              UiIcon(
+                switch (row.state) {
+                  SendState.wait => 'clock',
+                  SendState.failed => 'circle-alert',
+                  null => seen ? 'check-check' : 'check',
+                },
+                size: 17,
+                color: quiet,
+                label: t('chat.state.${row.state?.name ?? (seen ? 'seen' : 'sent')}'),
+              ),
           ],
         ),
       ],

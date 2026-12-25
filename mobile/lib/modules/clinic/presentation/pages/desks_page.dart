@@ -36,7 +36,12 @@ class _DesksPageState extends State<DesksPage> {
               return const UiSkeleton(tall: true);
             }
             if (desks.isEmpty) {
-              return UiEmpty(icon: 'hospital', title: t('desk.none'), body: t('desk.none_body'), actions: [UiButton(t('nav.work'), icon: 'building-2', to: '/app/work')]);
+              return UiEmpty(
+                icon: 'hospital',
+                title: t('desk.none'),
+                body: t('desk.none_body'),
+                actions: [UiButton(t('nav.work'), icon: 'building-2', to: '/app/work')],
+              );
             }
             return cards(
               desks,

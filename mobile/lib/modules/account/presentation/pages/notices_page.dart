@@ -31,7 +31,13 @@ class NoticesPage extends StatelessWidget {
               onMeta: (_) => _read(context.kernel),
               builder: (context, rows) => lines(
                 rows,
-                (notice) => UiRow(icon: notice.icon, title: notice.text, sub: context.show.ago(notice.createdAt), to: notice.link, state: notice.read ? null : UiTag(t('notices.new'), tone: TagTone.mint)),
+                (notice) => UiRow(
+                  icon: notice.icon,
+                  title: notice.text,
+                  sub: context.show.ago(notice.createdAt),
+                  to: notice.link,
+                  state: notice.read ? null : UiTag(t('notices.new'), tone: TagTone.mint),
+                ),
               ),
             ),
           ],

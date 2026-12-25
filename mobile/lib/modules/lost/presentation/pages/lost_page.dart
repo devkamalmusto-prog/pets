@@ -14,7 +14,12 @@ class LostPage extends StatelessWidget {
     final (t, show) = (context.t, context.show);
     return UiPage(
       children: [
-        UiHead(t('lost.title'), sub: t('lost.sub'), icon: 'siren', actions: [UiButton(t('lost.report'), icon: 'siren', tone: ButtonTone.red, to: '/app/pets')]),
+        UiHead(
+          t('lost.title'),
+          sub: t('lost.sub'),
+          icon: 'siren',
+          actions: [UiButton(t('lost.report'), icon: 'siren', tone: ButtonTone.red, to: '/app/pets')],
+        ),
         Filtered(
           const ['species_id', 'governorate_id', 'city_id', 'lat', 'lng', 'km'],
           start: start,

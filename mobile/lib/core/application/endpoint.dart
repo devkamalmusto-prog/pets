@@ -13,8 +13,7 @@ class Endpoint<T> {
 
   static Endpoint<T?> maybe<T>(String path, T Function(Json) as) => Endpoint(path, (data) => data is! Json ? null : as(data));
 
-  static Endpoint<List<T>> many<T>(String path, T Function(Json) as) =>
-      Endpoint(path, (data) => [for (final row in data is List ? data : const []) as(row as Json)]);
+  static Endpoint<List<T>> many<T>(String path, T Function(Json) as) => Endpoint(path, (data) => [for (final row in data is List ? data : const []) as(row as Json)]);
 
   static Endpoint<void> none(String path) => Endpoint(path, (_) {});
 }

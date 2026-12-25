@@ -22,7 +22,10 @@ class UiPaper extends StatelessWidget {
   Widget build(BuildContext context) => switch (file) {
     null => DecoratedBox(
       decoration: BoxDecoration(color: Shade.amberWell, borderRadius: Shade.round(18)),
-      child: Padding(padding: const EdgeInsets.all(16), child: Text(none, style: Letter.label.on(Shade.amberInk))),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(none, style: Letter.label.on(Shade.amberInk)),
+      ),
     ),
     final file => UiTap(
       color: Shade.page,

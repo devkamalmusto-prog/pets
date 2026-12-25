@@ -104,7 +104,10 @@ class _Order extends StatelessWidget {
     final product = _product(form);
     final look = designs.where((one) => one.id == form.text('design_id')).firstOrNull?.look ?? plainLook(context.kernel.platform);
     return [
-      SizedBox(height: _height, child: Center(child: PetTag(pet, look.but({'shape': product.shape})))),
+      SizedBox(
+        height: _height,
+        child: Center(child: PetTag(pet, look.but({'shape': product.shape}))),
+      ),
       Text(product.name, style: Letter.heading),
       if (product.summary != null) Text(product.summary!, style: Letter.note),
       PriceTag(product.price),
@@ -152,7 +155,9 @@ class OrdersPage extends StatelessWidget {
                   children: [
                     SizedBox.square(
                       dimension: _side,
-                      child: Center(child: QrTag(value: row.link, look: row.look, name: row.pet.name, icon: row.pet.species.icon, photo: row.pet.photo)),
+                      child: Center(
+                        child: QrTag(value: row.link, look: row.look, name: row.pet.name, icon: row.pet.species.icon, photo: row.pet.photo),
+                      ),
                     ),
                     Expanded(
                       child: Column(

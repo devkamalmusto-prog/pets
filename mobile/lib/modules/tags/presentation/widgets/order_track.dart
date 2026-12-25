@@ -21,7 +21,9 @@ class OrderTrack extends StatelessWidget {
               selected: index == at,
               child: Container(
                 padding: const EdgeInsets.only(top: 8),
-                decoration: BoxDecoration(border: Border(top: BorderSide(width: 4, color: index <= at ? Shade.mint : Shade.well))),
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(width: 4, color: index <= at ? Shade.mint : Shade.well)),
+                ),
                 child: Column(
                   spacing: 4,
                   children: [

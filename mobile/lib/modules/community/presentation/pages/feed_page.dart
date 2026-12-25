@@ -28,13 +28,28 @@ class _FeedPageState extends State<FeedPage> {
       return UiEmpty(
         icon: 'heart',
         title: t('feed.sign_in'),
-        actions: [UiButton(t('nav.login'), icon: 'log-in', to: '${Uri(path: '/login', queryParameters: {'next': '/community?tab=$_tab'})}')],
+        actions: [
+          UiButton(
+            t('nav.login'),
+            icon: 'log-in',
+            to: '${Uri(path: '/login', queryParameters: {'next': '/community?tab=$_tab'})}',
+          ),
+        ],
       );
     }
     return PostList(
       key: ValueKey(_tab),
-      query: {...query, 'tag': ?_tag, if (own) ...{_tab: true, 'sort': 'latest'} else 'sort': _tab, if (_tab == 'top' && query['period'] == null) 'period': 'month'},
-      title: own ? t('feed.no_$_tab') : query.isNotEmpty || _tag != null ? t('search.none') : null,
+      query: {
+        ...query,
+        'tag': ?_tag,
+        if (own) ...{_tab: true, 'sort': 'latest'} else 'sort': _tab,
+        if (_tab == 'top' && query['period'] == null) 'period': 'month',
+      },
+      title: own
+          ? t('feed.no_$_tab')
+          : query.isNotEmpty || _tag != null
+          ? t('search.none')
+          : null,
       body: own ? t('feed.no_${_tab}_body') : null,
     );
   }

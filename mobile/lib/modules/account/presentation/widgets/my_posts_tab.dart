@@ -36,7 +36,11 @@ class MyPostsTab extends StatelessWidget {
           icon: 'undo-2',
           tone: ButtonTone.soft,
           size: ButtonSize.sm,
-          onTap: () => kernel.act(Verb.post, CommunityApi.restore(post.id), ask: Question(t('account.post_restore'), yes: t('common.yes_restore'), icon: 'undo-2')),
+          onTap: () => kernel.act(
+            Verb.post,
+            CommunityApi.restore(post.id),
+            ask: Question(t('account.post_restore'), yes: t('common.yes_restore'), icon: 'undo-2'),
+          ),
         ),
         UiButton.icon(
           'trash-2',

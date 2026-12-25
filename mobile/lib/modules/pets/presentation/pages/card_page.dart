@@ -35,29 +35,57 @@ class CardPage extends StatelessWidget {
         UiTabbed(
           open: tab,
           tabs: [
-            (key: 'about', label: t('profile.about'), icon: 'id-card', count: 0, children: (_) => [
-              UiFacts([
-                (label: t('pet.age'), value: show.age(card.birthDate, estimated: card.isBirthEstimated), icon: 'cake'),
-                (label: t('pet.color'), value: card.color, icon: 'palette'),
-                (label: t('pet.coat'), value: card.coat, icon: 'feather'),
-                (label: t('pet.neutered'), value: switch (card.isNeutered) { null => null, true => t('pet.yes'), false => t('pet.no') }, icon: 'scissors'),
-                (label: t('pet.marks'), value: card.marks, icon: 'fingerprint-pattern'),
-                (label: t('pet.temperament'), value: card.temperament, icon: 'smile'),
-                (label: t('profile.area'), value: show.area(card.address), icon: 'map-pin'),
-              ]),
-            ]),
-            if (card.showsHealth)
-              (key: 'health', label: t('profile.health'), icon: 'syringe', count: 0, children: (_) => [
+            (
+              key: 'about',
+              label: t('profile.about'),
+              icon: 'id-card',
+              count: 0,
+              children: (_) => [
                 UiFacts([
-                  (label: t('pet.allergies'), value: card.allergies, icon: 'wheat-off'),
-                  (label: t('pet.chronic'), value: card.chronic, icon: 'activity'),
-                  (label: t('pet.food'), value: card.diet, icon: 'bone'),
-                  (label: t('pet.vet'), value: card.doctor?.name, icon: 'stethoscope'),
+                  (label: t('pet.age'), value: show.age(card.birthDate, estimated: card.isBirthEstimated), icon: 'cake'),
+                  (label: t('pet.color'), value: card.color, icon: 'palette'),
+                  (label: t('pet.coat'), value: card.coat, icon: 'feather'),
+                  (
+                    label: t('pet.neutered'),
+                    value: switch (card.isNeutered) {
+                      null => null,
+                      true => t('pet.yes'),
+                      false => t('pet.no'),
+                    },
+                    icon: 'scissors',
+                  ),
+                  (label: t('pet.marks'), value: card.marks, icon: 'fingerprint-pattern'),
+                  (label: t('pet.temperament'), value: card.temperament, icon: 'smile'),
+                  (label: t('profile.area'), value: show.area(card.address), icon: 'map-pin'),
                 ]),
-                card.vaccines.isEmpty ? UiEmpty(icon: 'syringe', title: t('card.no_vaccines')) : VaccineRows(card.vaccines),
-              ]),
+              ],
+            ),
+            if (card.showsHealth)
+              (
+                key: 'health',
+                label: t('profile.health'),
+                icon: 'syringe',
+                count: 0,
+                children: (_) => [
+                  UiFacts([
+                    (label: t('pet.allergies'), value: card.allergies, icon: 'wheat-off'),
+                    (label: t('pet.chronic'), value: card.chronic, icon: 'activity'),
+                    (label: t('pet.food'), value: card.diet, icon: 'bone'),
+                    (label: t('pet.vet'), value: card.doctor?.name, icon: 'stethoscope'),
+                  ]),
+                  card.vaccines.isEmpty ? UiEmpty(icon: 'syringe', title: t('card.no_vaccines')) : VaccineRows(card.vaccines),
+                ],
+              ),
             if (family != null && !family.isEmpty) (key: 'family', label: t('profile.family'), icon: 'network', count: 0, children: (_) => [FamilyTree(chart: family, pet: card)]),
-            (key: 'posts', label: t('profile.posts'), icon: 'message-circle-heart', count: 0, children: (_) => [PostList(query: {'pet': card.slug})]),
+            (
+              key: 'posts',
+              label: t('profile.posts'),
+              icon: 'message-circle-heart',
+              count: 0,
+              children: (_) => [
+                PostList(query: {'pet': card.slug}),
+              ],
+            ),
           ],
         ),
       ],
@@ -67,7 +95,12 @@ class CardPage extends StatelessWidget {
   Widget? _strip(BuildContext context, PetCard card) {
     final t = context.t;
     if (card.alert case final alert?) {
-      return PetStrip(icon: 'siren', title: t('card.lost_strip'), sub: alert.area, action: UiButton(t('card.help'), tone: ButtonTone.light, size: ButtonSize.sm, to: '/lost/${alert.id}'));
+      return PetStrip(
+        icon: 'siren',
+        title: t('card.lost_strip'),
+        sub: alert.area,
+        action: UiButton(t('card.help'), tone: ButtonTone.light, size: ButtonSize.sm, to: '/lost/${alert.id}'),
+      );
     }
     if (card.status != 'for_adoption') return null;
     return PetStrip(

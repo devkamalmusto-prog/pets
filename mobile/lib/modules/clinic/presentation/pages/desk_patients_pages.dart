@@ -63,14 +63,19 @@ class DeskPatientPage extends StatelessWidget {
           waiting: const UiSkeleton(rows: 4),
           builder: (context, row, _) {
             final (one, client) = (row.pet, row.client);
-            Widget list<T>(List<T> rows, String icon, String empty, Widget Function(T row) line, [String? body]) => rows.isEmpty ? UiEmpty(icon: icon, title: t(empty), body: body) : lines(rows, line);
+            Widget list<T>(List<T> rows, String icon, String empty, Widget Function(T row) line, [String? body]) =>
+                rows.isEmpty ? UiEmpty(icon: icon, title: t(empty), body: body) : lines(rows, line);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 14,
               children: [
                 UiPanel(
                   children: [
-                    UiRow(title: one.name, sub: one.kind, lead: UiAvatar(media: one.photo, icon: one.species.icon, size: 84, ring: Shade.mint)),
+                    UiRow(
+                      title: one.name,
+                      sub: one.kind,
+                      lead: UiAvatar(media: one.photo, icon: one.species.icon, size: 84, ring: Shade.mint),
+                    ),
                     UiFacts([
                       (label: t('pet.age'), value: show.age(one.birthDate), icon: 'cake'),
                       (label: t('pet.code'), value: Format.ltr(row.code), icon: 'qr-code'),

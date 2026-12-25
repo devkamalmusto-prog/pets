@@ -33,7 +33,13 @@ class _UiTrendState extends State<UiTrend> {
     final low = widget.fromZero ? 0.0 : values.reduce(min);
     final high = values.reduce(max);
     final spread = high - low;
-    final room = (spread > 0 ? spread : high > 0 ? high : 1) * 0.15;
+    final room =
+        (spread > 0
+            ? spread
+            : high > 0
+            ? high
+            : 1) *
+        0.15;
     final floor = widget.fromZero ? 0.0 : max(0, low - room);
     final times = [for (final point in widget.points) Calendar.parse(point.on).millisecondsSinceEpoch];
     final span = max(1, times.last - times.first);

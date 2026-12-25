@@ -14,7 +14,12 @@ class FamilyDesk extends StatelessWidget {
   String get _base => '/app/pets/${pet.id}/family';
 
   /// What can be added besides the tapped places: where each opens, and its icon.
-  static const _more = {'sibling': ('relatives/new?kind=sibling', 'users'), 'mate': ('relatives/new?kind=mate', 'user-plus'), 'child': ('child', 'baby'), 'mating': ('mating', 'heart')};
+  static const _more = {
+    'sibling': ('relatives/new?kind=sibling', 'users'),
+    'mate': ('relatives/new?kind=mate', 'user-plus'),
+    'child': ('child', 'baby'),
+    'mating': ('mating', 'heart'),
+  };
   static const _roles = {'s': 'sire', 'd': 'dam'};
 
   void _unlink(BuildContext context, String place) => context.kernel.act(
@@ -43,7 +48,8 @@ class FamilyDesk extends StatelessWidget {
     if (node == null) {
       return [
         if (parent) UiButton(t('family.link'), icon: 'link', size: ButtonSize.sm, to: '$_base/parent?role=${_roles[place]}'),
-        if (place != null) UiButton(t('family.write'), icon: 'pencil', size: ButtonSize.sm, tone: parent ? ButtonTone.soft : ButtonTone.brand, to: '$_base/relatives/new?place=$place'),
+        if (place != null)
+          UiButton(t('family.write'), icon: 'pencil', size: ButtonSize.sm, tone: parent ? ButtonTone.soft : ButtonTone.brand, to: '$_base/relatives/new?place=$place'),
       ];
     }
     if (node.written && node.mine) {
@@ -53,7 +59,10 @@ class FamilyDesk extends StatelessWidget {
       ];
     }
     final isChild = !node.written && tree.offspring.any((one) => one.id == node.id);
-    return [if (parent || isChild) UiButton(t('family.unlink'), icon: 'unlink', tone: ButtonTone.line, size: ButtonSize.sm, onTap: () => parent ? _unlink(context, place!) : _disown(context, node))];
+    return [
+      if (parent || isChild)
+        UiButton(t('family.unlink'), icon: 'unlink', tone: ButtonTone.line, size: ButtonSize.sm, onTap: () => parent ? _unlink(context, place!) : _disown(context, node)),
+    ];
   }
 
   @override
@@ -70,7 +79,10 @@ class FamilyDesk extends StatelessWidget {
           FamilyTree(
             chart: tree,
             pet: pet,
-            pending: [for (final MapEntry(:key, :value) in _roles.entries) if (tree.pending.contains(value)) key],
+            pending: [
+              for (final MapEntry(:key, :value) in _roles.entries)
+                if (tree.pending.contains(value)) key,
+            ],
             actions: (place, node) => _actions(context, tree, place, node),
           ),
           UiWrap([
@@ -88,7 +100,9 @@ class FamilyDesk extends StatelessWidget {
                 title: show.join(litter.names),
                 sub: litter.mate == null ? null : t('family.with', {'name': litter.mate}),
                 when: show.date(litter.bornOn),
-                state: litter.confirmed ? UiTag(t('family.born', const {}, litter.count), icon: 'circle-check', tone: TagTone.mint) : UiTag(t('family.waiting'), icon: 'clock', tone: TagTone.amber),
+                state: litter.confirmed
+                    ? UiTag(t('family.born', const {}, litter.count), icon: 'circle-check', tone: TagTone.mint)
+                    : UiTag(t('family.waiting'), icon: 'clock', tone: TagTone.amber),
               ),
             ),
           ],

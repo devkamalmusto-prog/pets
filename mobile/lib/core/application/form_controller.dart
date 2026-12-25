@@ -70,11 +70,19 @@ class FormController extends ChangeNotifier {
     }
   }
 
-  static bool isEmpty(Object? value) => switch (value) { null => true, final String text => text.trim().isEmpty, final List list => list.isEmpty, _ => false };
+  static bool isEmpty(Object? value) => switch (value) {
+    null => true,
+    final String text => text.trim().isEmpty,
+    final List list => list.isEmpty,
+    _ => false,
+  };
 
   FieldCell cell(String name) => _cells[name] ??= FieldCell(null);
   Object? operator [](String name) => _cells[name]?.value;
-  String? text(String name) => switch (this[name]) { null || '' => null, final other => '$other' };
+  String? text(String name) => switch (this[name]) {
+    null || '' => null,
+    final other => '$other',
+  };
   Json get values => {for (final MapEntry(:key, :value) in _cells.entries) key: value.value};
 
   Json get body {

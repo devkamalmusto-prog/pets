@@ -11,7 +11,23 @@ enum TextKind { text, email, phone, password, whole, decimal, link, search, code
 
 /// One line of text, or several with [rows].
 class UiText extends StatefulWidget {
-  const UiText({super.key, this.name, this.label, this.icon, this.hint, this.placeholder, this.kind = TextKind.text, this.rows = 1, this.length, this.value, this.onChanged, this.onDone, this.locked = false, this.autofill, this.trailing});
+  const UiText({
+    super.key,
+    this.name,
+    this.label,
+    this.icon,
+    this.hint,
+    this.placeholder,
+    this.kind = TextKind.text,
+    this.rows = 1,
+    this.length,
+    this.value,
+    this.onChanged,
+    this.onDone,
+    this.locked = false,
+    this.autofill,
+    this.trailing,
+  });
 
   final String? name;
   final String? label;
@@ -59,7 +75,12 @@ class _UiTextState extends State<UiText> {
 
   /// The value was changed by something else than the keyboard.
   void _follow(String now) {
-    if (_text.text != now) _text.value = TextEditingValue(text: now, selection: TextSelection.collapsed(offset: now.length));
+    if (_text.text != now) {
+      _text.value = TextEditingValue(
+        text: now,
+        selection: TextSelection.collapsed(offset: now.length),
+      );
+    }
   }
 
   @override
@@ -82,41 +103,51 @@ class _UiTextState extends State<UiText> {
         child: Row(
           children: [
             Expanded(
-              child: TextField(
-                controller: _text,
-                focusNode: _focus,
-                readOnly: widget.locked,
-                obscureText: widget.kind == TextKind.password && !_shown,
-                enableSuggestions: widget.kind == TextKind.text,
-                autocorrect: widget.kind == TextKind.text,
-                autofillHints: widget.autofill,
-                minLines: widget.rows,
-                maxLines: many ? widget.rows + 4 : 1,
-                maxLength: widget.length,
-                textDirection: ltr ? TextDirection.ltr : null,
-                textAlign: ltr && Directionality.of(context) == TextDirection.rtl ? TextAlign.end : TextAlign.start,
-                keyboardType: switch (widget.kind) {
-                  TextKind.email => TextInputType.emailAddress,
-                  TextKind.phone => TextInputType.phone,
-                  TextKind.whole => TextInputType.number,
-                  TextKind.decimal => const TextInputType.numberWithOptions(decimal: true),
-                  TextKind.link => TextInputType.url,
-                  TextKind.password => TextInputType.visiblePassword,
-                  _ => many ? TextInputType.multiline : TextInputType.text,
-                },
-                textInputAction: widget.kind == TextKind.search ? TextInputAction.search : many ? TextInputAction.newline : TextInputAction.next,
-                inputFormatters: [if (ltr && widget.kind != TextKind.password) const _LatinDigits()],
-                onChanged: link.change,
-                onSubmitted: widget.onDone,
-                onTapOutside: (_) => _focus.unfocus(),
-                style: Letter.body,
-                decoration: InputDecoration(
-                  hintText: widget.placeholder,
-                  hintStyle: Letter.body.on(Shade.hint),
-                  border: InputBorder.none,
-                  isCollapsed: true,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
-                  counterText: '',
+              // The label stands above the box, so a screen reader is told that it belongs to this input.
+              child: MergeSemantics(
+                child: Semantics(
+                  label: widget.label ?? widget.placeholder,
+                  child: TextField(
+                    controller: _text,
+                    focusNode: _focus,
+                    readOnly: widget.locked,
+                    obscureText: widget.kind == TextKind.password && !_shown,
+                    enableSuggestions: widget.kind == TextKind.text,
+                    autocorrect: widget.kind == TextKind.text,
+                    autofillHints: widget.autofill,
+                    minLines: widget.rows,
+                    maxLines: many ? widget.rows + 4 : 1,
+                    maxLength: widget.length,
+                    textDirection: ltr ? TextDirection.ltr : null,
+                    textAlign: ltr && Directionality.of(context) == TextDirection.rtl ? TextAlign.end : TextAlign.start,
+                    keyboardType: switch (widget.kind) {
+                      TextKind.email => TextInputType.emailAddress,
+                      TextKind.phone => TextInputType.phone,
+                      TextKind.whole => TextInputType.number,
+                      TextKind.decimal => const TextInputType.numberWithOptions(decimal: true),
+                      TextKind.link => TextInputType.url,
+                      TextKind.password => TextInputType.visiblePassword,
+                      _ => many ? TextInputType.multiline : TextInputType.text,
+                    },
+                    textInputAction: widget.kind == TextKind.search
+                        ? TextInputAction.search
+                        : many
+                        ? TextInputAction.newline
+                        : TextInputAction.next,
+                    inputFormatters: [if (ltr && widget.kind != TextKind.password) const _LatinDigits()],
+                    onChanged: link.change,
+                    onSubmitted: widget.onDone,
+                    onTapOutside: (_) => _focus.unfocus(),
+                    style: Letter.body,
+                    decoration: InputDecoration(
+                      hintText: widget.placeholder,
+                      hintStyle: Letter.body.on(Shade.hint),
+                      border: InputBorder.none,
+                      isCollapsed: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 13),
+                      counterText: '',
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -126,7 +157,10 @@ class _UiTextState extends State<UiText> {
                 label: context.t(_shown ? 'form.hide' : 'form.show'),
                 child: InkResponse(
                   onTap: () => setState(() => _shown = !_shown),
-                  child: Padding(padding: const EdgeInsets.all(8), child: UiIcon(_shown ? 'eye-off' : 'eye', color: Shade.mute)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: UiIcon(_shown ? 'eye-off' : 'eye', color: Shade.mute),
+                  ),
                 ),
               ),
             ?widget.trailing,

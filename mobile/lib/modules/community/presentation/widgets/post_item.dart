@@ -160,7 +160,10 @@ class _PostItemState extends State<PostItem> {
                 to: '${Uri(path: '/community', queryParameters: {'tab': 'latest', 'tag': tag})}',
                 color: Shade.well,
                 radius: 18,
-                child: Padding(padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6), child: Text('#${tag.replaceAll('_', ' ')}', style: Letter.tiny.bold.on(Shade.brand))),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+                  child: Text('#${tag.replaceAll('_', ' ')}', style: Letter.tiny.bold.on(Shade.brand)),
+                ),
               ),
           ]),
         Row(

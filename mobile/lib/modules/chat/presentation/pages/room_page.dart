@@ -81,24 +81,39 @@ class _RoomState extends State<_Room> {
           UiDoor(
             icon: _about.muted ? 'bell-ring' : 'bell-off',
             label: t('chat.$way'),
-            onTap: () => choose(() => kernel.act(
-              Verb.put,
-              ChatApi.one(_about.id),
-              body: {'muted': !_about.muted},
-              ask: Question(t('chat.${way}_ask'), body: t('chat.${way}_body'), yes: t('chat.$way'), icon: _about.muted ? 'bell-ring' : 'bell-off'),
-            )),
+            onTap: () => choose(
+              () => kernel.act(
+                Verb.put,
+                ChatApi.one(_about.id),
+                body: {'muted': !_about.muted},
+                ask: Question(t('chat.${way}_ask'), body: t('chat.${way}_body'), yes: t('chat.$way'), icon: _about.muted ? 'bell-ring' : 'bell-off'),
+              ),
+            ),
           ),
           UiDoor(
             icon: 'trash-2',
             label: t('chat.hide'),
-            onTap: () => choose(() => leaveAfter(Verb.delete, Endpoint.none(ChatApi.one(_about.id).path), Question(t('chat.hide_ask'), body: t('chat.hide_body'), yes: t('chat.hide'), icon: 'trash-2', tone: Tone.red))),
+            onTap: () => choose(
+              () => leaveAfter(
+                Verb.delete,
+                Endpoint.none(ChatApi.one(_about.id).path),
+                Question(t('chat.hide_ask'), body: t('chat.hide_body'), yes: t('chat.hide'), icon: 'trash-2', tone: Tone.red),
+              ),
+            ),
           ),
           if (_about.personId case final person?) ...[
             UiDoor(
               icon: 'ban',
               label: t('chat.block'),
               ink: Shade.red,
-              onTap: () => choose(() => leaveAfter(Verb.post, ChatApi.block, Question(t('chat.block_ask', {'name': _about.name}), body: t('chat.block_body'), yes: t('chat.block'), icon: 'ban', tone: Tone.red), {'person_id': person})),
+              onTap: () => choose(
+                () => leaveAfter(
+                  Verb.post,
+                  ChatApi.block,
+                  Question(t('chat.block_ask', {'name': _about.name}), body: t('chat.block_body'), yes: t('chat.block'), icon: 'ban', tone: Tone.red),
+                  {'person_id': person},
+                ),
+              ),
             ),
             UiDoor(icon: 'flag', label: t('social.report'), ink: Shade.red, onTap: () => choose(() => kernel.navigation.open('/app/report/user/$person'))),
           ],
@@ -117,7 +132,10 @@ class _RoomState extends State<_Room> {
         ? t('chat.last_here', {'when': context.show.ago(_room.seenAt!)})
         : null;
     return DecoratedBox(
-      decoration: BoxDecoration(color: Shade.card, border: Border(bottom: BorderSide(color: Shade.line))),
+      decoration: BoxDecoration(
+        color: Shade.card,
+        border: Border(bottom: BorderSide(color: Shade.line)),
+      ),
       child: SafeArea(
         bottom: false,
         child: Padding(
@@ -139,7 +157,10 @@ class _RoomState extends State<_Room> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Semantics(header: true, child: Text(_about.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.strong)),
+                            Semantics(
+                              header: true,
+                              child: Text(_about.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.strong),
+                            ),
                             if (sub != null) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.tiny),
                           ],
                         ),
@@ -159,10 +180,23 @@ class _RoomState extends State<_Room> {
   Widget _messages(BuildContext context) {
     final (t, show) = (context.t, context.show);
     if (_room.failure != null && _room.rows.isEmpty) {
-      return SingleChildScrollView(child: UiEmpty(icon: 'cloud-off', title: t('errors.load_title'), body: t('errors.load_body'), actions: [UiButton(t('common.retry'), icon: 'rotate-cw', tone: ButtonTone.soft, onTap: _room.open)]));
+      return SingleChildScrollView(
+        child: UiEmpty(
+          icon: 'cloud-off',
+          title: t('errors.load_title'),
+          body: t('errors.load_body'),
+          actions: [UiButton(t('common.retry'), icon: 'rotate-cw', tone: ButtonTone.soft, onTap: _room.open)],
+        ),
+      );
     }
     if (_room.loading && _room.rows.isEmpty) return const Padding(padding: EdgeInsets.all(16), child: UiSkeleton(rows: 6));
-    if (_room.rows.isEmpty) return Center(child: SingleChildScrollView(child: UiEmpty(icon: 'hand-heart', title: t('chat.first'), body: t('chat.first_body'))));
+    if (_room.rows.isEmpty) {
+      return Center(
+        child: SingleChildScrollView(
+          child: UiEmpty(icon: 'hand-heart', title: t('chat.first'), body: t('chat.first_body')),
+        ),
+      );
+    }
     final rows = _room.rows.reversed.toList();
     final seen = _room.seenKey;
     // The newest message is the first of a list that grows upwards, so it stays in sight and older ones never push the page.
@@ -173,7 +207,11 @@ class _RoomState extends State<_Room> {
       itemCount: rows.length + 1,
       itemBuilder: (context, at) {
         if (at == rows.length) {
-          return _room.hasOlder ? Center(child: UiButton(t('chat.older'), icon: 'history', size: ButtonSize.sm, tone: ButtonTone.soft, onTap: _room.more)) : const SizedBox.shrink();
+          return _room.hasOlder
+              ? Center(
+                  child: UiButton(t('chat.older'), icon: 'history', size: ButtonSize.sm, tone: ButtonTone.soft, onTap: _room.more),
+                )
+              : const SizedBox.shrink();
         }
         final row = rows[at];
         final message = row.message;
@@ -185,7 +223,11 @@ class _RoomState extends State<_Room> {
           key: ValueKey(message.key),
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (newDay) Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Center(child: UiTag(show.day(message.createdAt)))),
+            if (newDay)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Center(child: UiTag(show.day(message.createdAt))),
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
               child: Bubble(
@@ -201,7 +243,10 @@ class _RoomState extends State<_Room> {
             if (at == 0 && _room.typing)
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: Padding(padding: const EdgeInsets.only(top: 6), child: UiTag(t('chat.typing'), icon: 'message-circle')),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: UiTag(t('chat.typing'), icon: 'message-circle'),
+                ),
               ),
           ],
         );

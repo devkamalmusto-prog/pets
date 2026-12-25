@@ -42,7 +42,13 @@ class FormRows extends StatelessWidget {
                 spacing: 10,
                 color: Shade.page,
                 children: [
-                  ...inputs(at, row, (part) => keep([for (final (index, one) in rows.indexed) index == at ? {...one, ...part} : one])),
+                  ...inputs(
+                    at,
+                    row,
+                    (part) => keep([
+                      for (final (index, one) in rows.indexed) index == at ? {...one, ...part} : one,
+                    ]),
+                  ),
                   if (rows.length > least)
                     Align(
                       alignment: AlignmentDirectional.centerEnd,

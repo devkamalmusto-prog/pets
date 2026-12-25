@@ -65,7 +65,12 @@ class _UiFiltersState extends State<UiFilters> {
     super.dispose();
   }
 
-  void _set(Json now) => widget.onChanged({...widget.filters, for (final name in now.keys) if (_under[name] case final below? when _has(below)) below: '', ...now});
+  void _set(Json now) => widget.onChanged({
+    ...widget.filters,
+    for (final name in now.keys)
+      if (_under[name] case final below? when _has(below)) below: '',
+    ...now,
+  });
 
   void _type(String now) {
     _term = now;
@@ -114,15 +119,26 @@ class _UiFiltersState extends State<UiFilters> {
       if (_has('breed_id')) _select('breed_id', 'dna', t('filters.breed'), list: 'breeds', under: 'species_id'),
       if (_has('service_id')) _select('service_id', 'list-checks', t('filters.service'), list: 'services'),
       if (_has('specialty_id')) _select('specialty_id', 'stethoscope', t('filters.specialty'), list: 'specialties'),
-      if (_has('mark') && widget.marks.isNotEmpty) _select('mark', 'tag', t('filters.mark'), options: [for (final MapEntry(:key, :value) in widget.marks.entries) Option.of(key, t('mark.$key'), icon: value)]),
+      if (_has('mark') && widget.marks.isNotEmpty)
+        _select('mark', 'tag', t('filters.mark'), options: [for (final MapEntry(:key, :value) in widget.marks.entries) Option.of(key, t('mark.$key'), icon: value)]),
       for (final MapEntry(key: name, value: (icon, answers)) in _fixed.entries)
         if (_has(name))
-          _select(name, icon, t('filters.$name'), options: [for (final MapEntry(:key, :value) in answers.entries) Option.of(key, t(name == 'comfort' ? 'mark.$key' : 'filters.${name}_of.$key'), icon: value)]),
+          _select(
+            name,
+            icon,
+            t('filters.$name'),
+            options: [for (final MapEntry(:key, :value) in answers.entries) Option.of(key, t(name == 'comfort' ? 'mark.$key' : 'filters.${name}_of.$key'), icon: value)],
+          ),
       if (_has('sort') && widget.sorts.isNotEmpty)
-        _select('sort', 'arrow-down-wide-narrow', t('filters.sort'), options: [
-          for (final sort in widget.sorts)
-            if (sort != 'nearest' || _near) Option.of(sort, t('filters.sort_of.$sort'), icon: Looks.sorts[sort]),
-        ]),
+        _select(
+          'sort',
+          'arrow-down-wide-narrow',
+          t('filters.sort'),
+          options: [
+            for (final sort in widget.sorts)
+              if (sort != 'nearest' || _near) Option.of(sort, t('filters.sort_of.$sort'), icon: Looks.sorts[sort]),
+          ],
+        ),
       for (final MapEntry(:key, :value) in _flags.entries)
         if (_has(key))
           UiButton(
@@ -137,7 +153,9 @@ class _UiFiltersState extends State<UiFilters> {
     ];
     final more = searches
         ? UiButton.icon('sliders-horizontal', label: t('common.filters'), size: ButtonSize.lg, tone: ButtonTone.soft, onTap: () => setState(() => _open = !_open))
-        : Expanded(child: UiButton(t('common.filters'), icon: 'sliders-horizontal', size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, onTap: () => setState(() => _open = !_open)));
+        : Expanded(
+            child: UiButton(t('common.filters'), icon: 'sliders-horizontal', size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, onTap: () => setState(() => _open = !_open)),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
@@ -145,7 +163,10 @@ class _UiFiltersState extends State<UiFilters> {
         Row(
           spacing: 8,
           children: [
-            if (searches) Expanded(child: UiText(kind: TextKind.search, icon: 'search', placeholder: widget.placeholder ?? t('common.search'), value: _term, onChanged: _type)),
+            if (searches)
+              Expanded(
+                child: UiText(kind: TextKind.search, icon: 'search', placeholder: widget.placeholder ?? t('common.search'), value: _term, onChanged: _type),
+              ),
             if (_has('lat'))
               UiButton.icon('locate-fixed', label: t('common.near_me'), size: ButtonSize.lg, tone: _near ? ButtonTone.mint : ButtonTone.soft, busy: _finding, onTap: _nearMe),
             if (choices.isNotEmpty) more,

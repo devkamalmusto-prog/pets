@@ -21,7 +21,14 @@ class CodeNote extends StatelessWidget {
     if (receipt == null) return const SizedBox.shrink();
     final trial = receipt.trialCode;
     final (back, ink) = trial == null ? (Shade.mintWell, Shade.mintInk) : (Shade.amberWell, Shade.amberInk);
-    final text = context.t(trial != null ? 'code.trial' : receipt.byEmail ? 'code.by_email' : 'code.by_sms', {'to': Format.ltr(to)});
+    final text = context.t(
+      trial != null
+          ? 'code.trial'
+          : receipt.byEmail
+          ? 'code.by_email'
+          : 'code.by_sms',
+      {'to': Format.ltr(to)},
+    );
     return DecoratedBox(
       decoration: BoxDecoration(color: back, borderRadius: Shade.round(18)),
       child: Padding(

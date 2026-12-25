@@ -50,7 +50,9 @@ class _StickerBoardState extends State<StickerBoard> {
                     onTap: () => widget.onPick(sticker),
                     child: Padding(
                       padding: const EdgeInsets.all(6),
-                      child: sticker.picture == null ? const SizedBox.shrink() : UiPicture(sticker.picture!.small, width: 90, height: 90, fit: BoxFit.contain, blank: const SizedBox.shrink()),
+                      child: sticker.picture == null
+                          ? const SizedBox.shrink()
+                          : UiPicture(sticker.picture!.small, width: 90, height: 90, fit: BoxFit.contain, blank: const SizedBox.shrink()),
                     ),
                   );
                 },

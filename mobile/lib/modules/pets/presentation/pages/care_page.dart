@@ -19,7 +19,9 @@ class CarePage extends StatelessWidget {
           UiHead(t('care.title', {'name': card.name}), back: '/'),
           PetPassport(
             card,
-            child: stay == null ? null : PetStrip(icon: 'hand-heart', title: t('care.with', {'name': stay.caretaker}), sub: t('care.until', {'date': context.show.date(stay.endsOn)})),
+            child: stay == null
+                ? null
+                : PetStrip(icon: 'hand-heart', title: t('care.with', {'name': stay.caretaker}), sub: t('care.until', {'date': context.show.date(stay.endsOn)})),
           ),
           if (card.phone != null) UiButton(t('scan.call'), icon: 'phone', size: ButtonSize.lg, wide: true, to: Calls.phone(card.phone!)),
           UiPanel(

@@ -59,7 +59,13 @@ class RelativePage extends StatelessWidget {
   Widget _page(BuildContext context, WrittenRelative? one) {
     final t = context.t;
     final place = one?.place ?? (_places.hasMatch(this.place ?? '') ? this.place : null);
-    final kind = one?.kind ?? (place != null ? 'ancestor' : _kinds.contains(this.kind) ? this.kind! : _kinds.first);
+    final kind =
+        one?.kind ??
+        (place != null
+            ? 'ancestor'
+            : _kinds.contains(this.kind)
+            ? this.kind!
+            : _kinds.first);
     final title = one != null
         ? t('family.edit_title', {'name': one.name})
         : place != null
@@ -117,40 +123,46 @@ class LitterPage extends StatelessWidget {
     Widget form(Mating? mating) {
       final due = mating?.expectedOn;
       return UiForm(
-          to: (_) => FamilyApi.litters(id),
-          initial: {
-            'born_on': due != null && due.compareTo(Calendar.day()) < 0 ? due : Calendar.day(),
-            if (mating == null) 'sire_code': '' else 'mating_id': mating.id,
-            'newborns': const [
-              {'name': '', 'gender': null},
-            ],
-          },
-          required: const {'born_on'},
-          accepts: (form) => (form['newborns']! as List).every((row) => (row as Json).text('name').trim().isNotEmpty),
-          ask: (form) => Question(t('family.birth_ask', const {}, count(form)), body: t('family.birth_body'), yes: t('common.yes_add'), icon: 'baby'),
-          send: t('common.save'),
-          sendIcon: 'check',
-          onRefused: (form) async {
-            final kernel = context.kernel;
-            if (await askKinship(kernel, form, FamilyApi.litters(id))) kernel.navigation.leave(PetSheet.home(id, 'family'));
-          },
-          onSaved: (_, _) => context.leave(PetSheet.home(id, 'family')),
-          builder: (context, _) => [
-            UiDate(name: 'born_on', icon: 'cake', max: Calendar.day(), label: t('family.born_on')),
-            if (mating != null) UiRow(title: t('family.father', {'name': mating.male.name}), lead: UiAvatar(media: mating.male.photo, icon: mating.male.species.icon, size: 48)) else UiText(name: 'sire_code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('family.sire_code')),
-            FormRows(
-              name: 'newborns',
-              least: 1,
-              most: _most,
-              add: t('family.add_newborn'),
-              blank: const {'name': '', 'gender': null},
-              inputs: (at, row, edit) => [
-                UiText(icon: 'baby', length: 40, placeholder: t('family.newborn', {'n': at + 1}), value: row.text('name'), onChanged: (now) => edit({'name': now})),
-                UiChoice(small: true, columns: 2, choices: choicesOf(Looks.genders, (key) => t('pet.$key')), value: row.maybe('gender'), onChanged: (now) => edit({'gender': now})),
-              ],
-            ),
+        to: (_) => FamilyApi.litters(id),
+        initial: {
+          'born_on': due != null && due.compareTo(Calendar.day()) < 0 ? due : Calendar.day(),
+          if (mating == null) 'sire_code': '' else 'mating_id': mating.id,
+          'newborns': const [
+            {'name': '', 'gender': null},
           ],
-        );
+        },
+        required: const {'born_on'},
+        accepts: (form) => (form['newborns']! as List).every((row) => (row as Json).text('name').trim().isNotEmpty),
+        ask: (form) => Question(t('family.birth_ask', const {}, count(form)), body: t('family.birth_body'), yes: t('common.yes_add'), icon: 'baby'),
+        send: t('common.save'),
+        sendIcon: 'check',
+        onRefused: (form) async {
+          final kernel = context.kernel;
+          if (await askKinship(kernel, form, FamilyApi.litters(id))) kernel.navigation.leave(PetSheet.home(id, 'family'));
+        },
+        onSaved: (_, _) => context.leave(PetSheet.home(id, 'family')),
+        builder: (context, _) => [
+          UiDate(name: 'born_on', icon: 'cake', max: Calendar.day(), label: t('family.born_on')),
+          if (mating != null)
+            UiRow(
+              title: t('family.father', {'name': mating.male.name}),
+              lead: UiAvatar(media: mating.male.photo, icon: mating.male.species.icon, size: 48),
+            )
+          else
+            UiText(name: 'sire_code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('family.sire_code')),
+          FormRows(
+            name: 'newborns',
+            least: 1,
+            most: _most,
+            add: t('family.add_newborn'),
+            blank: const {'name': '', 'gender': null},
+            inputs: (at, row, edit) => [
+              UiText(icon: 'baby', length: 40, placeholder: t('family.newborn', {'n': at + 1}), value: row.text('name'), onChanged: (now) => edit({'name': now})),
+              UiChoice(small: true, columns: 2, choices: choicesOf(Looks.genders, (key) => t('pet.$key')), value: row.maybe('gender'), onChanged: (now) => edit({'gender': now})),
+            ],
+          ),
+        ],
+      );
     }
 
     return PetSheet(

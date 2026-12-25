@@ -118,7 +118,13 @@ class _Form extends StatelessWidget {
     return UiForm(
       to: (_) => offer == null ? api.addOffer : api.offer(offer!.id),
       verb: offer == null ? Verb.post : Verb.put,
-      initial: {'name': offer?.name ?? '', 'kind': offer?.kind ?? 'visit', 'minutes': offer?.minutes ?? _usualMinutes, 'price_syp': offer?.price, 'is_active': offer?.isActive ?? true},
+      initial: {
+        'name': offer?.name ?? '',
+        'kind': offer?.kind ?? 'visit',
+        'minutes': offer?.minutes ?? _usualMinutes,
+        'price_syp': offer?.price,
+        'is_active': offer?.isActive ?? true,
+      },
       required: const {'name', 'kind', 'minutes'},
       ask: (form) => Question(t('desk.service_save', {'name': form.text('name')}), yes: t('common.yes_save'), icon: 'list-checks'),
       send: t('common.save'),

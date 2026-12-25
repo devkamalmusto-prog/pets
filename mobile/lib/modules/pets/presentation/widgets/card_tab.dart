@@ -26,7 +26,12 @@ class CardTab extends StatelessWidget {
       Verb.patch,
       PetsApi.status(pet.id),
       body: {'status': status},
-      ask: Question(t('owner.card.status_ask', {'status': t('pet.status.$status')}), body: t('owner.card.status_body.$status'), yes: t('common.yes_save'), icon: Looks.pet[status]!.icon),
+      ask: Question(
+        t('owner.card.status_ask', {'status': t('pet.status.$status')}),
+        body: t('owner.card.status_body.$status'),
+        yes: t('common.yes_save'),
+        icon: Looks.pet[status]!.icon,
+      ),
     );
   }
 
@@ -34,7 +39,11 @@ class CardTab extends StatelessWidget {
     Verb.patch,
     PetsApi.privacy(pet.id),
     body: {key: on},
-    ask: Question(context.t(on ? 'owner.card.show_ask' : 'owner.card.hide_ask', {'what': context.t('owner.privacy.$key')}), yes: context.t('common.yes_save'), icon: on ? 'eye' : 'eye-off'),
+    ask: Question(
+      context.t(on ? 'owner.card.show_ask' : 'owner.card.hide_ask', {'what': context.t('owner.privacy.$key')}),
+      yes: context.t('common.yes_save'),
+      icon: on ? 'eye' : 'eye-off',
+    ),
   );
 
   Future<void> _remove(BuildContext context) async {
@@ -54,7 +63,14 @@ class CardTab extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 16,
       children: [
-        UiText(icon: 'lock', kind: TextKind.link, locked: true, label: t('owner.card.link'), hint: t('owner.card.link_hint'), value: pet.link.replaceFirst(RegExp('^https?://'), '')),
+        UiText(
+          icon: 'lock',
+          kind: TextKind.link,
+          locked: true,
+          label: t('owner.card.link'),
+          hint: t('owner.card.link_hint'),
+          value: pet.link.replaceFirst(RegExp('^https?://'), ''),
+        ),
         UiWrap([
           UiButton(t('pet.open_card'), icon: 'id-card', to: '/pets/${pet.slug}'),
           UiButton(t('common.share'), icon: 'share-2', tone: ButtonTone.soft, onTap: () => context.kernel.device.share(pet.link)),
@@ -70,7 +86,13 @@ class CardTab extends StatelessWidget {
             onChanged: (now) => _setStatus(context, now),
           ),
         UiHeading(t('owner.card.privacy'), icon: 'eye'),
-        for (final MapEntry(:key, :value) in _shown.entries) UiToggle(icon: value, label: t('owner.privacy.$key'), value: pet.privacy.flag(key), onChanged: (on) => _setPrivacy(context, key, on: on)),
+        for (final MapEntry(:key, :value) in _shown.entries)
+          UiToggle(
+            icon: value,
+            label: t('owner.privacy.$key'),
+            value: pet.privacy.flag(key),
+            onChanged: (on) => _setPrivacy(context, key, on: on),
+          ),
         UiWrap([
           UiButton(t('common.edit'), icon: 'pencil', tone: ButtonTone.line, to: '/app/pets/${pet.id}/edit'),
           UiButton(t('owner.transfer.title'), icon: 'arrow-left-right', tone: ButtonTone.line, to: '/app/pets/${pet.id}/transfer'),

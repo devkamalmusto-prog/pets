@@ -57,7 +57,11 @@ extension type const Format(Words t) {
   String age(String? birth, {bool estimated = false}) {
     if (birth == null) return t('pet.unknown');
     final months = Calendar.monthsSince(birth);
-    final text = months >= 12 ? t('time.years', const {}, months ~/ 12) : months > 0 ? t('time.months', const {}, months) : t('time.newborn');
+    final text = months >= 12
+        ? t('time.years', const {}, months ~/ 12)
+        : months > 0
+        ? t('time.months', const {}, months)
+        : t('time.newborn');
     return estimated ? t('time.about', {'age': text}) : text;
   }
 
@@ -73,7 +77,11 @@ extension type const Format(Words t) {
   String usd(num value) => '\$${value == value.roundToDouble() ? number(value, digits: 0) : value.toStringAsFixed(2)}';
   String syp(num value) => t('price.syp', {'n': number(value, digits: 2)});
   String distance(double km) => km < 1 ? t('unit.near') : t('unit.km', {'n': number(km, digits: 0)});
-  String due(int days) => days < 0 ? t('time.late', const {}, -days) : days == 0 ? t('time.today') : t('time.in_days', const {}, days);
+  String due(int days) => days < 0
+      ? t('time.late', const {}, -days)
+      : days == 0
+      ? t('time.today')
+      : t('time.in_days', const {}, days);
   String area(Address? address) => join([address?.governorate?.name, address?.city?.name, address?.district]);
 
   /// Phone numbers and emails keep their own direction inside Arabic text.

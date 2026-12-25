@@ -29,7 +29,12 @@ class BookingsPage extends StatelessWidget {
     );
     return UiPage(
       children: [
-        UiHead(t('nav.bookings'), sub: t('booking.sub'), icon: 'calendar-check', actions: [UiButton(t('booking.book'), icon: 'calendar-plus', to: '/directory?bookable=1')]),
+        UiHead(
+          t('nav.bookings'),
+          sub: t('booking.sub'),
+          icon: 'calendar-check',
+          actions: [UiButton(t('booking.book'), icon: 'calendar-plus', to: '/directory?bookable=1')],
+        ),
         UiTabbed(
           open: tab,
           tabs: [

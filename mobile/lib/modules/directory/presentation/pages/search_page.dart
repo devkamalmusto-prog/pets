@@ -56,7 +56,11 @@ class _SearchPageState extends State<SearchPage> {
     final mark = query['mark'];
     return Listing(
       DirectoryApi.search,
-      query: {...{...query}..remove('mark'), 'marks[0]': ?mark, 'type': ?type},
+      query: {
+        ...{...query}..remove('mark'),
+        'marks[0]': ?mark,
+        'type': ?type,
+      },
       icon: 'search',
       empty: t('search.none'),
       body: t('search.none_body'),

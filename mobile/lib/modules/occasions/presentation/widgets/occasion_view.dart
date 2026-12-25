@@ -18,9 +18,14 @@ class OccasionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final (t, show) = (context.t, context.show);
     final when = show.dots([show.day(occasion.startsAt), show.clock(occasion.startsAt)]);
-    final coming = [for (final guest in occasion.guests) if (guest.status == 'accepted') guest.pet];
+    final coming = [
+      for (final guest in occasion.guests)
+        if (guest.status == 'accepted') guest.pet,
+    ];
     // A marriage shows both of them.
-    final pair = [if (occasion.kind == 'marriage' && occasion.guests.isNotEmpty) ...[occasion.host, occasion.guests.first.pet]];
+    final pair = [
+      if (occasion.kind == 'marriage' && occasion.guests.isNotEmpty) ...[occasion.host, occasion.guests.first.pet],
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 16,
@@ -51,7 +56,10 @@ class OccasionView extends StatelessWidget {
                     ],
                   )
                 else if (occasion.picture case final photo?)
-                  ClipRRect(borderRadius: Shade.round(20), child: UiPicture(photo.url, height: 190, label: occasion.title))
+                  ClipRRect(
+                    borderRadius: Shade.round(20),
+                    child: UiPicture(photo.url, height: 190, label: occasion.title),
+                  )
                 else
                   UiIcon(occasion.icon, size: 120, color: Shade.mint),
                 Align(alignment: AlignmentDirectional.centerStart, child: OccasionTag(occasion)),
@@ -68,7 +76,11 @@ class OccasionView extends StatelessWidget {
               (label: t('occasion.when'), value: when, icon: 'calendar-clock'),
               (label: t('occasion.where'), value: show.area(occasion.address), icon: 'map-pin'),
               (label: t('occasion.street'), value: occasion.address.street, icon: 'signpost'),
-              (label: t('occasion.room'), value: occasion.maxGuests == null ? t('occasion.room_open') : t('occasion.room_n', {'n': occasion.guestsCount, 'most': occasion.maxGuests}), icon: 'users'),
+              (
+                label: t('occasion.room'),
+                value: occasion.maxGuests == null ? t('occasion.room_open') : t('occasion.room_n', {'n': occasion.guestsCount, 'most': occasion.maxGuests}),
+                icon: 'users',
+              ),
             ]),
             if (occasion.about != null) Text(occasion.about!, style: Letter.body),
             if (occasion.address.location case final at?) UiMap(pins: [(at: at, label: occasion.title, tone: Tone.brand, to: null)], height: 220),

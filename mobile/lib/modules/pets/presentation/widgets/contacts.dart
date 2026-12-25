@@ -17,7 +17,13 @@ class Contacts extends StatelessWidget {
     return UiPanel(
       color: Shade.redWell,
       children: [
-        Row(spacing: 10, children: [UiIcon('siren', size: 34, color: Shade.red), Expanded(child: Text(t('contact.title'), style: Letter.heading.on(Shade.red)))]),
+        Row(
+          spacing: 10,
+          children: [
+            UiIcon('siren', size: 34, color: Shade.red),
+            Expanded(child: Text(t('contact.title'), style: Letter.heading.on(Shade.red))),
+          ],
+        ),
         for (final one in card.contacts)
           UiPanel(
             padding: 12,
@@ -34,7 +40,9 @@ class Contacts extends StatelessWidget {
               Row(
                 spacing: 8,
                 children: [
-                  Expanded(child: UiButton(t('common.call'), icon: 'phone', tone: ButtonTone.red, size: ButtonSize.lg, wide: true, to: Calls.phone(one.phone))),
+                  Expanded(
+                    child: UiButton(t('common.call'), icon: 'phone', tone: ButtonTone.red, size: ButtonSize.lg, wide: true, to: Calls.phone(one.phone)),
+                  ),
                   Expanded(
                     child: UiButton(
                       t('profile.whatsapp'),

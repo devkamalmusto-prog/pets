@@ -81,7 +81,12 @@ class _Opening extends StatelessWidget {
             Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0.35, 0.72, 1], colors: [back.withValues(alpha: 0), back.withValues(alpha: 0.86), back]),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0.35, 0.72, 1],
+                    colors: [back.withValues(alpha: 0), back.withValues(alpha: 0.86), back],
+                  ),
                 ),
               ),
             ),

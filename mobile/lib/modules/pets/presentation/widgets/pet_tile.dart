@@ -25,7 +25,10 @@ class PetTile extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ConstrainedBox(constraints: const BoxConstraints(minHeight: _side), child: PetPhoto(pet, width: _side, icon: 64)),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: _side),
+              child: PetPhoto(pet, width: _side, icon: 64),
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(12),

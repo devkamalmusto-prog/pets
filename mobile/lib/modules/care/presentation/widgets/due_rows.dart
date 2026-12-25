@@ -15,7 +15,8 @@ class DueRows extends StatelessWidget {
 
   static int near(List<Reminder> rows) => rows.where((row) => row.daysLeft <= soon).length;
 
-  String _finish(Reminder row) => '${Uri(path: '/app/pets/${row.pet?.id ?? petId}/records/new', queryParameters: {'kind': row.kind, 'title': row.title, 'protocol': ?row.protocolId})}';
+  String _finish(Reminder row) =>
+      '${Uri(path: '/app/pets/${row.pet?.id ?? petId}/records/new', queryParameters: {'kind': row.kind, 'title': row.title, 'protocol': ?row.protocolId})}';
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,15 @@ class DueRows extends StatelessWidget {
         sub: show.dots([row.pet?.name, t(row.isMandatory ? 'owner.next.mandatory' : 'owner.next.advised')]),
         when: show.date(row.dueOn),
         tone: row.daysLeft < 0 ? Tone.red : Tone.brand,
-        state: UiTag(show.due(row.daysLeft), icon: 'clock', tone: row.daysLeft < 0 ? TagTone.red : row.daysLeft <= soon ? TagTone.amber : TagTone.soft),
+        state: UiTag(
+          show.due(row.daysLeft),
+          icon: 'clock',
+          tone: row.daysLeft < 0
+              ? TagTone.red
+              : row.daysLeft <= soon
+              ? TagTone.amber
+              : TagTone.soft,
+        ),
         trailing: UiButton(t('common.done'), icon: 'check', tone: ButtonTone.mint, size: ButtonSize.sm, to: _finish(row)),
       ),
     );

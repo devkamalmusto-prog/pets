@@ -40,13 +40,33 @@ enum ButtonSize {
 
 /// The one button of the platform. Without [text] it is square, and [label] speaks for its icon.
 class UiButton extends StatelessWidget {
-  const UiButton(this.text, {super.key, this.icon, this.onTap, this.to, this.tone = ButtonTone.brand, this.size = ButtonSize.md, this.busy = false, this.enabled = true, this.wide = false})
-    : label = null,
-      ink = null;
+  const UiButton(
+    this.text, {
+    super.key,
+    this.icon,
+    this.onTap,
+    this.to,
+    this.tone = ButtonTone.brand,
+    this.size = ButtonSize.md,
+    this.busy = false,
+    this.enabled = true,
+    this.wide = false,
+  }) : label = null,
+       ink = null;
 
-  const UiButton.icon(String this.icon, {super.key, required String this.label, this.onTap, this.to, this.tone = ButtonTone.ghost, this.size = ButtonSize.md, this.busy = false, this.enabled = true, this.ink})
-    : text = null,
-      wide = false;
+  const UiButton.icon(
+    String this.icon, {
+    super.key,
+    required String this.label,
+    this.onTap,
+    this.to,
+    this.tone = ButtonTone.ghost,
+    this.size = ButtonSize.md,
+    this.busy = false,
+    this.enabled = true,
+    this.ink,
+  }) : text = null,
+       wide = false;
 
   final String? text;
   final String? icon;
@@ -67,7 +87,11 @@ class UiButton extends StatelessWidget {
     final press = !enabled || busy ? null : onTap ?? (to == null ? null : () => context.kernel.navigation.open(to!));
     final off = press == null && !busy;
     final (back, drawnInk) = tone.colors;
-    final color = off && tone != ButtonTone.ghost ? Shade.hint : off ? Shade.edge : ink ?? drawnInk;
+    final color = off && tone != ButtonTone.ghost
+        ? Shade.hint
+        : off
+        ? Shade.edge
+        : ink ?? drawnInk;
     final shape = RoundedRectangleBorder(
       borderRadius: Shade.round(size.radius),
       side: tone == ButtonTone.line && !off ? BorderSide(color: Shade.line, width: 2) : BorderSide.none,
@@ -87,7 +111,10 @@ class UiButton extends StatelessWidget {
           onTap: press,
           customBorder: shape,
           child: text == null
-              ? SizedBox.square(dimension: size.height, child: Center(child: drawn))
+              ? SizedBox.square(
+                  dimension: size.height,
+                  child: Center(child: drawn),
+                )
               : ConstrainedBox(
                   constraints: BoxConstraints(minHeight: size.height),
                   child: Padding(
@@ -98,7 +125,13 @@ class UiButton extends StatelessWidget {
                       spacing: 8,
                       children: [
                         ?drawn,
-                        Flexible(child: Text(text!, textAlign: TextAlign.center, style: Letter.label.copyWith(fontSize: size.letters, color: color, height: 1.25))),
+                        Flexible(
+                          child: Text(
+                            text!,
+                            textAlign: TextAlign.center,
+                            style: Letter.label.copyWith(fontSize: size.letters, color: color, height: 1.25),
+                          ),
+                        ),
                       ],
                     ),
                   ),

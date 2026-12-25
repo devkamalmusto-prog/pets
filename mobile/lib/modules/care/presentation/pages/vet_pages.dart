@@ -26,7 +26,11 @@ class VetHomePage extends StatelessWidget {
     final (t, show) = (context.t, context.show);
     return UiPage(
       children: [
-        UiHead(t('nav.vet_area'), icon: 'stethoscope', actions: [UiButton(t('vet.open_file'), icon: 'key-round', size: ButtonSize.lg, to: '/vet/open')]),
+        UiHead(
+          t('nav.vet_area'),
+          icon: 'stethoscope',
+          actions: [UiButton(t('vet.open_file'), icon: 'key-round', size: ButtonSize.lg, to: '/vet/open')],
+        ),
         Load(
           VetApi.dashboard,
           live: const ['notice'],
@@ -272,7 +276,13 @@ class VetVisitPage extends StatelessWidget {
       tab: 'visits',
       title: context.t(visit == fresh ? 'visit.next' : 'visit.edit'),
       children: (_, _) => [
-        visit == fresh ? VisitForm(care, onSaved: leave) : Load(care.appointment(visit), fresh: true, builder: (_, one, _) => VisitForm(care, visit: one, onSaved: leave)),
+        visit == fresh
+            ? VisitForm(care, onSaved: leave)
+            : Load(
+                care.appointment(visit),
+                fresh: true,
+                builder: (_, one, _) => VisitForm(care, visit: one, onSaved: leave),
+              ),
       ],
     );
   }
@@ -293,7 +303,13 @@ class VetMedicinePage extends StatelessWidget {
       tab: 'medicines',
       title: context.t(medicine == fresh ? 'medicine.new' : 'medicine.edit'),
       children: (_, _) => [
-        medicine == fresh ? MedicineForm(care, onSaved: leave) : Load(care.medicine(medicine), fresh: true, builder: (_, one, _) => MedicineForm(care, medicine: one, onSaved: leave)),
+        medicine == fresh
+            ? MedicineForm(care, onSaved: leave)
+            : Load(
+                care.medicine(medicine),
+                fresh: true,
+                builder: (_, one, _) => MedicineForm(care, medicine: one, onSaved: leave),
+              ),
       ],
     );
   }

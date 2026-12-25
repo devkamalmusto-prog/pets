@@ -21,8 +21,13 @@ class UiRows extends StatelessWidget {
     children: [
       for (final (at, child) in children.indexed)
         DecoratedBox(
-          decoration: BoxDecoration(border: at == 0 ? null : Border(top: BorderSide(color: Shade.line))),
-          child: Padding(padding: EdgeInsets.only(top: at == 0 ? 0 : 14, bottom: at == children.length - 1 ? 0 : 14), child: child),
+          decoration: BoxDecoration(
+            border: at == 0 ? null : Border(top: BorderSide(color: Shade.line)),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(top: at == 0 ? 0 : 14, bottom: at == children.length - 1 ? 0 : 14),
+            child: child,
+          ),
         ),
     ],
   );
@@ -30,7 +35,20 @@ class UiRows extends StatelessWidget {
 
 /// One line of any list: what it is, when, its state and what can be done.
 class UiRow extends StatelessWidget {
-  const UiRow({super.key, required this.title, this.icon, this.lead, this.sub, this.when, this.state, this.tone = Tone.brand, this.to, this.warm, this.trailing, this.actions = const []});
+  const UiRow({
+    super.key,
+    required this.title,
+    this.icon,
+    this.lead,
+    this.sub,
+    this.when,
+    this.state,
+    this.tone = Tone.brand,
+    this.to,
+    this.warm,
+    this.trailing,
+    this.actions = const [],
+  });
 
   final String title;
   final String? icon;
@@ -90,7 +108,10 @@ class UiFacts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final known = [for (final fact in facts) if (fact.value != null && fact.value!.isNotEmpty) fact];
+    final known = [
+      for (final fact in facts)
+        if (fact.value != null && fact.value!.isNotEmpty) fact,
+    ];
     final rows = <Widget>[];
     for (var at = 0; at < known.length; at++) {
       final fact = known[at];
@@ -175,7 +196,10 @@ class UiTotals extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      FittedBox(fit: BoxFit.scaleDown, child: Text(total.value, maxLines: 1, style: Letter.title.copyWith(height: 1.15))),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(total.value, maxLines: 1, style: Letter.title.copyWith(height: 1.15)),
+                      ),
                       Text(total.label, style: Letter.tiny.copyWith(height: 1.3)),
                     ],
                   ),
@@ -212,7 +236,11 @@ class UiDoor extends StatelessWidget {
         spacing: 8,
         children: [
           UiIcon(icon, size: 40, color: ink ?? Shade.brand),
-          Text(label, textAlign: TextAlign.center, style: Letter.label.copyWith(fontSize: 14.5, height: 1.25, color: ink)),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: Letter.label.copyWith(fontSize: 14.5, height: 1.25, color: ink),
+          ),
         ],
       ),
     ),
@@ -236,18 +264,24 @@ class UiNotice extends StatelessWidget {
       decoration: BoxDecoration(color: back, borderRadius: Shade.round(18)),
       child: Padding(
         padding: const EdgeInsets.all(14),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 12,
           children: [
-            UiIcon(icon, size: 34, color: ink),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: Letter.label.on(ink)),
-                  if (body != null) Text(body!, style: Letter.note.on(ink)),
-                ],
-              ),
+            Row(
+              spacing: 12,
+              children: [
+                UiIcon(icon, size: 34, color: ink),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: Letter.label.on(ink)),
+                      if (body != null) Text(body!, style: Letter.note.on(ink)),
+                    ],
+                  ),
+                ),
+              ],
             ),
             ?child,
           ],

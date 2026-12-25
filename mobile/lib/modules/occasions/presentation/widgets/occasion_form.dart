@@ -62,7 +62,12 @@ class _OccasionFormState extends State<OccasionForm> {
         'is_public': one?.isPublic ?? true,
         'max_guests': one?.maxGuests,
       },
-      required: {if (one == null) ...{'host_pet_id', 'kind'}, 'title', 'starts_at', 'governorate_id'},
+      required: {
+        if (one == null) ...{'host_pet_id', 'kind'},
+        'title',
+        'starts_at',
+        'governorate_id',
+      },
       shape: (values) => {...values, 'starts_at': Calendar.moment(values.maybe('starts_at'))},
       watch: const {'kind'},
       accepts: (form) => _common == null || form['accept_kinship'] == true,

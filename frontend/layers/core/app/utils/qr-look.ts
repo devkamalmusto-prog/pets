@@ -80,20 +80,20 @@ function star(radius: number, waist: number) {
 const heart = (size: number) => steps('m', 0, size / 2, 'c', ...[-0.66, -0.48, -0.5, -1.06, 0, -0.76].map(step => step * size), 'c', ...[0.5, -0.3, 0.66, 0.28, 0, 0.76].map(step => step * size), 'z')
 
 /** Dots that are drawn one by one, each around the middle of its own square. */
-const STAMPS: Partial<Record<QrDots, string>> = {
+export const QR_STAMPS: Partial<Record<QrDots, string>> = {
   diamond: 'm0-.63l.63 .63-.63 .63-.63-.63z',
   leaf: 'm-.5-.5h.5a.5 .5 0 0 1 .5 .5v.5h-.5a.5 .5 0 0 1-.5-.5z',
   heart: heart(1.14),
   star: star(0.66, 0.6),
 }
-const FRAMES: Record<QrCorners, [outer: Radii, inner: Radii]> = {
+export const QR_EYES: Record<QrCorners, [outer: Radii, inner: Radii]> = {
   square: [even(0), even(0)],
   soft: [even(2), even(1)],
   round: [even(3.1), even(2.1)],
   leaf: [[2.5, 0, 2.5, 0], [1.2, 0, 1.2, 0]],
 }
 /** What sits inside a corner, around its middle. */
-const PUPILS: Record<QrPupils, string> = {
+export const QR_HEARTS: Record<QrPupils, string> = {
   square: 'm-1.5-1.5h3v3h-3z',
   soft: 'm-.6-1.5h1.2a.9 .9 0 0 1 .9 .9v1.2a.9 .9 0 0 1-.9 .9h-1.2a.9 .9 0 0 1-.9-.9v-1.2a.9 .9 0 0 1 .9-.9z',
   round: 'm-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0z',
@@ -113,7 +113,7 @@ export function drawCode(value: string, look: Pick<QrLook, 'dots' | 'corners' | 
     && !(hole && x >= from && x < from + hole && y >= from && y < from + hole)
   const on = (x: number, y: number) => !!data[y]?.[x] && free(x, y)
 
-  const stamp = STAMPS[look.dots]
+  const stamp = QR_STAMPS[look.dots]
   const standing = look.dots === 'bars'
   /** Colours thrown over the dots. Any other blend is one paint for all of them. */
   const layers = Array.from({ length: look.blend === 'confetti' ? inksOf(look).length : 1 }, () => '')
@@ -135,7 +135,7 @@ export function drawCode(value: string, look: Pick<QrLook, 'dots' | 'corners' | 
     }
   }
 
-  const [outer, inner] = FRAMES[look.corners]
+  const [outer, inner] = QR_EYES[look.corners]
   return {
     size,
     hole: { from, size: hole },
@@ -143,7 +143,7 @@ export function drawCode(value: string, look: Pick<QrLook, 'dots' | 'corners' | 
     /** Short strokes keep the picture ten times smaller than outlines. */
     pen: stamp ? null : { width: 1, cap: look.dots === 'square' ? 'butt' as const : 'round' as const },
     frames: eyes.map(([x, y]) => box(x, y, EYE, outer) + box(x + 1, y + 1, EYE - 2, inner)).join(''),
-    pupils: eyes.map(([x, y]) => `M${x + EYE / 2} ${y + EYE / 2}${PUPILS[look.pupils]}`).join(''),
+    pupils: eyes.map(([x, y]) => `M${x + EYE / 2} ${y + EYE / 2}${QR_HEARTS[look.pupils]}`).join(''),
   }
 }
 

@@ -46,7 +46,10 @@ class AppNavigation implements Navigation {
       navigatorKey: _root,
       initialLocation: start,
       redirect: _guard,
-      errorPageBuilder: (_, state) => NoTransitionPage(key: state.pageKey, child: const Shell(child: MissingPage())),
+      errorPageBuilder: (_, state) => NoTransitionPage(
+        key: state.pageKey,
+        child: const Shell(child: MissingPage()),
+      ),
       routes: [
         ShellRoute(
           pageBuilder: (_, _, child) => NoTransitionPage(child: Shell(child: child)),
@@ -94,7 +97,10 @@ class AppNavigation implements Navigation {
       transitionsBuilder: (context, coming, _, child) {
         final from = Directionality.of(context) == TextDirection.rtl ? -0.08 : 0.08;
         final move = coming.drive(Tween(begin: Offset(from, 0), end: Offset.zero).chain(CurveTween(curve: Curves.easeOutCubic)));
-        return FadeTransition(opacity: coming, child: SlideTransition(position: move, child: child));
+        return FadeTransition(
+          opacity: coming,
+          child: SlideTransition(position: move, child: child),
+        );
       },
     );
   }

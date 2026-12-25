@@ -27,7 +27,10 @@ class ChatList extends StatelessWidget {
           empty: t(kind == null ? 'chat.none' : 'chat.none_unread'),
           body: t(kind == null ? 'chat.none_body' : 'chat.none_unread_body'),
           waiting: const UiSkeleton(rows: 6),
-          builder: (context, rows) => Column(spacing: 8, children: [for (final row in rows) _Line(row, to: '$base/${row.id}', plain: place != null)]),
+          builder: (context, rows) => Column(
+            spacing: 8,
+            children: [for (final row in rows) _Line(row, to: '$base/${row.id}', plain: place != null)],
+          ),
         ),
       ),
     );
@@ -67,7 +70,9 @@ class _Line extends StatelessWidget {
                   Row(
                     spacing: 8,
                     children: [
-                      Expanded(child: Text(row.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.strong)),
+                      Expanded(
+                        child: Text(row.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.strong),
+                      ),
                       if (row.lastAt != null) Text(show.ago(row.lastAt!), style: Letter.tiny),
                     ],
                   ),

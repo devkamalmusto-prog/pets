@@ -41,7 +41,11 @@ class BookPage extends StatelessWidget {
               back: _back,
               children: [
                 if (place.note != null) UiNotice(icon: 'megaphone', title: place.note!, tone: Tone.amber),
-                Load(PetsApi.mine, query: const {'per_page': 50}, builder: (context, pets, _) => _Form(place, pets: pets, pet: pet ?? (pets.length == 1 ? pets.first.id : null))),
+                Load(
+                  PetsApi.mine,
+                  query: const {'per_page': 50},
+                  builder: (context, pets, _) => _Form(place, pets: pets, pet: pet ?? (pets.length == 1 ? pets.first.id : null)),
+                ),
               ],
             ),
     );
@@ -123,7 +127,11 @@ class _Form extends StatelessWidget {
           names: const {'pet_id'},
           fields: (form) => [
             if (pets.isEmpty)
-              UiEmpty(icon: 'paw-print', title: t('booking.no_pets'), actions: [UiButton(t('nav.add'), icon: 'plus', to: '/app/pets/new')])
+              UiEmpty(
+                icon: 'paw-print',
+                title: t('booking.no_pets'),
+                actions: [UiButton(t('nav.add'), icon: 'plus', to: '/app/pets/new')],
+              )
             else
               UiChoice(name: 'pet_id', label: t('booking.which_pet'), choices: petChoices(pets)),
             UiToggle(name: 'shares_file', icon: 'folder-open', label: t('booking.share'), hint: t('booking.share_hint')),

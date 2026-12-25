@@ -79,7 +79,9 @@ class _UiMapState extends State<UiMap> {
               _ready = true;
               if (_seen.length > 1) _frame();
             },
-            onTap: widget.onPick == null ? null : (_, at) => widget.onPick!(GeoPoint.at(double.parse(at.latitude.toStringAsFixed(6)), double.parse(at.longitude.toStringAsFixed(6)))),
+            onTap: widget.onPick == null
+                ? null
+                : (_, at) => widget.onPick!(GeoPoint.at(double.parse(at.latitude.toStringAsFixed(6)), double.parse(at.longitude.toStringAsFixed(6)))),
           ),
           children: [
             TileLayer(urlTemplate: context.kernel.platform.map.tiles, maxNativeZoom: 19, tileProvider: _KeptTiles(), userAgentPackageName: 'app.pety'),
@@ -93,7 +95,10 @@ class _UiMapState extends State<UiMap> {
               alignment: Alignment.bottomRight,
               child: ColoredBox(
                 color: Shade.card.withValues(alpha: 0.8),
-                child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), child: Text('© OpenStreetMap', textDirection: TextDirection.ltr, style: Letter.tiny.copyWith(fontSize: 11))),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  child: Text('© OpenStreetMap', textDirection: TextDirection.ltr, style: Letter.tiny.copyWith(fontSize: 11)),
+                ),
               ),
             ),
           ],
@@ -114,8 +119,15 @@ class _UiMapState extends State<UiMap> {
         dragStartBehavior: DragStartBehavior.down,
         onTap: to == null ? null : () => context.kernel.navigation.open(to),
         child: CustomPaint(
-          painter: _PinPainter(switch (tone) { Tone.red => Shade.red, Tone.mint => Shade.mintInk, _ => Shade.brand }),
-          child: Align(alignment: Alignment(0, -0.42), child: UiIcon('paw-print', size: 22, color: Shade.card)),
+          painter: _PinPainter(switch (tone) {
+            Tone.red => Shade.red,
+            Tone.mint => Shade.mintInk,
+            _ => Shade.brand,
+          }),
+          child: Align(
+            alignment: Alignment(0, -0.42),
+            child: UiIcon('paw-print', size: 22, color: Shade.card),
+          ),
         ),
       ),
     ),

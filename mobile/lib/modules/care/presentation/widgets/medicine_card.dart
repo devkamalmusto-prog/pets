@@ -36,7 +36,10 @@ class MedicineCard extends StatelessWidget {
           title: medicine.name,
           lead: lead ?? UiWell('pill', tone: medicine.isCurrent ? Tone.brand : Tone.amber),
           sub: show.dots([medicine.dose, t('medicine.times', const {}, medicine.timesPerDay), until]),
-          when: [?medicine.instructions, if (medicine.byVet != null) t('visit.by_vet', {'name': medicine.byVet})].join(' '),
+          when: [
+            ?medicine.instructions,
+            if (medicine.byVet != null) t('visit.by_vet', {'name': medicine.byVet}),
+          ].join(' '),
           state: medicine.isCurrent ? null : UiTag(t('medicine.ended'), icon: 'history'),
           actions: medicine.isCurrent ? actions : const [],
         ),
@@ -65,7 +68,10 @@ class MedicineCard extends StatelessWidget {
                   border: index >= given,
                   color: index < given ? Shade.mint : Shade.card,
                   onTap: index == given || index == given - 1 ? () => _tick(context, back: index < given) : null,
-                  child: SizedBox.square(dimension: _dose, child: Center(child: UiIcon(index < given ? 'check' : 'pill', size: 26, color: index < given ? Shade.deep : Shade.brand))),
+                  child: SizedBox.square(
+                    dimension: _dose,
+                    child: Center(child: UiIcon(index < given ? 'check' : 'pill', size: 26, color: index < given ? Shade.deep : Shade.brand)),
+                  ),
                 ),
             ],
           ),

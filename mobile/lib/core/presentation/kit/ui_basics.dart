@@ -22,7 +22,12 @@ class UiWell extends StatelessWidget {
     final (toneBack, toneInk) = Shade.of(tone);
     return DecoratedBox(
       decoration: BoxDecoration(color: back ?? toneBack, borderRadius: Shade.round(size * 0.3)),
-      child: SizedBox.square(dimension: size, child: Center(child: UiIcon(icon, size: size * 0.58, color: ink ?? toneInk))),
+      child: SizedBox.square(
+        dimension: size,
+        child: Center(
+          child: UiIcon(icon, size: size * 0.58, color: ink ?? toneInk),
+        ),
+      ),
     );
   }
 }
@@ -54,7 +59,12 @@ class UiPicture extends StatelessWidget {
         fadeInDuration: const Duration(milliseconds: 120),
         fadeOutDuration: Duration.zero,
         placeholder: (_, _) => ColoredBox(color: Shade.well),
-        errorWidget: (_, _, _) => blank ?? ColoredBox(color: Shade.well, child: Center(child: UiIcon('camera', size: 32, color: Shade.edge))),
+        errorWidget: (_, _, _) =>
+            blank ??
+            ColoredBox(
+              color: Shade.well,
+              child: Center(child: UiIcon('camera', size: 32, color: Shade.edge)),
+            ),
       ),
     );
   }
@@ -74,10 +84,19 @@ class UiAvatar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    foregroundDecoration: ring == null ? null : BoxDecoration(shape: BoxShape.circle, border: Border.all(color: ring!, width: 3)),
+    foregroundDecoration: ring == null
+        ? null
+        : BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: ring!, width: 3),
+          ),
     decoration: BoxDecoration(color: Shade.well, shape: BoxShape.circle),
     clipBehavior: Clip.antiAlias,
-    child: media == null ? Center(child: UiIcon(icon, size: size * 0.58, color: Shade.brand)) : UiPicture(media!.small, width: size, height: size, label: name),
+    child: media == null
+        ? Center(
+            child: UiIcon(icon, size: size * 0.58, color: Shade.brand),
+          )
+        : UiPicture(media!.small, width: size, height: size, label: name),
   );
 }
 
@@ -115,19 +134,24 @@ class UiTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final (back, ink) = tone.colors;
     return DecoratedBox(
-    decoration: BoxDecoration(color: back, borderRadius: Shade.round(16)),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 6,
-        children: [
-          if (icon != null) UiIcon(icon!, size: 18, color: ink),
-          Flexible(child: Text(text, style: Letter.tiny.copyWith(color: ink, fontWeight: FontWeight.w700, height: 1.5))),
-        ],
+      decoration: BoxDecoration(color: back, borderRadius: Shade.round(16)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: [
+            if (icon != null) UiIcon(icon!, size: 18, color: ink),
+            Flexible(
+              child: Text(
+                text,
+                style: Letter.tiny.copyWith(color: ink, fontWeight: FontWeight.w700, height: 1.5),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
   }
 }
 
@@ -145,7 +169,11 @@ class UiPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: color ?? Shade.card, borderRadius: Shade.round(26), border: Border.all(color: Shade.line)),
+    decoration: BoxDecoration(
+      color: color ?? Shade.card,
+      borderRadius: Shade.round(26),
+      border: Border.all(color: Shade.line),
+    ),
     child: Padding(
       padding: EdgeInsets.all(padding * Shade.spacing),
       child: Column(

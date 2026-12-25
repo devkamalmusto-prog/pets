@@ -52,26 +52,60 @@ class OrganizationPage extends StatelessWidget {
             tabs: [
               (key: 'about', label: t('profile.about'), icon: 'id-card', count: 0, children: (_) => [_About(row)]),
               (key: 'branches', label: t('profile.branches'), icon: 'map-pin', count: 0, children: (_) => [Branches(branches: row.branches, name: row.name)]),
-              (key: 'team', label: t('profile.team'), icon: 'users', count: 0, children: (_) => [for (final member in row.team) PersonLine.of(member.person, sub: t('profile.role.${member.role}'))]),
-              (key: 'pets', label: t('profile.pets'), icon: 'paw-print', count: 0, children: (_) => [PublicPets(query: {'organization': row.slug})]),
-              (key: 'posts', label: t('profile.posts'), icon: 'message-circle-heart', count: 0, children: (_) => [PostList(query: {'organization': row.slug})]),
-              (key: 'ratings', label: t('profile.ratings'), icon: 'star', count: 0, children: (_) => [
-                // Managers answer ratings from the public page itself.
-                RatingList(kind: 'organization', id: row.id, answers: row.team.any((member) => member.role == 'manager' && member.person.id == context.kernel.session.me?.id)),
-              ]),
-              (key: 'card', label: t('profile.card'), icon: 'contact', count: 0, children: (_) => [
-                BusinessCard(
-                  name: row.name,
-                  title: t('directory.kind.${row.kind}'),
-                  path: '/directory/${row.slug}',
-                  icon: row.icon,
-                  media: row.logo,
-                  phone: row.phone,
-                  email: row.email,
-                  area: show.area(row.main?.address),
-                  proof: row.verified ? t('directory.verified') : null,
-                ),
-              ]),
+              (
+                key: 'team',
+                label: t('profile.team'),
+                icon: 'users',
+                count: 0,
+                children: (_) => [for (final member in row.team) PersonLine.of(member.person, sub: t('profile.role.${member.role}'))],
+              ),
+              (
+                key: 'pets',
+                label: t('profile.pets'),
+                icon: 'paw-print',
+                count: 0,
+                children: (_) => [
+                  PublicPets(query: {'organization': row.slug}),
+                ],
+              ),
+              (
+                key: 'posts',
+                label: t('profile.posts'),
+                icon: 'message-circle-heart',
+                count: 0,
+                children: (_) => [
+                  PostList(query: {'organization': row.slug}),
+                ],
+              ),
+              (
+                key: 'ratings',
+                label: t('profile.ratings'),
+                icon: 'star',
+                count: 0,
+                children: (_) => [
+                  // Managers answer ratings from the public page itself.
+                  RatingList(kind: 'organization', id: row.id, answers: row.team.any((member) => member.role == 'manager' && member.person.id == context.kernel.session.me?.id)),
+                ],
+              ),
+              (
+                key: 'card',
+                label: t('profile.card'),
+                icon: 'contact',
+                count: 0,
+                children: (_) => [
+                  BusinessCard(
+                    name: row.name,
+                    title: t('directory.kind.${row.kind}'),
+                    path: '/directory/${row.slug}',
+                    icon: row.icon,
+                    media: row.logo,
+                    phone: row.phone,
+                    email: row.email,
+                    area: show.area(row.main?.address),
+                    proof: row.verified ? t('directory.verified') : null,
+                  ),
+                ],
+              ),
             ],
           ),
         ],
@@ -158,30 +192,56 @@ class VetPage extends StatelessWidget {
           UiTabbed(
             open: tab,
             tabs: [
-              (key: 'about', label: t('profile.about'), icon: 'id-card', count: 0, children: (_) => [
-                if (row.about != null) Text(row.about!, style: Letter.body),
-                UiFacts([
-                  (label: t('filters.specialty'), value: row.specialty?.name, icon: 'stethoscope'),
-                  (label: t('profile.experience'), value: years > 0 ? t('time.years', const {}, years) : null, icon: 'star'),
-                  (label: t('profile.area'), value: show.area(row.address), icon: 'map-pin'),
-                ]),
-                UiWrap([for (final place in row.worksAt) UiButton(place.name, icon: 'hospital', tone: ButtonTone.soft, to: '/directory/${place.slug}')]),
-                if (row.address.location case final at?) UiMap(pins: [(at: at, label: title, tone: Tone.brand, to: null)]),
-              ]),
-              (key: 'posts', label: t('profile.posts'), icon: 'message-circle-heart', count: 0, children: (_) => [PostList(query: {'author': row.person.slug})]),
-              (key: 'ratings', label: t('profile.ratings'), icon: 'star', count: 0, children: (_) => [RatingList(kind: 'vet', id: row.id, answers: row.person.id == context.kernel.session.me?.id)]),
-              (key: 'card', label: t('profile.card'), icon: 'contact', count: 0, children: (_) => [
-                BusinessCard(
-                  name: title,
-                  title: show.dots([row.specialty?.name ?? t('directory.vet'), row.worksAt.firstOrNull?.name]),
-                  path: '/vets/${row.slug}',
-                  icon: 'stethoscope',
-                  media: row.person.avatar,
-                  phone: row.phone,
-                  area: show.area(row.address),
-                  proof: t('profile.licensed'),
-                ),
-              ]),
+              (
+                key: 'about',
+                label: t('profile.about'),
+                icon: 'id-card',
+                count: 0,
+                children: (_) => [
+                  if (row.about != null) Text(row.about!, style: Letter.body),
+                  UiFacts([
+                    (label: t('filters.specialty'), value: row.specialty?.name, icon: 'stethoscope'),
+                    (label: t('profile.experience'), value: years > 0 ? t('time.years', const {}, years) : null, icon: 'star'),
+                    (label: t('profile.area'), value: show.area(row.address), icon: 'map-pin'),
+                  ]),
+                  UiWrap([for (final place in row.worksAt) UiButton(place.name, icon: 'hospital', tone: ButtonTone.soft, to: '/directory/${place.slug}')]),
+                  if (row.address.location case final at?) UiMap(pins: [(at: at, label: title, tone: Tone.brand, to: null)]),
+                ],
+              ),
+              (
+                key: 'posts',
+                label: t('profile.posts'),
+                icon: 'message-circle-heart',
+                count: 0,
+                children: (_) => [
+                  PostList(query: {'author': row.person.slug}),
+                ],
+              ),
+              (
+                key: 'ratings',
+                label: t('profile.ratings'),
+                icon: 'star',
+                count: 0,
+                children: (_) => [RatingList(kind: 'vet', id: row.id, answers: row.person.id == context.kernel.session.me?.id)],
+              ),
+              (
+                key: 'card',
+                label: t('profile.card'),
+                icon: 'contact',
+                count: 0,
+                children: (_) => [
+                  BusinessCard(
+                    name: title,
+                    title: show.dots([row.specialty?.name ?? t('directory.vet'), row.worksAt.firstOrNull?.name]),
+                    path: '/vets/${row.slug}',
+                    icon: 'stethoscope',
+                    media: row.person.avatar,
+                    phone: row.phone,
+                    area: show.area(row.address),
+                    proof: t('profile.licensed'),
+                  ),
+                ],
+              ),
             ],
           ),
         ],

@@ -48,8 +48,23 @@ class RequestsPage extends StatelessWidget {
               'arrow-left-right',
               Listing(PetsApi.transfers, query: _most, icon: 'arrow-left-right', empty: t('requests.none_transfers'), builder: (_, rows) => lines(rows, _Transfer.new)),
             ),
-            view('family', 'heart', Listing(FamilyApi.matings, query: _most, icon: 'heart', empty: t('requests.none_family'), body: t('requests.none_family_body'), builder: (_, rows) => lines(rows, MatingRow.new))),
-            view('pedigree', 'network', Listing(FamilyApi.claims, query: _most, icon: 'network', empty: t('requests.none_pedigree'), builder: (_, rows) => lines(rows, _Claim.new))),
+            view(
+              'family',
+              'heart',
+              Listing(
+                FamilyApi.matings,
+                query: _most,
+                icon: 'heart',
+                empty: t('requests.none_family'),
+                body: t('requests.none_family_body'),
+                builder: (_, rows) => lines(rows, MatingRow.new),
+              ),
+            ),
+            view(
+              'pedigree',
+              'network',
+              Listing(FamilyApi.claims, query: _most, icon: 'network', empty: t('requests.none_pedigree'), builder: (_, rows) => lines(rows, _Claim.new)),
+            ),
           ],
         ),
       ],
@@ -117,8 +132,12 @@ class _Claim extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) =>
-      RequestLine(row, title: _words(context), sub: row.person.name, actions: row.incoming ? answerButtons(context, ({required yes}) => _answer(context, yes: yes)) : const []);
+  Widget build(BuildContext context) => RequestLine(
+    row,
+    title: _words(context),
+    sub: row.person.name,
+    actions: row.incoming ? answerButtons(context, ({required yes}) => _answer(context, yes: yes)) : const [],
+  );
 }
 
 /// One adoption request: who asks, their words, and the answer.
@@ -133,7 +152,12 @@ class AdoptionPage extends StatelessWidget {
       Verb.post,
       PetsApi.answerAdoption(id, yes ? 'accept' : 'decline'),
       ask: yes
-          ? Question(t('requests.adopt_accept', {'name': row.pet.name, 'person': row.person.name}), body: t('requests.adopt_accept_body'), yes: t('requests.accept_yes'), icon: 'house-heart')
+          ? Question(
+              t('requests.adopt_accept', {'name': row.pet.name, 'person': row.person.name}),
+              body: t('requests.adopt_accept_body'),
+              yes: t('requests.accept_yes'),
+              icon: 'house-heart',
+            )
           : Question(t('requests.decline_ask'), yes: t('requests.decline_yes'), icon: 'circle-x', tone: Tone.red),
     );
   }

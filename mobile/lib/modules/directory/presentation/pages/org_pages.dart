@@ -21,13 +21,22 @@ class WorkPage extends StatelessWidget {
     final t = context.t;
     return UiPage(
       children: [
-        UiHead(t('nav.work'), icon: 'building-2', actions: [UiButton(t('org.new'), icon: 'plus', to: '/org/new')]),
+        UiHead(
+          t('nav.work'),
+          icon: 'building-2',
+          actions: [UiButton(t('org.new'), icon: 'plus', to: '/org/new')],
+        ),
         Load(
           OrgApi.mine,
           live: const ['notice'],
           waiting: const UiSkeleton(tall: true),
           builder: (context, rows, _) => rows.isEmpty
-              ? UiEmpty(icon: 'building-2', title: t('org.none'), body: t('org.none_body'), actions: [UiButton(t('org.new'), icon: 'plus', to: '/org/new')])
+              ? UiEmpty(
+                  icon: 'building-2',
+                  title: t('org.none'),
+                  body: t('org.none_body'),
+                  actions: [UiButton(t('org.new'), icon: 'plus', to: '/org/new')],
+                )
               : cards(rows, (row) => _card(context, row)),
         ),
       ],
@@ -140,7 +149,13 @@ class OrgPage extends StatelessWidget {
             (key: 'branches', label: t('profile.branches'), icon: 'map-pin', count: row.branches.length, children: (_) => [_Branches(row)]),
             (key: 'team', label: t('profile.team'), icon: 'users', count: 0, children: (_) => [_Team(id)]),
             (key: 'pets', label: t('profile.pets'), icon: 'paw-print', count: 0, children: (_) => [_Pets(id)]),
-            (key: 'posts', label: t('profile.posts'), icon: 'message-circle-heart', count: 0, children: (_) => approved ? _posts(context, row) : [UiEmpty(icon: 'clock', title: t('org.posts_later'))]),
+            (
+              key: 'posts',
+              label: t('profile.posts'),
+              icon: 'message-circle-heart',
+              count: 0,
+              children: (_) => approved ? _posts(context, row) : [UiEmpty(icon: 'clock', title: t('org.posts_later'))],
+            ),
           ],
         ),
       ],
@@ -223,7 +238,11 @@ class _Team extends StatelessWidget {
               to: '/people/${member.person.slug}',
               lead: UiAvatar(media: member.person.avatar, name: member.person.name, size: 56),
               state: UiWrap([
-                UiTag(t(member.accepted ? 'org.member_in' : 'org.member_waiting'), icon: member.accepted ? 'circle-check' : 'clock', tone: member.accepted ? TagTone.mint : TagTone.amber),
+                UiTag(
+                  t(member.accepted ? 'org.member_in' : 'org.member_waiting'),
+                  icon: member.accepted ? 'circle-check' : 'clock',
+                  tone: member.accepted ? TagTone.mint : TagTone.amber,
+                ),
                 if (member.role != 'manager')
                   for (final one in member.abilities) UiTag(t('org.ability.$one'), icon: Looks.abilities[one]),
               ]),

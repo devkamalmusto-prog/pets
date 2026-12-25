@@ -125,7 +125,10 @@ class Live {
   Future<void> _hear(String text, int turn) async {
     _listen(turn);
     final frame = jsonDecode(text) as Json;
-    final inside = switch (frame['data']) { final String words => jsonDecode(words), final other => other };
+    final inside = switch (frame['data']) {
+      final String words => jsonDecode(words),
+      final other => other,
+    };
     final data = inside is Json ? inside : const <String, dynamic>{};
     switch (frame.text('event')) {
       case 'pusher:connection_established':

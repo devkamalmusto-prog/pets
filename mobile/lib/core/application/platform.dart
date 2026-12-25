@@ -33,7 +33,11 @@ class Platform extends ChangeNotifier {
   String? _link;
 
   /// A stopped version opens for nobody. A closed platform still opens for the team.
-  Gate get gate => _stopped ? Gate.stopped : _closed ? Gate.closed : Gate.open;
+  Gate get gate => _stopped
+      ? Gate.stopped
+      : _closed
+      ? Gate.closed
+      : Gate.open;
 
   /// Why, in the team's own words when they wrote some.
   String? get reason => _closed && !_stopped ? group('service').maybe('message') ?? _reason : setup.release?.notes ?? _reason;

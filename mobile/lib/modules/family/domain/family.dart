@@ -16,7 +16,10 @@ extension type const FamilyNode(Json raw) implements Named {
 
 extension type const FamilyChart(Json raw) {
   /// "s" is the father, "d" the mother, "sd" the father's mother, and so on.
-  Map<String, FamilyNode> get ancestors => {for (final MapEntry(:key, :value) in (raw.one('ancestors', (row) => row) ?? const {}).entries) if (value is Json) key: FamilyNode(value)};
+  Map<String, FamilyNode> get ancestors => {
+    for (final MapEntry(:key, :value) in (raw.one('ancestors', (row) => row) ?? const {}).entries)
+      if (value is Json) key: FamilyNode(value),
+  };
   List<FamilyNode> get siblings => raw.many('siblings', FamilyNode.new);
   List<FamilyNode> get offspring => raw.many('offspring', FamilyNode.new);
   List<FamilyNode> get mates => raw.many('mates', FamilyNode.new);

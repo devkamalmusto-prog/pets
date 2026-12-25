@@ -49,7 +49,11 @@ class _FamilyTreeState extends State<FamilyTree> {
       place.isEmpty ? context.t('family.self') : context.t('family.role.${place.length > 2 ? 'great_${place[place.length - 1]}' : place}');
 
   /// Places of one generation above the root, the father's side first.
-  List<String> _places(int up) => up == 0 ? [_root] : [for (final place in _places(up - 1)) ...['${place}s', '${place}d']];
+  List<String> _places(int up) => up == 0
+      ? [_root]
+      : [
+          for (final place in _places(up - 1)) ...['${place}s', '${place}d'],
+        ];
 
   /// A generation shows when someone in it is known, and one empty generation more for the owner to fill.
   bool _shows(int up) {
@@ -69,7 +73,10 @@ class _FamilyTreeState extends State<FamilyTree> {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final rows = [for (var up = 2; up >= 0; up--) if (_shows(up)) _places(up)];
+    final rows = [
+      for (var up = 2; up >= 0; up--)
+        if (_shows(up)) _places(up),
+    ];
     final below = [
       ('offspring', 'baby', widget.chart.offspring),
       ('siblings', 'users', widget.chart.siblings),
@@ -110,7 +117,11 @@ class _FamilyTreeState extends State<FamilyTree> {
                           icon: widget.pet.species.icon,
                           small: places.length > 2,
                           active: _other == null && _place == place,
-                          empty: widget.pending.contains(place) ? 'clock' : _canFill(place) ? 'plus' : 'circle-help',
+                          empty: widget.pending.contains(place)
+                              ? 'clock'
+                              : _canFill(place)
+                              ? 'plus'
+                              : 'circle-help',
                           onTap: _at(place) != null || _canFill(place) ? () => _choose(place) : null,
                         ),
                       ),
@@ -121,7 +132,9 @@ class _FamilyTreeState extends State<FamilyTree> {
                 SizedBox(
                   height: 36,
                   child: CustomPaint(
-                    painter: _LinesPainter([for (final child in rows[index + 1]) ...[_at('${child}s') != null, _at('${child}d') != null]], isRight: Directionality.of(context) == TextDirection.rtl),
+                    painter: _LinesPainter([
+                      for (final child in rows[index + 1]) ...[_at('${child}s') != null, _at('${child}d') != null],
+                    ], isRight: Directionality.of(context) == TextDirection.rtl),
                   ),
                 ),
             ],
@@ -200,7 +213,11 @@ class _Face extends StatelessWidget {
     final node = this.node;
     final side = small ? 52.0 : 72.0;
     final faint = Shade.white.withValues(alpha: 0.7);
-    final ring = switch (node?.gender) { 'male' => Shade.male, 'female' => Shade.female, _ => faint };
+    final ring = switch (node?.gender) {
+      'male' => Shade.male,
+      'female' => Shade.female,
+      _ => faint,
+    };
     final sub = node == null ? null : role ?? node.birthYear?.toString();
     return Semantics(
       button: onTap != null,
@@ -222,9 +239,24 @@ class _Face extends StatelessWidget {
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: active ? Shade.mint : node == null ? Shade.white.withValues(alpha: 0.45) : ring, width: active ? 4 : node == null ? 1.5 : 3),
+                      border: Border.all(
+                        color: active
+                            ? Shade.mint
+                            : node == null
+                            ? Shade.white.withValues(alpha: 0.45)
+                            : ring,
+                        width: active
+                            ? 4
+                            : node == null
+                            ? 1.5
+                            : 3,
+                      ),
                     ),
-                    child: node == null ? Center(child: UiIcon(empty, size: small ? 24 : 34, color: faint)) : UiAvatar(media: node.photo, icon: icon, size: side, name: node.name),
+                    child: node == null
+                        ? Center(
+                            child: UiIcon(empty, size: small ? 24 : 34, color: faint),
+                          )
+                        : UiAvatar(media: node.photo, icon: icon, size: side, name: node.name),
                   ),
                   if (node != null && !node.written && node.raw.containsKey('written'))
                     PositionedDirectional(
@@ -238,7 +270,13 @@ class _Face extends StatelessWidget {
                     ),
                 ],
               ),
-              Text(node?.name ?? role ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: Letter.tiny.bold.on(Shade.white).copyWith(height: 1.25)),
+              Text(
+                node?.name ?? role ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Letter.tiny.bold.on(Shade.white).copyWith(height: 1.25),
+              ),
               if (sub != null) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: Letter.tiny.on(faint).copyWith(fontSize: 12.5, height: 1.2)),
             ],
           ),
@@ -271,7 +309,10 @@ class _Relatives extends StatelessWidget {
             Text(title, style: Letter.label.on(Shade.white)),
           ],
         ),
-        SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: children)),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 4, children: children),
+        ),
       ],
     ),
   );

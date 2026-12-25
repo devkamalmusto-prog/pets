@@ -5,7 +5,19 @@ import '../../domain/duties.dart';
 
 /// Every page of a desk: it knows the practice and what the reader may do there, and the menus follow it.
 class DeskPage extends StatefulWidget {
-  const DeskPage(this.id, {super.key, required this.title, required this.icon, required this.children, this.sub, this.back, this.isHome = false, this.actions, this.beside = const [], this.bare = false});
+  const DeskPage(
+    this.id, {
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.children,
+    this.sub,
+    this.back,
+    this.isHome = false,
+    this.actions,
+    this.beside = const [],
+    this.bare = false,
+  });
 
   final String id;
   final String title;
@@ -51,8 +63,20 @@ class _DeskPageState extends State<DeskPage> {
       final actions = widget.actions?.call(context, desk) ?? const <Widget>[];
       final children = widget.children(context, desk);
       return widget.back == null
-          ? UiPage(children: [UiHead(widget.title, sub: widget.sub ?? desk.name, icon: widget.icon, actions: actions), ...children])
-          : UiSheet(title: widget.title, sub: widget.sub ?? desk.name, icon: widget.icon, back: widget.back!, bare: widget.bare, children: [if (actions.isNotEmpty) UiWrap(actions), ...children]);
+          ? UiPage(
+              children: [
+                UiHead(widget.title, sub: widget.sub ?? desk.name, icon: widget.icon, actions: actions),
+                ...children,
+              ],
+            )
+          : UiSheet(
+              title: widget.title,
+              sub: widget.sub ?? desk.name,
+              icon: widget.icon,
+              back: widget.back!,
+              bare: widget.bare,
+              children: [if (actions.isNotEmpty) UiWrap(actions), ...children],
+            );
     },
   );
 }

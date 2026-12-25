@@ -48,7 +48,10 @@ class _BusinessCardState extends State<BusinessCard> {
       'URL:${Config.link(widget.path)}',
       'END:VCARD',
     ];
-    return context.kernel.device.share(widget.name, file: FileToSend(name: '${widget.name}.vcf', bytes: utf8.encode(lines.join('\r\n')), mime: 'text/vcard'));
+    return context.kernel.device.share(
+      widget.name,
+      file: FileToSend(name: '${widget.name}.vcf', bytes: utf8.encode(lines.join('\r\n')), mime: 'text/vcard'),
+    );
   }
 
   @override
@@ -59,11 +62,19 @@ class _BusinessCardState extends State<BusinessCard> {
       children: [
         UiShot(
           key: _shot,
-          child: AspectRatio(aspectRatio: _Drawn.width / _Drawn.height, child: FittedBox(child: _Drawn(widget))),
+          child: AspectRatio(
+            aspectRatio: _Drawn.width / _Drawn.height,
+            child: FittedBox(child: _Drawn(widget)),
+          ),
         ),
         UiWrap([
           UiButton(t('card_of.contact'), icon: 'contact', onTap: _contact),
-          UiButton(t('card_of.save'), icon: 'download', tone: ButtonTone.soft, onTap: () => _shot.currentState!.share(widget.name, millimetres: _millimetres)),
+          UiButton(
+            t('card_of.save'),
+            icon: 'download',
+            tone: ButtonTone.soft,
+            onTap: () => _shot.currentState!.share(widget.name, millimetres: _millimetres),
+          ),
           UiButton(t('common.share'), icon: 'share-2', tone: ButtonTone.line, onTap: () => context.kernel.device.share(Config.link(widget.path))),
         ], align: WrapAlignment.center),
       ],
@@ -91,7 +102,9 @@ class _Drawn extends StatelessWidget {
       spacing: 20,
       children: [
         UiIcon(icon, size: 40, color: accent),
-        Expanded(child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: words(31))),
+        Expanded(
+          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: words(31)),
+        ),
       ],
     );
     return MediaQuery.withNoTextScaling(
@@ -121,7 +134,12 @@ class _Drawn extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(card.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: words(card.name.length > 22 ? 42 : 54, FontWeight.w800)),
-                          Text(card.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: words(31, FontWeight.w500).copyWith(color: white.withValues(alpha: 0.86))),
+                          Text(
+                            card.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: words(31, FontWeight.w500).copyWith(color: white.withValues(alpha: 0.86)),
+                          ),
                         ],
                       ),
                     ),
@@ -142,7 +160,14 @@ class _Drawn extends StatelessWidget {
                               decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(27)),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                                child: Row(mainAxisSize: MainAxisSize.min, spacing: 12, children: [const UiIcon('badge-check', size: 30, color: white), Text(card.proof!, style: words(27))]),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 12,
+                                  children: [
+                                    const UiIcon('badge-check', size: 30, color: white),
+                                    Text(card.proof!, style: words(27)),
+                                  ],
+                                ),
                               ),
                             ),
                           if (card.phone != null) line('phone', Format.ltr(card.phone!)),

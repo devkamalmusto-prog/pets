@@ -84,8 +84,18 @@ class FieldFrame extends StatelessWidget {
             FieldState.wait => (Shade.brand, 2.5),
             FieldState.idle => focused ? (Shade.brand, 2.5) : (Shade.edge, 1.5),
           };
-    final ink = state == FieldState.bad ? Shade.red : focused || state == FieldState.wait ? Shade.brand : state == FieldState.ok ? Shade.good : Shade.mute;
-    final message = state == FieldState.wait ? t('form.checking') : link.status.message.isNotEmpty ? link.status.message : hint ?? '';
+    final ink = state == FieldState.bad
+        ? Shade.red
+        : focused || state == FieldState.wait
+        ? Shade.brand
+        : state == FieldState.ok
+        ? Shade.good
+        : Shade.mute;
+    final message = state == FieldState.wait
+        ? t('form.checking')
+        : link.status.message.isNotEmpty
+        ? link.status.message
+        : hint ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -96,7 +106,17 @@ class FieldFrame extends StatelessWidget {
               spacing: 8,
               children: [
                 Expanded(child: Text(label!, style: Letter.label)),
-                if (link.inForm || locked) Text(t(locked ? 'form.automatic' : link.isRequired ? 'form.required' : 'form.optional'), style: Letter.tiny),
+                if (link.inForm || locked)
+                  Text(
+                    t(
+                      locked
+                          ? 'form.automatic'
+                          : link.isRequired
+                          ? 'form.required'
+                          : 'form.optional',
+                    ),
+                    style: Letter.tiny,
+                  ),
               ],
             ),
           ),
@@ -117,7 +137,16 @@ class FieldFrame extends StatelessWidget {
                 if (locked || icon != null) UiIcon(locked ? 'lock' : icon!, color: ink),
                 Expanded(child: child),
                 if (state != FieldState.idle)
-                  UiIcon(state == FieldState.wait ? 'loader-circle' : state == FieldState.ok ? 'circle-check' : 'circle-alert', size: 22, color: ink, spin: state == FieldState.wait),
+                  UiIcon(
+                    state == FieldState.wait
+                        ? 'loader-circle'
+                        : state == FieldState.ok
+                        ? 'circle-check'
+                        : 'circle-alert',
+                    size: 22,
+                    color: ink,
+                    spin: state == FieldState.wait,
+                  ),
               ],
             ),
           ),
@@ -126,7 +155,10 @@ class FieldFrame extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Semantics(
               liveRegion: true,
-              child: Text(message, style: Letter.tiny.copyWith(color: state == FieldState.bad ? Shade.red : Shade.mute, fontWeight: state == FieldState.bad ? FontWeight.w700 : null)),
+              child: Text(
+                message,
+                style: Letter.tiny.copyWith(color: state == FieldState.bad ? Shade.red : Shade.mute, fontWeight: state == FieldState.bad ? FontWeight.w700 : null),
+              ),
             ),
           ),
       ],

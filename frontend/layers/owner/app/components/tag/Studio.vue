@@ -93,10 +93,12 @@ async function save() {
       </div>
     </div>
     <UiPanel>
+      <!-- On a phone the tabs stay under the drawing, so another part is always one tap away. -->
       <UiTabs
         v-model="tab"
         :tabs="tabs"
         :label="$t('tag.title')"
+        class="sticky top-[17rem] z-2 bg-card lg:relative lg:top-0"
       />
       <UiForm
         :form="form"

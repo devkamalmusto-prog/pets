@@ -41,7 +41,9 @@ class ProfilePage extends StatelessWidget {
             ),
             UiTabbed(
               open: tab,
-              tabs: [for (final MapEntry(:key, value: (icon, view)) in _tabs.entries) (key: key, label: t('account.$key'), icon: icon, count: 0, children: (_) => [view])],
+              tabs: [
+                for (final MapEntry(:key, value: (icon, view)) in _tabs.entries) (key: key, label: t('account.$key'), icon: icon, count: 0, children: (_) => [view]),
+              ],
             ),
           ],
         );

@@ -60,7 +60,8 @@ class _BranchLineState extends State<_BranchLine> {
           ],
         ),
         if (_open)
-          for (final MapEntry(key: day, value: number) in Looks.week.entries) _HoursLine(day: show.weekdayOf(number), hours: hours.one(day, (row) => row), isToday: Calendar.now.weekday == number),
+          for (final MapEntry(key: day, value: number) in Looks.week.entries)
+            _HoursLine(day: show.weekdayOf(number), hours: hours.one(day, (row) => row), isToday: Calendar.now.weekday == number),
       ],
     );
   }

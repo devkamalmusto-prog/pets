@@ -21,7 +21,11 @@ class Phone implements Device {
   static String _mime(String name) => _types[name.split('.').last.toLowerCase()] ?? 'image/jpeg';
 
   @override
-  String get platform => kIsWeb ? 'web' : defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android';
+  String get platform => kIsWeb
+      ? 'web'
+      : defaultTargetPlatform == TargetPlatform.iOS
+      ? 'ios'
+      : 'android';
 
   @override
   Future<List<FileToSend>> pick(FileSource source, {bool many = false}) async {
@@ -68,6 +72,11 @@ class Phone implements Device {
 
   @override
   Future<void> share(String text, {FileToSend? file}) => SharePlus.instance.share(
-    file == null ? ShareParams(text: text) : ShareParams(files: [XFile.fromData(file.bytes, name: file.name, mimeType: file.mime)], fileNameOverrides: [file.name]),
+    file == null
+        ? ShareParams(text: text)
+        : ShareParams(
+            files: [XFile.fromData(file.bytes, name: file.name, mimeType: file.mime)],
+            fileNameOverrides: [file.name],
+          ),
   );
 }

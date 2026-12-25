@@ -57,7 +57,12 @@ class _BillPaperState extends State<BillPaper> {
     final number = t('bill.number', {'n': bill.number});
     Widget sum(String label, double value, [TextStyle? style]) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(children: [Expanded(child: Text(t(label), style: style ?? Letter.body)), Text(show.syp(value), style: style ?? Letter.body)]),
+      child: Row(
+        children: [
+          Expanded(child: Text(t(label), style: style ?? Letter.body)),
+          Text(show.syp(value), style: style ?? Letter.body),
+        ],
+      ),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +70,13 @@ class _BillPaperState extends State<BillPaper> {
       children: [
         UiWrap([
           BillTag(bill.state),
-          UiButton(t('common.print'), icon: 'printer', tone: ButtonTone.soft, size: ButtonSize.sm, onTap: () => _shot.currentState!.share(number, millimetres: _millimetres)),
+          UiButton(
+            t('common.print'),
+            icon: 'printer',
+            tone: ButtonTone.soft,
+            size: ButtonSize.sm,
+            onTap: () => _shot.currentState!.share(number, millimetres: _millimetres),
+          ),
           ...widget.actions,
         ]),
         UiShot(
@@ -83,10 +94,19 @@ class _BillPaperState extends State<BillPaper> {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [Text(bill.practice?.name ?? '', style: Letter.heading), if (bill.practice?.phone != null) Text(Format.ltr(bill.practice!.phone!), style: Letter.note)],
+                        children: [
+                          Text(bill.practice?.name ?? '', style: Letter.heading),
+                          if (bill.practice?.phone != null) Text(Format.ltr(bill.practice!.phone!), style: Letter.note),
+                        ],
                       ),
                     ),
-                    Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(number, style: Letter.heading), Text(show.date(bill.issuedOn), style: Letter.note)]),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(number, style: Letter.heading),
+                        Text(show.date(bill.issuedOn), style: Letter.note),
+                      ],
+                    ),
                   ],
                 ),
                 UiFacts([(label: t('bill.client'), value: bill.client, icon: 'user'), (label: t('booking.pet'), value: bill.pet?.name, icon: 'paw-print')]),

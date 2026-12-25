@@ -136,8 +136,7 @@ class _DaysOff extends StatelessWidget {
             UiEmpty(icon: 'sun', title: t('desk.settings.no_days_off'))
           else
             UiWrap([
-              for (final day in days)
-                UiButton(show.date(day), icon: 'x', tone: ButtonTone.soft, size: ButtonSize.sm, onTap: () => form.change('days_off', [...days]..remove(day))),
+              for (final day in days) UiButton(show.date(day), icon: 'x', tone: ButtonTone.soft, size: ButtonSize.sm, onTap: () => form.change('days_off', [...days]..remove(day))),
             ]),
         ],
       );

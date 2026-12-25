@@ -86,14 +86,14 @@ class _IconPainter extends CustomPainter {
     canvas.scale(mirrored ? -scale : scale, scale);
     if (fill != null) canvas.drawPath(iconPath(name), Paint()..color = fill!);
     canvas.drawPath(
-        iconPath(name),
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = _stroke
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round,
-      );
+      iconPath(name),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
   }
 
   @override
@@ -120,6 +120,10 @@ class _SpinState extends State<_Spin> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => RepaintBoundary(
-    child: AnimatedBuilder(animation: _turn, builder: (_, child) => Transform.rotate(angle: _turn.value * 2 * pi, child: child), child: widget.child),
+    child: AnimatedBuilder(
+      animation: _turn,
+      builder: (_, child) => Transform.rotate(angle: _turn.value * 2 * pi, child: child),
+      child: widget.child,
+    ),
   );
 }

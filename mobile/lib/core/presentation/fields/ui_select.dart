@@ -12,7 +12,23 @@ import 'ui_text.dart';
 /// The one drop-down of the platform: a sheet from below with search inside.
 /// Give it [options], or the name of a managed [list] and, for a list under another, its [parent].
 class UiSelect extends StatefulWidget {
-  const UiSelect({super.key, this.name, this.label, this.icon, this.hint, this.placeholder, this.options, this.list, this.parent, this.needsParent = false, this.only, this.many = false, this.value, this.onChanged, this.onOption});
+  const UiSelect({
+    super.key,
+    this.name,
+    this.label,
+    this.icon,
+    this.hint,
+    this.placeholder,
+    this.options,
+    this.list,
+    this.parent,
+    this.needsParent = false,
+    this.only,
+    this.many = false,
+    this.value,
+    this.onChanged,
+    this.onOption,
+  });
 
   final String? name;
   final String? label;
@@ -67,7 +83,11 @@ class _UiSelectState extends State<UiSelect> {
     if (mounted && parent == widget.parent) setState(() => _rows = rows);
   }
 
-  static List<String> _chosen(Object? value) => switch (value) { null || '' => const [], final List list => [for (final one in list) '$one'], final other => ['$other'] };
+  static List<String> _chosen(Object? value) => switch (value) {
+    null || '' => const [],
+    final List list => [for (final one in list) '$one'],
+    final other => ['$other'],
+  };
 
   Future<void> _open(FieldLink link) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -87,7 +107,10 @@ class _UiSelectState extends State<UiSelect> {
     onChanged: widget.onChanged,
     builder: (context, link) {
       final chosen = _chosen(link.value);
-      final text = context.show.join([for (final option in _all) if (chosen.contains(option.value)) option.label]);
+      final text = context.show.join([
+        for (final option in _all)
+          if (chosen.contains(option.value)) option.label,
+      ]);
       return FieldFrame(
         link: link,
         label: widget.label,
@@ -123,7 +146,10 @@ class _UiSelectState extends State<UiSelect> {
                     link.change(widget.many ? const <String>[] : null);
                     widget.onOption?.call(null);
                   },
-                  child: Padding(padding: EdgeInsetsDirectional.only(start: 10, top: 8, bottom: 8), child: UiIcon('x', size: 20, color: Shade.mute)),
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(start: 10, top: 8, bottom: 8),
+                    child: UiIcon('x', size: 20, color: Shade.mute),
+                  ),
                 ),
               ),
           ],
@@ -164,7 +190,12 @@ class _OptionsSheetState extends State<_OptionsSheet> {
   @override
   Widget build(BuildContext context) {
     final wanted = _plain(_term.trim());
-    final shown = wanted.isEmpty ? widget.options : [for (final option in widget.options) if (_plain(option.label).contains(wanted)) option];
+    final shown = wanted.isEmpty
+        ? widget.options
+        : [
+            for (final option in widget.options)
+              if (_plain(option.label).contains(wanted)) option,
+          ];
     final height = MediaQuery.sizeOf(context).height;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: height * 0.8),
@@ -181,7 +212,11 @@ class _OptionsSheetState extends State<_OptionsSheet> {
                   onTap: () => Navigator.of(context).pop(widget.many ? _chosen : null),
                   child: Padding(
                     padding: const EdgeInsets.all(8),
-                    child: Semantics(button: true, label: context.t(widget.many ? 'common.done' : 'common.close'), child: UiIcon(widget.many ? 'check' : 'x', size: 28, color: Shade.brand)),
+                    child: Semantics(
+                      button: true,
+                      label: context.t(widget.many ? 'common.done' : 'common.close'),
+                      child: UiIcon(widget.many ? 'check' : 'x', size: 28, color: Shade.brand),
+                    ),
                   ),
                 ),
               ],
@@ -192,7 +227,11 @@ class _OptionsSheetState extends State<_OptionsSheet> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: UiText(kind: TextKind.search, icon: 'search', placeholder: context.t('common.search'), value: _term, onChanged: (now) => setState(() => _term = now)),
             ),
-          if (shown.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(context.t('common.nothing'), textAlign: TextAlign.center, style: Letter.note)),
+          if (shown.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(context.t('common.nothing'), textAlign: TextAlign.center, style: Letter.note),
+            ),
           Flexible(
             child: ListView.builder(
               shrinkWrap: shown.length < _searchFrom,
@@ -213,7 +252,9 @@ class _OptionsSheetState extends State<_OptionsSheet> {
                         spacing: 12,
                         children: [
                           if (option.icon != null) UiIcon(option.icon!, size: 28, color: Shade.brand),
-                          Expanded(child: Text(option.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: on ? Letter.strong.on(Shade.brand) : Letter.body)),
+                          Expanded(
+                            child: Text(option.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: on ? Letter.strong.on(Shade.brand) : Letter.body),
+                          ),
                           if (on) UiIcon('check', color: Shade.brand),
                         ],
                       ),

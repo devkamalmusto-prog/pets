@@ -19,8 +19,10 @@ class VisitTag extends StatelessWidget {
 }
 
 /// What kind of visit it is, and with whom.
-String visitLine(BuildContext context, Appointment visit) =>
-    context.show.dots([context.t('record.kinds.${visit.kind}'), visit.byVet == null ? visit.doctor?.name : context.t('visit.by_vet', {'name': visit.byVet})]);
+String visitLine(BuildContext context, Appointment visit) => context.show.dots([
+  context.t('record.kinds.${visit.kind}'),
+  visit.byVet == null ? visit.doctor?.name : context.t('visit.by_vet', {'name': visit.byVet}),
+]);
 
 /// The visits of one pet: what is booked, and what has been.
 class VisitList extends StatelessWidget {

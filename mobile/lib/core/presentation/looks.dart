@@ -74,7 +74,16 @@ abstract final class Looks {
 
   static const occasions = {'marriage': 'heart', 'outing': 'trees', 'birthday': 'cake', 'training': 'bone', 'show': 'trophy', 'other': 'party-popper'};
 
-  static const records = {'visit': 'stethoscope', 'vaccine': 'syringe', 'deworming': 'worm', 'medication': 'pill', 'surgery': 'scissors', 'lab': 'test-tube', 'allergy': 'wheat-off', 'weight': 'weight'};
+  static const records = {
+    'visit': 'stethoscope',
+    'vaccine': 'syringe',
+    'deworming': 'worm',
+    'medication': 'pill',
+    'surgery': 'scissors',
+    'lab': 'test-tube',
+    'allergy': 'wheat-off',
+    'weight': 'weight',
+  };
 
   static const organizations = {
     'clinic': 'stethoscope',
@@ -88,7 +97,15 @@ abstract final class Looks {
   };
 
   /// Every kind of result the search holds.
-  static const found = {'pet': 'paw-print', 'vet': 'stethoscope', 'organization': 'hospital', 'post': 'message-circle-heart', 'group': 'users', 'occasion': 'party-popper', 'host': 'house-heart'};
+  static const found = {
+    'pet': 'paw-print',
+    'vet': 'stethoscope',
+    'organization': 'hospital',
+    'post': 'message-circle-heart',
+    'group': 'users',
+    'occasion': 'party-popper',
+    'host': 'house-heart',
+  };
 
   /// What a home that takes pets in can offer.
   static const comforts = {'always_home': 'house', 'garden': 'trees', 'no_pets': 'paw-print', 'no_children': 'user', 'gives_medicine': 'pill', 'picks_up': 'car'};

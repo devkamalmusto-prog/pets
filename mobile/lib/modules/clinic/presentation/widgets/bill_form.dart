@@ -40,15 +40,20 @@ class BillForm extends StatelessWidget {
           'booking_id': booking?.id,
           'client_name': bill?.client ?? booking?.clientName ?? '',
           'lines': bill == null
-              ? [booking == null ? _blank : {'title': booking!.title, 'quantity': 1, 'price': booking!.price ?? 0}]
-              : [for (final line in bill!.lines) {'title': line.title, 'quantity': line.quantity, 'price': line.price}],
+              ? [
+                  booking == null ? _blank : {'title': booking!.title, 'quantity': 1, 'price': booking!.price ?? 0},
+                ]
+              : [
+                  for (final line in bill!.lines) {'title': line.title, 'quantity': line.quantity, 'price': line.price},
+                ],
           'discount': bill?.discount,
           'notes': bill?.notes ?? '',
         },
         required: const {'client_name', 'lines'},
         watch: const {'lines', 'discount'},
         accepts: (form) => _lines(form).isNotEmpty && _lines(form).every((line) => line.title.trim().isNotEmpty && line.quantity > 0),
-        ask: (form) => Question(t(bill == null ? 'bill.new_ask' : 'bill.change_ask'), body: '${form['client_name']} · ${show.syp(_total(form))}', yes: t('common.yes_save'), icon: 'receipt'),
+        ask: (form) =>
+            Question(t(bill == null ? 'bill.new_ask' : 'bill.change_ask'), body: '${form['client_name']} · ${show.syp(_total(form))}', yes: t('common.yes_save'), icon: 'receipt'),
         send: t('common.save'),
         sendIcon: 'check',
         onSaved: (envelope, _) => onSaved(envelope.need('data', Bill.new)),
@@ -87,7 +92,13 @@ class BillForm extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 3,
-                    child: UiText(value: row.whole('price') == 0 ? '' : '${row.whole('price')}', icon: 'banknote', kind: TextKind.whole, label: t('bill.price'), onChanged: (now) => edit({'price': _whole(now)})),
+                    child: UiText(
+                      value: row.whole('price') == 0 ? '' : '${row.whole('price')}',
+                      icon: 'banknote',
+                      kind: TextKind.whole,
+                      label: t('bill.price'),
+                      onChanged: (now) => edit({'price': _whole(now)}),
+                    ),
                   ),
                 ],
               ),
@@ -99,7 +110,12 @@ class BillForm extends StatelessWidget {
             decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(18)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(children: [Expanded(child: Text(t('bill.total'), style: Letter.heading)), Text(show.syp(_total(form)), style: Letter.heading)]),
+              child: Row(
+                children: [
+                  Expanded(child: Text(t('bill.total'), style: Letter.heading)),
+                  Text(show.syp(_total(form)), style: Letter.heading),
+                ],
+              ),
             ),
           ),
         ],

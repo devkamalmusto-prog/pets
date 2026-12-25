@@ -93,7 +93,15 @@ class PetForm extends StatelessWidget {
           onChanged: (_) => form.change('breed_id', null),
         ),
       ),
-      UiSelect(name: 'breed_id', list: 'breeds', icon: 'dna', parent: form.text('species_id'), needsParent: true, label: t('filters.breed'), placeholder: form.text('species_id') == null ? t('owner.form.species_first') : null),
+      UiSelect(
+        name: 'breed_id',
+        list: 'breeds',
+        icon: 'dna',
+        parent: form.text('species_id'),
+        needsParent: true,
+        label: t('filters.breed'),
+        placeholder: form.text('species_id') == null ? t('owner.form.species_first') : null,
+      ),
     ];
   }
 

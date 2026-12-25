@@ -13,7 +13,9 @@ import 'field.dart';
 typedef Choice = ({String value, String label, String icon, Media? media});
 
 /// A list of names becomes choices with their icons.
-List<Choice> choicesOf(Map<String, String> icons, String Function(String key) label) => [for (final MapEntry(:key, :value) in icons.entries) (value: key, label: label(key), icon: value, media: null)];
+List<Choice> choicesOf(Map<String, String> icons, String Function(String key) label) => [
+  for (final MapEntry(:key, :value) in icons.entries) (value: key, label: label(key), icon: value, media: null),
+];
 
 /// Large picture buttons for a short list: species, gender, kind of place.
 class UiChoice extends StatefulWidget {
@@ -68,7 +70,13 @@ class _UiChoiceState extends State<UiChoice> {
                 on: link.value == choice.value,
                 onTap: () => link.change(link.value == choice.value && !link.isRequired ? null : choice.value),
               ),
-            if (rest > 0) _ChoiceTile((value: '', label: context.t('common.more_n', {'n': rest}), icon: 'plus', media: null), small: widget.small, on: false, onTap: () => setState(() => _all = true)),
+            if (rest > 0)
+              _ChoiceTile(
+                (value: '', label: context.t('common.more_n', {'n': rest}), icon: 'plus', media: null),
+                small: widget.small,
+                on: false,
+                onTap: () => setState(() => _all = true),
+              ),
           ],
         ),
       );
@@ -89,7 +97,15 @@ class _ChoiceTile extends StatelessWidget {
     final ink = on ? Shade.card : Shade.ink;
     final parts = [
       if (choice.media != null) UiAvatar(media: choice.media, size: small ? 32 : 58) else UiIcon(choice.icon, size: small ? 24 : 44, color: on ? Shade.card : Shade.brand),
-      Flexible(child: Text(choice.label, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: Letter.label.copyWith(fontSize: 14.5, height: 1.25, color: ink))),
+      Flexible(
+        child: Text(
+          choice.label,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Letter.label.copyWith(fontSize: 14.5, height: 1.25, color: ink),
+        ),
+      ),
     ];
     return UiTap(
       onTap: onTap,
@@ -156,7 +172,10 @@ class UiToggle extends StatelessWidget {
                   padding: const EdgeInsets.all(3),
                   alignment: on ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
                   decoration: BoxDecoration(color: on ? Shade.good : Shade.edge, borderRadius: Shade.round(16)),
-                  child: DecoratedBox(decoration: BoxDecoration(color: Shade.card, shape: BoxShape.circle), child: SizedBox.square(dimension: 26)),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Shade.card, shape: BoxShape.circle),
+                    child: SizedBox.square(dimension: 26),
+                  ),
                 ),
               ],
             ),
@@ -193,7 +212,10 @@ class UiCount extends StatelessWidget {
           spacing: 12,
           children: [
             UiButton.icon('minus', label: context.t('form.less'), tone: ButtonTone.soft, enabled: now > min, onTap: () => link.change(now - 1)),
-            SizedBox(width: 56, child: Text('$now', textAlign: TextAlign.center, style: Letter.title)),
+            SizedBox(
+              width: 56,
+              child: Text('$now', textAlign: TextAlign.center, style: Letter.title),
+            ),
             UiButton.icon('plus', label: context.t('form.more'), tone: ButtonTone.soft, enabled: now < max, onTap: () => link.change(now + 1)),
           ],
         ),

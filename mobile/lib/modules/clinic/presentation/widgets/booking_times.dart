@@ -94,17 +94,28 @@ class _Day extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final when = Calendar.parse(day);
-    final ink = isOpen ? Shade.white : onTap == null ? Shade.hint : Shade.ink;
+    final ink = isOpen
+        ? Shade.white
+        : onTap == null
+        ? Shade.hint
+        : Shade.ink;
     return UiTap(
       onTap: onTap,
       selected: isOpen,
-      color: isOpen ? Shade.brand : onTap == null ? Shade.page : Shade.well,
+      color: isOpen
+          ? Shade.brand
+          : onTap == null
+          ? Shade.page
+          : Shade.well,
       radius: 16,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 9),
         child: Column(
           children: [
-            FittedBox(fit: BoxFit.scaleDown, child: Text(context.show.weekday(when), style: Letter.tiny.on(ink))),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(context.show.weekday(when), style: Letter.tiny.on(ink)),
+            ),
             Text('${when.day}', style: Letter.heading.on(ink)),
           ],
         ),

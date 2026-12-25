@@ -16,6 +16,7 @@ class HttpGateway implements Gateway {
   final String base;
   final String Function() locale;
   final String? Function() token;
+
   /// The version of this app, such as android/1.0.0.
   final String app;
 
@@ -46,8 +47,7 @@ class HttpGateway implements Gateway {
   Future<Json> send(Verb verb, String path, [Object? body]) => _answer(() => _write(verb, path, body));
 
   @override
-  Future<void> check(Verb verb, String path, Object? body, String field) =>
-      _answer(() => _write(verb, path, body, {'Precognition': 'true', 'Precognition-Validate-Only': field}));
+  Future<void> check(Verb verb, String path, Object? body, String field) => _answer(() => _write(verb, path, body, {'Precognition': 'true', 'Precognition-Validate-Only': field}));
 
   Future<http.Response> _write(Verb verb, String path, Object? body, [Map<String, String> more = const {}]) async {
     final request = http.Request(verb.name.toUpperCase(), _address(path))..headers.addAll({..._headers, ...more});

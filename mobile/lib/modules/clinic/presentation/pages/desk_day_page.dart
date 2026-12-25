@@ -61,7 +61,10 @@ class _DeskDayPageState extends State<DeskDayPage> {
                         if (_from != 0) UiButton(t('time.today'), icon: 'undo-2', tone: ButtonTone.line, onTap: () => setState(() => _from = 0)),
                       ]),
                       UiHint(day.opens == null ? t('desk.day_off') : t('desk.hours', {'open': day.opens, 'close': day.closes}), icon: day.opens == null ? 'moon' : 'clock'),
-                      if (day.bookings.isEmpty) UiEmpty(icon: 'calendar-days', title: t('desk.free_day')) else lines(day.bookings, (row) => DeskBookingRow(row, desk: id, hour: true)),
+                      if (day.bookings.isEmpty)
+                        UiEmpty(icon: 'calendar-days', title: t('desk.free_day'))
+                      else
+                        lines(day.bookings, (row) => DeskBookingRow(row, desk: id, hour: true)),
                     ],
                   ),
                 ],

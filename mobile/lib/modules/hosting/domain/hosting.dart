@@ -55,7 +55,10 @@ extension type const Stay(Json raw) {
   String? get conversationId => raw.maybe('conversation_id');
 
   /// The care page of the pet, for the days it is there.
-  String? get guide => switch (raw.maybe('guide')) { final String url => Uri.parse(url).path, _ => null };
+  String? get guide => switch (raw.maybe('guide')) {
+    final String url => Uri.parse(url).path,
+    _ => null,
+  };
 
   /// How many people offered to take it in.
   int get offers => raw.whole('offers');

@@ -45,7 +45,10 @@ class PetPassport extends StatelessWidget {
               Row(
                 spacing: 14,
                 children: [
-                  ClipRRect(borderRadius: Shade.round(22), child: picture ?? PetPhoto(pet, width: photo, height: photo, full: true)),
+                  ClipRRect(
+                    borderRadius: Shade.round(22),
+                    child: picture ?? PetPhoto(pet, width: photo, height: photo, full: true),
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -24,7 +24,14 @@ class MatingPage extends StatelessWidget {
     sub: context.t('family.mating_sub'),
     beside: [if (mating != null) FamilyApi.mating(mating!)],
     children: (context, pet) => [
-      if (mating == null) _New(pet) else Load(FamilyApi.mating(mating!), fresh: true, builder: (context, row, _) => _form(context, pet: pet, mating: row)),
+      if (mating == null)
+        _New(pet)
+      else
+        Load(
+          FamilyApi.mating(mating!),
+          fresh: true,
+          builder: (context, row, _) => _form(context, pet: pet, mating: row),
+        ),
     ],
   );
 }
@@ -96,10 +103,18 @@ class _NewState extends State<_New> {
             key: ValueKey(_way),
             query: _way == 'mine' ? const {'per_page': 50} : {'seeks_mate': 1, 'species_id': pet.species.id, 'gender': other, 'per_page': 12},
             builder: (context, rows, _) {
-              final fit = [for (final one in rows) if (one.id != pet.id && one.species.id == pet.species.id && one.gender == other) one];
+              final fit = [
+                for (final one in rows)
+                  if (one.id != pet.id && one.species.id == pet.species.id && one.gender == other) one,
+              ];
               return fit.isEmpty
                   ? UiEmpty(icon: 'heart', title: t('family.no_mate_$_way'))
-                  : _form(context, pet: pet, who: const {'mate_id': null}, fields: [UiChoice(name: 'mate_id', label: t('family.mate'), choices: petChoices(fit))]);
+                  : _form(
+                      context,
+                      pet: pet,
+                      who: const {'mate_id': null},
+                      fields: [UiChoice(name: 'mate_id', label: t('family.mate'), choices: petChoices(fit))],
+                    );
             },
           ),
       ],

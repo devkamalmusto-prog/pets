@@ -90,7 +90,10 @@ class _ComposerState extends State<Composer> {
   Widget build(BuildContext context) {
     final t = context.t;
     return DecoratedBox(
-      decoration: BoxDecoration(color: Shade.card, border: Border(top: BorderSide(color: Shade.line))),
+      decoration: BoxDecoration(
+        color: Shade.card,
+        border: Border(top: BorderSide(color: Shade.line)),
+      ),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -103,7 +106,10 @@ class _ComposerState extends State<Composer> {
               if (_stickers) StickerBoard(onPick: _stick),
               if (widget.answers case final answers?)
                 Container(
-                  decoration: BoxDecoration(color: Shade.well, border: BorderDirectional(start: BorderSide(color: Shade.brand, width: 4))),
+                  decoration: BoxDecoration(
+                    color: Shade.well,
+                    border: BorderDirectional(start: BorderSide(color: Shade.brand, width: 4)),
+                  ),
                   padding: const EdgeInsetsDirectional.only(start: 12),
                   child: Row(
                     children: [
@@ -136,12 +142,29 @@ class _ComposerState extends State<Composer> {
                             child: Stack(
                               children: [
                                 UiPicture(photo.small, width: 78, height: 78),
-                                PositionedDirectional(top: 4, end: 4, child: DecoratedBox(decoration: BoxDecoration(color: Shade.card, shape: BoxShape.circle), child: Padding(padding: const EdgeInsets.all(4), child: UiIcon('x', size: 18, color: Shade.brand)))),
+                                PositionedDirectional(
+                                  top: 4,
+                                  end: 4,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(color: Shade.card, shape: BoxShape.circle),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(4),
+                                      child: UiIcon('x', size: 18, color: Shade.brand),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
                         ),
-                      if (_busy) DecoratedBox(decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(14)), child: SizedBox.square(dimension: 78, child: Center(child: UiIcon('loader-circle', size: 30, color: Shade.brand, spin: true)))),
+                      if (_busy)
+                        DecoratedBox(
+                          decoration: BoxDecoration(color: Shade.well, borderRadius: Shade.round(14)),
+                          child: SizedBox.square(
+                            dimension: 78,
+                            child: Center(child: UiIcon('loader-circle', size: 30, color: Shade.brand, spin: true)),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -154,7 +177,11 @@ class _ComposerState extends State<Composer> {
                   const SizedBox(width: 2),
                   Expanded(
                     child: DecoratedBox(
-                      decoration: BoxDecoration(color: Shade.page, borderRadius: Shade.round(20), border: Border.all(color: Shade.line)),
+                      decoration: BoxDecoration(
+                        color: Shade.page,
+                        borderRadius: Shade.round(20),
+                        border: Border.all(color: Shade.line),
+                      ),
                       child: TextField(
                         controller: _text,
                         focusNode: _focus,

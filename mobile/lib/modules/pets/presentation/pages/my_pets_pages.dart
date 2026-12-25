@@ -35,7 +35,12 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
             if (pets.isEmpty) {
               return UiPanel(
                 children: [
-                  UiEmpty(icon: 'paw-print', title: t('owner.first'), body: t('owner.first_body'), actions: [UiButton(t('owner.add'), icon: 'plus', size: ButtonSize.lg, to: '/app/pets/new')]),
+                  UiEmpty(
+                    icon: 'paw-print',
+                    title: t('owner.first'),
+                    body: t('owner.first_body'),
+                    actions: [UiButton(t('owner.add'), icon: 'plus', size: ButtonSize.lg, to: '/app/pets/new')],
+                  ),
                 ],
               );
             }
@@ -96,13 +101,26 @@ class _Faces extends StatelessWidget {
       children: [
         for (final pet in pets)
           _cell(
-            picture: UiAvatar(media: pet.photo, icon: pet.species.icon, size: _face, ring: pet.isLost ? Shade.red : pet.isAgeVerified ? Shade.mint : null),
+            picture: UiAvatar(
+              media: pet.photo,
+              icon: pet.species.icon,
+              size: _face,
+              ring: pet.isLost
+                  ? Shade.red
+                  : pet.isAgeVerified
+                  ? Shade.mint
+                  : null,
+            ),
             label: pet.name,
             on: pet.id == chosen,
             warm: PetsApi.one(pet.id),
             onTap: () => onChoose(pet.id),
           ),
-        _cell(picture: const UiWell('plus', size: _face), label: context.t('common.add'), to: '/app/pets/new'),
+        _cell(
+          picture: const UiWell('plus', size: _face),
+          label: context.t('common.add'),
+          to: '/app/pets/new',
+        ),
       ],
     ),
   );
@@ -135,7 +153,11 @@ class MyPetsPage extends StatelessWidget {
     final t = context.t;
     return UiPage(
       children: [
-        UiHead(t('nav.my_pets'), icon: 'paw-print', actions: [UiButton(t('owner.add'), icon: 'plus', to: '/app/pets/new')]),
+        UiHead(
+          t('nav.my_pets'),
+          icon: 'paw-print',
+          actions: [UiButton(t('owner.add'), icon: 'plus', to: '/app/pets/new')],
+        ),
         Kinds(
           open: start('tab'),
           kinds: [(key: 'current', label: t('common.current'), icon: 'paw-print', count: 0), (key: 'deleted', label: t('common.deleted'), icon: 'trash-2', count: 0)],
@@ -182,7 +204,10 @@ class _DeletedPet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final linked = [for (final MapEntry(:key, :value) in pet.linked.entries) if (value is num && value > 0) t('owner.links.$key')];
+    final linked = [
+      for (final MapEntry(:key, :value) in pet.linked.entries)
+        if (value is num && value > 0) t('owner.links.$key'),
+    ];
     return PetTile(
       pet,
       children: [

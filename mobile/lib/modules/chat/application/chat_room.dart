@@ -108,7 +108,13 @@ class ChatRoom extends ChangeNotifier {
       _rows[row.message.key] = row;
     }
     rows = [..._rows.values]
-      ..sort((a, b) => a.state == null && b.state != null ? -1 : a.state != null && b.state == null ? 1 : a.message.id.compareTo(b.message.id));
+      ..sort(
+        (a, b) => a.state == null && b.state != null
+            ? -1
+            : a.state != null && b.state == null
+            ? 1
+            : a.message.id.compareTo(b.message.id),
+      );
     notifyListeners();
   }
 
@@ -221,7 +227,10 @@ class ChatRoom extends ChangeNotifier {
     }
   }
 
-  void erase(String message) => _put([for (final row in rows) if (row.message.id == message) Shown(row.message.erased)]);
+  void erase(String message) => _put([
+    for (final row in rows)
+      if (row.message.id == message) Shown(row.message.erased),
+  ]);
 
   /// A random name in the form the API knows (UUID 4).
   static String _key() {

@@ -16,7 +16,12 @@ class GroupsPage extends StatelessWidget {
     final (t, show) = (context.t, context.show);
     return UiPage(
       children: [
-        UiHead(t('groups.title'), icon: 'users-round', back: '/community', actions: [UiButton(t('groups.create'), icon: 'plus', to: '/app/groups/new')]),
+        UiHead(
+          t('groups.title'),
+          icon: 'users-round',
+          back: '/community',
+          actions: [UiButton(t('groups.create'), icon: 'plus', to: '/app/groups/new')],
+        ),
         Filtered(
           const ['q', 'species_id', 'governorate_id'],
           start: start,

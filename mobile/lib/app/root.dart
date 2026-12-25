@@ -83,7 +83,12 @@ class _PetyRootState extends State<PetyRoot> {
                 listenable: Listenable.merge([_app.session, _app.navigation.at]),
                 child: page,
                 // The page stays alive behind the gate, so nothing is lost when it opens again.
-                builder: (_, page) => Stack(children: [page!, if (_shut) GatePage(onTeam: () => _app.navigation.go('/login'))]),
+                builder: (_, page) => Stack(
+                  children: [
+                    page!,
+                    if (_shut) GatePage(onTeam: () => _app.navigation.go('/login')),
+                  ],
+                ),
               ),
             ),
           ),

@@ -23,10 +23,17 @@ class UiOrder extends StatelessWidget {
       final t = context.t;
       final chosen = [for (final key in link.value is List ? link.value as List : const []) '$key'];
       final shown = [for (final key in chosen) ...options.where((option) => option.value == key)];
-      final hidden = [for (final option in options) if (!chosen.contains(option.value)) option];
+      final hidden = [
+        for (final option in options)
+          if (!chosen.contains(option.value)) option,
+      ];
       final keys = [for (final option in shown) option.value];
 
-      void move(int at, int step) => link.change([...keys]..removeAt(at)..insert(at + step, keys[at]));
+      void move(int at, int step) => link.change(
+        [...keys]
+          ..removeAt(at)
+          ..insert(at + step, keys[at]),
+      );
 
       Widget tool(String icon, String label, VoidCallback? onTap) => UiButton.icon(icon, label: label, size: ButtonSize.sm, enabled: onTap != null, onTap: onTap);
 
@@ -49,7 +56,11 @@ class UiOrder extends StatelessWidget {
                     decoration: BoxDecoration(color: on ? Shade.well : Shade.page, borderRadius: Shade.round(16)),
                     child: Row(
                       children: [
-                        if (option.icon != null) Padding(padding: const EdgeInsetsDirectional.only(end: 10), child: UiIcon(option.icon!, size: 28, color: ink)),
+                        if (option.icon != null)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 10),
+                            child: UiIcon(option.icon!, size: 28, color: ink),
+                          ),
                         Expanded(child: Text(option.label, style: Letter.label.on(ink))),
                         if (on) ...[
                           tool('chevron-up', t('form.move_up', {'name': option.label}), at == 0 ? null : () => move(at, -1)),

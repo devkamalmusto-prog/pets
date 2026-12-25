@@ -39,7 +39,10 @@ extension type const MedicalRecord(Json raw) {
   String? get advice => raw.maybe('advice');
 
   /// Page of the prescription, for whoever scans its code.
-  String? get rx => switch (raw.maybe('rx_url')) { final String url => Uri.parse(url).path, _ => null };
+  String? get rx => switch (raw.maybe('rx_url')) {
+    final String url => Uri.parse(url).path,
+    _ => null,
+  };
   List<Prescription> get prescriptions => raw.many('prescriptions', Prescription.new);
   double? get weight => raw.number('weight_kg');
   double? get temperature => raw.number('temperature');
