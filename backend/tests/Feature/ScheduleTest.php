@@ -91,3 +91,16 @@ it('reminds the owner of tomorrow’s visit once, and of medicines each day', fu
 
     expect($owner->notifications()->count())->toBe(3);
 });
+
+it('starts a new day at midnight in Syria and keeps the moment a visit was booked for', function (): void {
+    // Half past midnight in Damascus is still the day before in UTC.
+    $this->travelTo('2026-06-10T21:30:00Z');
+    $pet = pet(signedIn());
+    $url = "/api/v1/owner/pets/{$pet->id}";
+    expect(today()->toDateString())->toBe('2026-06-11');
+    $this->postJson("{$url}/records", ['kind' => 'visit', 'title' => 'فحص ليلي', 'recorded_on' => '2026-06-11'])->assertCreated();
+    foreach (['2026-06-12T07:00:00Z', '2026-06-12T10:00:00+03:00'] as $moment) {
+        $answer = $this->postJson("{$url}/appointments", booking(['starts_at' => $moment]))->assertCreated()->assertJsonPath('data.days_left', 1);
+        expect(new DateTimeImmutable($answer->json('data.starts_at')))->toEqual(new DateTimeImmutable('2026-06-12T07:00:00Z'));
+    }
+});

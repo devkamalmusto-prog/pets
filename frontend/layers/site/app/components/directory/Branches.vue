@@ -4,7 +4,7 @@ import type { Branch } from '#layers/core/shared/types/directory'
 const props = defineProps<{ branches: Branch[], name: string }>()
 const { area, weekday } = useFormat()
 const pins = computed(() => props.branches.filter(branch => branch.address.location).map(branch => ({ id: branch.id, label: branch.name ?? props.name, ...branch.address.location! })))
-const today = Object.entries(WEEK).find(([, day]) => day === new Date().getDay())?.[0]
+const today = Object.entries(WEEK).find(([, day]) => day === new Date(dayFrom()).getUTCDay())?.[0]
 const route = (branch: Branch) => `https://www.google.com/maps/dir/?api=1&destination=${branch.address.location!.lat},${branch.address.location!.lng}`
 </script>
 

@@ -89,6 +89,10 @@ it('opens a pet for adoption and hands it over', function () {
     $this->postJson("api/v1/owner/adopt/{$pet->slug}", ['message' => 'لدينا بيت كبير وقطة أخرى هادئة.'])->assertCreated();
     actAs($from);
     $id = $this->getJson('api/v1/owner/adoption-requests')->assertOk()->json('data.0.id');
+    $this->getJson("api/v1/owner/adoption-requests/{$id}")->assertOk()->assertJsonPath('data.incoming', true);
+    signedIn();
+    $this->getJson("api/v1/owner/adoption-requests/{$id}")->assertNotFound();
+    actAs($from);
     $this->postJson("api/v1/owner/adoption-requests/{$id}/accept")->assertOk();
     expect($pet->refresh()->owner_id)->toBe($from->id);
 

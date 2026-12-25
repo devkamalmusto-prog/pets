@@ -14,6 +14,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function (): void {
         Route::get('/', 'lists');
         Route::get('{list}', 'index');
         Route::post('{list}', 'store');
+        Route::get('{list}/{id}', 'show')->whereUuid('id');
         Route::put('{list}/{id}', 'update')->whereUuid('id');
         Route::delete('{list}/{id}', 'destroy')->whereUuid('id');
         Route::post('{list}/{id}/restore', 'restore')->whereUuid('id');

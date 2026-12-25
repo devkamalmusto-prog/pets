@@ -11,7 +11,7 @@ const form = useForm({
   to: () => ownerApi.reportLost(props.pet.id),
   initial: () => ({ last_seen_at: minuteNow(), ...addressFields(props.pet.address), notes: '', reward: '' }),
   required: ['last_seen_at', 'governorate_id', 'location'],
-  shape: values => ({ ...values, last_seen_at: values.last_seen_at ? new Date(values.last_seen_at).toISOString() : null }),
+  shape: values => ({ ...values, last_seen_at: fromMinute(values.last_seen_at) }),
 })
 const ready = computed(() => form.stepReady(['last_seen_at', 'governorate_id', 'city_id', 'location']))
 
@@ -66,26 +66,14 @@ async function next() {
           {{ $t(pet.qr.privacy.lost_show_phone ? 'report.phone_shown' : 'report.phone_hidden') }}
         </p>
       </template>
-      <div class="flex gap-2">
-        <UiButton
-          v-if="step"
-          tone="line"
-          size="lg"
-          @click="step = 0"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
-        <UiButton
-          type="submit"
-          size="lg"
-          class="flex-1"
-          :tone="step ? 'red' : 'brand'"
-          :icon="step ? 'siren' : undefined"
-          :disabled="step ? !form.ready.value : !ready"
-        >
-          {{ $t(step ? 'report.publish' : 'common.next') }}
-        </UiButton>
-      </div>
+      <UiActions
+        :back="!!step"
+        :tone="step ? 'red' : 'brand'"
+        :icon="step ? 'siren' : undefined"
+        :ready="step ? form.ready.value : ready"
+        :label="$t(step ? 'report.publish' : 'common.next')"
+        @back="step = 0"
+      />
     </UiForm>
   </UiPanel>
 </template>

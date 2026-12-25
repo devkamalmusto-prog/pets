@@ -58,7 +58,14 @@
       "title": "In every Syrian governorate",
       "body": "Choose your governorate to see its clinics, vets and shelters."
     },
-    "faq": "Common questions"
+    "faq": "Common questions",
+    "plans": "A plan for every home",
+    "plans_all": "All prices",
+    "tags": {
+      "title": "Its code, the way you like it",
+      "body": "A bone, a heart, a medal or a full band. You pick the colours, we print it and send it to you.",
+      "start": "Design its code"
+    }
   },
   "search": {
     "title_for": "Results for {q}",
@@ -88,7 +95,6 @@
     "strip": "{name} needs a home",
     "free": "Adoption is free",
     "ask": "Adopt",
-    "ask_title": "Ask to adopt {name}",
     "ask_confirm": "Send your request to adopt {name}?",
     "ask_note": "The owner will see your name and phone number to reach you.",
     "message": "Tell them about you and your home",
@@ -114,7 +120,9 @@
     "sighting_body": "They get the place and time at once.",
     "where_seen": "Where did you see it?",
     "when_seen": "When?",
-    "your_phone": "Your phone, if you like"
+    "your_phone": "Your phone, if you like",
+    "i_saw_name": "I saw {name}",
+    "i_saw_sub": "Mark the place and time, and its owner is told."
   },
   "card": {
     "title": "{name}'s card",
@@ -128,15 +136,24 @@
     "no_vaccines": "No vaccines on record"
   },
   "scan": {
-    "lost": "{name} is lost",
     "lost_sub": "Stay close if you can, and call now.",
-    "found": "Did you find {name}?",
     "found_sub": "Send your location to the owner.",
     "call": "Call the owner",
     "send_place": "Send my location to the owner",
     "send_ask": "Send this location to the owner?",
     "send_body": "Only the spot you chose is sent.",
-    "full_card": "Full card"
+    "full_card": "Full card",
+    "is_lost": "Lost, help it get home",
+    "is_known": "Has a loving home",
+    "tab": {
+      "help": "How to help",
+      "health": "Vaccines",
+      "family": "Family"
+    },
+    "place_sub": "The place reaches {name}'s owner at once.",
+    "where": "Where is it now?",
+    "i_am_vet": "I am the vet",
+    "open_file": "Open the medical file"
   },
   "care": {
     "title": "Caring for {name}",
@@ -179,6 +196,7 @@
     "join_ask": "Join {name}?",
     "leave_ask": "Leave {name}?",
     "join_yes": "Yes, join",
-    "leave_yes": "Yes, leave"
+    "leave_yes": "Yes, leave",
+    "create_sub": "For owners of a breed, a species or a governorate."
   }
 }

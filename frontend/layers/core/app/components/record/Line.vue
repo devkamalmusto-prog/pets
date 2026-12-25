@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { MedicalRecord } from '#layers/core/shared/types/pets'
 
-defineProps<{ record: MedicalRecord }>()
-defineEmits<{ open: [] }>()
+/** One record in a list. Its page opens from the title. */
+defineProps<{ record: MedicalRecord, to: string }>()
 const { date } = useFormat()
 </script>
 
@@ -12,6 +12,7 @@ const { date } = useFormat()
     :title="record.title"
     :sub="[$t(`record.kinds.${record.kind}`), record.doctor?.name].filter(Boolean).join(' · ')"
     :when="date(record.recorded_on)"
+    :to="to"
   >
     <template #state>
       <UiTag
@@ -27,7 +28,7 @@ const { date } = useFormat()
       size="sm"
       icon="eye"
       :label="$t('record.open', { title: record.title })"
-      @click="$emit('open')"
+      :to="to"
     />
   </UiRow>
 </template>

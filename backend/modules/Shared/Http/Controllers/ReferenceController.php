@@ -52,6 +52,14 @@ final class ReferenceController
         return ApiResponse::page($page, ReferenceResource::class);
     }
 
+    public function show(string $list, string $id): JsonResponse
+    {
+        $definition = $this->authorized($list);
+        ReferenceResource::using($definition);
+
+        return ApiResponse::ok(new ReferenceResource($definition->query()->findOrFail($id)));
+    }
+
     public function store(SaveReferenceRequest $request, string $list): JsonResponse
     {
         $definition = $request->list();

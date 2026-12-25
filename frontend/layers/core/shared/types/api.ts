@@ -61,4 +61,6 @@ export interface Option {
   key?: string
   kind?: string
   repeat_days?: number | null
+  instructions?: string | null
+  needs_reference?: boolean
 }

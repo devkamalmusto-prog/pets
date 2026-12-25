@@ -1,6 +1,9 @@
 import type { Organization, OrganizationProfile, SearchHit, Vet } from '#layers/core/shared/types/directory'
 import type { Group, Post, PostComment } from '#layers/core/shared/types/community'
 import type { ContentPage, Site } from '#layers/core/shared/types/content'
+import type { Plan } from '#layers/core/shared/types/billing'
+import type { Occasion } from '#layers/core/shared/types/occasions'
+import type { PrintProduct } from '#layers/core/shared/types/tags'
 import type { PersonProfile } from '#layers/core/shared/types/people'
 import type { CareStay, LostAlert, LostAlertDetails, PetCard, PetSummary } from '#layers/core/shared/types/pets'
 
@@ -20,6 +23,11 @@ export const openApi = {
   scan: (code: string) => endpoint<PetCard>(`public/qr/${segment(code)}`),
   ping: (code: string) => endpoint<null>(`public/qr/${segment(code)}/gps-ping`),
   care: (token: string) => endpoint<PetCard & { stay: CareStay }>(`public/care/${segment(token)}`),
+
+  plans: endpoint<Plan[]>('public/plans'),
+  printProducts: endpoint<PrintProduct[]>('public/print-products'),
+  occasions: endpoint<Occasion[]>('public/occasions'),
+  occasion: (slug: string) => endpoint<Occasion>(`public/occasions/${segment(slug)}`),
 
   lost: endpoint<LostAlert[]>('public/lost-pets'),
   alert: (id: string) => endpoint<LostAlertDetails>(`public/lost-pets/${segment(id)}`),

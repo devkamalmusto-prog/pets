@@ -13,20 +13,22 @@ const menu = ref(false)
       <ShellLogo />
       <nav
         :aria-label="$t('nav.main')"
-        class="mx-auto hidden gap-1 md:flex"
+        class="mx-auto hidden gap-1 md:flex lg:gap-0.5"
       >
         <UiLink
           v-for="item in items"
           :key="item.to"
           :to="item.to"
           :aria-current="isOpen(item.to) ? 'page' : undefined"
-          class="flex h-13 items-center gap-2.5 rounded-2xl px-3 font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white lg:px-4.5"
+          :title="item.label"
+          class="group flex h-13 items-center gap-2 rounded-2xl px-3 text-[15.5px] font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
         >
           <UiIcon
             :name="item.icon"
             :size="26"
           />
-          {{ item.label }}
+          <!-- Between a phone and a desk there is room for one label: the open page. -->
+          <span class="max-lg:sr-only group-aria-[current=page]:not-sr-only">{{ item.label }}</span>
         </UiLink>
       </nav>
       <div class="ms-auto flex items-center gap-1 md:ms-0">

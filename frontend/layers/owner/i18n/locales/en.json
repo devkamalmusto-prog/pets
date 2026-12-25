@@ -14,14 +14,17 @@
       "family": "Family tree",
       "doctors": "Vets",
       "care": "Care",
-      "card": "Card"
+      "card": "Card",
+      "medicines": "Medicines"
     },
     "quick": {
-      "qr": "QR card",
+      "qr": "Code looks",
       "pin": "Vet code",
       "clinic": "Nearest clinic",
       "lost": "Report lost",
-      "lost_open": "Open report"
+      "lost_open": "Open report",
+      "visit": "Book a visit",
+      "record": "Add a record"
     },
     "strip": {
       "lost": "The report is active",
@@ -33,11 +36,8 @@
       "none": "Nothing due",
       "none_body": "Dates are worked out from the age and the medical record.",
       "mandatory": "Essential",
-      "advised": "Advised"
-    },
-    "qr": {
-      "title": "{name}'s card",
-      "print": "Print the tag"
+      "advised": "Advised",
+      "title": "Vaccines and routines"
     },
     "pin": {
       "title": "Code for the vet",
@@ -48,7 +48,10 @@
       "ask": "Let the vet open the file?",
       "ask_body": "They will see and add to {name}'s record. Any earlier code stops working.",
       "yes": "Yes, get the code",
-      "until": "Valid until {time}"
+      "until": "Valid until {time}",
+      "one": "The vet scans the card's code",
+      "two": "You give them the PIN",
+      "three": "They seal the record, medicines and next visit"
     },
     "card": {
       "link": "Card link",
@@ -191,7 +194,23 @@
     "birth_body": "Each newborn gets a card, after the father's owner agrees if that is not you.",
     "kin_title": "The parents are related",
     "kin_body": "Shared ancestors: {names}. This can raise the risk of inherited disease.",
-    "kin_yes": "Register anyway"
+    "kin_yes": "Yes, go on",
+    "hint": "Tap any place to link a pet that has a card, or to write in a relative from outside the platform with a photo.",
+    "write": "Write it in",
+    "write_title": "Add {role}",
+    "write_ask": "Save {name} in the tree?",
+    "erase_ask": "Remove {name} from the tree?",
+    "photo": "Photo",
+    "name": "Name",
+    "birth_year": "Year of birth",
+    "note_hint": "Where it came from, what made it special",
+    "mates": "Mates",
+    "add": {
+      "sibling": "Add a sibling",
+      "child": "Add offspring",
+      "mate": "Add a mate"
+    },
+    "edit_title": "Edit {name}"
   },
   "report": {
     "title": "Report {name} lost",
@@ -318,5 +337,24 @@
     "apply_ask": "Send your vet application?",
     "save_ask": "Save your vet profile?",
     "ask_body": "Changing the licence sends the profile to review again."
+  },
+  "agenda": {
+    "sub": "Visits, medicines and vaccines of all your pets.",
+    "visits": "Visits",
+    "medicines": "Medicines",
+    "routines": "Vaccines and routines",
+    "none_body": "What you or your vet add appears here."
+  },
+  "billing": {
+    "sub": "Your plan and payments.",
+    "plans": "Plans",
+    "payments": "Payments",
+    "now": "Your plan now",
+    "until": "Paid until",
+    "waiting": "We are checking your payment for {title}",
+    "waiting_body": "We notify you once it is confirmed."
+  },
+  "adopt": {
+    "form_title": "Adopt {name}"
   }
 }

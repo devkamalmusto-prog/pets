@@ -1,4 +1,7 @@
 import type { OrganizationKind, ReviewStatus, Weekday } from '#layers/core/shared/types/directory'
+import type { PaymentStatus } from '#layers/core/shared/types/billing'
+import type { OccasionKind } from '#layers/core/shared/types/occasions'
+import type { OrderStatus } from '#layers/core/shared/types/tags'
 import type { PetStatus, RecordKind, RequestStatus } from '#layers/core/shared/types/pets'
 
 type Tone = 'soft' | 'mint' | 'amber' | 'red'
@@ -25,6 +28,31 @@ export const REVIEW_STATUS: Record<ReviewStatus, Look> = {
   pending: { icon: 'clock', tone: 'amber' },
   approved: { icon: 'badge-check', tone: 'mint' },
   rejected: { icon: 'circle-x', tone: 'red' },
+}
+
+export const PAYMENT_STATUS: Record<PaymentStatus, Look> = {
+  pending: { icon: 'clock', tone: 'amber' },
+  confirmed: { icon: 'circle-check', tone: 'mint' },
+  rejected: { icon: 'circle-x', tone: 'red' },
+  cancelled: { icon: 'ban', tone: 'soft' },
+}
+
+export const ORDER_STATUS: Record<OrderStatus, Look> = {
+  waiting: { icon: 'clock', tone: 'amber' },
+  paid: { icon: 'credit-card', tone: 'soft' },
+  printing: { icon: 'printer', tone: 'soft' },
+  shipped: { icon: 'truck', tone: 'soft' },
+  delivered: { icon: 'package-check', tone: 'mint' },
+  cancelled: { icon: 'ban', tone: 'red' },
+}
+
+export const OCCASION_KINDS: Record<OccasionKind, string> = {
+  marriage: 'heart',
+  outing: 'trees',
+  birthday: 'cake',
+  training: 'bone',
+  show: 'trophy',
+  other: 'party-popper',
 }
 
 export const RECORD_KINDS: Record<RecordKind, string> = {

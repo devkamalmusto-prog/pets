@@ -11,7 +11,6 @@ const signedIn = useSignedIn()
 
 const list = useList(() => openApi.comments(props.postId), { query: () => ({ per_page: 10 }) })
 const form = useForm({ to: () => communityApi.comments(props.postId), initial: () => ({ body: '' }), required: ['body'] })
-const reporting = ref<string | null>(null)
 
 function refresh() {
   void list.refresh()
@@ -78,7 +77,8 @@ async function remove(comment: PostComment) {
               :class="{ 'text-red': comment.mine }"
               :icon="comment.mine ? 'trash-2' : 'flag'"
               :label="$t(comment.mine ? 'common.delete' : 'social.report')"
-              @click="comment.mine ? remove(comment) : signedIn(() => reporting = comment.id)"
+              :to="comment.mine ? undefined : `/app/report/comment/${comment.id}?post=${postId}`"
+              @click="comment.mine && remove(comment)"
             />
           </SocialPersonLine>
           <p
@@ -91,12 +91,5 @@ async function remove(comment: PostComment) {
       </ul>
       <UiPager :pager="list.pager" />
     </UiAsync>
-    <SocialReportDialog
-      v-if="reporting"
-      :model-value="true"
-      type="comment"
-      :target="reporting"
-      @update:model-value="reporting = null"
-    />
   </UiPanel>
 </template>

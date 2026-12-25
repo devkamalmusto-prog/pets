@@ -6,7 +6,6 @@ const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 const { area } = useFormat()
 const act = useAct()
-const writing = shallowRef<{ branch: Branch | null } | null>(null)
 
 const remove = (branch: Branch) => act({ method: 'delete', to: orgApi.branch(props.organization.id, branch.id), ask: { title: t('org.branch_delete'), body: branch.name ?? area(branch.address), yes: t('common.yes_delete'), icon: 'trash-2', tone: 'red' } }).then(done => done && emit('changed'))
 </script>
@@ -15,7 +14,7 @@ const remove = (branch: Branch) => act({ method: 'delete', to: orgApi.branch(pro
   <div class="flex justify-end">
     <UiButton
       icon="plus"
-      @click="writing = { branch: null }"
+      :to="`/org/${organization.id}/branches/new`"
     >
       {{ $t('org.branch_add') }}
     </UiButton>
@@ -50,7 +49,7 @@ const remove = (branch: Branch) => act({ method: 'delete', to: orgApi.branch(pro
         size="sm"
         icon="pencil"
         :label="$t('common.edit')"
-        @click="writing = { branch }"
+        :to="`/org/${organization.id}/branches/${branch.id}`"
       />
       <UiButton
         v-if="!branch.is_main"
@@ -63,12 +62,4 @@ const remove = (branch: Branch) => act({ method: 'delete', to: orgApi.branch(pro
       />
     </UiRow>
   </UiRows>
-  <OrgBranchForm
-    v-if="writing"
-    :model-value="true"
-    :organization-id="organization.id"
-    :branch="writing.branch"
-    @update:model-value="writing = null"
-    @saved="emit('changed')"
-  />
 </template>

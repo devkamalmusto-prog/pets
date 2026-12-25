@@ -1,27 +1,28 @@
 <script setup lang="ts">
-import type { Endpoint } from '#layers/core/shared/types/api'
 import type { Doctor, MedicalRecord, RecordKind } from '#layers/core/shared/types/pets'
 
 /** The one form for medical records. Owners keep their notes with it, vets seal theirs. */
 const props = defineProps<{
-  to: Endpoint<MedicalRecord>
-  by: 'owner' | 'vet'
+  petId: string
+  by: Door
   speciesId: string
   /** Present when an owner edits a record of their own. */
   record?: MedicalRecord | null
   /** What is already known, for example the vaccine that fell due. */
   preset?: { kind?: RecordKind, title?: string, protocol_id?: string | null }
+  /** The visit this record closes. */
+  appointmentId?: string | null
   doctors?: Doctor[]
   /** The sealed record this one corrects. */
   amends?: MedicalRecord | null
 }>()
-const open = defineModel<boolean>({ required: true })
-const emit = defineEmits<{ saved: [] }>()
+const emit = defineEmits<{ saved: [record: MedicalRecord] }>()
 const { t } = useI18n()
 
+const api = careApi(props.by, props.petId)
 const from = props.record ?? props.amends
 const form = useForm({
-  to: () => props.to,
+  to: () => props.record ? api.record(props.record.id) : api.addRecord,
   method: props.record ? 'put' : 'post',
   initial: () => ({
     kind: from?.kind ?? props.preset?.kind ?? null as RecordKind | null,
@@ -44,6 +45,7 @@ const form = useForm({
   shape: ({ doctor_id, doctor_name, ...values }) => ({
     ...values,
     prescriptions: values.prescriptions.filter(row => row.name.trim()),
+    ...(props.appointmentId ? { appointment_id: props.appointmentId } : {}),
     ...(props.by === 'vet' ? { amends_id: props.amends?.id } : { doctor_id, doctor_name: doctor_id ? null : doctor_name }),
   }),
 })
@@ -75,18 +77,12 @@ async function save() {
     yes: t(sealed ? 'record.seal_yes' : 'common.yes_save'),
     icon: sealed ? 'shield-check' : 'syringe',
   })
-  if (!answer) return
-  open.value = false
-  emit('saved')
+  if (answer) emit('saved', answer.data)
 }
 </script>
 
 <template>
-  <UiDialog
-    v-model="open"
-    wide
-    :title="$t(amends ? 'record.amend' : record ? 'record.edit' : 'record.new')"
-  >
+  <div class="flex flex-col gap-4">
     <UiSteps
       :steps="steps"
       :at="step"
@@ -212,23 +208,13 @@ async function save() {
           :label="$t('record.files')"
         />
       </template>
-      <div class="flex gap-2">
-        <UiButton
-          v-if="step === 1"
-          tone="line"
-          @click="step = 0"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
-        <UiButton
-          type="submit"
-          class="flex-1"
-          :icon="step === 0 ? undefined : by === 'vet' ? 'shield-check' : 'check'"
-          :disabled="step === 0 ? !firstReady : !form.ready.value"
-        >
-          {{ $t(step === 0 ? 'common.next' : by === 'vet' ? 'record.seal' : 'common.save') }}
-        </UiButton>
-      </div>
+      <UiActions
+        :back="step === 1"
+        :icon="step === 0 ? undefined : by === 'vet' ? 'shield-check' : 'check'"
+        :ready="step === 0 ? firstReady : form.ready.value"
+        :label="$t(step === 0 ? 'common.next' : by === 'vet' ? 'record.seal' : 'common.save')"
+        @back="step = 0"
+      />
     </UiForm>
-  </UiDialog>
+  </div>
 </template>

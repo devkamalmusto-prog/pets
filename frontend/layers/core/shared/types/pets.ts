@@ -1,5 +1,8 @@
 import type { Address, Media, Named } from './api'
+import type { FamilyChart } from './family'
 import type { Person } from './people'
+import type { Appointment } from './schedule'
+import type { QrLook } from './tags'
 
 export type Gender = 'male' | 'female'
 export type PetStatus = 'active' | 'in_care' | 'for_adoption' | 'traveling' | 'lost' | 'memorial'
@@ -43,6 +46,7 @@ export interface CardPrivacy {
   show_area: boolean
   show_health: boolean
   show_phone: boolean
+  show_family: boolean
   lost_show_phone: boolean
   lost_show_health: boolean
 }
@@ -73,6 +77,8 @@ export interface PetCard extends PetSummary, PetTraits {
   phone: string | null
   health: { vaccines: CardVaccine[], doctor?: { name: string, clinic_name: string | null, phone: string | null } | null } | null
   alert: CardAlert | null
+  look: QrLook | null
+  family: FamilyChart | null
 }
 
 export interface CardAlert {
@@ -113,15 +119,6 @@ export interface Transfer extends PetRequest { from: Person, to: Person, message
 export interface AdoptionRequest extends PetRequest { person: Person, phone: string | null, message: string }
 export interface PedigreeClaim extends PetRequest { role: 'sire' | 'dam', newborns: number, parent: PetSummary, person: Person }
 
-export interface Pedigree {
-  /** "s" is the father, "d" the mother, "sd" the father's mother, and so on. */
-  ancestors: Record<string, PetSummary>
-  siblings: PetSummary[]
-  offspring: PetSummary[]
-  pending: ('sire' | 'dam')[]
-  litters: { id: string, born_on: string, count: number, confirmed: boolean }[]
-}
-
 export interface Doctor extends Named {
   clinic_name: string | null
   phone: string | null
@@ -131,6 +128,9 @@ export interface Doctor extends Named {
   notes: string | null
   vet_slug: string | null
 }
+
+/** With times and days, the medicine also joins the pet's schedule. */
+export interface Prescription { name: string, dose: string | null, times_per_day?: number | null, days?: number | null }
 
 export interface MedicalRecord {
   id: string
@@ -144,7 +144,7 @@ export interface MedicalRecord {
   symptoms: string | null
   diagnosis: string | null
   notes: string | null
-  prescriptions: { name: string, dose: string | null }[]
+  prescriptions: Prescription[]
   weight_kg: number | null
   temperature: number | null
   doctor: Doctor | null
@@ -205,4 +205,5 @@ export interface VetDashboard {
   patients_total: number
   open: { pet: PetSummary, expires_at: string }[]
   upcoming: { pet: PetSummary, title: string, due_on: string }[]
+  appointments: (Appointment & { pet: PetSummary })[]
 }

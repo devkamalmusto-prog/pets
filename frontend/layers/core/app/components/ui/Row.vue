@@ -4,7 +4,7 @@ defineProps<{ icon?: string, title: string, sub?: string | null, when?: string |
 </script>
 
 <template>
-  <li class="flex items-center gap-3 py-3 md:gap-4">
+  <li class="flex items-center gap-3 py-3 max-md:flex-wrap md:gap-4">
     <slot name="lead">
       <UiWell
         v-if="icon"
@@ -12,7 +12,7 @@ defineProps<{ icon?: string, title: string, sub?: string | null, when?: string |
         :tone="tone"
       />
     </slot>
-    <div class="flex min-w-0 flex-1 flex-col gap-x-4 gap-y-1 md:flex-row md:items-center">
+    <div class="flex min-w-0 flex-1 basis-40 flex-col gap-x-4 gap-y-1 md:flex-row md:items-center">
       <div class="min-w-0 md:flex-[1.6]">
         <component
           :is="to ? resolveComponent('UiLink') : 'b'"
@@ -42,7 +42,7 @@ defineProps<{ icon?: string, title: string, sub?: string | null, when?: string |
     </div>
     <div
       v-if="$slots.default"
-      class="flex shrink-0 items-center gap-1.5"
+      class="ms-auto flex shrink-0 items-center gap-1.5"
     >
       <slot />
     </div>

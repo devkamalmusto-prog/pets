@@ -97,6 +97,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Dates written without a zone, and days counted in SQL, follow the same clock as PHP.
+            'timezone' => env('APP_TIMEZONE', 'Asia/Damascus'),
         ],
 
         'sqlsrv' => [

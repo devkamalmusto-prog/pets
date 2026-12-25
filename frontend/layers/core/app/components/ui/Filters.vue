@@ -1,7 +1,7 @@
 <script setup lang="ts">
 type Name = 'q' | 'governorate_id' | 'city_id' | 'species_id' | 'breed_id' | 'service_id' | 'specialty_id' | 'gender' | 'emergency' | 'verified' | 'lat' | 'lng' | 'km'
 
-/** One filter bar for every list. A row on wide screens, a window behind one button on phones. */
+/** One filter bar for every list. A row on wide screens, opened in place by one button on phones. */
 const props = defineProps<{ filters: Partial<Record<Name, string>>, active: number, placeholder?: string }>()
 defineEmits<{ clear: [] }>()
 
@@ -63,7 +63,8 @@ const flags = computed(() => ([['emergency', 'ambulance'], ['verified', 'badge-c
         :class="{ 'flex-1': !has('q') }"
         icon="sliders-horizontal"
         :label="has('q') ? $t('common.filters') : undefined"
-        @click="open = true"
+        :aria-expanded="open"
+        @click="open = !open"
       >
         <template
           v-if="!has('q')"
@@ -81,88 +82,74 @@ const flags = computed(() => ([['emergency', 'ambulance'], ['verified', 'badge-c
         @click="$emit('clear')"
       />
     </div>
-    <component
-      :is="open ? resolveComponent('UiDialog') : 'div'"
-      v-model="open"
-      :title="$t('common.filters')"
-      :class="open ? '' : 'max-md:hidden md:flex-1'"
+    <div
+      class="grid gap-2.5 md:flex-1 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]"
+      :class="open ? 'max-md:rounded-panel max-md:bg-card max-md:p-3' : 'max-md:hidden'"
     >
-      <div
-        class="grid gap-2.5"
-        :class="{ 'md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]': !open }"
-      >
-        <UiSelect
-          v-if="has('governorate_id')"
-          v-model="filters.governorate_id"
-          list="governorates"
-          icon="map"
-          :placeholder="$t('place.governorate')"
-        />
-        <UiSelect
-          v-if="has('city_id')"
-          v-model="filters.city_id"
-          list="cities"
-          icon="building-2"
-          :parent="filters.governorate_id"
-          needs-parent
-          :placeholder="$t('place.city')"
-        />
-        <UiSelect
-          v-if="has('species_id')"
-          v-model="filters.species_id"
-          list="species"
-          icon="paw-print"
-          :placeholder="$t('filters.species')"
-        />
-        <UiSelect
-          v-if="has('breed_id')"
-          v-model="filters.breed_id"
-          list="breeds"
-          icon="dna"
-          :parent="filters.species_id"
-          needs-parent
-          :placeholder="$t('filters.breed')"
-        />
-        <UiSelect
-          v-if="has('service_id')"
-          v-model="filters.service_id"
-          list="services"
-          icon="list-checks"
-          :placeholder="$t('filters.service')"
-        />
-        <UiSelect
-          v-if="has('specialty_id')"
-          v-model="filters.specialty_id"
-          list="specialties"
-          icon="stethoscope"
-          :placeholder="$t('filters.specialty')"
-        />
-        <UiSelect
-          v-if="has('gender')"
-          v-model="filters.gender"
-          :options="genders"
-          icon="venus"
-          :placeholder="$t('pet.gender')"
-        />
-        <UiButton
-          v-for="flag in flags"
-          :key="flag.name"
-          size="lg"
-          :icon="flag.icon"
-          :tone="filters[flag.name] ? 'mint' : 'line'"
-          :aria-pressed="!!filters[flag.name]"
-          @click="filters[flag.name] = filters[flag.name] ? '' : '1'"
-        >
-          {{ flag.label }}
-        </UiButton>
-      </div>
+      <UiSelect
+        v-if="has('governorate_id')"
+        v-model="filters.governorate_id"
+        list="governorates"
+        icon="map"
+        :placeholder="$t('place.governorate')"
+      />
+      <UiSelect
+        v-if="has('city_id')"
+        v-model="filters.city_id"
+        list="cities"
+        icon="building-2"
+        :parent="filters.governorate_id"
+        needs-parent
+        :placeholder="$t('place.city')"
+      />
+      <UiSelect
+        v-if="has('species_id')"
+        v-model="filters.species_id"
+        list="species"
+        icon="paw-print"
+        :placeholder="$t('filters.species')"
+      />
+      <UiSelect
+        v-if="has('breed_id')"
+        v-model="filters.breed_id"
+        list="breeds"
+        icon="dna"
+        :parent="filters.species_id"
+        needs-parent
+        :placeholder="$t('filters.breed')"
+      />
+      <UiSelect
+        v-if="has('service_id')"
+        v-model="filters.service_id"
+        list="services"
+        icon="list-checks"
+        :placeholder="$t('filters.service')"
+      />
+      <UiSelect
+        v-if="has('specialty_id')"
+        v-model="filters.specialty_id"
+        list="specialties"
+        icon="stethoscope"
+        :placeholder="$t('filters.specialty')"
+      />
+      <UiSelect
+        v-if="has('gender')"
+        v-model="filters.gender"
+        :options="genders"
+        icon="venus"
+        :placeholder="$t('pet.gender')"
+      />
       <UiButton
-        v-if="open"
-        icon="check"
-        @click="open = false"
+        v-for="flag in flags"
+        :key="flag.name"
+        size="lg"
+        :icon="flag.icon"
+        :tone="filters[flag.name] ? 'mint' : 'line'"
+        :aria-pressed="!!filters[flag.name]"
+        @click="filters[flag.name] = filters[flag.name] ? '' : '1'"
       >
-        {{ $t('filters.show') }}
+        {{ flag.label }}
       </UiButton>
-    </component>
+    </div>
   </div>
 </template>

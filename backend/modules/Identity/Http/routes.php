@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::prefix('admin/users')->middleware('can:users.manage')->controller(UserAdminController::class)->group(function (): void {
         Route::get('/', 'index');
+        Route::get('{id}', 'show')->whereUuid('id');
         Route::patch('{id}', 'update')->whereUuid('id');
         Route::delete('{id}', 'destroy')->whereUuid('id');
         Route::post('{id}/restore', 'restore')->whereUuid('id');

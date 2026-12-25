@@ -1,5 +1,7 @@
 import type { ManagedOrganization, ManagedVet } from '#layers/core/shared/types/directory'
 import type { LostAlert } from '#layers/core/shared/types/pets'
+import type { ExchangeRate, Payment } from '#layers/core/shared/types/billing'
+import type { PrintOrder } from '#layers/core/shared/types/tags'
 import type { AuditEntry, ManagedAccount, Overview, ReferenceList, ReferenceRow, Report } from '#layers/admin/shared/types/admin'
 
 /** What the platform's team does. Each part asks the API for its own permission. */
@@ -8,6 +10,13 @@ export const adminApi = {
   organizations: endpoint<ManagedOrganization[]>('admin/reviews/organizations'),
   vets: endpoint<ManagedVet[]>('admin/reviews/vets'),
   review: (kind: 'organizations' | 'vets', id: string) => endpoint<null>(`admin/reviews/${kind}/${id}`),
+  waitingRow: (kind: 'organizations' | 'vets', id: string) => endpoint<ManagedOrganization | ManagedVet>(`admin/reviews/${kind}/${id}`),
+  payments: endpoint<Payment[]>('admin/payments'),
+  payment: (id: string) => endpoint<Payment>(`admin/payments/${id}`),
+  rates: endpoint<ExchangeRate[]>('admin/rates'),
+  setRate: endpoint<ExchangeRate>('admin/rates'),
+  orders: endpoint<PrintOrder[]>('admin/print-orders'),
+  order: (id: string) => endpoint<PrintOrder>(`admin/print-orders/${id}`),
   reports: endpoint<Report[]>('admin/reports'),
   report: (id: string) => endpoint<null>(`admin/reports/${id}`),
   alerts: endpoint<LostAlert[]>('admin/alerts'),

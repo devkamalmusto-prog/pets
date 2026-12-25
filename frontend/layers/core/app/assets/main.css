@@ -58,6 +58,8 @@
   :focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; }
   svg { flex: none; }
   img { object-fit: cover; }
+  /* Long words shorten inside their cell. They never push the page wider than a phone. */
+  :where(.grid) > * { min-width: 0; }
   input, textarea { font-size: 17px; }
   [popover] { inset: auto; margin: 0; }
 }

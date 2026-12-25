@@ -8,7 +8,6 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const act = useAct()
 const share = useShare()
-const transferring = ref(false)
 
 const STATES = ['active', 'for_adoption', 'traveling', 'memorial'] as const
 const states = computed(() => STATES.map(value => ({ value, label: t(`pet.status.${value}`), icon: PET_STATUS[value].icon })))
@@ -19,7 +18,7 @@ const setStatus = (status: string | null) => status && status !== props.pet.stat
   ask: { title: t('owner.card.status_ask', { status: t(`pet.status.${status as PetStatus}`) }), body: t(`owner.card.status_body.${status}`), yes: t('common.yes_save'), icon: PET_STATUS[status as PetStatus].icon },
 }).then(done => done && emit('changed'))
 
-const SHOWN: [keyof CardPrivacy, string][] = [['show_owner', 'user'], ['show_area', 'map-pin'], ['show_health', 'syringe'], ['show_phone', 'phone'], ['lost_show_phone', 'siren'], ['lost_show_health', 'shield-alert']]
+const SHOWN: [keyof CardPrivacy, string][] = [['show_owner', 'user'], ['show_area', 'map-pin'], ['show_health', 'syringe'], ['show_phone', 'phone'], ['show_family', 'network'], ['lost_show_phone', 'siren'], ['lost_show_health', 'shield-alert']]
 const setPrivacy = (key: keyof CardPrivacy, on: boolean) => act({
   method: 'patch',
   to: ownerApi.privacy(props.pet.id),
@@ -59,11 +58,11 @@ async function remove() {
           {{ $t('common.share') }}
         </UiButton>
         <UiButton
-          :to="`/app/pets/${pet.id}/print`"
+          :to="`/app/pets/${pet.id}/qr`"
           tone="soft"
-          icon="printer"
+          icon="qr-code"
         >
-          {{ $t('common.print') }}
+          {{ $t('tag.title') }}
         </UiButton>
       </div>
       <UiChoice
@@ -85,7 +84,7 @@ async function remove() {
         <UiButton
           tone="line"
           icon="arrow-left-right"
-          @click="transferring = true"
+          :to="`/app/pets/${pet.id}/transfer`"
         >
           {{ $t('owner.transfer.title') }}
         </UiButton>
@@ -111,9 +110,4 @@ async function remove() {
       />
     </div>
   </div>
-  <DeskTransferForm
-    v-if="transferring"
-    v-model="transferring"
-    :pet="pet"
-  />
 </template>

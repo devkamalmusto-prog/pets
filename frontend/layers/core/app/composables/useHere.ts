@@ -6,12 +6,13 @@ export function useHere() {
   const { t } = useI18n()
   const finding = ref(false)
 
-  function find(): Promise<GeoPoint | null> {
+  /** A page that looks for the place by itself stays quiet when it cannot find it. */
+  function find(quiet = false): Promise<GeoPoint | null> {
     finding.value = true
     return new Promise((resolve) => {
       const finish = (point: GeoPoint | null) => {
         finding.value = false
-        if (!point) say(t('errors.no_location'), { bad: true })
+        if (!point && !quiet) say(t('errors.no_location'), { bad: true })
         resolve(point)
       }
       if (!navigator.geolocation) return finish(null)

@@ -1,9 +1,18 @@
 <script setup lang="ts">
-defineProps<{ title: string, sub?: string, icon?: string }>()
+/** The top of every page. With "back" it also shows the way to the page above. */
+defineProps<{ title: string, sub?: string, icon?: string, back?: string }>()
 </script>
 
 <template>
   <header class="flex flex-wrap items-center gap-3">
+    <UiButton
+      v-if="back"
+      :to="back"
+      tone="soft"
+      icon="arrow-left"
+      class="rtl:[&_svg]:-scale-x-100"
+      :label="$t('common.back')"
+    />
     <UiWell
       v-if="icon"
       :icon="icon"

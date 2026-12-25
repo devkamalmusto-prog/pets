@@ -27,7 +27,9 @@ useHead({ titleTemplate: title => title ?? 'Pety' })
     />
     <HomeDoors />
     <HomeCard />
+    <HomeTags />
     <HomeSteps />
+    <HomePlans />
     <HomeSyria />
     <HomeFaq :faqs="site?.faqs ?? []" />
   </div>

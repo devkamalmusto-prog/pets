@@ -36,6 +36,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::prefix('admin/reviews')->middleware('can:directory.review')->whereIn('type', ['organizations', 'vets'])->group(function (): void {
         Route::get('{type}', [ReviewController::class, 'index']);
+        Route::get('{type}/{id}', [ReviewController::class, 'show'])->whereUuid('id');
         Route::post('{type}/{id}', [ReviewController::class, 'review'])->whereUuid('id');
     });
 });

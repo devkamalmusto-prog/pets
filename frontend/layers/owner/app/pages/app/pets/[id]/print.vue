@@ -1,11 +1,14 @@
 <script setup lang="ts">
 definePageMeta({ needs: 'account', layout: 'bare' })
 const { t } = useI18n()
-const id = String(useRoute().params.id)
+const { params, query } = useRoute()
+const id = String(params.id)
 const { date, age, weight, area } = useFormat()
 const { me } = useSession()
 const { data: pet, loading, error, refresh } = useQuery(() => ownerApi.pet(id), { client: true, vital: true })
-const vaccines = useQuery(() => ownerApi.records(id), { client: true, query: () => ({ kind: 'vaccine', per_page: 12 }) })
+const designs = useQuery(() => ownerApi.designs(id), { client: true })
+const look = computed(() => (designs.data.value?.find(one => one.id === query.design) ?? designs.data.value?.find(one => one.is_main))?.look ?? DEFAULT_LOOK)
+const vaccines = useQuery(() => careApi('owner', id).records, { client: true, query: () => ({ kind: 'vaccine', per_page: 12 }) })
 
 const TABS = [['tag', 'tag'], ['passport', 'plane']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
@@ -40,10 +43,11 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
       <div class="flex flex-wrap items-center gap-2 print:hidden">
         <UiButton
           :to="`/app/pets/${id}`"
-          tone="ghost"
-        >
-          {{ $t('common.back') }}
-        </UiButton>
+          tone="soft"
+          icon="arrow-left"
+          class="rtl:[&_svg]:-scale-x-100"
+          :label="$t('common.back')"
+        />
         <UiTabs
           v-model="tab"
           :tabs="tabs"
@@ -63,24 +67,18 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
       >
         <!-- Real sizes, so the print fits a collar tag or a card holder without scaling. -->
         <figure
-          v-for="size in [32, 45]"
+          v-for="size in QR_SIZES[look.shape]"
           :key="size"
           class="flex flex-col items-center gap-2"
         >
-          <div
-            class="flex flex-col items-center justify-center gap-[1mm] rounded-full border border-dashed border-edge text-brand"
-            :style="{ width: `${size}mm`, height: `${size}mm` }"
-          >
-            <UiQr
-              :value="pet.qr.url"
-              :style="{ width: `${size * 0.55}mm`, height: `${size * 0.55}mm` }"
-            />
-            <bdi
-              dir="ltr"
-              class="font-extrabold leading-none"
-              :style="{ fontSize: `${size * 0.085}mm` }"
-            >{{ pet.qr.code }}</bdi>
-          </div>
+          <QrTag
+            :value="pet.qr.url"
+            :look="look"
+            :name="pet.name"
+            :icon="pet.species.icon"
+            :photo="pet.photo"
+            :style="{ width: `${size}mm` }"
+          />
           <figcaption class="text-sm text-mute print:hidden">
             {{ $t('print.size', { n: size }) }}
           </figcaption>
@@ -98,8 +96,13 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
               <span class="text-[3mm] text-ink">{{ $t('print.found_me') }}</span>
             </div>
             <div class="w-[34mm] text-center">
-              <UiQr
+              <QrTag
+                bare
                 :value="pet.qr.url"
+                :look="look"
+                :name="pet.name"
+                :icon="pet.species.icon"
+                :photo="pet.photo"
                 class="size-[34mm]"
               />
               <bdi
@@ -130,9 +133,14 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
               {{ pet.name }}
             </h1>
           </div>
-          <UiQr
+          <QrTag
+            bare
             :value="pet.qr.url"
-            class="size-28 text-brand"
+            :look="look"
+            :name="pet.name"
+            :icon="pet.species.icon"
+            :photo="pet.photo"
+            class="size-28"
           />
         </header>
         <dl class="grid grid-cols-2 gap-x-8 gap-y-2.5">

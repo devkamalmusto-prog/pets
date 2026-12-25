@@ -97,7 +97,10 @@
       "protocols": "Vaccine schedule",
       "pages": "Pages",
       "faqs": "FAQs",
-      "site_texts": "Site texts"
+      "site_texts": "Site texts",
+      "plans": "Plans",
+      "payment_methods": "Payment methods",
+      "print_products": "Print products"
     },
     "field": {
       "name": "Name",
@@ -126,7 +129,18 @@
       "answer": "Answer",
       "key": "Where it appears",
       "value": "Text",
-      "slug": "Link"
+      "slug": "Link",
+      "price_usd": "Full price in dollars",
+      "offer_usd": "Offer price in dollars",
+      "offer_ends_on": "Offer ends on",
+      "pet_limit": "Number of pets (empty = no limit)",
+      "months": "Length in months",
+      "features": "Features, one on each line",
+      "is_featured": "Recommended plan",
+      "is_active": "Active",
+      "instructions": "How to pay and the account number",
+      "needs_reference": "Transfer number required",
+      "shape": "Shape"
     },
     "key": {
       "hero_title": "Home title",
@@ -152,7 +166,8 @@
       "content_manage": "Manage content",
       "community_moderate": "Moderate the community",
       "emergency_monitor": "Watch lost pets",
-      "audit_view": "See the activity log"
+      "audit_view": "See the activity log",
+      "billing_manage": "Payments and print orders"
     },
     "subject": {
       "user": "User",
@@ -177,6 +192,37 @@
       "specialty": "Specialty",
       "service": "Service",
       "protocol": "Vaccine schedule"
-    }
+    },
+    "waiting_payments": "Payments to confirm",
+    "open_orders": "Print orders",
+    "payments": "Payments",
+    "rates": "Exchange rate",
+    "no_payments": "No payments waiting",
+    "no_orders": "No orders ready to print",
+    "no_receipt": "No receipt attached.",
+    "buyer": "Paid by",
+    "email": "Email",
+    "joined": "Joined",
+    "sent_at": "Sent",
+    "decided_at": "Checked",
+    "pay_yes": "Money received",
+    "pay_confirm": "Confirm {name}'s payment?",
+    "pay_confirm_body": "The plan starts, or the order goes to printing.",
+    "pay_reject": "Reject {name}'s payment?",
+    "pay_reject_body": "They receive the reason you wrote.",
+    "pay_note_hint": "Needed to reject: money not received, wrong number",
+    "rate": "Pounds for one dollar",
+    "rate_now": "Rate in use",
+    "rate_line": "$1 = SYP {n}",
+    "rate_none": "Not set yet",
+    "rate_ask": "Use {n} pounds for a dollar?",
+    "rate_body": "Prices in pounds change everywhere at once. Earlier payments stay as they are.",
+    "rate_example": "A $5 plan becomes SYP {n}",
+    "round_to": "Round up to",
+    "round_to_hint": "5 means prices end in 0 or 5",
+    "the_payment": "Payment",
+    "order_ask": "Move the order to \"{status}\"?",
+    "order_body": "The buyer is notified.",
+    "order_next": "Move to: {status}"
   }
 }

@@ -7,11 +7,12 @@ const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [['year', 365 * DAY], ['m
 export function useFormat() {
   const { locale, t } = useI18n()
   const tag = computed(() => locale.value === 'ar' ? 'ar-SY-u-nu-latn' : 'en-GB')
-  /** A plain date must not shift with the time zone. */
-  const parse = (value: string) => new Date(value.length === 10 ? `${value}T00:00:00` : value.replace(' ', 'T').replace(/\+00$/, 'Z'))
+  /** A plain date stands for its noon, so no time zone can move it to another day. */
+  const parse = (value: string) => new Date(value.length === 10 ? `${value}T12:00:00Z` : value.replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00'))
+  const show = (value: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(tag.value, { timeZone: TIME_ZONE, ...options }).format(parse(value))
 
   const date = (value: string | null | undefined, style: 'medium' | 'long' = 'long') =>
-    value ? new Intl.DateTimeFormat(tag.value, { day: 'numeric', month: style === 'long' ? 'long' : 'short', year: 'numeric' }).format(parse(value)) : ''
+    value ? show(value, { day: 'numeric', month: style === 'long' ? 'long' : 'short', year: 'numeric' }) : ''
 
   function ago(value: string) {
     const distance = parse(value).getTime() - Date.now()
@@ -31,9 +32,14 @@ export function useFormat() {
     date,
     ago,
     age,
-    time: (value: string) => new Intl.DateTimeFormat(tag.value, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(parse(value)),
+    clock: (value: string) => show(value, { hour: 'numeric', minute: '2-digit' }),
+    parts: (value: string) => ({ day: show(value, { day: 'numeric' }).replace(/\D/g, ''), month: show(value, { month: 'short' }) }),
+    day: (value: string) => show(value, { weekday: 'long', day: 'numeric', month: 'long' }),
+    time: (value: string) => show(value, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }),
     number: (value: number, digits = 1) => new Intl.NumberFormat(tag.value, { maximumFractionDigits: digits }).format(value),
     weight: (value: number | null | undefined) => value ? t('unit.kg', { n: new Intl.NumberFormat(tag.value, { maximumFractionDigits: 2 }).format(value) }) : t('pet.unknown'),
+    usd: (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(value) ? 0 : 2 }).format(value),
+    syp: (value: number) => t('price.syp', { n: new Intl.NumberFormat(tag.value, { maximumFractionDigits: 2 }).format(value) }),
     distance: (km: number) => km < 1 ? t('unit.near') : t('unit.km', { n: new Intl.NumberFormat(tag.value, { maximumFractionDigits: 0 }).format(km) }),
     due: (days: number) => days < 0 ? t('time.late', { n: -days }, -days) : days === 0 ? t('time.today') : t('time.in_days', { n: days }, days),
     area: (address: Address | null | undefined) => [address?.governorate?.name, address?.city?.name, address?.district].filter(Boolean).join(locale.value === 'ar' ? '، ' : ', '),

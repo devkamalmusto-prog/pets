@@ -23,6 +23,14 @@ async function undo() {
         :size="26"
       />
       <span class="min-w-0">{{ toast.text }}</span>
+      <UiLink
+        v-if="toast.link"
+        :to="toast.link.to"
+        class="shrink-0 rounded-xl bg-white px-3.5 py-2 text-ink"
+        @click="toast = null"
+      >
+        {{ toast.link.label }}
+      </UiLink>
       <button
         v-if="toast.undo"
         type="button"

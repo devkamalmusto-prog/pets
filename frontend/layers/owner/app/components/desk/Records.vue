@@ -7,23 +7,22 @@ const { t } = useI18n()
 const { weight } = useFormat()
 const act = useAct()
 const api = useApi()
+const care = careApi('owner', props.pet.id)
 const { explain } = useToast()
 
 const kind = ref<RecordKind | null>(null)
 const trashed = ref(false)
-const list = useList(() => ownerApi.records(props.pet.id), { client: true, query: () => ({ kind: kind.value, trashed: trashed.value ? 1 : null, per_page: 8 }) })
+const list = useList(() => care.records, { client: true, query: () => ({ kind: kind.value, trashed: trashed.value ? 1 : null, per_page: 8 }) })
 const weights = useQuery(() => ownerApi.weights(props.pet.id), { client: true, when: () => kind.value === 'weight' })
-const doctors = useQuery(() => ownerApi.doctors(props.pet.id), { client: true })
 const kinds = computed(() => choicesOf(RECORD_KINDS, key => t(`record.kinds.${key}`)))
 
-const viewing = shallowRef<MedicalRecord | null>(null)
-const writing = shallowRef<{ record: MedicalRecord | null } | null>(null)
+const base = `/app/pets/${props.pet.id}/records`
 
 const changed = () => emit('changed')
 const restore = (record: MedicalRecord) => act({ method: 'post', to: ownerApi.restoreRecord(props.pet.id, record.id), ask: { title: t('record.restore_ask', { title: record.title }), yes: t('common.yes_restore'), icon: 'undo-2', tone: 'mint' } }).then(done => done && changed())
 const remove = (record: MedicalRecord) => act({
   method: 'delete',
-  to: ownerApi.record(props.pet.id, record.id),
+  to: care.record(record.id),
   ask: { title: t('record.delete_ask', { title: record.title }), body: t('record.delete_body'), yes: t('common.yes_delete'), icon: 'trash-2', tone: 'red' },
   undo: () => api.send('post', ownerApi.restoreRecord(props.pet.id, record.id)).then(changed, explain),
 }).then(done => done && changed())
@@ -49,7 +48,7 @@ const remove = (record: MedicalRecord) => act({
     <UiButton
       class="ms-auto"
       icon="plus"
-      @click="writing = { record: null }"
+      :to="`${base}/new`"
     >
       {{ $t('record.new') }}
     </UiButton>
@@ -73,7 +72,7 @@ const remove = (record: MedicalRecord) => act({
         v-for="record in list.items.value"
         :key="record.id"
         :record="record"
-        @open="viewing = record"
+        :to="`${base}/${record.id}`"
       >
         <UiButton
           v-if="record.deleted_at"
@@ -90,7 +89,7 @@ const remove = (record: MedicalRecord) => act({
             size="sm"
             icon="pencil"
             :label="$t('record.edit')"
-            @click="writing = { record }"
+            :to="`${base}/${record.id}/edit`"
           />
           <UiButton
             tone="ghost"
@@ -105,21 +104,4 @@ const remove = (record: MedicalRecord) => act({
     </UiRows>
     <UiPager :pager="list.pager" />
   </UiAsync>
-  <RecordView
-    v-if="viewing"
-    :model-value="true"
-    :record="viewing"
-    @update:model-value="viewing = null"
-  />
-  <RecordForm
-    v-if="writing"
-    :model-value="true"
-    by="owner"
-    :species-id="pet.species.id"
-    :record="writing.record"
-    :to="writing.record ? ownerApi.record(pet.id, writing.record.id) : ownerApi.addRecord(pet.id)"
-    :doctors="doctors.data.value ?? []"
-    @update:model-value="writing = null"
-    @saved="changed"
-  />
 </template>

@@ -7,6 +7,8 @@ const { data, loading, error, refresh } = useQuery(() => adminApi.overview, { cl
 const WAITING = [
   ['waiting_organizations', 'building-2', '/admin/reviews'],
   ['waiting_vets', 'stethoscope', '/admin/reviews?tab=vets'],
+  ['waiting_payments', 'credit-card', '/admin/payments'],
+  ['open_orders', 'printer', '/admin/orders'],
   ['open_reports', 'flag', '/admin/moderation'],
   ['active_alerts', 'siren', '/admin/moderation?tab=alerts'],
 ] as const

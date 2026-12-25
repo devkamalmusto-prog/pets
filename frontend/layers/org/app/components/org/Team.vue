@@ -6,16 +6,7 @@ const { t } = useI18n()
 const { me } = useSession()
 const act = useAct()
 const list = useQuery(() => orgApi.members(props.organizationId), { client: true })
-const inviting = ref(false)
-const ROLES = { manager: 'settings', vet: 'stethoscope', staff: 'user' } as const
 
-const form = useForm({ to: () => orgApi.invite(props.organizationId), initial: () => ({ login: '', role: 'staff' }), required: ['login', 'role'] })
-async function invite() {
-  if (!await form.submit({ title: t('org.invite_ask'), body: t('org.invite_body'), yes: t('common.yes_send'), icon: 'user-plus' })) return
-  inviting.value = false
-  form.reset()
-  await list.refresh()
-}
 const remove = (member: Member) => act({ method: 'delete', to: orgApi.member(member.id), ask: { title: t('org.member_delete', { name: member.person.name }), yes: t('common.yes_delete'), icon: 'user-minus', tone: 'red' } }).then(done => done && list.refresh())
 </script>
 
@@ -23,7 +14,7 @@ const remove = (member: Member) => act({ method: 'delete', to: orgApi.member(mem
   <div class="flex justify-end">
     <UiButton
       icon="user-plus"
-      @click="inviting = true"
+      :to="`/org/${organizationId}/team/invite`"
     >
       {{ $t('org.invite') }}
     </UiButton>
@@ -70,34 +61,4 @@ const remove = (member: Member) => act({ method: 'delete', to: orgApi.member(mem
       </UiRow>
     </UiRows>
   </UiAsync>
-  <UiDialog
-    v-model="inviting"
-    :title="$t('org.invite')"
-  >
-    <UiForm
-      :form="form"
-      @submit="invite"
-    >
-      <UiText
-        name="login"
-        icon="user"
-        ltr
-        :label="$t('org.invite_login')"
-        :hint="$t('org.invite_hint')"
-      />
-      <UiChoice
-        name="role"
-        :columns="3"
-        :label="$t('org.role')"
-        :choices="choicesOf(ROLES, role => $t(`profile.role.${role}`))"
-      />
-      <UiButton
-        type="submit"
-        icon="send"
-        :disabled="!form.ready.value"
-      >
-        {{ $t('common.send') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
 </template>

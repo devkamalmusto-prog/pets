@@ -38,8 +38,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     // Public pages: rendered on the server, answered from cache, refreshed in the background.
-    ...forPages(['/', '/pages/**', '/adopt', '/lost', '/community', '/community/groups'], { swr: 60 }),
-    ...forPages(['/pets/**', '/vets/**', '/directory/**', '/people/**', '/lost/**', '/community/**'], { swr: 30 }),
+    ...forPages(['/', '/pages/**', '/adopt', '/lost', '/community', '/community/groups', '/pricing', '/occasions'], { swr: 60 }),
+    ...forPages(['/pets/**', '/vets/**', '/directory/**', '/people/**', '/lost/**', '/community/**', '/occasions/**'], { swr: 30 }),
     // Signed-in areas are an app: one small shell, then data only.
     ...forPages(['/app/**', '/vet/**', '/org/**', '/admin/**', '/verify'], { ssr: false, robots: false, headers: { 'X-Robots-Tag': 'noindex' } }),
     ...forPages(['/q/**', '/care/**'], { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } }),

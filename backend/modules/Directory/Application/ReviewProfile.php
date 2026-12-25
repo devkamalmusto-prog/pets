@@ -36,7 +36,7 @@ final class ReviewProfile
                 $person,
                 "directory::notifications.{$profile->getMorphClass()}_{$decision->value}",
                 ['name' => $profile instanceof VetProfile ? $person->name : $profile->name, 'note' => (string) $note],
-                $profile instanceof VetProfile ? '/app/vet' : "/org/{$profile->id}",
+                $profile instanceof VetProfile ? '/app/profile?tab=vet' : "/org/{$profile->id}",
                 $decision === ReviewStatus::Approved ? 'badge-check' : 'circle-alert',
             );
         }

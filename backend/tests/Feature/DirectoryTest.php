@@ -61,6 +61,7 @@ it('turns a person into a vet once approved', function () {
 
     signedIn(Role::ADMIN);
     $id = $this->getJson('api/v1/admin/reviews/vets')->json('data.0.id');
+    $this->getJson("api/v1/admin/reviews/vets/{$id}")->assertOk()->assertJsonPath('data.license_number', 'SY-1234');
     $this->postJson("api/v1/admin/reviews/vets/{$id}", ['decision' => 'rejected'])->assertUnprocessable();
     $this->postJson("api/v1/admin/reviews/vets/{$id}", ['decision' => 'approved'])->assertOk();
 

@@ -1,9 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const { me } = useSession()
-const signedIn = useSignedIn()
-const writing = ref(false)
-const posts = useTemplateRef('posts')
 
 const TABS = [['everyone', 'globe'], ['following', 'heart']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
@@ -26,8 +23,8 @@ usePageSeo(() => ({ title: t('feed.title'), description: t('feed.description') }
       {{ $t('feed.groups') }}
     </UiButton>
     <UiButton
+      to="/app/posts/new"
       icon="plus"
-      @click="signedIn(() => writing = true)"
     >
       {{ $t('social.new_post') }}
     </UiButton>
@@ -59,16 +56,10 @@ usePageSeo(() => ({ title: t('feed.title'), description: t('feed.description') }
   </UiEmpty>
   <SocialPostList
     v-else
-    ref="posts"
     :key="tab"
     :client="tab === 'following'"
     :query="{ ...query(), following: tab === 'following' }"
     :title="tab === 'following' ? $t('feed.no_following') : undefined"
     :body="tab === 'following' ? $t('feed.no_following_body') : undefined"
-  />
-  <SocialPostComposer
-    v-if="writing"
-    v-model="writing"
-    @saved="posts?.refresh()"
   />
 </template>

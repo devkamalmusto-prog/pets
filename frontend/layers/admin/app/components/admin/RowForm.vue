@@ -1,13 +1,13 @@
 <script setup lang="ts">
+import { UiArea, UiText } from '#components'
 import type { ReferenceField, ReferenceList, ReferenceRow } from '#layers/admin/shared/types/admin'
 
 /** The form of any managed list, drawn from the fields the API describes. */
 const props = defineProps<{ list: ReferenceList, row: ReferenceRow | null }>()
-const open = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ saved: [] }>()
 const { t, te, locales } = useI18n()
 
-const EMPTY: Partial<Record<ReferenceField['type'], unknown>> = { toggle: false, choices: [], number: null, pin: null, reference: null, choice: null }
+const EMPTY: Partial<Record<ReferenceField['type'], unknown>> = { toggle: false, choices: [], number: null, money: null, date: null, pin: null, reference: null, choice: null }
 const form = useForm<Record<string, unknown>>({
   to: () => props.row ? adminApi.row(props.list.key, props.row.id) : adminApi.addRow(props.list.key),
   method: props.row ? 'put' : 'post',
@@ -18,9 +18,18 @@ const form = useForm<Record<string, unknown>>({
   required: props.list.fields.filter(field => field.required && field.type !== 'toggle' && !field.type.startsWith('translated')).map(field => field.name),
 })
 
+/** How each plain field is typed. */
+const INPUTS: Partial<Record<ReferenceField['type'], { type: 'text' | 'number' | 'date', mode?: 'numeric' | 'decimal', icon: string }>> = {
+  text: { type: 'text', icon: 'pencil' },
+  number: { type: 'number', mode: 'numeric', icon: 'hash' },
+  money: { type: 'number', mode: 'decimal', icon: 'circle-dollar-sign' },
+  date: { type: 'date', icon: 'calendar-days' },
+}
+/** Switches close the form, so the boxes above them stay in line. */
+const fields = computed(() => [...props.list.fields].sort((a, b) => Number(a.type === 'toggle') - Number(b.type === 'toggle')))
 const label = (name: string) => t(`admin.field.${name}`)
-/** Choices carry the words of the part they belong to: permissions, record kinds, texts of the site. */
-const wordOf = (choice: string) => [`admin.permission.${choice.replace('.', '_')}`, `record.kinds.${choice}`, `admin.key.${choice}`].filter(key => te(key)).map(key => t(key))[0] ?? choice
+/** Choices carry the words of the part they belong to: permissions, record kinds, texts of the site, tag shapes. */
+const wordOf = (choice: string) => [`admin.permission.${choice.replace('.', '_')}`, `record.kinds.${choice}`, `admin.key.${choice}`, `tag.shape.${choice}`].filter(key => te(key)).map(key => t(key))[0] ?? choice
 const optionsOf = (field: ReferenceField) => (field.choices ?? []).map(value => ({ value, label: wordOf(value) }))
 const pictures = Object.keys(icons).map(name => ({ value: name, label: name, icon: name }))
 
@@ -30,91 +39,80 @@ const spoken = computed(() => props.list.fields.filter(field => field.required &
 
 async function save() {
   if (!await form.submit({ title: t(props.row ? 'admin.row_save' : 'admin.row_add', { list: t(`admin.list.${props.list.key}`) }), yes: t(props.row ? 'common.yes_save' : 'common.yes_add'), icon: 'list-checks' })) return
-  open.value = false
   emit('saved')
 }
 </script>
 
 <template>
-  <UiDialog
-    v-model="open"
-    wide
-    :title="row?.label ?? $t('admin.new_in', { list: $t(`admin.list.${list.key}`) })"
+  <UiForm
+    :form="form"
+    @submit="save"
   >
-    <UiForm
-      :form="form"
-      @submit="save"
-    >
-      <div class="grid gap-x-4 gap-y-1.5 md:grid-cols-2">
-        <template
-          v-for="field in list.fields"
-          :key="field.name"
-        >
-          <template v-if="field.type.startsWith('translated')">
-            <component
-              :is="resolveComponent(field.type === 'translated' ? 'UiText' : 'UiArea')"
-              v-for="language in locales"
-              :key="language.code"
-              :model-value="translated(field, language.code)"
-              icon="languages"
-              :rows="field.name === 'body' ? 8 : 3"
-              :label="`${label(field.name)} (${language.name})`"
-              :hint="form.status(field.name).state === 'bad' ? form.status(field.name).message : undefined"
-              @update:model-value="translate(field, language.code, $event)"
-            />
-          </template>
-          <UiToggle
-            v-else-if="field.type === 'toggle'"
-            :name="field.name"
-            :label="label(field.name)"
-          />
-          <UiPin
-            v-else-if="field.type === 'pin'"
-            :name="field.name"
-            class="md:col-span-2"
-            :label="label(field.name)"
-          />
-          <UiSelect
-            v-else-if="field.type === 'reference'"
-            :name="field.name"
-            :list="field.options"
-            icon="network"
-            :label="label(field.name)"
-          />
-          <UiSelect
-            v-else-if="field.type === 'choice' || field.type === 'choices' || field.type === 'icon'"
-            :name="field.name"
-            :options="field.type === 'icon' ? pictures : optionsOf(field)"
-            :multiple="field.type === 'choices'"
-            :disabled="!!row && field.name === 'key'"
-            icon="list-checks"
-            :label="label(field.name)"
-          />
-          <UiText
-            v-else
-            :name="field.name"
-            :type="field.type === 'number' ? 'number' : 'text'"
-            :mode="field.type === 'number' ? 'numeric' : undefined"
-            :icon="field.type === 'number' ? 'hash' : 'pencil'"
-            :label="label(field.name)"
+    <div class="grid gap-x-4 gap-y-1.5 md:grid-cols-2">
+      <template
+        v-for="field in fields"
+        :key="field.name"
+      >
+        <template v-if="field.type.startsWith('translated')">
+          <component
+            :is="field.type === 'translated' ? UiText : UiArea"
+            v-for="language in locales"
+            :key="language.code"
+            :model-value="translated(field, language.code)"
+            icon="languages"
+            :rows="field.name === 'body' ? 8 : 3"
+            :label="`${label(field.name)} (${language.name})`"
+            :hint="form.status(field.name).state === 'bad' ? form.status(field.name).message : undefined"
+            @update:model-value="translate(field, language.code, $event)"
           />
         </template>
-        <UiText
-          v-if="row?.slug"
-          :model-value="String(row.slug)"
-          icon="lock"
-          ltr
-          disabled
-          :label="$t('admin.field.slug')"
+        <UiToggle
+          v-else-if="field.type === 'toggle'"
+          :name="field.name"
+          :label="label(field.name)"
         />
-      </div>
-      <UiButton
-        type="submit"
-        icon="check"
-        :disabled="!form.ready.value || !spoken"
-      >
-        {{ $t('common.save') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
+        <UiPin
+          v-else-if="field.type === 'pin'"
+          :name="field.name"
+          class="md:col-span-2"
+          :label="label(field.name)"
+        />
+        <UiSelect
+          v-else-if="field.type === 'reference'"
+          :name="field.name"
+          :list="field.options"
+          icon="network"
+          :label="label(field.name)"
+        />
+        <UiSelect
+          v-else-if="field.type === 'choice' || field.type === 'choices' || field.type === 'icon'"
+          :name="field.name"
+          :options="field.type === 'icon' ? pictures : optionsOf(field)"
+          :multiple="field.type === 'choices'"
+          :disabled="!!row && field.name === 'key'"
+          icon="list-checks"
+          :label="label(field.name)"
+        />
+        <UiText
+          v-else
+          :name="field.name"
+          v-bind="INPUTS[field.type]"
+          :label="label(field.name)"
+        />
+      </template>
+      <UiText
+        v-if="row?.slug"
+        :model-value="String(row.slug)"
+        icon="lock"
+        ltr
+        disabled
+        :label="$t('admin.field.slug')"
+      />
+    </div>
+    <UiActions
+      icon="check"
+      :ready="form.ready.value && spoken"
+      :label="$t('common.save')"
+    />
+  </UiForm>
 </template>

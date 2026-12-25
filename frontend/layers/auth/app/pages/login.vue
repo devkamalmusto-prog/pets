@@ -59,5 +59,6 @@ usePageSeo(() => ({ title: t('nav.login'), hidden: true }))
         {{ $t('auth.forgot') }}
       </UiButton>
     </div>
+    <PriceOffer />
   </AuthFrame>
 </template>

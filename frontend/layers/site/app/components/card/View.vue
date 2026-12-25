@@ -5,11 +5,10 @@ import type { PetCard } from '#layers/core/shared/types/pets'
 const props = defineProps<{ card: PetCard }>()
 const { t } = useI18n()
 const { age, area, date } = useFormat()
-const signedIn = useSignedIn()
-const adopting = ref(false)
 
-const TABS = [['about', 'id-card'], ['health', 'syringe'], ['posts', 'message-circle-heart']] as const
-const shown = computed(() => TABS.filter(([key]) => key !== 'health' || props.card.health))
+const TABS = [['about', 'id-card'], ['health', 'syringe'], ['family', 'network'], ['posts', 'message-circle-heart']] as const
+const hasFamily = computed(() => !!props.card.family && Object.keys(props.card.family.ancestors).length + props.card.family.siblings.length + props.card.family.offspring.length > 0)
+const shown = computed(() => TABS.filter(([key]) => key === 'health' ? props.card.health : key === 'family' ? hasFamily.value : true))
 const tab = useTab(() => shown.value.map(([key]) => key))
 const tabs = computed(() => shown.value.map(([key, icon]) => ({ key, icon, label: t(`profile.${key}`) })))
 
@@ -34,6 +33,7 @@ const health = computed(() => [
   <PetPassport
     :pet="card"
     :code="card.url"
+    :look="card.look"
     heading="h1"
     eager
     :facts="[{ label: $t('pet.code'), value: card.code, ltr: true }]"
@@ -62,7 +62,7 @@ const health = computed(() => [
       <UiButton
         tone="mint"
         size="sm"
-        @click="signedIn(() => adopting = true)"
+        :to="`/app/adopt/${card.slug}`"
       >
         {{ $t('adopt.ask') }}
       </UiButton>
@@ -122,14 +122,14 @@ const health = computed(() => [
         :title="$t('card.no_vaccines')"
       />
     </template>
+    <FamilyTree
+      v-else-if="tab === 'family' && card.family"
+      :chart="card.family"
+      :pet="{ ...card, icon: card.species.icon }"
+    />
     <SocialPostList
       v-else
       :query="{ pet: card.slug }"
     />
   </UiPanel>
-  <CardAdoptDialog
-    v-if="adopting"
-    v-model="adopting"
-    :card="card"
-  />
 </template>

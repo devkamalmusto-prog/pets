@@ -2,7 +2,6 @@
 import type { MedicalRecord } from '#layers/core/shared/types/pets'
 
 const props = defineProps<{ record: MedicalRecord }>()
-const open = defineModel<boolean>({ required: true })
 const { t } = useI18n()
 const { date, weight, number } = useFormat()
 
@@ -20,11 +19,7 @@ const facts = computed(() => [
 </script>
 
 <template>
-  <UiDialog
-    v-model="open"
-    wide
-    :title="record.title"
-  >
+  <div class="flex flex-col gap-4">
     <UiTag
       :tone="record.sealed ? 'mint' : 'soft'"
       :icon="record.sealed ? 'shield-check' : 'pencil'"
@@ -49,7 +44,7 @@ const facts = computed(() => [
         />
         <div>
           <b class="block">{{ medicine.name }}</b>
-          <small class="text-sm text-mute">{{ medicine.dose }}</small>
+          <small class="text-sm text-mute">{{ [medicine.dose, medicine.times_per_day && $t('medicine.times', { n: medicine.times_per_day }, medicine.times_per_day), medicine.days && $t('medicine.days', { n: medicine.days }, medicine.days)].filter(Boolean).join(' · ') }}</small>
         </div>
       </li>
     </ul>
@@ -80,5 +75,5 @@ const facts = computed(() => [
       </a>
     </div>
     <slot />
-  </UiDialog>
+  </div>
 </template>

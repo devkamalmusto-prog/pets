@@ -2,7 +2,7 @@
 definePageMeta({ needs: 'medical.sign' })
 const { t } = useI18n()
 const localePath = useLocalePath()
-const form = useForm({ to: () => vetApi.open, initial: () => ({ code: '', pin: '' }), required: ['code', 'pin'] })
+const form = useForm({ to: () => vetApi.open, initial: () => ({ code: String(useRoute().query.code ?? ''), pin: '' }), required: ['code', 'pin'] })
 async function enter() {
   const answer = await form.submit(null)
   if (answer) await navigateTo(localePath(`/vet/pets/${answer.data.pet_id}`))

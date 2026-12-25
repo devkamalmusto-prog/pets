@@ -1,4 +1,4 @@
-const STATIC_PAGES = ['/', '/directory', '/vets', '/adopt', '/lost', '/community', '/community/groups']
+const STATIC_PAGES = ['/', '/directory', '/vets', '/adopt', '/lost', '/community', '/community/groups', '/occasions', '/pricing']
 
 export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public

@@ -39,6 +39,13 @@ final class ReviewController
         return ApiResponse::page($page, $resource);
     }
 
+    public function show(string $type, string $id): JsonResponse
+    {
+        [$model, $resource] = self::TYPES[$type];
+
+        return ApiResponse::ok(new $resource($model::query()->with($resource::RELATIONS)->findOrFail($id)));
+    }
+
     public function review(ReviewRequest $request, string $type, string $id, ReviewProfile $review): JsonResponse
     {
         [$model, $resource] = self::TYPES[$type];

@@ -36,9 +36,6 @@ const author = computed(() => props.post.organization
   ? { name: props.post.organization.name, to: `/directory/${props.post.organization.slug}`, avatar: props.post.organization.logo, icon: 'building-2' }
   : { name: props.post.author.name, to: `/people/${props.post.author.slug}`, avatar: props.post.author.avatar, icon: 'user' })
 
-const editing = ref(false)
-const reporting = ref(false)
-
 async function remove() {
   const restore = async () => {
     await api.send('post', communityApi.restore(props.post.id)).catch(explain)
@@ -69,7 +66,7 @@ async function remove() {
           size="sm"
           icon="pencil"
           :label="$t('common.edit')"
-          @click="editing = true"
+          :to="`/app/posts/${post.id}`"
         />
         <UiButton
           tone="ghost"
@@ -87,7 +84,7 @@ async function remove() {
         icon="flag"
         class="ms-auto"
         :label="$t('social.report')"
-        @click="signedIn(() => reporting = true)"
+        :to="`/app/report/post/${post.id}`"
       />
     </SocialPersonLine>
     <p
@@ -167,17 +164,5 @@ async function remove() {
         @click="share(author.name, `${siteUrl}/community/${post.id}`)"
       />
     </footer>
-    <SocialPostComposer
-      v-if="editing"
-      v-model="editing"
-      :post="post"
-      @saved="$emit('changed')"
-    />
-    <SocialReportDialog
-      v-if="reporting"
-      v-model="reporting"
-      type="post"
-      :target="post.id"
-    />
   </article>
 </template>

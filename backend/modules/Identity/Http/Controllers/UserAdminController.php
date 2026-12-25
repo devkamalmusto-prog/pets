@@ -30,6 +30,11 @@ final class UserAdminController
         return ApiResponse::page($page, AccountResource::class);
     }
 
+    public function show(string $id): JsonResponse
+    {
+        return ApiResponse::ok(new AccountResource(User::query()->with(AccountResource::RELATIONS)->findOrFail($id)));
+    }
+
     public function update(UpdateUserAccessRequest $request, string $id): JsonResponse
     {
         $user = $this->other($id);

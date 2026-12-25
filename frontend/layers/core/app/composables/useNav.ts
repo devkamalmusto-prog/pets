@@ -14,12 +14,13 @@ export function useNav() {
   const item = (to: string, icon: string, key: string): NavItem => ({ to, icon, label: t(`nav.${key}`) })
 
   const items = computed<NavItem[]>(() => ({
-    site: () => [item('/', 'house', 'home'), item('/directory', 'hospital', 'directory'), item('/lost', 'siren', 'lost'), item('/adopt', 'house-heart', 'adopt'), item('/community', 'users', 'community')],
-    owner: () => [item('/app', 'house', 'home'), item('/app/pets', 'paw-print', 'my_pets'), item('/app/requests', 'inbox', 'requests'), item('/directory', 'hospital', 'directory'), item('/community', 'users', 'community')],
+    site: () => [item('/', 'house', 'home'), item('/directory', 'hospital', 'directory'), item('/lost', 'siren', 'lost'), item('/adopt', 'house-heart', 'adopt'), item('/occasions', 'party-popper', 'occasions'), item('/community', 'users', 'community'), item('/pricing', 'badge-percent', 'pricing')],
+    owner: () => [item('/app', 'house', 'home'), item('/app/pets', 'paw-print', 'my_pets'), item('/app/agenda', 'calendar-days', 'agenda'), item('/app/occasions', 'party-popper', 'occasions'), item('/app/requests', 'inbox', 'requests'), item('/directory', 'hospital', 'directory'), item('/community', 'users', 'community')],
     vet: () => [item('/vet', 'layout-dashboard', 'overview'), item('/vet/open', 'key-round', 'open_visit'), item('/directory', 'hospital', 'directory'), item('/community', 'users', 'community')],
     admin: () => [
       item('/admin', 'layout-dashboard', 'overview'),
       ...(can('directory.review') ? [item('/admin/reviews', 'badge-check', 'reviews')] : []),
+      ...(can('billing.manage') ? [item('/admin/payments', 'credit-card', 'payments'), item('/admin/orders', 'printer', 'orders')] : []),
       ...(can('community.moderate') || can('emergency.monitor') ? [item('/admin/moderation', 'flag', 'moderation')] : []),
       ...(can('users.manage') ? [item('/admin/users', 'users', 'users')] : []),
       ...(can('reference.manage') || can('content.manage') || can('roles.manage') ? [item('/admin/lists', 'list-checks', 'lists')] : []),

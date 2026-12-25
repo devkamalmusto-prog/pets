@@ -5,7 +5,6 @@ const { t } = useI18n()
 const act = useAct()
 const { ago } = useFormat()
 const trashed = ref(false)
-const writing = ref(false)
 const list = useList(() => communityApi.mine, { client: true, query: () => ({ trashed: trashed.value ? 1 : null, per_page: 9 }) })
 
 const restore = (post: Post) => act({ method: 'post', to: communityApi.restore(post.id), ask: { title: t('account.post_restore'), yes: t('common.yes_restore'), icon: 'undo-2', tone: 'mint' } }).then(done => done && list.refresh())
@@ -25,7 +24,7 @@ const purge = (post: Post) => act({ method: 'delete', to: communityApi.purge(pos
     <UiButton
       class="ms-auto"
       icon="plus"
-      @click="writing = true"
+      to="/app/posts/new"
     >
       {{ $t('social.new_post') }}
     </UiButton>
@@ -77,9 +76,4 @@ const purge = (post: Post) => act({ method: 'delete', to: communityApi.purge(pos
     </div>
     <UiPager :pager="list.pager" />
   </UiAsync>
-  <SocialPostComposer
-    v-if="writing"
-    v-model="writing"
-    @saved="list.refresh"
-  />
 </template>

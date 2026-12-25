@@ -34,6 +34,7 @@ Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUu
 
     Route::get('transfers', [TransferController::class, 'index']);
     Route::get('adoption-requests', [AdoptionController::class, 'index']);
+    Route::get('adoption-requests/{id}', [AdoptionController::class, 'show']);
 
     Route::middleware('account.verified')->group(function (): void {
         Route::post('pets/{id}/transfer', [TransferController::class, 'store']);

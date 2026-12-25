@@ -6,8 +6,6 @@ const act = useAct()
 const signedIn = useSignedIn()
 const { data: group, loading, error, refresh } = useQuery(() => openApi.group(slug), { vital: true })
 watch(me, now => now && refresh())
-const writing = ref(false)
-const posts = useTemplateRef('posts')
 
 const join = () => signedIn(async () => {
   if (!group.value) return
@@ -49,7 +47,7 @@ usePageSeo(() => group.value && { title: group.value.name, description: group.va
         <UiButton
           v-if="group.joined"
           icon="plus"
-          @click="writing = true"
+          :to="`/app/posts/new?group=${group.id}`"
         >
           {{ $t('social.new_post') }}
         </UiButton>
@@ -62,16 +60,7 @@ usePageSeo(() => group.value && { title: group.value.name, description: group.va
         </UiButton>
         <SocialShareButton :title="group.name" />
       </DirectoryHead>
-      <SocialPostList
-        ref="posts"
-        :query="{ group: group.slug }"
-      />
-      <SocialPostComposer
-        v-if="writing"
-        v-model="writing"
-        :group-id="group.id"
-        @saved="posts?.refresh()"
-      />
+      <SocialPostList :query="{ group: group.slug }" />
     </template>
   </UiAsync>
 </template>

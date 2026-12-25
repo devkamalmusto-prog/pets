@@ -2,8 +2,6 @@
 import type { ManagedOrganization } from '#layers/core/shared/types/directory'
 
 defineProps<{ organization: ManagedOrganization }>()
-const writing = ref(false)
-const posts = useTemplateRef('posts')
 </script>
 
 <template>
@@ -16,21 +14,14 @@ const posts = useTemplateRef('posts')
     <div class="flex justify-end">
       <UiButton
         icon="plus"
-        @click="writing = true"
+        :to="`/app/posts/new?organization=${organization.id}`"
       >
         {{ $t('social.new_post') }}
       </UiButton>
     </div>
     <SocialPostList
-      ref="posts"
       client
       :query="{ organization: organization.slug }"
-    />
-    <SocialPostComposer
-      v-if="writing"
-      v-model="writing"
-      :organization-id="organization.id"
-      @saved="posts?.refresh()"
     />
   </template>
 </template>

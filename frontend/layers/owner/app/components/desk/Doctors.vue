@@ -6,7 +6,6 @@ const { t } = useI18n()
 const { date } = useFormat()
 const act = useAct()
 const list = useQuery(() => ownerApi.doctors(props.pet.id), { client: true })
-const writing = shallowRef<{ doctor: Doctor | null } | null>(null)
 
 const remove = (doctor: Doctor) => act({
   method: 'delete',
@@ -26,7 +25,7 @@ const remove = (doctor: Doctor) => act({
     </UiButton>
     <UiButton
       icon="plus"
-      @click="writing = { doctor: null }"
+      :to="`/app/pets/${pet.id}/doctors/new`"
     >
       {{ $t('doctors.add') }}
     </UiButton>
@@ -97,7 +96,7 @@ const remove = (doctor: Doctor) => act({
             tone="ghost"
             icon="pencil"
             :label="$t('common.edit')"
-            @click="writing = { doctor }"
+            :to="`/app/pets/${pet.id}/doctors/${doctor.id}`"
           />
           <UiButton
             size="sm"
@@ -111,12 +110,4 @@ const remove = (doctor: Doctor) => act({
       </li>
     </ul>
   </UiAsync>
-  <DeskDoctorForm
-    v-if="writing"
-    :model-value="true"
-    :pet-id="pet.id"
-    :doctor="writing.doctor"
-    @update:model-value="writing = null"
-    @saved="list.refresh"
-  />
 </template>

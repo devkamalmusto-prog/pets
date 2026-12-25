@@ -81,6 +81,7 @@ it('lets an admin suspend, delete and restore a user but not themselves', functi
     $admin = signedIn(Role::ADMIN);
     $user = User::factory()->create();
 
+    $this->getJson("api/v1/admin/users/{$user->id}")->assertOk()->assertJsonPath('data.name', $user->name);
     $this->patchJson("api/v1/admin/users/{$user->id}", ['status' => 'suspended'])->assertOk();
     $this->deleteJson("api/v1/admin/users/{$user->id}")->assertOk();
     $this->getJson('api/v1/admin/users?trashed=1')->assertOk()->assertJsonPath('data.0.id', $user->id);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ needs: 'medical.sign' })
 const { t } = useI18n()
-const { time, date, number } = useFormat()
+const { time, date, due, number } = useFormat()
 const { data, loading, error, refresh } = useQuery(() => vetApi.dashboard, { client: true })
 const totals = computed(() => data.value
   ? [
@@ -10,7 +10,7 @@ const totals = computed(() => data.value
       { icon: 'syringe', label: t('vet.sealed_total'), value: number(data.value.sealed_total) },
     ]
   : [])
-const TABS = [['open', 'key-round'], ['upcoming', 'calendar-clock']] as const
+const TABS = [['open', 'key-round'], ['appointments', 'calendar-check'], ['upcoming', 'calendar-clock']] as const
 const tab = useTab(() => TABS.map(([key]) => key))
 const tabs = computed(() => TABS.map(([key, icon]) => ({ key, icon, label: t(`vet.${key}`), count: data.value?.[key].length })))
 usePageSeo(() => ({ title: t('nav.vet_area'), hidden: true }))
@@ -69,6 +69,31 @@ usePageSeo(() => ({ title: t('nav.vet_area'), hidden: true }))
           >
             {{ $t('common.open') }}
           </UiButton>
+        </UiRow>
+      </UiRows>
+      <UiRows v-else-if="tab === 'appointments'">
+        <UiRow
+          v-for="row in data.appointments"
+          :key="row.id"
+          :title="row.pet.name"
+          :sub="`${row.title} · ${$t(`record.kinds.${row.kind}`)}`"
+          :when="time(row.starts_at)"
+        >
+          <template #lead>
+            <UiAvatar
+              :media="row.pet.photo"
+              :icon="row.pet.species.icon"
+              :size="56"
+            />
+          </template>
+          <template #state>
+            <UiTag
+              :tone="row.days_left <= 1 ? 'amber' : 'soft'"
+              icon="clock"
+            >
+              {{ due(row.days_left) }}
+            </UiTag>
+          </template>
         </UiRow>
       </UiRows>
       <UiRows v-else>

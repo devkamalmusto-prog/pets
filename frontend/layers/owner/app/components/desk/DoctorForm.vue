@@ -2,7 +2,6 @@
 import type { Doctor } from '#layers/core/shared/types/pets'
 
 const props = defineProps<{ petId: string, doctor: Doctor | null }>()
-const open = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
 const form = useForm({
@@ -13,56 +12,48 @@ const form = useForm({
 })
 async function save() {
   if (!await form.submit({ title: t('doctors.save_ask'), yes: t('common.yes_save'), icon: 'stethoscope' })) return
-  open.value = false
   emit('saved')
 }
 </script>
 
 <template>
-  <UiDialog
-    v-model="open"
-    :title="$t(doctor ? 'doctors.edit' : 'doctors.add')"
+  <UiForm
+    :form="form"
+    @submit="save"
   >
-    <UiForm
-      :form="form"
-      @submit="save"
-    >
-      <UiText
-        name="name"
-        icon="stethoscope"
-        :length="80"
-        :label="$t('doctors.name')"
-      />
-      <UiText
-        name="clinic_name"
-        icon="hospital"
-        :length="120"
-        :label="$t('doctors.clinic')"
-      />
-      <UiText
-        name="phone"
-        type="tel"
-        icon="phone"
-        :label="$t('doctors.phone')"
-      />
-      <UiText
-        name="notes"
-        icon="notebook-pen"
-        :length="500"
-        :label="$t('record.notes')"
-      />
-      <UiToggle
-        name="is_primary"
-        icon="star"
-        :label="$t('doctors.primary')"
-      />
-      <UiButton
-        type="submit"
-        icon="check"
-        :disabled="!form.ready.value"
-      >
-        {{ $t('common.save') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
+    <UiText
+      name="name"
+      icon="stethoscope"
+      :length="80"
+      :label="$t('doctors.name')"
+    />
+    <UiText
+      name="clinic_name"
+      icon="hospital"
+      :length="120"
+      :label="$t('doctors.clinic')"
+    />
+    <UiText
+      name="phone"
+      type="tel"
+      icon="phone"
+      :label="$t('doctors.phone')"
+    />
+    <UiText
+      name="notes"
+      icon="notebook-pen"
+      :length="500"
+      :label="$t('record.notes')"
+    />
+    <UiToggle
+      name="is_primary"
+      icon="star"
+      :label="$t('doctors.primary')"
+    />
+    <UiActions
+      icon="check"
+      :ready="form.ready.value"
+      :label="$t('common.save')"
+    />
+  </UiForm>
 </template>

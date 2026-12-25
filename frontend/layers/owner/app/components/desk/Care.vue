@@ -9,7 +9,6 @@ const { date } = useFormat()
 const act = useAct()
 const share = useShare()
 const list = useQuery(() => ownerApi.care(props.pet.id), { client: true })
-const starting = ref(false)
 
 const changed = () => Promise.all([list.refresh(), emit('changed')])
 const close = (stay: CareStay) => act({
@@ -17,25 +16,13 @@ const close = (stay: CareStay) => act({
   to: ownerApi.closeCare(props.pet.id, stay.id),
   ask: { title: t('stay.close_ask', { name: stay.caretaker_name }), body: t('stay.close_body'), yes: t('stay.close_yes'), icon: 'hand-heart' },
 }).then(done => done && changed())
-
-const form = useForm({
-  to: () => ownerApi.startCare(props.pet.id),
-  initial: () => ({ caretaker_name: '', caretaker_phone: '', starts_on: dayFrom(), ends_on: dayFrom(7), notes: '' }),
-  required: ['caretaker_name', 'starts_on', 'ends_on'],
-})
-async function start() {
-  if (!await form.submit({ title: t('stay.start_ask', { name: props.pet.name }), body: t('stay.start_body'), yes: t('common.yes_add'), icon: 'hand-heart' })) return
-  starting.value = false
-  form.reset()
-  await changed()
-}
 </script>
 
 <template>
   <div class="flex justify-end">
     <UiButton
       icon="plus"
-      @click="starting = true"
+      :to="`/app/pets/${pet.id}/care/new`"
     >
       {{ $t('stay.start') }}
     </UiButton>
@@ -84,55 +71,4 @@ async function start() {
       </UiRow>
     </UiRows>
   </UiAsync>
-  <UiDialog
-    v-model="starting"
-    :title="$t('stay.start')"
-  >
-    <UiForm
-      :form="form"
-      @submit="start"
-    >
-      <UiText
-        name="caretaker_name"
-        icon="user"
-        :length="80"
-        :label="$t('stay.name')"
-      />
-      <UiText
-        name="caretaker_phone"
-        type="tel"
-        icon="phone"
-        :label="$t('stay.phone')"
-      />
-      <div class="grid grid-cols-2 gap-x-3">
-        <UiText
-          name="starts_on"
-          type="date"
-          icon="calendar-days"
-          :min="dayFrom()"
-          :label="$t('stay.from')"
-        />
-        <UiText
-          name="ends_on"
-          type="date"
-          icon="calendar-days"
-          :min="form.values.starts_on"
-          :label="$t('stay.to')"
-        />
-      </div>
-      <UiArea
-        name="notes"
-        :rows="2"
-        :length="1000"
-        :label="$t('stay.notes')"
-      />
-      <UiButton
-        type="submit"
-        icon="check"
-        :disabled="!form.ready.value"
-      >
-        {{ $t('common.save') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
 </template>

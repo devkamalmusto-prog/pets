@@ -24,4 +24,10 @@ abstract class Model extends Eloquent
 
     /** Rows are only written from validated data objects, never from raw input. */
     protected $guarded = ['id', 'deleted_at', 'deleted_by'];
+
+    /** A moment may arrive in any time zone. It is written on the platform's own clock. */
+    public function fromDateTime($value): ?string
+    {
+        return parent::fromDateTime(empty($value) ? $value : $this->asDateTime($value)->setTimezone(config()->string('app.timezone')));
+    }
 }

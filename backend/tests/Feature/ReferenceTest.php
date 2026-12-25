@@ -29,6 +29,7 @@ it('adds, edits, bins, restores and erases a value', function () {
 
     $id = $this->postJson('api/v1/admin/reference/cities', $fields)->assertCreated()->json('data.id');
     $this->getJson("api/v1/public/options/cities?parent={$damascus->id}&q=تجريبي")->assertJsonCount(1, 'data');
+    $this->getJson("api/v1/admin/reference/cities/{$id}")->assertOk()->assertJsonPath('data.id', $id);
     $this->putJson("api/v1/admin/reference/cities/{$id}", [...$fields, 'name' => ['ar' => 'حي جديد', 'en' => 'New quarter']])->assertOk();
     $this->deleteJson("api/v1/admin/reference/cities/{$id}")->assertOk();
     $this->getJson("api/v1/public/options/cities?parent={$damascus->id}&q=جديد")->assertJsonCount(0, 'data');

@@ -1,4 +1,4 @@
-export interface Toast { text: string, bad?: boolean, undo?: () => unknown }
+export interface Toast { text: string, bad?: boolean, undo?: () => unknown, link?: { to: string, label: string } }
 
 const SECONDS = 6
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -20,7 +20,11 @@ export function useToast() {
     const failure = error instanceof ApiError ? error : new ApiError(0)
     const known = `errors.${failure.code}`
     const first = Object.values(failure.errors)[0]?.[0]
-    say(first ?? (failure.message || t(te(known) ? known : 'errors.unknown')), { bad: true })
+    say(first ?? (failure.message || t(te(known) ? known : 'errors.unknown')), {
+      bad: true,
+      // Some refusals only end with a larger plan, so the way there comes along.
+      link: failure.status === 402 ? { to: '/app/billing', label: t('price.see') } : undefined,
+    })
   }
 
   return { say, explain }

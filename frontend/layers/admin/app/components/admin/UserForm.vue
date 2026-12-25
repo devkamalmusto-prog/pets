@@ -2,7 +2,6 @@
 import type { ManagedAccount } from '#layers/admin/shared/types/admin'
 
 const props = defineProps<{ user: ManagedAccount }>()
-const open = defineModel<boolean>({ required: true })
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
 const roles = useList(() => adminApi.rows('roles'), { client: true, query: () => ({ per_page: 50 }) })
@@ -12,40 +11,32 @@ const form = useForm({ to: () => adminApi.user(props.user.id), method: 'patch', 
 
 async function save() {
   if (!await form.submit({ title: t('admin.user_save', { name: props.user.name }), body: t('admin.user_save_body'), yes: t('common.yes_save'), icon: 'user' })) return
-  open.value = false
   emit('saved')
 }
 </script>
 
 <template>
-  <UiDialog
-    v-model="open"
-    :title="user.name"
+  <UiForm
+    :form="form"
+    @submit="save"
   >
-    <UiForm
-      :form="form"
-      @submit="save"
-    >
-      <UiSelect
-        name="role_id"
-        icon="user"
-        :options="options"
-        :label="$t('admin.role')"
-      />
-      <UiChoice
-        name="status"
-        small
-        :columns="2"
-        :label="$t('admin.status')"
-        :choices="choicesOf(STATES, key => $t(`admin.user.${key}`))"
-      />
-      <UiButton
-        type="submit"
-        icon="check"
-        :disabled="!form.ready.value || !form.dirty.value"
-      >
-        {{ $t('common.save') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
+    <UiSelect
+      name="role_id"
+      icon="user"
+      :options="options"
+      :label="$t('admin.role')"
+    />
+    <UiChoice
+      name="status"
+      small
+      :columns="2"
+      :label="$t('admin.status')"
+      :choices="choicesOf(STATES, key => $t(`admin.user.${key}`))"
+    />
+    <UiActions
+      icon="check"
+      :ready="form.ready.value && form.dirty.value"
+      :label="$t('common.save')"
+    />
+  </UiForm>
 </template>

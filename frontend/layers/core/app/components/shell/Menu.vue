@@ -7,6 +7,11 @@ const confirm = useConfirm()
 
 const tiles = computed(() => [
   can('pets.manage') && { to: '/app', icon: 'paw-print', label: t('nav.my_pets') },
+  can('pets.manage') && { to: '/app/agenda', icon: 'calendar-days', label: t('nav.agenda') },
+  can('pets.manage') && { to: '/app/occasions', icon: 'party-popper', label: t('nav.occasions') },
+  can('pets.manage') && { to: '/app/requests', icon: 'inbox', label: t('nav.requests') },
+  can('pets.manage') && { to: '/app/billing', icon: 'badge-percent', label: t('nav.billing') },
+  can('pets.manage') && { to: '/app/orders', icon: 'package', label: t('nav.orders') },
   can('medical.sign') && { to: '/vet', icon: 'stethoscope', label: t('nav.vet_area') },
   { to: '/app/work', icon: 'building-2', label: t('nav.work') },
   can('admin.view') && { to: '/admin', icon: 'layout-dashboard', label: t('nav.admin_area') },
@@ -28,16 +33,16 @@ async function out() {
     v-model="open"
     :title="me?.name ?? ''"
   >
-    <div class="grid grid-cols-2 gap-2.5">
+    <div class="grid grid-cols-3 gap-2">
       <UiLink
         v-for="tile in tiles"
         :key="tile.to"
         :to="tile.to"
-        class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-tile text-center font-bold line-inset hover:shadow-[inset_0_0_0_2px_var(--color-brand)]"
+        class="flex min-h-26 flex-col items-center justify-center gap-2 rounded-tile text-center font-bold line-inset hover:shadow-[inset_0_0_0_2px_var(--color-brand)]"
       >
         <UiWell
           :icon="tile.icon"
-          :size="56"
+          :size="50"
         />
         {{ tile.label }}
       </UiLink>

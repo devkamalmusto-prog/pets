@@ -7,6 +7,8 @@ const links = computed(() => [
   { to: '/adopt', label: t('nav.adopt') },
   { to: '/lost', label: t('nav.lost') },
   { to: '/community', label: t('nav.community') },
+  { to: '/occasions', label: t('nav.occasions') },
+  { to: '/pricing', label: t('nav.pricing') },
   ...(site.value?.pages ?? []).map(page => ({ to: `/pages/${page.slug}`, label: page.title })),
 ])
 </script>

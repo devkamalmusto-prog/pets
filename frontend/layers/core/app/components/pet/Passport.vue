@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { PetSummary } from '#layers/core/shared/types/pets'
+import type { QrLook } from '#layers/core/shared/types/tags'
 
 /** The identity card. The same card for the owner, the vet and whoever scans the tag. */
 const props = defineProps<{
   pet: PetSummary & { is_birth_estimated?: boolean }
   /** Address inside the QR code. Left out, the card shows no code. */
   code?: string
+  /** The look the owner gave the code. */
+  look?: QrLook | null
   facts?: { label: string, value: string | null | undefined, ltr?: boolean }[]
   heading?: 'h1' | 'h2'
   eager?: boolean
@@ -101,9 +104,17 @@ const known = computed(() => [
       v-if="code"
       class="relative hidden flex-col justify-center gap-3 md:flex"
     >
-      <div class="size-37 rounded-[20px] bg-white p-3 text-brand">
-        <UiQr
+      <div
+        class="size-37 rounded-[20px] p-2"
+        :style="{ background: (look ?? DEFAULT_LOOK).paper }"
+      >
+        <QrTag
+          bare
           :value="code"
+          :look="look ?? DEFAULT_LOOK"
+          :name="pet.name"
+          :icon="pet.species.icon"
+          :photo="pet.photo"
           class="size-full"
         />
       </div>

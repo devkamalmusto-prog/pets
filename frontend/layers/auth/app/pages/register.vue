@@ -61,5 +61,6 @@ usePageSeo(() => ({ title: t('nav.register'), description: t('auth.register_sub'
     >
       {{ $t('auth.have_account') }}
     </UiButton>
+    <PriceOffer />
   </AuthFrame>
 </template>

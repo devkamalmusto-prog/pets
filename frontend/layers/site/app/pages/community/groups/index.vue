@@ -1,18 +1,7 @@
 <script setup lang="ts">
-import type { Group } from '#layers/core/shared/types/community'
-
 const { t } = useI18n()
-const localePath = useLocalePath()
-const signedIn = useSignedIn()
 const { filters, query, active, clear } = useFilters(['q', 'species_id', 'governorate_id'])
 const list = useList(() => openApi.groups, { query })
-const making = ref(false)
-
-const form = useForm({ to: () => communityApi.groups, initial: () => ({ name: '', about: '', species_id: null, governorate_id: null, cover_id: null }), required: ['name'] })
-async function create() {
-  const answer = await form.submit({ title: t('groups.create_ask'), yes: t('common.yes_add'), icon: 'users-round' })
-  if (answer) await navigateTo(localePath(`/community/groups/${(answer.data as Group).slug}`))
-}
 usePageSeo(() => ({ title: t('groups.title'), description: t('groups.description') }))
 </script>
 
@@ -29,8 +18,8 @@ usePageSeo(() => ({ title: t('groups.title'), description: t('groups.description
       {{ $t('feed.title') }}
     </UiButton>
     <UiButton
+      to="/app/groups/new"
       icon="plus"
-      @click="signedIn(() => making = true)"
     >
       {{ $t('groups.create') }}
     </UiButton>
@@ -98,54 +87,4 @@ usePageSeo(() => ({ title: t('groups.title'), description: t('groups.description
     </UiGrid>
     <UiPager :pager="list.pager" />
   </UiAsync>
-  <UiDialog
-    v-model="making"
-    wide
-    :title="$t('groups.create')"
-  >
-    <UiForm
-      :form="form"
-      @submit="create"
-    >
-      <UiText
-        name="name"
-        icon="users-round"
-        :length="80"
-        :label="$t('groups.name')"
-      />
-      <div class="grid gap-x-4 md:grid-cols-2">
-        <UiSelect
-          name="species_id"
-          list="species"
-          icon="paw-print"
-          :label="$t('filters.species')"
-        />
-        <UiSelect
-          name="governorate_id"
-          list="governorates"
-          icon="map"
-          :label="$t('place.governorate')"
-        />
-      </div>
-      <UiArea
-        name="about"
-        :rows="2"
-        :length="500"
-        :label="$t('groups.about')"
-      />
-      <UiPhoto
-        name="cover_id"
-        collection="post"
-        icon="image"
-        :label="$t('groups.cover')"
-      />
-      <UiButton
-        type="submit"
-        icon="plus"
-        :disabled="!form.ready.value"
-      >
-        {{ $t('groups.create') }}
-      </UiButton>
-    </UiForm>
-  </UiDialog>
 </template>

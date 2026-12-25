@@ -57,6 +57,8 @@ final class SiteController
             ->selectRaw('link AS loc, updated_at::date AS lastmod')->get();
         $pages = $chunk === 1
             ? DB::table('pages')->whereNull('deleted_at')->where('is_published', true)->selectRaw("'/pages/' || slug AS loc, updated_at::date AS lastmod")->get()
+                ->concat(DB::table('occasions')->whereNull('deleted_at')->whereNull('cancelled_at')->where('is_public', true)->where('starts_at', '>', now())
+                    ->selectRaw("'/occasions/' || slug AS loc, updated_at::date AS lastmod")->limit(1000)->get())
             : collect();
 
         return ApiResponse::ok($pages->concat($entries), meta: [

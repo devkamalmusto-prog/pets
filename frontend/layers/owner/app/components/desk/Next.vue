@@ -2,9 +2,10 @@
 import type { Reminder } from '#layers/core/shared/types/pets'
 import type { useQuery } from '#layers/core/app/composables/useQuery'
 
-defineProps<{ reminders: ReturnType<typeof useQuery<Reminder[]>> }>()
-defineEmits<{ finish: [row: Reminder] }>()
+/** Vaccines and routines by date. A finished one opens the record form with its details in. */
+const props = defineProps<{ reminders: ReturnType<typeof useQuery<Reminder[]>>, petId?: string }>()
 const { date, due } = useFormat()
+const finish = (row: Reminder) => `/app/pets/${row.pet?.id ?? props.petId}/records/new?${new URLSearchParams({ kind: row.kind, title: row.title, ...(row.protocol_id ? { protocol: row.protocol_id } : {}) })}`
 const tone = (days: number) => days < 0 ? 'red' : days <= 7 ? 'amber' : 'soft'
 </script>
 
@@ -24,7 +25,7 @@ const tone = (days: number) => days < 0 ? 'red' : days <= 7 ? 'amber' : 'soft'
         :key="row.id"
         :icon="row.icon"
         :title="row.title"
-        :sub="$t(row.is_mandatory ? 'owner.next.mandatory' : 'owner.next.advised')"
+        :sub="[row.pet?.name, $t(row.is_mandatory ? 'owner.next.mandatory' : 'owner.next.advised')].filter(Boolean).join(' · ')"
         :when="date(row.due_on)"
         :tone="row.days_left < 0 ? 'red' : undefined"
       >
@@ -40,7 +41,7 @@ const tone = (days: number) => days < 0 ? 'red' : days <= 7 ? 'amber' : 'soft'
           tone="mint"
           size="sm"
           icon="check"
-          @click="$emit('finish', row)"
+          :to="finish(row)"
         >
           {{ $t('common.done') }}
         </UiButton>

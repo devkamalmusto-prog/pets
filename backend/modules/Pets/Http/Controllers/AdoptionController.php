@@ -25,15 +25,14 @@ final class AdoptionController
     /** Requests this person sent, and those sent for pets they manage. */
     public function index(ListRequest $request): JsonResponse
     {
-        $user = $request->user();
-        $page = AdoptionRequest::query()
-            ->where(fn (Builder $q) => $q->where('user_id', $user->id)->orWhereHas('pet', fn (Builder $pet) => $pet->managedBy($user)))
-            ->whereHas('pet')
-            ->with(AdoptionRequestResource::RELATIONS)
-            ->orderByDesc('id')
-            ->cursorPaginate($request->perPage());
+        $page = $this->visibleTo($request->user())->orderByDesc('id')->cursorPaginate($request->perPage());
 
         return ApiResponse::page($page, AdoptionRequestResource::class);
+    }
+
+    public function show(Request $request, string $id): JsonResponse
+    {
+        return ApiResponse::ok(new AdoptionRequestResource($this->visibleTo($request->user())->findOrFail($id)));
     }
 
     public function store(AdoptRequest $request, string $slug, Notify $notify): JsonResponse
@@ -48,8 +47,8 @@ final class AdoptionController
             throw BusinessException::because('pets::errors.already_asked', 409);
         }
 
-        AdoptionRequest::query()->create(['pet_id' => $pet->id, 'user_id' => $user->id, 'message' => $request->validated('message')]);
-        $notify->handle($pet->owner, 'pets::notifications.adoption_asked', ['pet' => $pet->name, 'person' => $user->name], '/app/requests', 'heart-handshake');
+        $adoption = AdoptionRequest::query()->create(['pet_id' => $pet->id, 'user_id' => $user->id, 'message' => $request->validated('message')]);
+        $notify->handle($pet->owner, 'pets::notifications.adoption_asked', ['pet' => $pet->name, 'person' => $user->name], "/app/requests/{$adoption->id}", 'heart-handshake');
 
         return ApiResponse::created(null, __('pets::messages.adoption_sent'));
     }
@@ -71,6 +70,15 @@ final class AdoptionController
         $notify->handle($adoption->user, 'pets::notifications.adoption_declined', ['pet' => $adoption->pet->name], '/app/requests', 'circle-x');
 
         return ApiResponse::ok(message: __('pets::messages.request_closed'));
+    }
+
+    /** @return Builder<AdoptionRequest> */
+    private function visibleTo(User $user): Builder
+    {
+        return AdoptionRequest::query()
+            ->where(fn (Builder $q) => $q->where('user_id', $user->id)->orWhereHas('pet', fn (Builder $pet) => $pet->managedBy($user)))
+            ->whereHas('pet')
+            ->with(AdoptionRequestResource::RELATIONS);
     }
 
     private function pending(User $user, string $id): AdoptionRequest
