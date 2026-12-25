@@ -25,7 +25,7 @@ class _PetyRootState extends State<PetyRoot> {
   static const _largest = 1.35;
 
   PetyApp get _app => widget.app;
-  late final _life = AppLifecycleListener(onResume: _app.wake);
+  late final _life = AppLifecycleListener(onResume: _app.wake, onPause: _app.live.rest);
 
   @override
   void initState() {

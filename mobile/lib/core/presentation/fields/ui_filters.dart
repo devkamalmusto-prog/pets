@@ -14,11 +14,13 @@ import 'ui_text.dart';
 /// One filter bar for every list. The words are always in sight, the rest opens in place.
 /// [filters] holds every filter the list knows, with an empty value when it is not used.
 class UiFilters extends StatefulWidget {
-  const UiFilters({super.key, required this.filters, required this.onChanged, this.placeholder});
+  const UiFilters({super.key, required this.filters, required this.onChanged, this.placeholder, this.sorts = const [], this.marks = const {}});
 
   final Json filters;
   final ValueChanged<Json> onChanged;
   final String? placeholder;
+  final List<String> sorts;
+  final Map<String, String> marks;
 
   @override
   State<UiFilters> createState() => _UiFiltersState();
@@ -26,7 +28,24 @@ class UiFilters extends StatefulWidget {
 
 class _UiFiltersState extends State<UiFilters> {
   static const _pause = Duration(milliseconds: 350);
-  static const _flags = {'emergency': 'ambulance', 'verified': 'badge-check'};
+  static const _flags = {
+    'emergency': 'ambulance',
+    'open_now': 'clock',
+    'bookable': 'calendar-check',
+    'verified': 'badge-check',
+    'photos': 'camera',
+    'seeks_mate': 'heart',
+    'free': 'hand-heart',
+  };
+
+  /// Choices with a few fixed answers. Their words are in the language files under the same names.
+  static const _fixed = <String, (String icon, Map<String, String> answers)>{
+    'gender': ('venus', Looks.genders),
+    'age': ('cake', {'young': 'cake', 'adult': 'cake', 'senior': 'cake'}),
+    'comfort': ('house-heart', Looks.comforts),
+    'rating': ('star', {'4': 'star', '3': 'star', '2': 'star'}),
+    'period': ('calendar-days', {'day': 'calendar-days', 'week': 'calendar-days', 'month': 'calendar-days', 'year': 'calendar-days'}),
+  };
 
   /// A new choice empties what stood under the old one.
   static const _under = {'governorate_id': 'city_id', 'species_id': 'breed_id'};
@@ -55,7 +74,7 @@ class _UiFiltersState extends State<UiFilters> {
   }
 
   Future<void> _nearMe() async {
-    if (_near) return _set({'lat': '', 'lng': '', 'km': ''});
+    if (_near) return _set({'lat': '', 'lng': '', 'km': '', if (_at('sort') == 'nearest') 'sort': ''});
     setState(() => _finding = true);
     final kernel = context.kernel;
     final at = await kernel.device.locate();
@@ -95,8 +114,15 @@ class _UiFiltersState extends State<UiFilters> {
       if (_has('breed_id')) _select('breed_id', 'dna', t('filters.breed'), list: 'breeds', under: 'species_id'),
       if (_has('service_id')) _select('service_id', 'list-checks', t('filters.service'), list: 'services'),
       if (_has('specialty_id')) _select('specialty_id', 'stethoscope', t('filters.specialty'), list: 'specialties'),
-      if (_has('gender'))
-        _select('gender', 'venus', t('pet.gender'), options: [for (final MapEntry(:key, :value) in Looks.genders.entries) Option.of(key, t('pet.$key'), icon: value)]),
+      if (_has('mark') && widget.marks.isNotEmpty) _select('mark', 'tag', t('filters.mark'), options: [for (final MapEntry(:key, :value) in widget.marks.entries) Option.of(key, t('mark.$key'), icon: value)]),
+      for (final MapEntry(key: name, value: (icon, answers)) in _fixed.entries)
+        if (_has(name))
+          _select(name, icon, t('filters.$name'), options: [for (final MapEntry(:key, :value) in answers.entries) Option.of(key, t(name == 'comfort' ? 'mark.$key' : 'filters.${name}_of.$key'), icon: value)]),
+      if (_has('sort') && widget.sorts.isNotEmpty)
+        _select('sort', 'arrow-down-wide-narrow', t('filters.sort'), options: [
+          for (final sort in widget.sorts)
+            if (sort != 'nearest' || _near) Option.of(sort, t('filters.sort_of.$sort'), icon: Looks.sorts[sort]),
+        ]),
       for (final MapEntry(:key, :value) in _flags.entries)
         if (_has(key))
           UiButton(

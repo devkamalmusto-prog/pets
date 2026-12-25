@@ -6,9 +6,15 @@ import 'ui_filters.dart';
 
 /// Keeps the filters of a list and hands them to it as a query. A link may open it already filtered.
 class Filtered extends StatefulWidget {
-  const Filtered(this.names, {super.key, this.start, this.placeholder, this.above, required this.builder});
+  const Filtered(this.names, {super.key, this.start, this.placeholder, this.above, this.sorts = const [], this.marks = const {}, required this.builder});
 
   final List<String> names;
+
+  /// The orders this list can take.
+  final List<String> sorts;
+
+  /// The marks this list can be narrowed by, with their icons.
+  final Map<String, String> marks;
   final String? Function(String name)? start;
   final String? placeholder;
 
@@ -23,6 +29,14 @@ class Filtered extends StatefulWidget {
 class _FilteredState extends State<Filtered> {
   late Json _filters = {for (final name in widget.names) name: widget.start?.call(name) ?? ''};
 
+  @override
+  void didUpdateWidget(Filtered old) {
+    super.didUpdateWidget(old);
+    // What narrows one kind of rows says nothing about another. Names that stay keep their value.
+    if ('${old.names}' != '${widget.names}') _filters = {for (final name in widget.names) name: _filters[name] ?? ''};
+    if (_filters['mark'] case final String mark when mark.isNotEmpty && !widget.marks.containsKey(mark)) _filters = {..._filters, 'mark': ''};
+  }
+
   Json get _query => {
     for (final MapEntry(:key, :value) in _filters.entries)
       if ('$value'.isNotEmpty) key: value,
@@ -34,7 +48,7 @@ class _FilteredState extends State<Filtered> {
     spacing: 14,
     children: [
       ?widget.above,
-      UiFilters(filters: _filters, placeholder: widget.placeholder, onChanged: (now) => setState(() => _filters = now)),
+      UiFilters(filters: _filters, sorts: widget.sorts, marks: widget.marks, placeholder: widget.placeholder, onChanged: (now) => setState(() => _filters = now)),
       widget.builder(context, _query),
     ],
   );

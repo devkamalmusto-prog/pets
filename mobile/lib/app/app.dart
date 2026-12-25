@@ -5,6 +5,7 @@ import '../core/application/answers.dart';
 import '../core/application/config.dart';
 import '../core/application/gateway.dart';
 import '../core/application/kernel.dart';
+import '../core/application/live.dart';
 import '../core/application/platform.dart';
 import '../core/application/ports.dart';
 import '../core/application/push.dart';
@@ -15,6 +16,9 @@ import '../core/infrastructure/firebase_push.dart';
 import '../core/infrastructure/http_gateway.dart';
 import '../core/infrastructure/phone.dart';
 import '../core/infrastructure/safe_vault.dart';
+import '../core/infrastructure/socket_wire.dart';
+import '../core/domain/json.dart';
+import '../core/domain/shared.dart';
 import '../core/presentation/theme/shade.dart';
 import '../core/presentation/voice.dart';
 import 'navigator.dart';
@@ -44,6 +48,7 @@ class PetyApp extends ChangeNotifier {
   late final Platform platform = Platform(_gateway, DiskShelf('setup'), () => locale);
   late final AppNavigation navigation = AppNavigation(session, _device);
   late final AppVoice voice = AppVoice(() => navigation.context, () => kernel.words('common.done'));
+  late final Live live = Live(session, platform, _gateway, SocketWire.dial, Uri.parse(Config.api));
   late final Kernel kernel = Kernel(
     gateway: _gateway,
     answers: _answers,
@@ -53,6 +58,7 @@ class PetyApp extends ChangeNotifier {
     voice: voice,
     navigation: navigation,
     push: Push(FirebasePush(), _gateway, _answers, _vault, onOpened: navigation.open, onArrived: _noticeCame),
+    live: live,
     words: _texts,
   );
 
@@ -63,7 +69,11 @@ class PetyApp extends ChangeNotifier {
     await (_read(), session.start(), platform.start()).wait;
     _dress();
     platform.addListener(_dress);
-    session.entered.add(() => kernel.push.keep(_device.platform));
+    session.entered.addAll([() => kernel.push.keep(_device.platform), session.countChats]);
+    live
+      ..on('notice').listen(_notice)
+      ..on('message').listen(_message)
+      ..follow();
   }
 
   Future<void> _read() async => _texts = Words.parse(locale, await rootBundle.loadString('assets/words/$locale.json', cache: false));
@@ -85,6 +95,7 @@ class PetyApp extends ChangeNotifier {
 
   /// The person came back to the app after a while.
   Future<void> wake() async {
+    live.wake();
     platform.load().ignore();
     if (session.token != null) session.load().ignore();
   }
@@ -95,8 +106,23 @@ class PetyApp extends ChangeNotifier {
     session.expire().then((wasIn) => wasIn ? navigation.go(AppNavigation.signIn(here)) : null).ignore();
   }
 
+  void _notice(Json news) {
+    session.unread.value++;
+    voice.say(news.text('text'), link: (kernel.words('common.open'), news.text('link')));
+  }
+
+  /// Someone wrote. Their open conversation shows it by itself.
+  void _message(Json news) {
+    final (chat, sender) = (news.text('conversation_id'), news.need('message', (message) => message).need('sender', Person.new));
+    if (sender.id == session.me?.id || navigation.path.endsWith(chat)) return;
+    session.countChats().ignore();
+    voice.say(kernel.words('chat.arrived', {'name': sender.name}), link: (kernel.words('common.open'), '/chat/$chat'));
+  }
+
   void _noticeCame() {
     session.load().ignore();
+    // The open line has already said it.
+    if (live.isOpen.value) return;
     voice.say(kernel.words('phone.push_new'), link: (kernel.words('nav.notifications'), '/app/notifications'));
   }
 }

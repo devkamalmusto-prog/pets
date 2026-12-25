@@ -25,6 +25,9 @@ class Session extends ChangeNotifier {
   String? token;
   final unread = ValueNotifier(0);
 
+  /// Conversations that hold something new.
+  final chats = ValueNotifier(0);
+
   /// Work to do when a person is known to be signed in, given by other parts of the app.
   final entered = <Future<void> Function()>[];
 
@@ -56,6 +59,11 @@ class Session extends ChangeNotifier {
       if (failure.status == 401) await _forget();
       rethrow;
     }
+  }
+
+  Future<void> countChats() async {
+    final envelope = can(Permission.write) ? await _gateway.read('chat/unread', const {}).onError<Failure>((_, _) => const {}) : const <String, dynamic>{};
+    chats.value = envelope.need('data', (data) => data).whole('unread');
   }
 
   Future<void> enter(Json envelope) async {
@@ -90,6 +98,7 @@ class Session extends ChangeNotifier {
     me = null;
     token = null;
     unread.value = 0;
+    chats.value = 0;
     await (_vault.write(_tokenKey, null), _vault.write(_meKey, null)).wait;
     await _answers.forget();
     notifyListeners();

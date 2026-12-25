@@ -59,10 +59,10 @@ class Answers {
 
   bool _isNew(String key) => switch (_asked[key]) { (final at, final version) => version == this.version.value && DateTime.now().difference(at) < _new, null => false };
 
-  /// Asks the API. Two askers of the same thing share one request.
-  Future<Answer<T>> fetch<T>(Endpoint<T> to, [Json query = const {}]) async {
+  /// Asks the API. Two askers of the same thing share one request. With [now] even a young answer is too old.
+  Future<Answer<T>> fetch<T>(Endpoint<T> to, [Json query = const {}, bool now = false]) async {
     final key = keyOf(to, query);
-    if (_seen[key] case final seen? when _isNew(key)) return open(to, seen);
+    if (_seen[key] case final seen? when !now && _isNew(key)) return open(to, seen);
     final request = _running[key] ??= _ask(key, to.path, clean(query));
     return open(to, await request);
   }

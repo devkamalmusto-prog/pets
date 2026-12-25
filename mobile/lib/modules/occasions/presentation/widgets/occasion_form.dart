@@ -1,10 +1,8 @@
 import '../../../../core/presentation/ui.dart';
 import '../../../pets/domain/pet.dart';
+import '../../../pets/presentation/widgets/pet_choices.dart';
 import '../../application/occasions_api.dart';
 import '../../domain/occasion.dart';
-
-/// Pets as faces to choose from.
-List<Choice> petChoices(List<PetSummary> pets) => [for (final pet in pets) (value: pet.id, label: pet.name, icon: pet.species.icon, media: pet.photo)];
 
 /// Planning an occasion and changing it: who and what, when and where, then the details.
 class OccasionForm extends StatefulWidget {

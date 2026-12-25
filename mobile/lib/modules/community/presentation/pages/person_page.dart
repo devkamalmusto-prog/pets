@@ -1,4 +1,6 @@
 import '../../../../core/presentation/ui.dart';
+import '../../../chat/presentation/widgets/message_button.dart';
+import '../../../directory/presentation/widgets/business_card.dart';
 import '../../../directory/presentation/widgets/profile_head.dart';
 import '../../../pets/presentation/widgets/pet_tile.dart';
 import '../../application/community_api.dart';
@@ -30,13 +32,23 @@ class PersonPage extends StatelessWidget {
               UiTag(t('profile.joined', {'date': context.show.date(person.joinedAt)}), icon: 'calendar-days'),
               if (person.followers > 0) UiTag(t('profile.followers', const {}, person.followers), icon: 'heart'),
             ],
-            actions: [FollowButton(type: 'user', id: person.id, name: person.name), ShareButton('/people/${person.slug}')],
+            actions: [if (person.takesMessages) MessageButton(person: person.id, name: person.name), FollowButton(type: 'user', id: person.id, name: person.name), ShareButton('/people/${person.slug}')],
           ),
           UiTabbed(
             open: tab,
             tabs: [
               (key: 'pets', label: t('profile.pets'), icon: 'paw-print', count: 0, children: (_) => [PublicPets(query: {'owner': person.slug})]),
               (key: 'posts', label: t('profile.posts'), icon: 'message-circle-heart', count: 0, children: (_) => [PostList(query: {'author': person.slug})]),
+              (key: 'card', label: t('profile.card'), icon: 'contact', count: 0, children: (_) => [
+                BusinessCard(
+                  name: person.name,
+                  title: person.bio == null ? t('card_of.friend') : person.bio!.substring(0, person.bio!.length.clamp(0, 40)),
+                  path: '/people/${person.slug}',
+                  icon: 'user',
+                  media: person.avatar,
+                  area: person.governorate,
+                ),
+              ]),
             ],
           ),
         ],

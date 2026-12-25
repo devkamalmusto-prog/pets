@@ -29,11 +29,13 @@ class DirectoryPage extends StatelessWidget {
             for (final MapEntry(:key, value: icon) in Looks.organizations.entries) (key: key, label: t('directory.kinds.$key'), icon: icon, count: 0),
           ],
           builder: (context, tabs, kind) => Filtered(
-            const ['q', 'governorate_id', 'city_id', 'service_id', 'emergency', 'lat', 'lng', 'km'],
+            const ['q', 'governorate_id', 'city_id', 'service_id', 'rating', 'sort', 'open_now', 'bookable', 'emergency', 'lat', 'lng', 'km'],
+            sorts: const ['newest', 'rating', 'nearest'],
             start: start,
             placeholder: t('directory.search'),
             above: tabs,
             builder: (context, query) => Browser(
+              map: start('view') == 'map',
               to: DirectoryApi.organizations,
               query: {...query, 'kind': ?kind},
               empty: t('directory.none'),
@@ -64,10 +66,12 @@ class VetsPage extends StatelessWidget {
       children: [
         UiHead(t('directory.vets_title'), icon: 'stethoscope', actions: [UiButton(t('directory.places'), icon: 'hospital', tone: ButtonTone.soft, to: '/directory')]),
         Filtered(
-          const ['q', 'governorate_id', 'city_id', 'specialty_id', 'lat', 'lng', 'km'],
+          const ['q', 'governorate_id', 'city_id', 'specialty_id', 'rating', 'sort', 'open_now', 'bookable', 'lat', 'lng', 'km'],
+          sorts: const ['newest', 'rating', 'nearest'],
           start: start,
           placeholder: t('directory.search_vets'),
           builder: (context, query) => Browser(
+            map: start('view') == 'map',
             to: DirectoryApi.vets,
             query: query,
             icon: 'stethoscope',

@@ -4,6 +4,7 @@ import '../../../community/presentation/widgets/social_buttons.dart';
 import '../../../family/presentation/widgets/family_tree.dart';
 import '../../application/pets_api.dart';
 import '../../domain/pet.dart';
+import '../widgets/contacts.dart';
 import '../widgets/owner_line.dart';
 import '../widgets/pet_passport.dart';
 
@@ -24,10 +25,11 @@ class CardPage extends StatelessWidget {
       children: [
         UiHead(card.name, back: '/'),
         PetPassport(card, facts: [(label: t('pet.code'), value: card.code, ltr: true)], child: _strip(context, card)),
+        if (card.isLost) Contacts(card),
         UiPanel(
           children: [
             if (card.owner case final owner?) OwnerLine(owner),
-            UiWrap([FollowButton(type: 'pet', id: card.id, name: card.name), ShareButton('/pets/${card.slug}')]),
+            UiWrap([if (card.owner != null && !card.isLost) OwnerMessage(card.owner!), FollowButton(type: 'pet', id: card.id, name: card.name), ShareButton('/pets/${card.slug}')]),
           ],
         ),
         UiTabbed(

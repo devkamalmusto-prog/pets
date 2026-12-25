@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
+
 import '../domain/json.dart';
 import '../domain/shared.dart';
 import 'answers.dart';
 import 'endpoint.dart';
 import 'following.dart';
 import 'gateway.dart';
+import 'live.dart';
 import 'platform.dart';
 import 'ports.dart';
 import 'push.dart';
@@ -20,6 +23,7 @@ class Kernel {
     required this.voice,
     required this.navigation,
     required this.push,
+    required this.live,
     required this.platform,
     required this.words,
   }) {
@@ -33,8 +37,12 @@ class Kernel {
   final Voice voice;
   final Navigation navigation;
   final Push push;
+  final Live live;
   final Platform platform;
   late final Following following;
+
+  /// What the person may do at each desk they opened. The menus follow it.
+  final duties = ValueNotifier<Map<String, List<String>>>(const {});
 
   /// Follows the language of the person and the texts of the team.
   Words words;

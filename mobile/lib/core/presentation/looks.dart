@@ -42,6 +42,36 @@ abstract final class Looks {
     'cancelled': (icon: 'ban', tone: _red),
   };
 
+  static const booking = <String, Look>{
+    'requested': (icon: 'clock', tone: _amber),
+    'confirmed': (icon: 'calendar-check', tone: _mint),
+    'arrived': (icon: 'map-pinned', tone: _soft),
+    'done': (icon: 'circle-check', tone: _mint),
+    'declined': (icon: 'circle-x', tone: _red),
+    'cancelled': (icon: 'ban', tone: _soft),
+    'missed': (icon: 'user-minus', tone: _red),
+  };
+
+  static const bill = <String, Look>{
+    'due': (icon: 'clock', tone: _amber),
+    'part': (icon: 'hand-coins', tone: _amber),
+    'paid': (icon: 'circle-check', tone: _mint),
+    'void': (icon: 'ban', tone: _soft),
+  };
+
+  static const stay = <String, Look>{
+    'open': (icon: 'megaphone', tone: _amber),
+    'asked': (icon: 'clock', tone: _amber),
+    'offered': (icon: 'hand-heart', tone: _amber),
+    'accepted': (icon: 'handshake', tone: _mint),
+    'declined': (icon: 'circle-x', tone: _red),
+    'cancelled': (icon: 'ban', tone: _soft),
+    'returned': (icon: 'house-heart', tone: _mint),
+    'settled': (icon: 'circle-check', tone: _soft),
+  };
+
+  static const payMethods = {'cash': 'banknote', 'transfer': 'arrow-left-right', 'card': 'credit-card'};
+
   static const occasions = {'marriage': 'heart', 'outing': 'trees', 'birthday': 'cake', 'training': 'bone', 'show': 'trophy', 'other': 'party-popper'};
 
   static const records = {'visit': 'stethoscope', 'vaccine': 'syringe', 'deworming': 'worm', 'medication': 'pill', 'surgery': 'scissors', 'lab': 'test-tube', 'allergy': 'wheat-off', 'weight': 'weight'};
@@ -56,6 +86,27 @@ abstract final class Looks {
     'grooming': 'scissors',
     'training': 'bone',
   };
+
+  /// Every kind of result the search holds.
+  static const found = {'pet': 'paw-print', 'vet': 'stethoscope', 'organization': 'hospital', 'post': 'message-circle-heart', 'group': 'users', 'occasion': 'party-popper', 'host': 'house-heart'};
+
+  /// What a home that takes pets in can offer.
+  static const comforts = {'always_home': 'house', 'garden': 'trees', 'no_pets': 'paw-print', 'no_children': 'user', 'gives_medicine': 'pill', 'picks_up': 'car'};
+
+  /// What each kind of search result can be narrowed by.
+  static const marks = {
+    'pet': {'for_adoption': 'house-heart', 'lost': 'siren', 'seeks_mate': 'heart', 'male': 'mars', 'female': 'venus', 'neutered': 'shield-check'},
+    'vet': {'bookable': 'calendar-check'},
+    'organization': {'bookable': 'calendar-check', 'emergency': 'ambulance', ...organizations},
+    'post': {'photos': 'camera'},
+    'occasion': occasions,
+    'host': {'free': 'hand-heart', ...comforts},
+  };
+
+  static const sorts = {'newest': 'clock', 'rating': 'star', 'nearest': 'locate-fixed', 'price': 'banknote'};
+
+  static const roles = {'manager': 'settings', 'vet': 'stethoscope', 'staff': 'user'};
+  static const abilities = {'desk': 'calendar-check', 'bills': 'receipt', 'chat': 'message-circle', 'settings': 'settings', 'posts': 'message-circle-heart', 'pets': 'paw-print'};
 
   static const genders = {'male': 'mars', 'female': 'venus'};
 

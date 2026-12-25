@@ -40,6 +40,7 @@ extension type const PetTraits(Json raw) implements PetSummary {
   String? get diet => raw.maybe('dietary_notes');
   String? get emergency => raw.maybe('emergency_instructions');
   bool get isPublic => raw.flag('is_public');
+  bool get seeksMate => raw.flag('seeks_mate');
   double? get weight => raw.number('weight_kg');
   String? get blood => raw.maybe('blood_type');
   String? get microchip => raw.maybe('microchip_number');
@@ -58,9 +59,17 @@ extension type const Pet(Json raw) implements PetTraits {
 
 extension type const CardOwner(Json raw) {
   bool get isOrganization => raw.text('type') == 'organization';
+  String get id => raw.text('id');
   String get name => raw.text('name');
   String get slug => raw.text('slug');
   Media? get avatar => raw.one('avatar', Media.new);
+}
+
+/// Someone to reach about a lost pet: the owner, the organization or whoever stands in for them.
+extension type const CardContact(Json raw) {
+  String get role => raw.text('role');
+  String? get name => raw.maybe('name');
+  String get phone => raw.text('phone');
 }
 
 extension type const CardVaccine(Json raw) {
@@ -91,6 +100,7 @@ extension type const PetCard(Json raw) implements PetTraits {
   int get followers => raw.whole('followers_count');
   CardOwner? get owner => raw.one('owner', CardOwner.new);
   String? get phone => raw.maybe('phone');
+  List<CardContact> get contacts => raw.many('contacts', CardContact.new);
   bool get showsHealth => raw['health'] is Json;
   List<CardVaccine> get vaccines => raw.need('health', (row) => row).many('vaccines', CardVaccine.new);
   CardDoctor? get doctor => raw.need('health', (row) => row).one('doctor', CardDoctor.new);

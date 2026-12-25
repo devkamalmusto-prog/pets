@@ -1,5 +1,6 @@
 import '../../../core/domain/json.dart';
 import '../../../core/domain/shared.dart';
+import '../../pets/domain/pet.dart';
 
 extension type const FamilyNode(Json raw) implements Named {
   /// Written by the owner, without a card of its own.
@@ -27,10 +28,33 @@ extension type const Litter(Json raw) {
   String get bornOn => raw.text('born_on');
   int get count => raw.whole('count');
   bool get confirmed => raw.flag('confirmed');
+  String? get mate => raw.maybe('mate');
+  List<String> get names => raw.words('names');
+}
+
+/// Two pets that met or will meet. It stands in the tree of both once both keepers agree.
+extension type const Mating(Json raw) {
+  String get id => raw.text('id');
+  PetSummary get male => raw.need('male', PetSummary.new);
+  PetSummary get female => raw.need('female', PetSummary.new);
+  Person get maleOwner => raw.need('male_owner', Person.new);
+  Person get femaleOwner => raw.need('female_owner', Person.new);
+
+  /// Who wrote it down.
+  Person get person => raw.need('person', Person.new);
+  String get status => raw.text('status');
+  bool get isAgreed => status == 'accepted';
+  bool get incoming => raw.flag('incoming');
+  String? get metOn => raw.maybe('met_on');
+  bool get planned => raw.flag('planned');
+  String? get expectedOn => raw.maybe('expected_on');
+  String? get note => raw.maybe('note');
+  int get litters => raw.whole('litters');
 }
 
 extension type const Pedigree(Json raw) implements FamilyChart {
   List<String> get pending => raw.words('pending');
+  List<Mating> get matings => raw.many('matings', Mating.new);
   List<Litter> get litters => raw.many('litters', Litter.new);
 }
 

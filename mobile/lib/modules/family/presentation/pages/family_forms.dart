@@ -1,9 +1,9 @@
-import '../../../../core/application/kernel.dart';
 import '../../../../core/presentation/ui.dart';
 import '../../../pets/application/pets_api.dart';
 import '../../../pets/domain/pet.dart';
 import '../../../pets/presentation/widgets/pet_sheet.dart';
 import '../../domain/family.dart';
+import '../widgets/kinship.dart';
 
 /// Joins the card of a father or a mother by its code. Its owner has to agree.
 class ParentPage extends StatelessWidget {
@@ -101,41 +101,26 @@ class RelativePage extends StatelessWidget {
 
 /// A birth registers every newborn with its own card at once.
 class LitterPage extends StatelessWidget {
-  const LitterPage(this.id, {super.key});
+  const LitterPage(this.id, {super.key, this.mating});
 
   final String id;
 
-  static const _most = 20;
+  /// An agreed mating already names the father.
+  final String? mating;
 
-  /// The parents share close ancestors: the owner decides, knowing who they are.
-  Future<void> _kin(Kernel kernel, FormController form) async {
-    final refusal = form.refusal;
-    if (refusal?.code != 'kinship') return;
-    final t = kernel.words.call;
-    final done = await kernel.act(
-      Verb.post,
-      FamilyApi.litters(id),
-      body: {...form.body, 'accept_kinship': true},
-      ask: Question(t('family.kin_title'), body: t('family.kin_body', {'names': refusal!.meta.words('common').join(t('common.comma'))}), yes: t('family.kin_yes'), icon: 'triangle-alert', tone: Tone.amber),
-    );
-    if (done != null) kernel.navigation.leave(PetSheet.home(id, 'family'));
-  }
+  static const _most = 20;
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     int count(FormController form) => (form['newborns']! as List).length;
-    return PetSheet(
-      id,
-      tab: 'family',
-      title: t('family.birth'),
-      sub: t('family.litters_body'),
-      children: (context, pet) => [
-        UiForm(
+    Widget form(Mating? mating) {
+      final due = mating?.expectedOn;
+      return UiForm(
           to: (_) => FamilyApi.litters(id),
           initial: {
-            'born_on': Calendar.day(),
-            'sire_code': '',
+            'born_on': due != null && due.compareTo(Calendar.day()) < 0 ? due : Calendar.day(),
+            if (mating == null) 'sire_code': '' else 'mating_id': mating.id,
             'newborns': const [
               {'name': '', 'gender': null},
             ],
@@ -145,11 +130,14 @@ class LitterPage extends StatelessWidget {
           ask: (form) => Question(t('family.birth_ask', const {}, count(form)), body: t('family.birth_body'), yes: t('common.yes_add'), icon: 'baby'),
           send: t('common.save'),
           sendIcon: 'check',
-          onRefused: (form) => _kin(context.kernel, form),
+          onRefused: (form) async {
+            final kernel = context.kernel;
+            if (await askKinship(kernel, form, FamilyApi.litters(id))) kernel.navigation.leave(PetSheet.home(id, 'family'));
+          },
           onSaved: (_, _) => context.leave(PetSheet.home(id, 'family')),
           builder: (context, _) => [
             UiDate(name: 'born_on', icon: 'cake', max: Calendar.day(), label: t('family.born_on')),
-            UiText(name: 'sire_code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('family.sire_code')),
+            if (mating != null) UiRow(title: t('family.father', {'name': mating.male.name}), lead: UiAvatar(media: mating.male.photo, icon: mating.male.species.icon, size: 48)) else UiText(name: 'sire_code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('family.sire_code')),
             FormRows(
               name: 'newborns',
               least: 1,
@@ -162,8 +150,16 @@ class LitterPage extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ],
+        );
+    }
+
+    return PetSheet(
+      id,
+      tab: 'family',
+      title: t('family.birth'),
+      sub: t('family.litters_body'),
+      beside: [if (mating != null) FamilyApi.mating(mating!)],
+      children: (context, _) => [if (mating == null) form(null) else Load(FamilyApi.mating(mating!), builder: (_, row, _) => form(row))],
     );
   }
 }

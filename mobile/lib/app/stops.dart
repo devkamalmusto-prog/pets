@@ -10,6 +10,24 @@ import '../modules/care/presentation/pages/pin_page.dart';
 import '../modules/care/presentation/pages/record_pages.dart';
 import '../modules/community/presentation/pages/feed_page.dart';
 import '../modules/community/presentation/pages/group_pages.dart';
+import '../modules/chat/presentation/pages/chats_page.dart';
+import '../modules/chat/presentation/pages/room_page.dart';
+import '../modules/clinic/presentation/pages/book_page.dart';
+import '../modules/clinic/presentation/pages/bookings_pages.dart';
+import '../modules/clinic/presentation/pages/desk_bills_pages.dart';
+import '../modules/clinic/presentation/pages/desk_bookings_pages.dart';
+import '../modules/clinic/presentation/pages/desk_chat_page.dart';
+import '../modules/clinic/presentation/pages/desk_day_page.dart';
+import '../modules/clinic/presentation/pages/desk_patients_pages.dart';
+import '../modules/clinic/presentation/pages/desk_report_page.dart';
+import '../modules/clinic/presentation/pages/desk_services_pages.dart';
+import '../modules/clinic/presentation/pages/desk_settings_page.dart';
+import '../modules/clinic/presentation/pages/desks_page.dart';
+import '../modules/care/presentation/pages/rx_page.dart';
+import '../modules/family/presentation/pages/mating_page.dart';
+import '../modules/hosting/presentation/pages/hosts_pages.dart';
+import '../modules/hosting/presentation/pages/stays_pages.dart';
+import '../modules/community/presentation/pages/people_page.dart';
 import '../modules/community/presentation/pages/person_page.dart';
 import '../modules/community/presentation/pages/post_page.dart';
 import '../modules/directory/presentation/pages/directory_page.dart';
@@ -37,6 +55,7 @@ import '../modules/tags/presentation/pages/designs_page.dart';
 import '../modules/tags/presentation/pages/order_pages.dart';
 import '../modules/tags/presentation/pages/print_page.dart';
 import '../modules/tags/presentation/pages/studio_page.dart';
+import '../core/domain/shared.dart';
 import 'missing_page.dart';
 import 'visit.dart';
 
@@ -45,6 +64,8 @@ final stops = <Stop>[
   ..._open,
   ..._account,
   ..._owner,
+  ..._chat,
+  ..._desk,
   Stop(missingPath, (_) => const MissingPage()),
 ];
 
@@ -58,11 +79,14 @@ final _open = <Stop>[
   Stop('/directory/:slug', (at) => OrganizationPage(at['slug'], tab: at.ask('tab'))),
   Stop('/vets', (at) => VetsPage(start: at.ask)),
   Stop('/vets/:slug', (at) => VetPage(at['slug'], tab: at.ask('tab'))),
+  Stop('/hosts', (at) => HostsPage(start: at.ask)),
+  Stop('/hosts/:slug', (at) => HostPage(at['slug'], tab: at.ask('tab'))),
   Stop('/adopt', (at) => AdoptPage(start: at.ask)),
   Stop('/pets/:slug', (at) => CardPage(at['slug'], tab: at.ask('tab'))),
   Stop('/q/:code', (at) => ScanPage(at['code'])),
   Stop('/q/:code/place', (at) => ScanPlacePage(at['code'])),
   Stop('/care/:token', (at) => CarePage(at['token'])),
+  Stop('/rx/:code', (at) => RxPage(at['code'])),
   Stop('/lost', (at) => LostPage(start: at.ask)),
   Stop('/lost/:id', (at) => AlertPage(at['id'])),
   Stop('/lost/:id/seen', (at) => SightingPage(at['id'])),
@@ -82,11 +106,49 @@ final _account = <Stop>[
   Stop('/verify', (at) => VerifyPage(next: at.ask('next')), signedIn: true),
 ];
 
+final _chat = guarded([
+  Stop('/chat', (_) => const ChatsPage()),
+  Stop('/chat/:id', (at) => RoomPage(at['id'])),
+], permission: Permission.write);
+
+/// Reception of a clinic or a vet. What each member may open is decided by the desk itself.
+final _desk = guarded([
+  Stop('/desk', (_) => const DesksPage()),
+  Stop('/desk/:desk', (at) => DeskDayPage(at['desk'])),
+  Stop('/desk/:desk/bookings', (at) => DeskBookingsPage(at['desk'], status: at.ask('status'))),
+  Stop('/desk/:desk/bookings/new', (at) => DeskWritePage(at['desk'], code: at.ask('code'), date: at.ask('date'))),
+  Stop('/desk/:desk/bookings/:booking', (at) => DeskBookingPage(at['desk'], at['booking'])),
+  Stop('/desk/:desk/bookings/:booking/move', (at) => DeskMovePage(at['desk'], at['booking'])),
+  Stop('/desk/:desk/patients', (at) => DeskPatientsPage(at['desk'])),
+  Stop('/desk/:desk/patients/:pet', (at) => DeskPatientPage(at['desk'], at['pet'], tab: at.ask('tab'))),
+  Stop('/desk/:desk/bills', (at) => DeskBillsPage(at['desk'], status: at.ask('status'))),
+  Stop('/desk/:desk/bills/new', (at) => DeskBillFormPage(at['desk'], booking: at.ask('booking'))),
+  Stop('/desk/:desk/bills/:bill', (at) => DeskBillPage(at['desk'], at['bill'])),
+  Stop('/desk/:desk/bills/:bill/edit', (at) => DeskBillFormPage(at['desk'], bill: at['bill'])),
+  Stop('/desk/:desk/chat', (at) => DeskChatPage(at['desk'])),
+  Stop('/desk/:desk/chat/:id', (at) => RoomPage(at['id'], base: '/desk/${at['desk']}/chat')),
+  Stop('/desk/:desk/services', (at) => DeskServicesPage(at['desk'])),
+  Stop('/desk/:desk/services/new', (at) => DeskServicePage(at['desk'])),
+  Stop('/desk/:desk/services/:offer', (at) => DeskServicePage(at['desk'], offer: at['offer'])),
+  Stop('/desk/:desk/report', (at) => DeskReportPage(at['desk'])),
+  Stop('/desk/:desk/settings', (at) => DeskSettingsPage(at['desk'])),
+]);
+
 /// The person's own area: their pets, and everything around them.
 final _owner = guarded([
   Stop('/app', (at) => OwnerHomePage(pet: at.ask('pet'))),
   Stop('/app/agenda', (at) => AgendaPage(tab: at.ask('tab'))),
   Stop('/app/notifications', (_) => const NoticesPage()),
+  Stop('/app/book/:type/:slug', (at) => BookPage(at['type'], at['slug'], pet: at.ask('pet'))),
+  Stop('/app/bookings', (at) => BookingsPage(tab: at.ask('tab'))),
+  Stop('/app/bookings/:id', (at) => BookingPage(at['id'])),
+  Stop('/app/bookings/move/:id', (at) => MoveBookingPage(at['id'])),
+  Stop('/app/bills/:id', (at) => BillPage(at['id'])),
+  Stop('/app/stays', (at) => StaysPage(tab: at.ask('tab'))),
+  Stop('/app/stays/new', (at) => NewStayPage(host: at.ask('host'), pet: at.ask('pet'))),
+  Stop('/app/stays/home', (_) => const MyHomePage()),
+  Stop('/app/stays/:id', (at) => StayDetailsPage(at['id'])),
+  Stop('/app/people', (at) => PeoplePage(tab: at.ask('list'))),
   Stop('/app/requests', (at) => RequestsPage(tab: at.ask('tab'))),
   Stop('/app/requests/:id', (at) => AdoptionPage(at['id'])),
   Stop('/app/adopt/:slug', (at) => AskAdoptionPage(at['slug'])),
@@ -114,7 +176,9 @@ final _owner = guarded([
   Stop('/app/pets/:id/records/new', (at) => NewRecordPage(at['id'], ask: at.ask)),
   Stop('/app/pets/:id/records/:record', (at) => RecordPage(at['id'], at['record'])),
   Stop('/app/pets/:id/records/:record/edit', (at) => EditRecordPage(at['id'], at['record'])),
-  Stop('/app/pets/:id/family/litter', (at) => LitterPage(at['id'])),
+  Stop('/app/pets/:id/family/litter', (at) => LitterPage(at['id'], mating: at.ask('mating'))),
+  Stop('/app/pets/:id/family/child', (at) => ChildPage(at['id'])),
+  Stop('/app/pets/:id/family/mating', (at) => MatingPage(at['id'], mating: at.ask('id'))),
   Stop('/app/pets/:id/family/parent', (at) => ParentPage(at['id'], mother: at.ask('role') == 'dam')),
   Stop('/app/pets/:id/family/relatives/:relative', (at) => RelativePage(at['id'], at['relative'], place: at.ask('place'), kind: at.ask('kind'))),
   Stop('/app/pets/:id/qr', (at) => DesignsPage(at['id'])),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../../../core/presentation/ui.dart';
 import '../../application/community_api.dart';
 import '../../domain/community.dart';
@@ -20,6 +22,8 @@ class _PostItemState extends State<PostItem> {
 
   late bool _reacted;
   late int _reactions;
+  late bool _saved;
+  bool _hidden = false;
 
   Post get _post => widget.post;
 
@@ -38,6 +42,7 @@ class _PostItemState extends State<PostItem> {
   void _follow() {
     _reacted = _post.reacted;
     _reactions = _post.reactions;
+    _saved = _post.saved;
   }
 
   void _flip() => setState(() {
@@ -58,6 +63,38 @@ class _PostItemState extends State<PostItem> {
     }
   }
 
+  Future<void> _save() async {
+    final kernel = context.kernel;
+    if (!signedInHere(kernel)) return;
+    setState(() => _saved = !_saved);
+    try {
+      final envelope = await kernel.gateway.send(Verb.post, CommunityApi.save(_post.id).path);
+      final saved = envelope.need('data', (row) => row).flag('saved');
+      final t = kernel.words;
+      kernel.voice.say(t(saved ? 'social.saved' : 'social.unsaved'), link: saved ? (t('social.see_saved'), '/community?tab=saved') : null);
+    } catch (error) {
+      if (mounted) setState(() => _saved = !_saved);
+      kernel.explain(error);
+    }
+  }
+
+  /// The post leaves the feed at once, and comes back with one tap.
+  Future<void> _hide() async {
+    final kernel = context.kernel;
+    if (!signedInHere(kernel)) return;
+    Future<void> send(Verb verb, bool hidden) async {
+      try {
+        await kernel.gateway.send(verb, CommunityApi.hide(_post.id).path);
+        if (mounted) setState(() => _hidden = hidden);
+        if (hidden) kernel.voice.say(kernel.words('social.hidden'), undo: () => send(Verb.delete, false));
+      } catch (error) {
+        kernel.explain(error);
+      }
+    }
+
+    await send(Verb.post, true);
+  }
+
   void _remove() {
     final kernel = context.kernel;
     final t = context.t;
@@ -71,6 +108,7 @@ class _PostItemState extends State<PostItem> {
 
   @override
   Widget build(BuildContext context) {
+    if (_hidden) return const SizedBox.shrink();
     final (t, show) = (context.t, context.show);
     final place = _post.organization;
     final sub = show.dots([show.ago(_post.createdAt), _post.group?.name]);
@@ -81,7 +119,12 @@ class _PostItemState extends State<PostItem> {
               UiButton.icon('trash-2', label: t('common.delete'), size: ButtonSize.sm, ink: Shade.red, onTap: _remove),
             ],
           )
-        : UiButton.icon('flag', label: t('social.report'), size: ButtonSize.sm, ink: Shade.mute, to: '/app/report/post/${_post.id}');
+        : Row(
+            children: [
+              if (!widget.alone) UiButton.icon('eye-off', label: t('social.hide'), size: ButtonSize.sm, ink: Shade.mute, onTap: _hide),
+              UiButton.icon('flag', label: t('social.report'), size: ButtonSize.sm, ink: Shade.mute, to: '/app/report/post/${_post.id}'),
+            ],
+          );
     return UiPanel(
       spacing: 12,
       children: [
@@ -110,12 +153,23 @@ class _PostItemState extends State<PostItem> {
                 ),
               ),
           ]),
+        if (_post.tags.isNotEmpty)
+          UiWrap([
+            for (final tag in _post.tags)
+              UiTap(
+                to: '${Uri(path: '/community', queryParameters: {'tab': 'latest', 'tag': tag})}',
+                color: Shade.well,
+                radius: 18,
+                child: Padding(padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6), child: Text('#${tag.replaceAll('_', ' ')}', style: Letter.tiny.bold.on(Shade.brand))),
+              ),
+          ]),
         Row(
           spacing: 6,
           children: [
             _Count(icon: 'paw-print', count: _reactions, label: t('social.like'), on: _reacted, onTap: _react),
             _Count(icon: 'message-circle', count: _post.comments, label: t('social.comments'), onTap: widget.alone ? null : () => context.open('/community/${_post.id}')),
             const Spacer(),
+            UiButton.icon('bookmark', label: t(_saved ? 'social.unsave' : 'social.save'), size: ButtonSize.sm, tone: _saved ? ButtonTone.soft : ButtonTone.ghost, onTap: _save),
             ShareButton('/community/${_post.id}', small: true),
           ],
         ),
@@ -182,6 +236,57 @@ class PostList extends StatelessWidget {
     empty: title ?? context.t('social.no_posts'),
     body: body,
     waiting: const UiSkeleton(tall: true),
-    builder: (context, posts) => cards(posts, (post) => PostItem(post, key: ValueKey(post.id))),
+    builder: (context, posts) => _Seen(posts),
   );
+}
+
+/// Tells the feed which posts were looked at, a few at a time, so the next visit opens with new ones.
+class _Seen extends StatefulWidget {
+  const _Seen(this.posts);
+
+  final List<Post> posts;
+
+  @override
+  State<_Seen> createState() => _SeenState();
+}
+
+class _SeenState extends State<_Seen> {
+  static const _every = Duration(seconds: 2);
+
+  final _keys = <String, GlobalKey>{};
+  final _told = <String>{};
+  Set<String> _inView = const {};
+  late final _kernel = context.kernel;
+  late final Timer _clock = Timer.periodic(_every, (_) => _look());
+
+  @override
+  void initState() {
+    super.initState();
+    _clock;
+  }
+
+  @override
+  void dispose() {
+    _clock.cancel();
+    super.dispose();
+  }
+
+  /// A post that is on screen in two looks in a row was read, not passed by.
+  void _look() {
+    if (!mounted || !_kernel.session.signedIn || ModalRoute.isCurrentOf(context) == false) return;
+    final tall = MediaQuery.sizeOf(context).height;
+    final now = {
+      for (final MapEntry(:key, :value) in _keys.entries)
+        if (value.currentContext?.findRenderObject() case final RenderBox box? when box.hasSize && !_told.contains(key))
+          if (box.localToGlobal(Offset(0, box.size.height / 2)).dy case final middle when middle > 0 && middle < tall) key,
+    };
+    final read = now.intersection(_inView).toList();
+    _inView = now;
+    if (read.isEmpty) return;
+    _told.addAll(read);
+    _kernel.gateway.send(Verb.post, CommunityApi.seen.path, {'ids': read}).ignore();
+  }
+
+  @override
+  Widget build(BuildContext context) => cards(widget.posts, (post) => PostItem(post, key: _keys.putIfAbsent(post.id, GlobalKey.new)));
 }

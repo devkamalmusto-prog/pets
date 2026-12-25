@@ -11,7 +11,7 @@ import 'ui_page.dart';
 
 /// Reads one address and draws it: at once when it was seen before, then again when a fresh answer or a change arrives.
 class Load<T> extends StatefulWidget {
-  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const []});
+  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const [], this.live = const []});
 
   final Endpoint<T> to;
   final Json query;
@@ -24,12 +24,16 @@ class Load<T> extends StatefulWidget {
   /// What the builder reads next, asked for at the same moment.
   final List<Endpoint<Object?>> beside;
 
+  /// News that makes the answer old, such as 'message'.
+  final List<String> live;
+
   @override
   State<Load<T>> createState() => _LoadState<T>();
 }
 
 class _LoadState<T> extends State<Load<T>> {
   late final Answers _answers = context.kernel.answers;
+  late final _hearing = [for (final news in widget.live) context.kernel.live.on(news).listen((_) => _age(now: true))];
 
   Answer<T>? _answer;
   Failure? _failure;
@@ -41,6 +45,7 @@ class _LoadState<T> extends State<Load<T>> {
   void initState() {
     super.initState();
     _answers.version.addListener(_age);
+    _hearing;
     _open();
   }
 
@@ -61,12 +66,15 @@ class _LoadState<T> extends State<Load<T>> {
   @override
   void dispose() {
     _answers.version.removeListener(_age);
+    for (final one in _hearing) {
+      one.cancel().ignore();
+    }
     super.dispose();
   }
 
-  void _age() {
+  void _age({bool now = false}) {
     _stale = true;
-    if (_shown && mounted) _fetch();
+    if (_shown && mounted) _fetch(now: now);
   }
 
   void _open() {
@@ -84,11 +92,11 @@ class _LoadState<T> extends State<Load<T>> {
     if (kept != null && mounted && key == _key && _answer == null) setState(() => _answer = kept);
   }
 
-  Future<void> _fetch() async {
+  Future<void> _fetch({bool now = false}) async {
     _stale = false;
     final key = _key;
     try {
-      final fresh = await _answers.fetch(widget.to, widget.query);
+      final fresh = await _answers.fetch(widget.to, widget.query, now);
       if (mounted && key == _key) {
         setState(() {
           _answer = fresh;
@@ -130,17 +138,19 @@ class _LoadState<T> extends State<Load<T>> {
 
 /// The same, with a whole page around it while it is on its way.
 class LoadPage<T> extends StatelessWidget {
-  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}, this.fresh = false, this.beside = const []});
+  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}, this.fresh = false, this.beside = const [], this.live = const []});
 
   final Endpoint<T> to;
   final Json query;
   final Widget Function(BuildContext context, T data) builder;
   final bool fresh;
   final List<Endpoint<Object?>> beside;
+  final List<String> live;
 
   @override
   Widget build(BuildContext context) => Load(
     to,
+    live: live,
     query: query,
     fresh: fresh,
     beside: beside,
@@ -151,7 +161,7 @@ class LoadPage<T> extends StatelessWidget {
 
 /// A list with previous and next pages. Works with the API's cursor lists and its page lists.
 class Listing<T> extends StatefulWidget {
-  const Listing(this.to, {super.key, this.query = const {}, required this.builder, required this.empty, this.waiting, this.icon = 'paw-print', this.body, this.emptyActions = const [], this.onMeta});
+  const Listing(this.to, {super.key, this.query = const {}, required this.builder, required this.empty, this.waiting, this.icon = 'paw-print', this.body, this.emptyActions = const [], this.onMeta, this.live = const []});
 
   final Endpoint<List<T>> to;
   final Json query;
@@ -166,6 +176,7 @@ class Listing<T> extends StatefulWidget {
 
   /// Hears what comes beside the first page of rows, such as counts.
   final ValueChanged<Json>? onMeta;
+  final List<String> live;
 
   @override
   State<Listing<T>> createState() => _ListingState<T>();
@@ -202,6 +213,7 @@ class _ListingState<T> extends State<Listing<T>> {
   Widget build(BuildContext context) => Load(
     widget.to,
     query: {...widget.query, ..._position},
+    live: widget.live,
     waiting: widget.waiting,
     builder: (context, rows, meta) {
       if (widget.onMeta case final hear? when _position.isEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? hear(meta) : null);

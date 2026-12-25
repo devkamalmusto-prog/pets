@@ -2,7 +2,7 @@ import '../../../../core/presentation/ui.dart';
 
 /// Results as cards or on a map. Places, vets and lost pets share it.
 class Browser<T> extends StatefulWidget {
-  const Browser({super.key, required this.to, required this.query, required this.empty, required this.card, required this.pins, this.icon = 'hospital'});
+  const Browser({super.key, required this.to, required this.query, required this.empty, required this.card, required this.pins, this.icon = 'hospital', this.map = false});
 
   final Endpoint<List<T>> to;
   final Json query;
@@ -11,12 +11,15 @@ class Browser<T> extends StatefulWidget {
   final Widget Function(T row) card;
   final List<MapPin> Function(List<T> rows) pins;
 
+  /// A link may open the map at once.
+  final bool map;
+
   @override
   State<Browser<T>> createState() => _BrowserState<T>();
 }
 
 class _BrowserState<T> extends State<Browser<T>> {
-  bool _map = false;
+  late bool _map = widget.map;
 
   @override
   Widget build(BuildContext context) {

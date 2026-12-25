@@ -17,11 +17,20 @@ extension type const ReleaseNote(Json raw) {
   String? get link => raw.maybe('link');
 }
 
+/// Where news arrives the moment it happens. An empty part means the place the app already talks to.
+extension type const LivePlace(Json raw) {
+  String get key => raw.text('key');
+  String? get host => raw.maybe('host');
+  int? get port => raw.number('port')?.toInt();
+  bool? get secure => raw['secure'] is bool ? raw.flag('secure') : null;
+}
+
 /// Everything the team changed from the admin area: colours, pictures, menus, sections, texts and the rules of the app.
 extension type const Setup(Json raw) {
   String get version => raw.text('version');
   Json get words => raw.need('words', (words) => words);
   KeptRule get kept => raw.need('caches', (all) => all).need('app', KeptRule.new);
+  LivePlace? get live => raw.one('live', LivePlace.new);
   ReleaseNote? get release => raw.one('app', ReleaseNote.new);
 
   /// One group of settings. The API sends only what differs from the [designed] values.

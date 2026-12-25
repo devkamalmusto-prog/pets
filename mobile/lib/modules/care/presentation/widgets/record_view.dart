@@ -27,21 +27,48 @@ class RecordView extends StatelessWidget {
           (label: t('record.diagnosis'), value: record.diagnosis, icon: 'clipboard-check'),
           (label: t('record.notes'), value: record.notes, icon: 'notebook-pen'),
         ]),
-        if (record.prescriptions.isNotEmpty)
-          lines(
-            record.prescriptions,
-            (medicine) => UiRow(
-              icon: 'pill',
-              title: medicine.name,
-              sub: show.dots([
-                medicine.dose,
-                if (medicine.timesPerDay case final times?) t('medicine.times', const {}, times),
-                if (medicine.days case final days?) t('medicine.days', const {}, days),
-              ]),
-            ),
-          ),
+        if (record.prescriptions.isNotEmpty) ...[
+          MedicineLines(record.prescriptions),
+          if (record.rx != null) UiButton(t('rx.open'), icon: 'printer', tone: ButtonTone.soft, to: record.rx),
+        ],
+        if (record.advice != null) Advice(record.advice!),
         if (record.attachments.isNotEmpty) UiPapers(record.attachments, label: t('record.files')),
       ],
     );
   }
+}
+
+/// What to give, how much, how often and how. The same list on a record and on a prescription.
+class MedicineLines extends StatelessWidget {
+  const MedicineLines(this.medicines, {super.key});
+
+  final List<Prescription> medicines;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return lines(
+      medicines,
+      (medicine) => UiRow(
+        icon: 'pill',
+        title: medicine.name,
+        sub: context.show.dots([
+          medicine.dose,
+          if (medicine.timesPerDay case final times?) t('medicine.times', const {}, times),
+          if (medicine.days case final days?) t('medicine.for_days', const {}, days),
+        ]),
+        state: medicine.how == null ? null : Text(medicine.how!, style: Letter.label.on(Shade.brand)),
+      ),
+    );
+  }
+}
+
+/// What the vet asks to do at home.
+class Advice extends StatelessWidget {
+  const Advice(this.words, {super.key});
+
+  final String words;
+
+  @override
+  Widget build(BuildContext context) => UiNotice(icon: 'house-heart', title: context.t('record.advice'), body: words, tone: Tone.mint);
 }

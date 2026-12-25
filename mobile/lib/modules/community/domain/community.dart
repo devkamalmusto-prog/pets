@@ -19,6 +19,8 @@ extension type const Post(Json raw) {
   int get reactions => raw.whole('reactions_count');
   int get comments => raw.whole('comments_count');
   bool get reacted => raw.flag('reacted');
+  bool get saved => raw.flag('saved');
+  List<String> get tags => raw.words('tags');
   bool get mine => raw.flag('mine');
   String get createdAt => raw.text('created_at');
   String? get deletedAt => raw.maybe('deleted_at');
@@ -28,8 +30,15 @@ extension type const PostComment(Json raw) {
   String get id => raw.text('id');
   String get body => raw.text('body');
   Person get person => raw.need('person', Person.new);
+  List<PostComment> get replies => raw.many('replies', PostComment.new);
   bool get mine => raw.flag('mine');
   String get createdAt => raw.text('created_at');
+}
+
+/// A word people put after a hash sign, with how often it was used lately.
+extension type const PostTag(Json raw) {
+  String get tag => raw.text('tag');
+  int get posts => raw.whole('posts');
 }
 
 extension type const Group(Json raw) implements Named {
@@ -46,5 +55,6 @@ extension type const PersonProfile(Json raw) implements Person {
   String? get bio => raw.maybe('bio');
   String? get governorate => raw.maybe('governorate');
   int get followers => raw.whole('followers_count');
+  bool get takesMessages => raw.flag('takes_messages');
   String get joinedAt => raw.text('joined_at');
 }

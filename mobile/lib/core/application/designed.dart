@@ -5,7 +5,7 @@ const Json designed = {
   'look': <String, dynamic>{},
   'brand': <String, dynamic>{'name': 'Pety'},
   'home': <String, dynamic>{'sections': ['hero', 'doors', 'card', 'app', 'blocks', 'tags', 'steps', 'plans', 'syria', 'faq'], 'doors': ['vets', 'clinics', 'shelters', 'stores', 'adopt', 'community']},
-  'menus': <String, dynamic>{'site': ['home', 'directory', 'lost', 'adopt', 'occasions', 'community', 'pricing'], 'owner': ['home', 'my_pets', 'agenda', 'occasions', 'requests', 'directory', 'community'], 'vet': ['overview', 'open_visit', 'directory', 'community'], 'footer': ['directory', 'vets', 'adopt', 'lost', 'community', 'occasions', 'pricing']},
+  'menus': <String, dynamic>{'site': ['home', 'directory', 'lost', 'adopt', 'occasions', 'community', 'pricing'], 'owner': ['home', 'my_pets', 'agenda', 'bookings', 'requests', 'directory', 'community'], 'vet': ['overview', 'open_visit', 'desk', 'chat', 'directory', 'community'], 'footer': ['directory', 'vets', 'adopt', 'lost', 'community', 'hosts', 'occasions', 'pricing']},
   'banner': <String, dynamic>{'on': false, 'text': null, 'link': null},
   'contact': <String, dynamic>{},
   'map': <String, dynamic>{'tiles': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'center': {'lat': 34.9, 'lng': 38.2}, 'zoom': 6},
@@ -25,6 +25,7 @@ const menuLinks = <String, Map<String, (String to, String icon)>>{
   'pricing': ('/pricing', 'badge-percent'),
   'vets': ('/vets', 'stethoscope'),
   'search': ('/search', 'search'),
+  'hosts': ('/hosts', 'bed-single'),
 },
 'owner': {
   'home': ('/app', 'house'),
@@ -34,6 +35,9 @@ const menuLinks = <String, Map<String, (String to, String icon)>>{
   'requests': ('/app/requests', 'inbox'),
   'directory': ('/directory', 'hospital'),
   'community': ('/community', 'users'),
+  'bookings': ('/app/bookings', 'calendar-check'),
+  'stays': ('/app/stays', 'bed-single'),
+  'chat': ('/chat', 'message-circle'),
   'orders': ('/app/orders', 'package'),
   'billing': ('/app/billing', 'badge-percent'),
   'notifications': ('/app/notifications', 'bell'),
@@ -41,6 +45,8 @@ const menuLinks = <String, Map<String, (String to, String icon)>>{
 'vet': {
   'overview': ('/vet', 'layout-dashboard'),
   'open_visit': ('/vet/open', 'key-round'),
+  'desk': ('/desk', 'calendar-check'),
+  'chat': ('/chat', 'message-circle'),
   'directory': ('/directory', 'hospital'),
   'community': ('/community', 'users'),
 },
@@ -59,4 +65,5 @@ const doorLinks = <String, (String to, String icon)>{
   'training': ('/directory?kind=training', 'bone'),
   'lost': ('/lost', 'siren'),
   'occasions': ('/occasions', 'party-popper'),
+  'hosts': ('/hosts', 'bed-single'),
 };

@@ -39,6 +39,13 @@ abstract interface class PushService {
   Stream<String> get tokens;
 }
 
+/// A line to the server on which both sides may speak at any time.
+abstract interface class Wire {
+  Stream<String> get heard;
+  void say(String text);
+  Future<void> close();
+}
+
 enum Tone { brand, mint, red, amber }
 
 /// Nothing is added, changed or deleted before one of these is answered.

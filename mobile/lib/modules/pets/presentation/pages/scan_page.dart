@@ -2,6 +2,7 @@ import '../../../../core/presentation/ui.dart';
 import '../../../family/presentation/widgets/family_tree.dart';
 import '../../application/pets_api.dart';
 import '../../domain/pet.dart';
+import '../widgets/contacts.dart';
 import '../widgets/owner_line.dart';
 import '../widgets/pet_photo.dart';
 
@@ -16,7 +17,6 @@ class ScanPage extends StatelessWidget {
 
   Widget _page(BuildContext context, PetCard card) {
     final t = context.t;
-    final isLost = card.alert != null;
     final doctor = card.showsHealth ? card.doctor?.name : null;
     final help = <Fact>[
       (label: t('lost.approach'), value: card.emergency, icon: 'hand-heart'),
@@ -37,9 +37,13 @@ class ScanPage extends StatelessWidget {
     return UiPage(
       children: [
         _Opening(card),
-        if (card.phone != null) UiButton(t('scan.call'), icon: 'phone', size: ButtonSize.lg, wide: true, tone: isLost ? ButtonTone.red : ButtonTone.brand, to: Calls.phone(card.phone!)),
-        UiButton(t('scan.send_place'), icon: 'map-pin', size: ButtonSize.lg, wide: true, tone: ButtonTone.mint, to: '/q/$code/place'),
-        if (card.owner case final owner?) UiPanel(children: [OwnerLine(owner)]),
+        if (card.alert != null)
+          Contacts(card)
+        else ...[
+          if (card.phone != null) UiButton(t('scan.call'), icon: 'phone', size: ButtonSize.lg, wide: true, to: Calls.phone(card.phone!)),
+          UiButton(t('scan.send_place'), icon: 'map-pin', size: ButtonSize.lg, wide: true, tone: ButtonTone.mint, to: '/q/$code/place'),
+          if (card.owner case final owner?) UiPanel(children: [OwnerLine(owner)]),
+        ],
         if (tabs.isNotEmpty) UiTabbed(tabs: tabs),
         if (card.isPublic) UiButton(t('scan.full_card'), icon: 'id-card', size: ButtonSize.lg, wide: true, tone: ButtonTone.soft, to: '/pets/${card.slug}'),
         UiButton(

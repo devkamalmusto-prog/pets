@@ -34,6 +34,7 @@ class PetForm extends StatelessWidget {
     'chronic_conditions': pet?.chronic ?? '',
     'dietary_notes': pet?.diet ?? '',
     'emergency_instructions': pet?.emergency ?? '',
+    'seeks_mate': pet?.seeksMate ?? false,
     'is_public': pet?.isPublic ?? true,
   };
 
@@ -71,7 +72,7 @@ class PetForm extends StatelessWidget {
               names: const {'gender', 'birth_date', 'color', 'coat_type', 'weight_kg', 'microchip_number', 'passport_number', 'blood_type', 'distinctive_marks'},
               fields: (_) => _identity(context),
             ),
-            FormStep(label: t('owner.form.care'), icon: 'hand-heart', names: const {}, fields: (_) => _care(context)),
+            FormStep(label: t('owner.form.care'), icon: 'hand-heart', names: const {}, fields: (form) => _care(context, form)),
           ],
         ),
       ],
@@ -118,7 +119,7 @@ class PetForm extends StatelessWidget {
     ];
   }
 
-  List<Widget> _care(BuildContext context) {
+  List<Widget> _care(BuildContext context, FormController form) {
     final t = context.t;
     return [
       const UiPlace(street: false),
@@ -127,6 +128,7 @@ class PetForm extends StatelessWidget {
       UiText(name: 'dietary_notes', icon: 'bone', length: 500, label: t('pet.food')),
       UiText(name: 'temperament', icon: 'smile', length: 300, label: t('pet.temperament')),
       UiText(name: 'emergency_instructions', icon: 'shield-alert', length: 500, label: t('owner.form.emergency'), hint: t('owner.form.emergency_hint')),
+      if (form['is_neutered'] != true) UiToggle(name: 'seeks_mate', icon: 'heart', label: t('owner.form.seeks_mate'), hint: t('owner.form.seeks_mate_hint')),
       UiToggle(name: 'is_public', icon: 'globe', label: t('owner.form.public'), hint: t('owner.form.public_hint')),
     ];
   }

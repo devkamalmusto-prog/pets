@@ -1,6 +1,7 @@
 import '../../../../core/presentation/ui.dart';
 import '../../../community/presentation/widgets/social_buttons.dart';
 import '../../../pets/application/pets_api.dart';
+import '../../../pets/presentation/widgets/pet_choices.dart';
 import '../../../pets/presentation/widgets/request_line.dart';
 import '../../application/occasions_api.dart';
 import '../../domain/occasion.dart';

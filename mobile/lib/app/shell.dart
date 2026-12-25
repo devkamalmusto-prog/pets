@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/application/ports.dart';
+import '../core/domain/shared.dart';
 import '../core/presentation/context.dart';
 import '../core/presentation/icons/ui_icon.dart';
 import '../core/presentation/kit/ui_basics.dart';
@@ -23,12 +24,13 @@ class Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    return ValueListenableBuilder(
-      valueListenable: app.navigation.at,
+    return ListenableBuilder(
+      listenable: Listenable.merge([app.navigation.at, app.kernel.duties]),
       child: child,
-      builder: (context, _, child) {
+      builder: (context, child) {
         final path = app.navigation.path;
         final area = Area.of(path);
+        final full = isFull(path);
         // Going back from a link of the bar leads to the first page of its area, and only there out of the app.
         return PopScope(
           canPop: path == area.home,
@@ -37,13 +39,11 @@ class Shell extends StatelessWidget {
             backgroundColor: Shade.page,
             body: Column(
               children: [
-                _Top(area),
-                const _Announcement(),
-                const _Newer(),
+                if (!full) ...[_Top(area, path), const _Announcement(), const _Newer()],
                 Expanded(child: child!),
               ],
             ),
-            bottomNavigationBar: _Bar(area, path),
+            bottomNavigationBar: full ? null : _Bar(area, path),
           ),
         );
       },
@@ -52,9 +52,10 @@ class Shell extends StatelessWidget {
 }
 
 class _Top extends StatelessWidget {
-  const _Top(this.area);
+  const _Top(this.area, this.path);
 
   final Area area;
+  final String path;
 
   static const _height = 60.0;
 
@@ -88,16 +89,13 @@ class _Top extends StatelessWidget {
                     null => UiButton(t('nav.login'), icon: 'log-in', size: ButtonSize.sm, to: '/login'),
                     final me => Row(
                       children: [
-                        ValueListenableBuilder(
-                          valueListenable: session.unread,
-                          builder: (context, unread, bell) => Stack(children: [bell!, if (unread > 0) const PositionedDirectional(end: 9, top: 9, child: _Dot())]),
-                          child: UiButton.icon('bell', label: t('nav.notifications'), to: '/app/notifications'),
-                        ),
+                        if (session.can(Permission.write)) _Alert('message-circle', label: t('nav.chat'), to: '/chat', count: session.chats),
+                        _Alert('bell', label: t('nav.notifications'), to: '/app/notifications', count: session.unread),
                         UiTap(
                           radius: 22,
                           label: t('nav.menu'),
                           color: Shade.clear,
-                          onTap: () => openSheet<void>(context, (_) => _Menu(area)),
+                          onTap: () => openSheet<void>(context, (_) => _Menu(area, path)),
                           child: UiAvatar(media: me.avatar, size: 44, ring: Shade.mint),
                         ),
                       ],
@@ -111,6 +109,23 @@ class _Top extends StatelessWidget {
       ),
     );
   }
+}
+
+/// An icon of the top bar with a dot while something new waits behind it.
+class _Alert extends StatelessWidget {
+  const _Alert(this.icon, {required this.label, required this.to, required this.count});
+
+  final String icon;
+  final String label;
+  final String to;
+  final ValueNotifier<int> count;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: count,
+    builder: (context, count, button) => Stack(children: [button!, if (count > 0) const PositionedDirectional(end: 9, top: 9, child: _Dot())]),
+    child: UiButton.icon(icon, label: label, to: to),
+  );
 }
 
 class _Dot extends StatelessWidget {
@@ -202,7 +217,7 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kernel = context.kernel;
-    final (links, main) = (barOf(area, kernel), mainOf(area, kernel));
+    final (links, main) = (barOf(area, kernel, path), mainOf(area, kernel, path));
     final half = main == null ? links.length : (links.length / 2).ceil();
     return DecoratedBox(
       decoration: BoxDecoration(color: Shade.card, border: Border(top: BorderSide(color: Shade.line))),
@@ -300,9 +315,10 @@ class _BarMain extends StatelessWidget {
 
 /// Everything a person may open, as large tiles.
 class _Menu extends StatelessWidget {
-  const _Menu(this.area);
+  const _Menu(this.area, this.path);
 
   final Area area;
+  final String path;
 
   @override
   Widget build(BuildContext context) {
@@ -324,7 +340,7 @@ class _Menu extends StatelessWidget {
             UiHeading(kernel.session.me?.name ?? '', icon: 'user'),
             UiGrid(
               columns: 3,
-              children: [for (final tile in tilesOf(area, kernel)) UiDoor(icon: tile.icon, label: tile.label, onTap: () => leaveFor(() => kernel.navigation.open(tile.to)))],
+              children: [for (final tile in tilesOf(area, kernel, path)) UiDoor(icon: tile.icon, label: tile.label, onTap: () => leaveFor(() => kernel.navigation.open(tile.to)))],
             ),
             UiButton(
               t('nav.logout'),

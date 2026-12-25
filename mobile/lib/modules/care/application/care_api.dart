@@ -18,6 +18,9 @@ class CareApi {
   final Door door;
   final String petId;
 
+  /// A prescription by the code printed on it.
+  static Endpoint<Rx> rx(String code) => Endpoint.one('public/prescriptions/${segment(code)}', Rx.new);
+
   String get _at => '${door.name}/pets/$petId';
 
   Endpoint<List<MedicalRecord>> get records => Endpoint.many('$_at/${door.records}', MedicalRecord.new);

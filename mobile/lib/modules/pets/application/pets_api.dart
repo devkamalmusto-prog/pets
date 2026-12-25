@@ -39,6 +39,12 @@ abstract final class FamilyApi {
   static Endpoint<WrittenRelative> relatives(String id) => Endpoint.one('${PetsApi.at(id)}/relatives', WrittenRelative.new);
   static Endpoint<WrittenRelative> relative(String id, String relative) => Endpoint.one('${PetsApi.at(id)}/relatives/$relative', WrittenRelative.new);
   static Endpoint<void> litters(String id) => Endpoint.none('${PetsApi.at(id)}/litters');
+  static Endpoint<void> children(String id) => Endpoint.none('${PetsApi.at(id)}/children');
+  static Endpoint<void> child(String id, String child) => Endpoint.none('${PetsApi.at(id)}/children/$child');
+  static final matings = Endpoint.many('owner/matings', Mating.new);
+  static Endpoint<Mating> addMating(String id) => Endpoint.one('${PetsApi.at(id)}/matings', Mating.new);
+  static Endpoint<Mating> mating(String id) => Endpoint.one('owner/matings/$id', Mating.new);
+  static Endpoint<Mating> answerMating(String id) => Endpoint.one('owner/matings/$id/respond', Mating.new);
   static final claims = Endpoint.many('owner/pedigree-verifications', PedigreeClaim.new);
   static Endpoint<void> answerClaim(String id) => Endpoint.none('owner/pedigree-verifications/$id/respond');
 }

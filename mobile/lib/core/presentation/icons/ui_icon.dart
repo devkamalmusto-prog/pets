@@ -8,7 +8,7 @@ import 'shapes.dart';
 
 /// One icon of the platform, painted from Lucide's own lines. An unknown name still shows an animal, never a gap.
 class UiIcon extends StatelessWidget {
-  const UiIcon(this.name, {super.key, this.size = 24, this.color, this.fill, this.spin = false});
+  const UiIcon(this.name, {super.key, this.size = 24, this.color, this.fill, this.spin = false, this.label});
 
   final String name;
   final double size;
@@ -17,6 +17,9 @@ class UiIcon extends StatelessWidget {
   /// Paints the inside of the lines too.
   final Color? fill;
   final bool spin;
+
+  /// Read aloud where no words stand beside it.
+  final String? label;
 
   /// Arrows point the way people read.
   static const _turning = {'arrow-left', 'arrow-right', 'chevron-left', 'chevron-right'};
@@ -32,7 +35,8 @@ class UiIcon extends StatelessWidget {
         mirrored: _turning.contains(name) && Directionality.of(context) == TextDirection.rtl,
       ),
     );
-    return ExcludeSemantics(child: spin ? _Spin(child: paint) : paint);
+    final drawn = spin ? _Spin(child: paint) : paint;
+    return label == null ? ExcludeSemantics(child: drawn) : Semantics(label: label, child: drawn);
   }
 }
 

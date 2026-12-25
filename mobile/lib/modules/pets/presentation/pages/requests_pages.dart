@@ -1,5 +1,6 @@
 import '../../../../core/presentation/ui.dart';
 import '../../../community/presentation/widgets/person_line.dart';
+import '../../../family/presentation/widgets/mating_row.dart';
 import '../../application/pets_api.dart';
 import '../../domain/requests.dart';
 import '../widgets/request_line.dart';
@@ -47,6 +48,7 @@ class RequestsPage extends StatelessWidget {
               'arrow-left-right',
               Listing(PetsApi.transfers, query: _most, icon: 'arrow-left-right', empty: t('requests.none_transfers'), builder: (_, rows) => lines(rows, _Transfer.new)),
             ),
+            view('family', 'heart', Listing(FamilyApi.matings, query: _most, icon: 'heart', empty: t('requests.none_family'), body: t('requests.none_family_body'), builder: (_, rows) => lines(rows, MatingRow.new))),
             view('pedigree', 'network', Listing(FamilyApi.claims, query: _most, icon: 'network', empty: t('requests.none_pedigree'), builder: (_, rows) => lines(rows, _Claim.new))),
           ],
         ),

@@ -1,10 +1,11 @@
 import '../../../../core/presentation/ui.dart';
+import '../../../ratings/presentation/widgets/stars.dart';
 import '../../application/directory_api.dart';
 import '../../domain/directory.dart';
 
 /// A place or a vet in a list: picture, name, state, area, and the call.
 class _Tile extends StatelessWidget {
-  const _Tile({required this.lead, required this.title, required this.sub, required this.to, required this.warm, required this.tags, required this.area, this.phone});
+  const _Tile({required this.lead, required this.title, required this.sub, required this.to, required this.warm, required this.tags, required this.area, this.phone, this.book});
 
   final Widget lead;
   final String title;
@@ -14,6 +15,9 @@ class _Tile extends StatelessWidget {
   final List<Widget> tags;
   final String area;
   final String? phone;
+
+  /// Where a visit is booked, when this place takes them.
+  final String? book;
 
   @override
   Widget build(BuildContext context) => UiTap(
@@ -35,6 +39,7 @@ class _Tile extends StatelessWidget {
                 Text(title, style: Letter.heading.copyWith(fontSize: 18.5, height: 1.25)),
                 Text(sub, style: Letter.note),
                 if (tags.isNotEmpty) UiWrap(tags),
+                if (book != null) UiButton(context.t('directory.book'), icon: 'calendar-plus', size: ButtonSize.sm, tone: ButtonTone.mint, to: book),
                 if (area.isNotEmpty)
                   Row(
                     spacing: 6,
@@ -69,7 +74,9 @@ class OrganizationTile extends StatelessWidget {
       warm: DirectoryApi.organization(row.slug),
       area: show.area(row.main?.address),
       phone: row.phone,
+      book: row.takesBookings ? '/app/book/organizations/${row.slug}' : null,
       tags: [
+        if (row.rating != null) StarsTag(row.rating!),
         if (row.verified) UiTag(t('directory.verified'), icon: 'badge-check', tone: TagTone.mint),
         if (row.isEmergency) UiTag(t('directory.emergency'), icon: 'ambulance', tone: TagTone.red),
         if (row.distance != null) UiTag(show.distance(row.distance!), icon: 'navigation'),
@@ -95,7 +102,9 @@ class VetTile extends StatelessWidget {
       warm: DirectoryApi.vet(row.slug),
       area: show.area(row.address),
       phone: row.phone,
+      book: row.takesBookings ? '/app/book/vets/${row.slug}' : null,
       tags: [
+        if (row.rating != null) StarsTag(row.rating!),
         UiTag(t('directory.verified'), icon: 'badge-check', tone: TagTone.mint),
         if (years > 0) UiTag(t('directory.experience', const {}, years)),
         if (row.distance != null) UiTag(show.distance(row.distance!), icon: 'navigation'),

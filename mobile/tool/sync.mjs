@@ -12,7 +12,7 @@ const here = new URL('..', import.meta.url)
 const web = new URL('../frontend/', here)
 const json = async url => JSON.parse(await readFile(url, 'utf8'))
 
-const LAYERS = ['core', 'site', 'auth', 'owner', 'vet', 'org', 'admin']
+const LAYERS = ['core', 'site', 'auth', 'owner', 'vet', 'org', 'chat', 'clinic', 'hosting', 'admin']
 const flat = (tree, at = '') => Object.entries(tree).flatMap(([key, value]) => typeof value === 'object' ? flat(value, `${at}${key}.`) : [[at + key, value.replaceAll('{\'@\'}', '@')]])
 
 for (const language of ['ar', 'en']) {
