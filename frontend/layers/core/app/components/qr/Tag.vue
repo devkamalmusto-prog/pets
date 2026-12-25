@@ -99,7 +99,10 @@ const paw = icons['paw-print']
     <g :transform="`translate(${spot[0]} ${spot[1]}) scale(${spot[2] / code.size})`">
       <path
         :d="code.dots"
-        :fill="look.ink"
+        :fill="code.pen ? 'none' : look.ink"
+        :stroke="code.pen ? look.ink : undefined"
+        :stroke-width="code.pen?.width"
+        :stroke-linecap="code.pen?.cap"
       />
       <path
         :d="code.frames"

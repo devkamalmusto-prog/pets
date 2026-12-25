@@ -25,10 +25,11 @@ const EYE = 7
 const box = (x: number, y: number, size: number, round: number) =>
   `M${x + round} ${y}h${size - 2 * round}a${round} ${round} 0 0 1 ${round} ${round}v${size - 2 * round}a${round} ${round} 0 0 1 ${-round} ${round}h${2 * round - size}a${round} ${round} 0 0 1 ${-round} ${-round}v${2 * round - size}a${round} ${round} 0 0 1 ${round} ${-round}z`
 
-const DOTS: Record<Exclude<QrDots, 'soft'>, (x: number, y: number) => string> = {
-  square: (x, y) => `M${x} ${y}h1v1h-1z`,
-  round: (x, y) => box(x + 0.04, y + 0.04, 0.92, 0.46),
-  diamond: (x, y) => `M${x + 0.5} ${y - 0.06}l0.56 0.56l-0.56 0.56l-0.56 -0.56z`,
+/** The pen each kind of dot is drawn with. Short strokes keep the picture ten times smaller than outlines. */
+const PENS: Record<Exclude<QrDots, 'diamond'>, { width: number, cap: 'butt' | 'round' }> = {
+  square: { width: 1, cap: 'butt' },
+  round: { width: 1, cap: 'round' },
+  soft: { width: 1, cap: 'round' },
 }
 
 /** Draws a code as three paths: the dots, the three corner frames and their hearts. */
@@ -42,19 +43,19 @@ export function drawCode(value: string, look: Pick<QrLook, 'dots' | 'corners' | 
     && !(hole && x >= from && x < from + hole && y >= from && y < from + hole)
   const on = (x: number, y: number) => !!data[y]?.[x] && free(x, y)
 
+  const pen = look.dots === 'diamond' ? null : PENS[look.dots]
   let dots = ''
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       if (!on(x, y)) continue
-      if (look.dots !== 'soft') {
-        dots += DOTS[look.dots](x, y)
+      if (!pen) {
+        dots += `M${x + 0.5} ${y - 0.06}l.56 .56-.56 .56-.56-.56z`
         continue
       }
-      // Neighbours in a row melt into one soft bar.
+      // Neighbours in a row melt into one bar, except round dots.
       const start = x
-      while (on(x + 1, y)) x++
-      const length = x - start
-      dots += `M${start + 0.46} ${y + 0.04}h${length + 0.08}a0.46 0.46 0 0 1 0 0.92h${-length - 0.08}a0.46 0.46 0 0 1 0 -0.92z`
+      while (look.dots !== 'round' && on(x + 1, y)) x++
+      dots += look.dots === 'square' ? `M${start} ${y + 0.5}h${x - start + 1}` : `M${start + 0.5} ${y + 0.5}h${x - start || 0.01}`
     }
   }
 
@@ -65,6 +66,7 @@ export function drawCode(value: string, look: Pick<QrLook, 'dots' | 'corners' | 
     size,
     hole: { from, size: hole },
     dots,
+    pen,
     frames: eyes.map(([x, y]) => box(x, y, EYE, round) + box(x + 1, y + 1, EYE - 2, inner)).join(''),
     hearts: eyes.map(([x, y]) => box(x + 2, y + 2, 3, heart)).join(''),
   }

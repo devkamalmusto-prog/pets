@@ -34,6 +34,11 @@ final class RecordController
         return ApiResponse::page($page, RecordResource::class);
     }
 
+    public function show(Request $request, string $id, string $record): JsonResponse
+    {
+        return ApiResponse::ok(new RecordResource($this->records($request, $id)->with(RecordResource::RELATIONS)->findOrFail($record)));
+    }
+
     public function weights(Request $request, string $id): JsonResponse
     {
         $points = $this->records($request, $id)->whereNotNull('weight_kg')->orderByDesc('recorded_on')->limit(60)->get(['recorded_on', 'weight_kg']);

@@ -33,7 +33,7 @@ function step(event: KeyboardEvent, move: number) {
       :aria-selected="tab.key === open"
       :tabindex="tab.key === open ? 0 : -1"
       class="flex h-13 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl px-4 font-bold text-mute hover:bg-well/60 hover:text-brand aria-selected:bg-well aria-selected:text-brand"
-      @click="open = tab.key"
+      @click="open = tab.key; ($event.currentTarget as HTMLElement).scrollIntoView({ inline: 'center', block: 'nearest' })"
     >
       <UiIcon
         :name="tab.icon"

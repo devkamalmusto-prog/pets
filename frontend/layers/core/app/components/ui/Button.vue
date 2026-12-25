@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UiLink } from '#components'
+
 const { tone = 'brand', size = 'md', type = 'button', to, disabled, busy } = defineProps<{
   tone?: 'brand' | 'soft' | 'line' | 'mint' | 'red' | 'ghost' | 'light'
   size?: 'sm' | 'md' | 'lg'
@@ -20,7 +22,7 @@ const TONES = {
   ghost: 'text-brand hover:bg-well',
   light: 'bg-white text-brand hover:bg-well',
 }
-const SIZES = { sm: 'min-h-11 px-3.5 rounded-xl text-[15px]', md: 'min-h-12 px-5 rounded-control', lg: 'min-h-14 px-7 rounded-2xl text-lg' }
+const SIZES = { sm: 'min-h-11 px-3.5 rounded-xl text-[15px]', md: 'min-h-12 px-5 rounded-control', lg: 'min-h-14 px-3.5 rounded-2xl md:px-7 md:text-lg' }
 const SQUARE = { sm: 'size-11 rounded-xl', md: 'size-12 rounded-control', lg: 'size-14 rounded-2xl' }
 const ICONS = { sm: 22, md: 24, lg: 28 }
 
@@ -30,7 +32,7 @@ const link = computed(() => to && !off.value ? to : undefined)
 
 <template>
   <component
-    :is="link ? resolveComponent('UiLink') : 'button'"
+    :is="link ? UiLink : 'button'"
     v-bind="link ? { to: link } : { type, disabled: off }"
     :aria-label="label"
     :title="label"

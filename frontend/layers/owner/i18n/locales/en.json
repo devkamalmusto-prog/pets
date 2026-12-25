@@ -74,7 +74,8 @@
       "show_health": "Vaccines and health",
       "show_phone": "Phone number",
       "lost_show_phone": "Phone when lost",
-      "lost_show_health": "Health warnings when lost"
+      "lost_show_health": "Health warnings when lost",
+      "show_family": "Family tree"
     },
     "transfer": {
       "title": "Transfer ownership",

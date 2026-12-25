@@ -20,6 +20,7 @@ usePageSeo(() => alert.value && {
   description: t('card.lost_description', { name: alert.value.pet.name, kind: alert.value.pet.breed ?? alert.value.pet.species.name, area: area(alert.value.address) }),
   image: alert.value.pet.photo?.url,
   type: 'article',
+  within: { label: t('lost.title'), path: '/lost' },
 })
 </script>
 

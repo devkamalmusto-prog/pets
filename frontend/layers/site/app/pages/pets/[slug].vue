@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const slug = String(useRoute().params.slug)
 const { t } = useI18n()
-const { area } = useFormat()
+const { area, join } = useFormat()
 const { data: card, loading, error, refresh } = useQuery(() => openApi.card(slug), { vital: true })
 const { public: { siteUrl } } = useRuntimeConfig()
 
@@ -15,7 +15,7 @@ usePageSeo(() => card.value && {
     '@type': 'ProfilePage',
     'url': `${siteUrl}/pets/${card.value.slug}`,
     'dateModified': card.value.updated_at,
-    'mainEntity': { '@type': 'Thing', 'name': card.value.name, 'image': card.value.photo?.url, 'description': [card.value.breed ?? card.value.species.name, card.value.color].filter(Boolean).join('، '), 'identifier': card.value.code },
+    'mainEntity': { '@type': 'Thing', 'name': card.value.name, 'image': card.value.photo?.url, 'description': join([card.value.breed ?? card.value.species.name, card.value.color]), 'identifier': card.value.code },
   },
 })
 </script>

@@ -39,7 +39,7 @@ const decide = (row: Report, decision: 'removed' | 'dismissed') => act({
         :key="row.id"
         :icon="row.type === 'post' ? 'message-circle-heart' : 'message-circle'"
         :title="row.text ?? $t('admin.gone')"
-        :sub="[row.reporter, row.note].filter(Boolean).join(' · ')"
+        :sub="[row.reporter.name, row.note].filter(Boolean).join(' · ')"
         :when="ago(row.created_at)"
         tone="red"
       >

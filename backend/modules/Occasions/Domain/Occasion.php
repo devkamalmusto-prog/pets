@@ -93,6 +93,17 @@ final class Occasion extends Model
             ->orWhereHas('guests', fn (Builder $guest) => $guest->whereHas('pet', fn (Builder $pet) => $pet->managedBy($user))));
     }
 
+    /**
+     * Open to everyone, or already shared with this person.
+     *
+     * @param  Builder<Occasion>  $query
+     */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        $query->where(fn (Builder $q) => $q->where('is_public', true)->orWhere(fn (Builder $own) => $own->about($user)));
+    }
+
     /** @param Builder<Occasion> $query */
     #[Scope]
     protected function upcoming(Builder $query): void

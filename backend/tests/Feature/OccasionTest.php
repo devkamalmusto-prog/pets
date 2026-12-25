@@ -16,7 +16,7 @@ it('lets pets join a public outing, and shows the exact place only to those who 
 
     $guest = signedIn();
     $pet = pet($guest);
-    $this->getJson("/api/v1/owner/occasions/{$id}")->assertNotFound();
+    $this->getJson("/api/v1/owner/occasions/{$id}")->assertOk()->assertJsonPath('data.hosting', false)->assertJsonPath('data.address.address', null);
     $this->postJson("/api/v1/owner/occasions/{$id}/join", ['pet_id' => $pet->id])->assertCreated();
     $this->postJson("/api/v1/owner/occasions/{$id}/join", ['pet_id' => $pet->id])->assertUnprocessable();
     $this->getJson("/api/v1/owner/occasions/{$id}")->assertOk()->assertJsonPath('data.address.address', null);

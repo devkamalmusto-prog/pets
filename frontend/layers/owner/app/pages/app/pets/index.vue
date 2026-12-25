@@ -3,6 +3,7 @@ import type { DeletedPet } from '#layers/core/shared/types/pets'
 
 definePageMeta({ needs: 'account' })
 const { t } = useI18n()
+const { join } = useFormat()
 const act = useAct()
 const { filters, query, active, clear } = useFilters(['q', 'species_id'])
 const tab = useTab(() => ['current', 'deleted'] as const)
@@ -12,7 +13,7 @@ const list = useList(() => ownerApi.pets, { client: true, query: () => ({ ...que
 
 const isLinked = (pet: unknown) => Object.keys((pet as DeletedPet).linked ?? {}).length > 0
 const why = (pet: unknown) => isLinked(pet)
-  ? t('owner.linked', { what: Object.keys((pet as DeletedPet).linked).map(name => t(`owner.links.${name}`)).join('، ') })
+  ? t('owner.linked', { what: join(Object.keys((pet as DeletedPet).linked).map(name => t(`owner.links.${name}`))) })
   : t('owner.not_linked')
 
 const restore = (pet: { id: string, name: string }) => act({ method: 'post', to: ownerApi.restore(pet.id), ask: { title: t('owner.restore_ask', { name: pet.name }), yes: t('common.yes_restore'), icon: 'undo-2', tone: 'mint' } }).then(done => done && list.refresh())

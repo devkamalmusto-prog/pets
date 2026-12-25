@@ -25,12 +25,12 @@ usePageSeo(() => ({ title: t('nav.billing'), hidden: true }))
     <PetStrip
       v-if="mine?.waiting"
       icon="clock"
-      class="bg-brand text-white"
+      class="bg-brand! text-white"
       :title="$t('billing.waiting', { title: mine.waiting.title })"
       :sub="$t('billing.waiting_body')"
     />
     <section
-      v-else-if="mine?.current"
+      v-if="mine?.current"
       class="flex flex-wrap items-center gap-4 rounded-panel bg-brand p-5 text-white"
     >
       <UiIcon

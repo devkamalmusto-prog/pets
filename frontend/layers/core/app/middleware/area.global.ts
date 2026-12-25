@@ -13,6 +13,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   const localePath = useLocalePath()
   const { load, can } = useSession()
-  if (!await load()) return navigateTo({ path: localePath('/login'), query: { next: to.fullPath } })
+  const me = await load().catch(() => undefined)
+  if (me === undefined) return abortNavigation(createError({ statusCode: 503, fatal: true }))
+  if (!me) return navigateTo({ path: localePath('/login'), query: { next: to.fullPath } })
   if (needs !== 'account' && !can(needs)) return abortNavigation(createError({ statusCode: 404, fatal: true }))
 })

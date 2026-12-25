@@ -5,6 +5,7 @@ import type { Gender, Pet } from '#layers/core/shared/types/pets'
 const props = defineProps<{ pet: Pet }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
+const { join } = useFormat()
 const act = useAct()
 
 interface Newborn { name: string, gender: Gender | null }
@@ -26,7 +27,7 @@ async function save() {
   // The parents share close ancestors: the owner decides, knowing who they are.
   if (form.refusal.value?.code !== 'kinship') return
 
-  const common = (form.refusal.value.meta.common as string[]).join('، ')
+  const common = join(form.refusal.value.meta.common as string[])
   const again = await act({
     method: 'post',
     to: ownerApi.litters(props.pet.id),

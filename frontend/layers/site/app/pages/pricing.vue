@@ -14,12 +14,10 @@ const offer = (name: string, price: { usd: number, offer_ends_on: string | null 
 usePageSeo(() => ({
   title: t('price.title'),
   description: t('price.description'),
-  data: {
-    '@graph': [
-      ...(plans.value?.length ? [{ '@type': 'Service', 'name': t('price.service'), 'serviceType': t('price.service'), 'provider': { '@type': 'Organization', 'name': 'Pety', 'url': siteUrl }, 'areaServed': 'SY', 'offers': plans.value.map(plan => offer(plan.name, plan.price)) }] : []),
-      ...(products.value ?? []).map(product => ({ '@type': 'Product', 'name': product.name, 'description': product.summary, 'image': `${siteUrl}/icon-512.png`, 'offers': offer(product.name, product.price) })),
-    ],
-  },
+  data: [
+    ...(plans.value?.length ? [{ '@type': 'Service', 'name': t('price.service'), 'serviceType': t('price.service'), 'provider': { '@type': 'Organization', 'name': 'Pety', 'url': siteUrl }, 'areaServed': 'SY', 'offers': plans.value.map(plan => offer(plan.name, plan.price)) }] : []),
+    ...(products.value ?? []).map(product => ({ '@type': 'Product', 'name': product.name, 'description': product.summary, 'image': `${siteUrl}/icon-512.png`, 'offers': offer(product.name, product.price) })),
+  ],
 }))
 const NOTES = [['confirm', 'badge-check'], ['stay', 'shield-check'], ['change', 'arrow-left-right']] as const
 </script>
@@ -52,27 +50,27 @@ const NOTES = [['confirm', 'badge-check'], ['stay', 'shield-check'], ['change', 
     <h2 class="text-3xl">
       {{ $t('order.products_title') }}
     </h2>
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+    <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       <li
         v-for="product in products"
         :key="product.id"
-        class="flex flex-col gap-3 rounded-panel bg-card p-4 line-inset"
+        class="flex flex-col gap-3 rounded-panel bg-card p-3 line-inset md:p-4"
       >
-        <div class="grid h-44 place-items-center rounded-tile bg-page p-4">
+        <div class="grid h-36 place-items-center rounded-tile bg-page p-3 md:h-44 md:p-4">
           <QrTag
             :value="siteUrl"
             :look="{ ...DEFAULT_LOOK, shape: product.shape }"
             :name="$t('home.sample.cat')"
             icon="cat"
-            class="max-h-36 w-full"
+            class="max-h-30 w-full md:max-h-36"
           />
         </div>
-        <h3 class="text-xl">
+        <h3 class="text-lg md:text-xl">
           {{ product.name }}
         </h3>
         <p
           v-if="product.summary"
-          class="text-mute"
+          class="text-mute max-md:hidden"
         >
           {{ product.summary }}
         </p>

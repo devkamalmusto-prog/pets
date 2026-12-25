@@ -63,7 +63,7 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
       </div>
       <div
         v-if="tab === 'tag'"
-        class="mx-auto flex flex-wrap justify-center gap-8 rounded-panel bg-white p-8 print:p-0"
+        class="mx-auto flex max-w-full flex-wrap justify-center gap-8 overflow-x-auto rounded-panel bg-white p-3 md:p-8 print:p-0"
       >
         <!-- Real sizes, so the print fits a collar tag or a card holder without scaling. -->
         <figure
@@ -84,7 +84,7 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
           </figcaption>
         </figure>
         <figure class="flex flex-col items-center gap-2">
-          <div class="flex h-[54mm] w-[86mm] items-center gap-[4mm] rounded-[4mm] border border-dashed border-edge p-[5mm] text-brand">
+          <div class="flex h-[54mm] w-[86mm] max-w-none items-center gap-[4mm] rounded-[4mm] border border-dashed border-edge p-[5mm] text-brand">
             <div class="flex min-w-0 flex-1 flex-col gap-[1.5mm]">
               <img
                 src="/brand/mark.webp"

@@ -37,6 +37,8 @@ lower ones: `Health` and `Emergency` add their part of the pet card through `Car
 - **Managed lists** (governorates, cities, species, roles, FAQs …): one `ReferenceList` class each. Admin editing, validation, the bin and the drop-down at `GET /public/options/{list}` come from it.
 - **Deleting**: soft first. Permanent deletion is refused with `has_dependents` and the counts while other records need the row.
 - **Roles**: permissions sit on the role and are checked by route middleware. Pet and organization routes also look up ownership in the query, so another person's pet is "not found".
+- **Plans and payments**: prices are kept in dollars and shown in Syrian pounds with the rate an admin sets. People pay by transfer, an admin confirms, and every step stays in `payments`. Organizations' pets need no plan, and a card, its QR and a lost report never stop working.
+- **Visits by permission**: a vet reads and writes a pet's file only while a visit is open, which needs the QR code and the owner's PIN. What a vet seals can be corrected by a new record, never edited.
 - **Languages**: text lives in `lang/` and `modules/*/lang`. Names stored in the database hold one value per language. `Accept-Language` picks it.
 
 ## Media
@@ -55,6 +57,7 @@ Tests use a second database, `pety_test`, with the same extensions.
 ## In production
 
 - `php artisan optimize` after each release, `queue:work` under a supervisor, and `php artisan schedule:run` every minute.
+- The schedule sends the reminders (`care:remind`, `billing:remind`, `occasions:remind`), opens and closes care stays (`pets:sync-care`) and removes unused uploads (`media:prune`). Days follow `APP_TIMEZONE`, Syrian time by default.
 - Set `APP_DEBUG=false`, `CORS_ALLOWED_ORIGINS`, and `TRUSTED_PROXIES` if the API sits behind a proxy.
 - Codes sent to phone numbers are written to the log until a real `SmsGateway` is bound in `IdentityServiceProvider`.
 

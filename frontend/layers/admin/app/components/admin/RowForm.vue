@@ -25,8 +25,9 @@ const INPUTS: Partial<Record<ReferenceField['type'], { type: 'text' | 'number' |
   money: { type: 'number', mode: 'decimal', icon: 'circle-dollar-sign' },
   date: { type: 'date', icon: 'calendar-days' },
 }
-/** Switches close the form, so the boxes above them stay in line. */
-const fields = computed(() => [...props.list.fields].sort((a, b) => Number(a.type === 'toggle') - Number(b.type === 'toggle')))
+/** Words open the form, so both languages stand side by side. Switches close it. */
+const turn = ({ type }: ReferenceField) => type.startsWith('translated') ? 0 : type === 'toggle' ? 2 : 1
+const fields = computed(() => [...props.list.fields].sort((a, b) => turn(a) - turn(b)))
 const label = (name: string) => t(`admin.field.${name}`)
 /** Choices carry the words of the part they belong to: permissions, record kinds, texts of the site, tag shapes. */
 const wordOf = (choice: string) => [`admin.permission.${choice.replace('.', '_')}`, `record.kinds.${choice}`, `admin.key.${choice}`, `tag.shape.${choice}`].filter(key => te(key)).map(key => t(key))[0] ?? choice
@@ -60,7 +61,7 @@ async function save() {
             :key="language.code"
             :model-value="translated(field, language.code)"
             icon="languages"
-            :rows="field.name === 'body' ? 8 : 3"
+            :rows="field.name === 'body' ? 8 : 5"
             :label="`${label(field.name)} (${language.name})`"
             :hint="form.status(field.name).state === 'bad' ? form.status(field.name).message : undefined"
             @update:model-value="translate(field, language.code, $event)"

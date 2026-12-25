@@ -5,6 +5,7 @@ import type { Occasion, OccasionKind } from '#layers/core/shared/types/occasions
 const props = defineProps<{ occasion?: Occasion }>()
 const emit = defineEmits<{ saved: [occasion: Occasion] }>()
 const { t } = useI18n()
+const { join } = useFormat()
 const { me } = useSession()
 const one = props.occasion
 const { data: pets } = useQuery(() => ownerApi.pets, { client: true, when: () => !one, query: () => ({ per_page: 50 }) })
@@ -49,7 +50,7 @@ watch(() => [values.kind, values.host_pet_id], () => {
   form.change('title', suggested.value)
 })
 
-const common = computed(() => form.refusal.value?.code === 'kinship' ? (form.refusal.value.meta.common as string[]).join('، ') : null)
+const common = computed(() => form.refusal.value?.code === 'kinship' ? join(form.refusal.value.meta.common as string[]) : null)
 async function next() {
   if (!last.value) return void at.value++
   const answer = await form.submit({ title: t(one ? 'occasion.save_ask' : 'occasion.new_ask', { title: values.title }), body: common.value ? t('family.kin_body', { names: common.value }) : undefined, yes: t(one ? 'common.yes_save' : 'common.yes_add'), icon: 'party-popper', tone: 'mint' })

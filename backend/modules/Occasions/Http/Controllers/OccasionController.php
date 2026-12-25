@@ -37,7 +37,7 @@ final class OccasionController
 
     public function show(Request $request, string $id): JsonResponse
     {
-        return ApiResponse::ok($this->resource($request, Occasion::query()->about($request->user())->findOrFail($id)));
+        return ApiResponse::ok($this->resource($request, Occasion::query()->visibleTo($request->user())->findOrFail($id)));
     }
 
     public function store(SaveOccasionRequest $request): JsonResponse

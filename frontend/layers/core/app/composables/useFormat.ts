@@ -11,6 +11,9 @@ export function useFormat() {
   const parse = (value: string) => new Date(value.length === 10 ? `${value}T12:00:00Z` : value.replace(' ', 'T').replace(/([+-]\d\d)$/, '$1:00'))
   const show = (value: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(tag.value, { timeZone: TIME_ZONE, ...options }).format(parse(value))
 
+  /** A few words in one line: "Damascus, Mazzeh". */
+  const join = (words: (string | null | undefined)[]) => words.filter(Boolean).join(t('common.comma'))
+
   const date = (value: string | null | undefined, style: 'medium' | 'long' = 'long') =>
     value ? show(value, { day: 'numeric', month: style === 'long' ? 'long' : 'short', year: 'numeric' }) : ''
 
@@ -22,8 +25,9 @@ export function useFormat() {
 
   function age(birth: string | null | undefined, estimated = false) {
     if (!birth) return t('pet.unknown')
-    const born = parse(birth), now = new Date()
-    const months = Math.max(0, (now.getFullYear() - born.getFullYear()) * 12 + now.getMonth() - born.getMonth() - (now.getDate() < born.getDate() ? 1 : 0))
+    const [year, month, day] = birth.split('-').map(Number) as [number, number, number]
+    const [thisYear, thisMonth, today] = dayFrom().split('-').map(Number) as [number, number, number]
+    const months = Math.max(0, (thisYear - year) * 12 + thisMonth - month - (today < day ? 1 : 0))
     const text = months >= 12 ? t('time.years', { n: Math.floor(months / 12) }, Math.floor(months / 12)) : months ? t('time.months', { n: months }, months) : t('time.newborn')
     return estimated ? t('time.about', { age: text }) : text
   }
@@ -42,7 +46,8 @@ export function useFormat() {
     syp: (value: number) => t('price.syp', { n: new Intl.NumberFormat(tag.value, { maximumFractionDigits: 2 }).format(value) }),
     distance: (km: number) => km < 1 ? t('unit.near') : t('unit.km', { n: new Intl.NumberFormat(tag.value, { maximumFractionDigits: 0 }).format(km) }),
     due: (days: number) => days < 0 ? t('time.late', { n: -days }, -days) : days === 0 ? t('time.today') : t('time.in_days', { n: days }, days),
-    area: (address: Address | null | undefined) => [address?.governorate?.name, address?.city?.name, address?.district].filter(Boolean).join(locale.value === 'ar' ? '، ' : ', '),
+    join,
+    area: (address: Address | null | undefined) => join([address?.governorate?.name, address?.city?.name, address?.district]),
     weekday: (day: number) => new Intl.DateTimeFormat(tag.value, { weekday: 'long' }).format(new Date(Date.UTC(2024, 0, day, 12))),
   }
 }

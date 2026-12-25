@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ icon: string, title: string, body?: string }>()
+withDefaults(defineProps<{ icon: string, title: string, body?: string, heading?: 'h1' | 'h2' }>(), { heading: 'h2', body: undefined })
 </script>
 
 <template>
@@ -8,9 +8,12 @@ defineProps<{ icon: string, title: string, body?: string }>()
       :icon="icon"
       :size="104"
     />
-    <h2 class="text-[22px]">
+    <component
+      :is="heading"
+      class="text-[22px]"
+    >
       {{ title }}
-    </h2>
+    </component>
     <p
       v-if="body"
       class="text-mute"

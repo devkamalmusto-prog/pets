@@ -4,7 +4,7 @@
     "sealed_month": "Records this month",
     "sealed_total": "All sealed records",
     "open": "Open files",
-    "upcoming": "Coming up",
+    "upcoming": "Vaccines due",
     "no_open": "No open files",
     "no_open_body": "Ask the owner for the card code and PIN.",
     "no_upcoming": "Nothing coming up",
@@ -29,6 +29,9 @@
     "birth": "Date of birth",
     "estimated": "Estimated from the check-up",
     "age_ask": "Confirm that {name} is {age} old?",
-    "age_body": "The owner cannot change the date afterwards."
+    "age_body": "The owner cannot change the date afterwards.",
+    "visits": "Visits",
+    "medicines": "Medicines",
+    "appointments": "Booked visits"
   }
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const slug = String(useRoute().params.slug)
 const { t } = useI18n()
-const { area } = useFormat()
+const { area, join } = useFormat()
 const { public: { siteUrl } } = useRuntimeConfig()
 const { data: row, loading, error, refresh } = useQuery(() => openApi.vet(slug), { vital: true })
 
@@ -20,9 +20,10 @@ const pins = computed(() => row.value?.address.location ? [{ id: row.value.id, l
 
 usePageSeo(() => row.value && {
   title: title.value,
-  description: row.value.about ?? `${row.value.specialty?.name ?? t('directory.vet')}، ${area(row.value.address)}`,
+  description: row.value.about ?? join([row.value.specialty?.name ?? t('directory.vet'), area(row.value.address)]),
   image: row.value.person.avatar?.url,
   type: 'profile',
+  within: { label: t('directory.vets_title'), path: '/vets' },
   data: { '@type': 'Person', 'name': title.value, 'jobTitle': row.value.specialty?.name ?? t('directory.vet'), 'url': `${siteUrl}/vets/${row.value.slug}`, 'telephone': row.value.phone, 'address': { '@type': 'PostalAddress', 'addressCountry': 'SY', 'addressRegion': row.value.address.governorate?.name } },
 })
 </script>

@@ -49,11 +49,10 @@ usePageSeo(() => ({ title: pet.value?.name ?? t('nav.vet_area'), hidden: true })
           :sub="pet.owner ? $t('vet.owner', { name: pet.owner.name }) : undefined"
         />
       </PetPassport>
-      <div class="flex flex-wrap gap-2.5">
+      <div class="grid grid-cols-2 gap-2.5 md:flex">
         <UiButton
           size="lg"
           icon="shield-check"
-          class="flex-1 md:flex-none"
           :to="`${base}/records/new`"
         >
           {{ $t('vet.seal_new') }}
@@ -62,7 +61,6 @@ usePageSeo(() => ({ title: pet.value?.name ?? t('nav.vet_area'), hidden: true })
           size="lg"
           tone="mint"
           icon="calendar-plus"
-          class="flex-1 md:flex-none"
           :to="`${base}/visits/new`"
         >
           {{ $t('visit.next') }}
@@ -71,7 +69,6 @@ usePageSeo(() => ({ title: pet.value?.name ?? t('nav.vet_area'), hidden: true })
           size="lg"
           tone="soft"
           icon="pill"
-          class="flex-1 md:flex-none"
           :to="`${base}/medicines/new`"
         >
           {{ $t('medicine.new') }}
@@ -81,7 +78,6 @@ usePageSeo(() => ({ title: pet.value?.name ?? t('nav.vet_area'), hidden: true })
           size="lg"
           tone="soft"
           icon="cake"
-          class="flex-1 md:flex-none"
           :to="`${base}/age`"
         >
           {{ $t('vet.confirm_age') }}

@@ -20,7 +20,7 @@ export function useNav() {
     admin: () => [
       item('/admin', 'layout-dashboard', 'overview'),
       ...(can('directory.review') ? [item('/admin/reviews', 'badge-check', 'reviews')] : []),
-      ...(can('billing.manage') ? [item('/admin/payments', 'credit-card', 'payments'), item('/admin/orders', 'printer', 'orders')] : []),
+      ...(can('billing.manage') ? [item('/admin/payments', 'credit-card', 'payments'), item('/admin/orders', 'printer', 'printing')] : []),
       ...(can('community.moderate') || can('emergency.monitor') ? [item('/admin/moderation', 'flag', 'moderation')] : []),
       ...(can('users.manage') ? [item('/admin/users', 'users', 'users')] : []),
       ...(can('reference.manage') || can('content.manage') || can('roles.manage') ? [item('/admin/lists', 'list-checks', 'lists')] : []),

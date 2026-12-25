@@ -5,11 +5,12 @@ const known = computed(() => props.facts.filter(fact => fact.value !== null && f
 </script>
 
 <template>
-  <dl class="grid grid-cols-2 gap-3 md:grid-cols-3">
+  <dl class="grid grid-flow-dense grid-cols-2 gap-2.5 md:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))] md:gap-3">
     <div
       v-for="fact in known"
       :key="fact.label"
       class="flex items-center gap-3 rounded-2xl bg-page p-3"
+      :class="{ 'max-md:col-span-2': fact.ltr }"
     >
       <UiIcon
         v-if="fact.icon"

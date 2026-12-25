@@ -38,7 +38,8 @@
     "yes_restore": "نعم، استرجع",
     "yes_send": "نعم، أرسل",
     "yes_add": "نعم، أضف",
-    "more_n": "{n} أخرى"
+    "more_n": "{n} أخرى",
+    "comma": "، "
   },
   "form": {
     "required": "مطلوب",
@@ -129,7 +130,8 @@
     "occasions": "المناسبات",
     "orders": "طلبات الطباعة",
     "payments": "المدفوعات",
-    "pricing": "الباقات"
+    "pricing": "الباقات",
+    "printing": "الطباعة"
   },
   "pet": {
     "unknown": "غير محدد",

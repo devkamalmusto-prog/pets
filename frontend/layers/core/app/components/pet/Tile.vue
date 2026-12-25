@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PetSummary } from '#layers/core/shared/types/pets'
+import { UiLink } from '#components'
 
 /** A pet in any grid. A side-by-side card on phones, a tall one on wide screens. */
 defineProps<{ pet: PetSummary, to?: string }>()
@@ -16,7 +17,7 @@ const { age, area } = useFormat()
       <div class="min-w-0">
         <h3 class="truncate text-xl md:text-2xl">
           <component
-            :is="to ? resolveComponent('UiLink') : 'span'"
+            :is="to ? UiLink : 'span'"
             :to="to"
             :class="{ 'hover:underline': to }"
           >

@@ -1,5 +1,5 @@
 <template>
-  <ul class="divide-y divide-line">
+  <ul class="@container divide-y divide-line">
     <slot />
   </ul>
 </template>

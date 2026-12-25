@@ -14,6 +14,7 @@ usePageSeo(() => post.value && {
   description: post.value.body,
   image: post.value.photos[0]?.url,
   type: 'article',
+  within: { label: t('feed.title'), path: '/community' },
   hidden: post.value.visibility !== 'everyone',
   data: {
     '@type': 'SocialMediaPosting',

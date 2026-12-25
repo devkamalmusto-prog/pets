@@ -16,6 +16,7 @@ export function useSession() {
 
   const hasCookie = () => import.meta.client && document.cookie.includes('pety_in=1')
 
+  /** Only a refusal signs a person out. When the server cannot be reached this fails, and the next page asks again. */
   async function load(force = false) {
     if (ready.value && !force) return me.value
     if (hasCookie()) {
@@ -24,7 +25,8 @@ export function useSession() {
         me.value = answer.data
         unread.value = Number(answer.meta.unread ?? 0)
       }
-      catch {
+      catch (error) {
+        if (!(error instanceof ApiError) || error.status !== 401) throw error
         me.value = null
       }
     }

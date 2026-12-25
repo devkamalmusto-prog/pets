@@ -48,6 +48,7 @@ it('opens the file with the owner’s code, seals what the vet writes, and locks
     $record = $this->postJson("api/v1/vet/pets/{$pet->id}/medical-records", [
         'kind' => 'visit', 'title' => 'التهاب أذن', 'diagnosis' => 'فطريات', 'recorded_on' => today()->toDateString(), 'weight_kg' => 4.2, 'prescriptions' => [['name' => 'قطرة', 'dose' => 'مرتان يومياً']],
     ])->assertCreated()->assertJsonPath('data.sealed', true)->json('data');
+    $this->getJson("api/v1/vet/pets/{$pet->id}/medical-records/{$record['id']}")->assertOk()->assertJsonPath('data.prescriptions.0.name', 'قطرة');
     $this->postJson("api/v1/vet/pets/{$pet->id}/medical-records", ['kind' => 'visit', 'title' => 'تصحيح', 'recorded_on' => today()->toDateString(), 'amends_id' => $record['id']])->assertCreated();
     $this->postJson("api/v1/vet/pets/{$pet->id}/verify-age", ['birth_date' => '2022-05-01'])->assertOk();
     $this->getJson('api/v1/vet/dashboard')->assertOk()->assertJsonPath('data.sealed_total', 2)->assertJsonPath('data.patients_total', 1);
@@ -55,6 +56,10 @@ it('opens the file with the owner’s code, seals what the vet writes, and locks
 
     actAs($owner);
     $url = "api/v1/owner/pets/{$pet->id}/records/{$record['id']}";
+    $this->getJson($url)->assertOk()->assertJsonPath('data.diagnosis', 'فطريات');
+    signedIn();
+    $this->getJson($url)->assertNotFound();
+    actAs($owner);
     $this->putJson($url, ['kind' => 'visit', 'title' => 'x', 'recorded_on' => today()->toDateString()])->assertStatus(409);
     $this->deleteJson($url)->assertStatus(409);
     $this->patchJson("api/v1/owner/pets/{$pet->id}", ['birth_date' => '2020-01-01'])->assertUnprocessable();

@@ -17,6 +17,7 @@ Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUu
 
     Route::controller(RecordController::class)->group(function (): void {
         Route::get('pets/{id}/records', 'index');
+        Route::get('pets/{id}/records/{record}', 'show');
         Route::get('pets/{id}/weights', 'weights');
         Route::post('pets/{id}/records', 'store');
         Route::put('pets/{id}/records/{record}', 'update');
@@ -32,11 +33,12 @@ Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUu
     });
 });
 
-Route::prefix('vet')->middleware(['auth:sanctum', 'can:medical.sign'])->whereUuid('id')->controller(VetController::class)->group(function (): void {
+Route::prefix('vet')->middleware(['auth:sanctum', 'can:medical.sign'])->whereUuid(['id', 'record'])->controller(VetController::class)->group(function (): void {
     Route::get('dashboard', 'dashboard');
     Route::post('access-pet', 'open')->middleware('throttle:auth');
     Route::get('pets/{id}', 'pet');
     Route::get('pets/{id}/medical-records', 'records');
+    Route::get('pets/{id}/medical-records/{record}', 'record');
     Route::post('pets/{id}/medical-records', 'store');
     Route::post('pets/{id}/verify-age', 'verifyAge');
 });

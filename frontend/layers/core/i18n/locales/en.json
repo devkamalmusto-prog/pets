@@ -38,7 +38,8 @@
     "yes_restore": "Yes, restore",
     "yes_send": "Yes, send",
     "yes_add": "Yes, add",
-    "more_n": "{n} more"
+    "more_n": "{n} more",
+    "comma": ", "
   },
   "form": {
     "required": "Required",
@@ -129,7 +130,8 @@
     "occasions": "Occasions",
     "orders": "Print orders",
     "payments": "Payments",
-    "pricing": "Plans"
+    "pricing": "Plans",
+    "printing": "Printing"
   },
   "pet": {
     "unknown": "Not set",

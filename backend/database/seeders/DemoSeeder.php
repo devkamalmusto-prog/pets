@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Modules\Billing\Application\DecidePayment;
 use Modules\Billing\Application\Subscribe;
 use Modules\Billing\Domain\ExchangeRate;
@@ -15,12 +16,16 @@ use Modules\Billing\Domain\Plan;
 use Modules\Community\Application\PublishPost;
 use Modules\Community\Application\Toggle;
 use Modules\Community\Domain\Group;
+use Modules\Community\Domain\Report;
+use Modules\Content\Domain\Page;
 use Modules\Directory\Application\CreateOrganization;
 use Modules\Directory\Domain\ReviewStatus;
 use Modules\Directory\Domain\Service;
 use Modules\Directory\Domain\Specialty;
 use Modules\Directory\Domain\VetProfile;
+use Modules\Emergency\Application\RecordSighting;
 use Modules\Emergency\Application\ReportLost;
+use Modules\Emergency\Domain\LostAlert;
 use Modules\Geo\Domain\City;
 use Modules\Health\Application\SaveRecord;
 use Modules\Health\Domain\Appointment;
@@ -33,10 +38,14 @@ use Modules\Media\Application\StoreUpload;
 use Modules\Media\Domain\MediaCollection;
 use Modules\Occasions\Application\PlanOccasion;
 use Modules\Pets\Application\RegisterPet;
+use Modules\Pets\Domain\AdoptionRequest;
+use Modules\Pets\Domain\CareStay;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\PetStatus;
+use Modules\Tags\Application\OrderPrint;
 use Modules\Tags\Application\SaveDesign;
 use Modules\Tags\Domain\Look;
+use Modules\Tags\Domain\PrintProduct;
 use Modules\Taxonomy\Domain\Breed;
 use Modules\Taxonomy\Domain\Species;
 use RuntimeException;
@@ -58,6 +67,8 @@ final class DemoSeeder extends Seeder
         private readonly DecidePayment $decidePayment,
         private readonly PlanOccasion $planOccasion,
         private readonly SaveDesign $saveDesign,
+        private readonly OrderPrint $orderPrint,
+        private readonly RecordSighting $recordSighting,
     ) {}
 
     public function run(ReportLost $reportLost): void
@@ -91,6 +102,8 @@ final class DemoSeeder extends Seeder
         $this->schedule($luna, $rex, $hala);
         $this->occasions($sarah, $omar, $luna, $simba);
         $this->looks($luna);
+        $this->orders($admin, $sarah, $luna, $rex);
+        $this->waiting($sarah, $omar, $luna);
     }
 
     /** A made-up rate and account numbers, so that every step of a purchase can be tried. */
@@ -145,6 +158,31 @@ final class DemoSeeder extends Seeder
         foreach ([['الأساسي', []], ['للسوارة', ['shape' => 'bracelet', 'dots' => 'round', 'ink' => '#0f5c46', 'accent' => '#7c3aed', 'caption' => 'أنا لونا']], ['عظمة', ['shape' => 'bone', 'center' => 'species', 'ink' => '#a3143a', 'accent' => '#f5b83d']]] as [$name, $look]) {
             $this->saveDesign->add($luna, ['name' => $name, 'look' => [...Look::DEFAULT, ...$look]]);
         }
+    }
+
+    /** One order ready to print and one whose payment still waits for the admin. */
+    private function orders(User $admin, User $sarah, Pet $luna, Pet $rex): void
+    {
+        $method = PaymentMethod::query()->firstOrFail()->id;
+        $products = PrintProduct::query()->orderBy('sort')->get()->keyBy('shape');
+        foreach ([[$luna, 'bracelet', 1], [$rex, 'bone', 2]] as [$pet, $shape, $quantity]) {
+            $order = $this->orderPrint->handle($sarah, $pet, $products[$shape], null, [
+                'quantity' => $quantity, 'receiver' => $sarah->name, 'phone' => $sarah->phone, 'address' => 'شارع الجلاء، بناء 12', ...$this->place('دمشق'),
+            ], ['method_id' => $method, 'reference' => (string) random_int(100000, 999999)]);
+            if ($pet->is($luna)) {
+                $this->decidePayment->confirm($order->payment->id, $admin);
+            }
+        }
+    }
+
+    /** What waits for an answer: an adoption request, a report, a sighting and a pet in a sitter's care. */
+    private function waiting(User $sarah, User $omar, Pet $luna): void
+    {
+        AdoptionRequest::query()->create(['pet_id' => Pet::query()->where('name', 'مشمش')->valueOrFail('id'), 'user_id' => $sarah->id, 'message' => 'لدينا بيت هادئ وشرفة محمية، ولونا تحب الصحبة.']);
+        Report::query()->create(['reporter_id' => $omar->id, 'subject_type' => 'post', 'subject_id' => DB::table('posts')->where('author_id', $sarah->id)->value('id'), 'reason' => 'other', 'note' => 'بلاغ تجريبي']);
+        $this->recordSighting->handle(LostAlert::query()->with('pet.owner')->firstOrFail(), ['location' => $this->place('دمشق')['location'], 'phone' => $omar->phone, 'note' => 'كان قرب الحديقة.', 'seen_at' => now()->subHour()], 'person');
+        CareStay::query()->create(['pet_id' => $luna->id, 'token' => Str::random(40), 'caretaker_name' => 'ليان', 'caretaker_phone' => $omar->phone, 'notes' => 'تأكل مرتين، وتنام قرب النافذة.', 'starts_on' => today(), 'ends_on' => today()->addDays(4)]);
+        Page::query()->create(['slug' => 'privacy', 'is_published' => true, 'title' => ['ar' => 'خصوصيتك', 'en' => 'Your privacy'], 'summary' => ['ar' => 'ما يظهر على البطاقة وما يبقى لك.', 'en' => 'What a card shows and what stays yours.'], 'body' => ['ar' => 'أنت تقرر ما يظهر على بطاقة حيوانك من تبويب البطاقة. رقم هاتفك مخفي حتى تسمح بعرضه.', 'en' => 'You decide what your pet’s card shows. Your phone number stays hidden until you allow it.']]);
     }
 
     private function person(string $name, string $login, string $role, string $governorate): User

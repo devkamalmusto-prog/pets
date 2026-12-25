@@ -17,7 +17,7 @@ const join = () => signedIn(async () => {
   })
   if (done) await refresh()
 })
-usePageSeo(() => group.value && { title: group.value.name, description: group.value.about ?? t('groups.description'), image: group.value.cover?.url })
+usePageSeo(() => group.value && { title: group.value.name, description: group.value.about ?? t('groups.description'), image: group.value.cover?.url, within: { label: t('groups.title'), path: '/community/groups' } })
 </script>
 
 <template>

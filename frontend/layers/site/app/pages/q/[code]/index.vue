@@ -89,7 +89,7 @@ usePageSeo(() => card.value && { title: card.value.name, hidden: true, image: ca
             v-if="card.phone"
             :to="`tel:${card.phone}`"
             :tone="card.alert ? 'red' : 'brand'"
-            class="min-h-32 flex-col gap-2 text-balance text-center text-lg/tight md:text-xl/tight"
+            class="min-h-32 flex-col gap-2 whitespace-normal! text-balance text-center text-lg/tight md:text-xl/tight"
           >
             <UiIcon
               name="phone"
@@ -99,7 +99,7 @@ usePageSeo(() => card.value && { title: card.value.name, hidden: true, image: ca
           <UiButton
             :to="`/q/${code}/place`"
             tone="mint"
-            class="min-h-32 flex-col gap-2 text-balance text-center text-lg/tight md:text-xl/tight"
+            class="min-h-32 flex-col gap-2 whitespace-normal! text-balance text-center text-lg/tight md:text-xl/tight"
             :class="{ 'col-span-2': !card.phone }"
           >
             <UiIcon

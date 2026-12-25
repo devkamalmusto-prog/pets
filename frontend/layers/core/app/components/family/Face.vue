@@ -50,7 +50,10 @@ const RINGS = { male: 'ring-[#7fc4ff]', female: 'ring-[#ff9dc2]', none: 'ring-wh
       <small
         v-if="node"
         class="block truncate text-xs text-white/75 md:text-sm"
-      >{{ [role, node.birth_year].filter(Boolean).join(' · ') }}</small>
+      >{{ role ?? node.birth_year }}<span
+        v-if="role && node.birth_year"
+        :class="{ 'max-md:hidden': small }"
+      > · {{ node.birth_year }}</span></small>
     </span>
   </button>
 </template>

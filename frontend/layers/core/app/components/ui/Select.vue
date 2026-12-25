@@ -17,12 +17,13 @@ const props = defineProps<FieldProps & {
 }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string | string[] | null] }>()
 const { id, value, state, message, required, inForm, leave } = useField<string | string[] | null>(props, emit)
+const { join } = useFormat()
 
 const closed = computed(() => props.disabled || (props.needsParent && !props.parent))
 const remote = useOptions(() => props.list && !closed.value ? props.list : null, () => props.parent)
 const all = computed(() => props.options ?? (closed.value ? [] : remote.options.value))
 const chosen = computed(() => ([] as string[]).concat(value.value ?? []))
-const text = computed(() => all.value.filter(option => chosen.value.includes(option.value)).map(option => option.label).join('، '))
+const text = computed(() => join(all.value.filter(option => chosen.value.includes(option.value)).map(option => option.label)))
 
 const isOpen = ref(false)
 const term = ref('')
@@ -33,7 +34,7 @@ const search = useTemplateRef('search')
 const rows = useTemplateRef<HTMLElement[]>('rows')
 
 /** Arabic is written many ways; searching should not care which. */
-const plain = (word: string) => word.toLowerCase().normalize('NFKD').replace(/\p{M}|\u0640/gu, '').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+const plain = (word: string) => word.toLowerCase().normalize('NFKD').replace(/\p{M}|\u0640/gu, '').replace(/\u0671/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
 const shown = computed(() => {
   const wanted = plain(term.value.trim())
   return wanted ? all.value.filter(option => plain(option.label).includes(wanted)) : all.value

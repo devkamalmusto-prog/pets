@@ -10,6 +10,7 @@ usePageSeo(() => occasion.value && {
   description: occasion.value.about ?? t('occasion.line', { kind: t(`occasion.kind.${occasion.value.kind}`), name: occasion.value.host.name, date: day(occasion.value.starts_at), area: area(occasion.value.address) }),
   image: (occasion.value.photo ?? occasion.value.host.photo)?.url,
   type: 'article',
+  within: { label: t('occasion.page_title'), path: '/occasions' },
   data: {
     '@type': 'Event',
     'name': occasion.value.title,

@@ -80,12 +80,19 @@ final class VetController
         return ApiResponse::page($page, RecordResource::class);
     }
 
+    public function record(Request $request, string $id, string $record): JsonResponse
+    {
+        $pet = $this->visits->pet($request->user(), $id);
+
+        return ApiResponse::ok(new RecordResource(MedicalRecord::query()->where('pet_id', $pet->id)->with(RecordResource::RELATIONS)->findOrFail($record)));
+    }
+
     public function store(SaveRecordRequest $request, string $id, SaveRecord $save, Notify $notify): JsonResponse
     {
         $vet = $this->visits->profile($request->user());
         $pet = $this->visits->pet($request->user(), $id, ['owner']);
         $record = $save->byVet($pet, $vet, $request->validated());
-        $notify->handle($pet->owner, 'health::notifications.sealed', ['pet' => $pet->name, 'vet' => $vet->user->name, 'title' => $record->title], "/app/pets/{$pet->id}", 'badge-check');
+        $notify->handle($pet->owner, 'health::notifications.sealed', ['pet' => $pet->name, 'vet' => $vet->user->name, 'title' => $record->title], "/app/pets/{$pet->id}/records/{$record->id}", 'badge-check');
 
         return ApiResponse::created(new RecordResource($record->load(RecordResource::RELATIONS)), __('health::messages.sealed'));
     }

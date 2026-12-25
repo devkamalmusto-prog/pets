@@ -5,7 +5,7 @@ import type { Pet } from '#layers/core/shared/types/pets'
 /** The tree the owner builds: cards linked by their code, and relatives they write themselves. */
 const props = defineProps<{ pet: Pet }>()
 const { t } = useI18n()
-const { date } = useFormat()
+const { date, join } = useFormat()
 const act = useAct()
 const { data: tree, loading, error, refresh } = useQuery(() => ownerApi.pedigree(props.pet.id), { client: true })
 const chosen = ref<string | null>(null)
@@ -122,7 +122,7 @@ const more = [['sibling', 'users'], ['child', 'baby'], ['mate', 'heart']] as con
         v-if="tree.litters.length"
         class="text-[15px] text-mute"
       >
-        {{ $t('family.litters') }}: {{ tree.litters.map(litter => `${date(litter.born_on, 'medium')} (${litter.count})${litter.confirmed ? '' : ` ${$t('family.waiting')}`}`).join('، ') }}
+        {{ $t('family.litters') }}: {{ join(tree.litters.map(litter => `${date(litter.born_on, 'medium')} (${litter.count})${litter.confirmed ? '' : ` ${$t('family.waiting')}`}`)) }}
       </p>
     </template>
   </UiAsync>

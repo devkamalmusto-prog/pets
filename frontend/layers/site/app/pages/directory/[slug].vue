@@ -2,7 +2,7 @@
 const route = useRoute()
 const slug = String(route.params.slug)
 const { t } = useI18n()
-const { area } = useFormat()
+const { area, join } = useFormat()
 const { public: { siteUrl } } = useRuntimeConfig()
 
 const { data: row, loading, error, refresh } = useQuery(() => openApi.organization(slug), { vital: true })
@@ -17,9 +17,10 @@ const offered = computed(() => services.value.filter(service => row.value?.servi
 const SCHEMA = { clinic: 'VeterinaryCare', shelter: 'AnimalShelter', charity: 'NGO', pharmacy: 'Pharmacy', store: 'PetStore', hotel: 'LocalBusiness', grooming: 'LocalBusiness', training: 'LocalBusiness' }
 usePageSeo(() => row.value && {
   title: row.value.name,
-  description: row.value.about ?? `${t(`directory.kind.${row.value.kind}`)}، ${area(main.value?.address)}`,
+  description: row.value.about ?? join([t(`directory.kind.${row.value.kind}`), area(main.value?.address)]),
   image: row.value.cover?.url ?? row.value.logo?.url,
   type: 'profile',
+  within: { label: t('directory.title'), path: '/directory' },
   data: {
     '@type': SCHEMA[row.value.kind],
     'name': row.value.name,

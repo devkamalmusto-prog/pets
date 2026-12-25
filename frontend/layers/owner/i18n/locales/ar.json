@@ -74,7 +74,8 @@
       "show_health": "اللقاحات والصحة",
       "show_phone": "رقم الهاتف",
       "lost_show_phone": "الهاتف عند الفقدان",
-      "lost_show_health": "تنبيهات الصحة عند الفقدان"
+      "lost_show_health": "تنبيهات الصحة عند الفقدان",
+      "show_family": "شجرة العائلة"
     },
     "transfer": {
       "title": "نقل الملكية",

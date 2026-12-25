@@ -1,22 +1,25 @@
 /**
- * Exports every screen as a picture in three sizes to /screens, with a gallery page for each area.
+ * Exports every screen as a picture in three sizes to /screens. Each one has a number, its address, the file that
+ * draws it, and a gallery page for its area.
  *
  *   node scripts/screens.mjs [area ...]
  *
  * Needs the app running on SCREENS_URL (http://localhost:3000), the demo data, and Playwright with Chromium.
  */
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { glob, mkdir, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { screens } from './screens.list.mjs'
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright')
 
 const SITE = process.env.SCREENS_URL ?? 'http://localhost:3000'
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../screens')
+const APP = join(dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = join(APP, '../screens')
 const PASSWORD = 'Password1'
-const TOGETHER = 6
+const TOGETHER = 8
+const PAUSE = 10_000
 const QUALITY = 78
 const SHARPNESS = 2
 const TALLEST = 4000
@@ -46,13 +49,24 @@ async function signIn(as) {
   return state
 }
 
-async function read(as, path) {
+async function call(method, as, path, data) {
   const context = await browser.newContext({ storageState: await session(as) })
-  const answer = await context.request.get(`${SITE}/api/${path}`)
+  const answer = await context.request[method](`${SITE}/api/${path}`, { data })
   if (!answer.ok()) throw new Error(`${path} answered ${answer.status()}`)
-  const { data } = await answer.json()
+  const body = await answer.json()
   await context.close()
-  return data
+  return body.data
+}
+
+/** Every page file with the addresses it answers. The most exact address wins, as in the router. */
+async function routes() {
+  const found = []
+  for await (const file of glob('layers/*/app/pages/**/*.vue', { cwd: APP })) {
+    const route = `/${file.split('/pages/').slice(1).join('/pages/').replace(/(^|\/)index\.vue$|\.vue$/, '')}`
+    const pattern = new RegExp(`^${route.replace(/\[[^\]]+\]/g, '[^/]+')}$`)
+    found.push({ file, route, pattern, open: (route.match(/\[/g) ?? []).length })
+  }
+  return found.sort((a, b) => a.open - b.open)
 }
 
 /** The whole page, however long, with the bottom bar where a phone shows it. */
@@ -60,6 +74,10 @@ async function capture(page, file, size) {
   const { width, height } = size.device.viewport
   const tall = await page.evaluate(() => document.documentElement.scrollHeight)
   const full = Math.min(TALLEST, Math.max(height, tall))
+  const { wide, raw, dead } = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth, raw: document.body.innerText.match(/^[a-z_]+(\.[a-z_]+)+$/gm), dead: [...document.querySelectorAll('*')].filter(one => one instanceof HTMLUnknownElement).map(one => one.localName) }))
+  if (wide > width) console.warn(`${file.slice(OUT.length + 1)} is ${wide - width}px wider than its screen`)
+  if (dead.length) console.warn(`${file.slice(OUT.length + 1)} has parts the browser does not know: ${[...new Set(dead)].join(', ')}`)
+  if (raw) console.warn(`${file.slice(OUT.length + 1)} shows ${raw.join(', ')} instead of words`)
   await page.setViewportSize({ width, height: full })
   await painted(page)
   const cdp = await page.context().newCDPSession(page)
@@ -88,7 +106,16 @@ async function shoot(area, screen, sizeKey) {
   const size = SIZES[sizeKey]
   const context = await browser.newContext({ ...size.device, storageState: await session(screen.as ?? area.as), locale: 'ar', reducedMotion: 'reduce' })
   const page = await context.newPage()
+  const where = `${screen.file} (${sizeKey})`
+  let busy = false
+  // The missing page is the only one that should not find what it asks for.
+  page.on('response', (answer) => {
+    if (answer.status() === 429) busy = true
+    else if (answer.status() >= 400 && !screen.missing) console.warn(`${where}: ${decodeURI(answer.url().replace(SITE, ''))} answered ${answer.status()}`)
+  })
   await page.goto(SITE + screen.path, { waitUntil: 'load' })
+  // Without a scroll bar in the picture, the room kept for one would show as a stripe.
+  await page.addStyleTag({ content: 'html { scrollbar-gutter: auto !important }' })
   await settle(page)
 
   const shots = []
@@ -98,31 +125,61 @@ async function shoot(area, screen, sizeKey) {
   }
   const tabs = screen.tabs ? page.getByRole('tablist').first().getByRole('tab') : null
   const count = tabs ? await tabs.count() : 0
-  if (count < 2) await save(screen.name, screen.title)
+  if (count < 2) await save(screen.file, screen.title)
   for (let at = 0; at < count; at++) {
     const tab = tabs.nth(at)
     const label = (await tab.innerText()).split('\n')[0].trim()
     await tab.click()
     await settle(page)
-    await save(at ? `${screen.name}-${at + 1}` : screen.name, `${screen.title}: ${label}`)
+    await save(at ? `${screen.number}.${at + 1}-${screen.name}` : screen.file, `${screen.title}: ${label}`)
   }
   await context.close()
-  return shots
+  return busy ? null : shots
 }
 
-function gallery(area, shots) {
+const numberOf = name => name.split('-')[0]
+const picture = (name, [key, size], folder = '') => `<a href="${folder}${key}/${name}.webp"><img src="${folder}${key}/${name}.webp" width="${size.width}" alt=""></a>`
+const link = ({ page, path }, up) => page ? `[\`${page.route}\`](${up}${relative(join(OUT, '..'), join(APP, page.file))})` : `\`${path}\``
+
+/** One area: each screen with its number, its address and its three pictures. */
+function gallery(area) {
   const sizes = Object.entries(SIZES)
-  const picture = (name, [key, size]) => `<a href="${key}/${name}.webp"><img src="${key}/${name}.webp" width="${size.width}" alt=""></a>`
   return [
-    `# ${area.title}`, '', '[كل الأقسام](../README.md)', '',
-    ...shots.flatMap(({ name, title }) => [
-      `## ${title}`, '', `| ${sizes.map(([, size]) => size.title).join(' | ')} |`, `|${sizes.map(() => ':---:').join('|')}|`,
+    `# ${area.title}`, '', '[كل الواجهات](../README.md)', '',
+    ...area.screens.flatMap((screen, order) => (area.found[order] ?? []).flatMap(({ name, title }) => [
+      `<a id="${numberOf(name)}"></a>`, '', `## ${numberOf(name)} · ${title}`, '', `الصفحة: ${link(screen, '../../')}`, '',
+      `| ${sizes.map(([, size]) => size.title).join(' | ')} |`, `|${sizes.map(() => ':---:').join('|')}|`,
       `| ${sizes.map(size => picture(name, size)).join(' | ')} |`, '',
-    ]),
+    ])),
   ].join('\n')
 }
 
-const areas = await screens(read)
+/** The numbered list of everything. */
+function index(areas) {
+  return [
+    '# واجهات بيتي', '', 'كل واجهة لها رقم ثابت، ورابط صفحتها، وتصميمها بثلاثة قياسات: ويب 1440، تابلت 810، موبايل 390.',
+    'اضغط على الرقم لترى الواجهة مع كل تبويباتها، وعلى الصفحة لترى ملفها.', '',
+    ...areas.flatMap(area => [
+      `## ${area.title}`, '', `| الرقم | الواجهة | الصفحة | ${Object.values(SIZES).map(size => size.title).join(' | ')} |`, '|:---:|---|---|:---:|:---:|:---:|',
+      ...area.screens.map(screen => `| [${screen.number}](${area.key}/README.md#${screen.number}) | ${screen.title} | ${link(screen, '../')} | ${Object.entries(SIZES).map(([key, size]) => `[${size.title}](${area.key}/${key}/${screen.file}.webp)`).join(' | ')} |`),
+      '',
+    ]),
+    'التصدير من جديد: `pnpm screens` من مجلد `frontend`.', '',
+  ].join('\n')
+}
+
+const [areas, pages] = await Promise.all([screens((as, path) => call('get', as, path), (as, path, data) => call('post', as, path, data)), routes()])
+for (const area of areas) {
+  area.screens.forEach((screen, order) => {
+    const address = decodeURI(screen.path.split('?')[0]).replace(/^\/en(?=\/|$)/, '') || '/'
+    screen.number = area.from + order
+    screen.file = `${screen.number}-${screen.name}`
+    screen.page = pages.find(page => page.pattern.test(address))
+  })
+}
+const shown = new Set(areas.flatMap(area => area.screens.map(screen => screen.page)))
+for (const page of pages.filter(page => !shown.has(page))) console.warn(`no screen shows ${page.file}`)
+
 const wanted = process.argv.slice(2)
 const jobs = []
 for (const area of areas.filter(({ key }) => !wanted.length || wanted.includes(key))) {
@@ -140,7 +197,12 @@ await Promise.all(Array.from({ length: TOGETHER }, async () => {
     const { area, screen, size, order } = job
     try {
       const shots = await shoot(area, screen, size)
-      if (size === 'web') area.found[order] = shots
+      // The API allows each account so many requests a minute. This one waits its turn again.
+      if (!shots) {
+        jobs.push(job)
+        await new Promise(resolve => setTimeout(resolve, PAUSE))
+      }
+      else if (size === 'web') area.found[order] = shots
     }
     catch (error) {
       failed++
@@ -150,12 +212,8 @@ await Promise.all(Array.from({ length: TOGETHER }, async () => {
 }))
 await browser.close()
 
-for (const area of areas.filter(({ found }) => found)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area, area.found.flat()))
-const counts = await Promise.all(areas.map(async area => [area, ((await readFile(join(OUT, area.key, 'README.md'), 'utf8').catch(() => '')).match(/^## /gm) ?? []).length]))
-await writeFile(join(OUT, 'README.md'), [
-  '# واجهات بيتي', '', 'كل شاشة في النظام بثلاثة قياسات: ويب 1440، تابلت 810، موبايل 390.', '',
-  '| القسم | عدد الشاشات |', '|---|:---:|', ...counts.map(([area, count]) => `| [${area.title}](${area.key}/README.md) | ${count} |`), '',
-  'التصدير من جديد: `pnpm screens` من مجلد `frontend`.', '',
-].join('\n'))
-console.log(`${counts.reduce((sum, [, count]) => sum + count, 0)} screens in ${Object.keys(SIZES).length} sizes, ${failed} failed`)
+for (const area of areas.filter(({ found }) => found)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
+await writeFile(join(OUT, 'README.md'), index(areas))
+const done = areas.flatMap(({ found }) => found ?? []).flat().length
+console.log(`${done} screens in ${Object.keys(SIZES).length} sizes, ${failed} failed`)
 process.exitCode = failed ? 1 : 0

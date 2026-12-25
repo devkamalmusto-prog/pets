@@ -163,7 +163,8 @@
     "notes": "Notes from the owner"
   },
   "profile": {
-    "person_description": "Pets and posts by {name} on Pety."
+    "person_description": "Pets and posts by {name} on Pety.",
+    "family": "Family"
   },
   "feed": {
     "title": "Community",

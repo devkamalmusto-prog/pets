@@ -1,4 +1,4 @@
-import type { Account } from '#layers/core/shared/types/people'
+import type { Account, Person } from '#layers/core/shared/types/people'
 
 export interface Overview {
   totals: Record<'users' | 'pets' | 'organizations' | 'vets' | 'posts', number>
@@ -14,7 +14,7 @@ export interface Report {
   note: string | null
   status: 'open' | 'removed' | 'dismissed'
   text: string | null
-  reporter: string | null
+  reporter: Person
   created_at: string
 }
 

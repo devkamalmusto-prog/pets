@@ -163,7 +163,8 @@
     "notes": "ملاحظات صاحبه"
   },
   "profile": {
-    "person_description": "حيوانات {name} ومنشوراته على بيتي."
+    "person_description": "حيوانات {name} ومنشوراته على بيتي.",
+    "family": "العائلة"
   },
   "feed": {
     "title": "المجتمع",

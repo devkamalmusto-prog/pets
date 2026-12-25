@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UiLink } from '#components'
+
 /** A row of headline numbers. A total with a link opens the list behind it. */
 defineProps<{ totals: { icon: string, label: string, value: string | number, to?: string, alert?: boolean }[] }>()
 </script>
@@ -10,7 +12,7 @@ defineProps<{ totals: { icon: string, label: string, value: string | number, to?
       :key="total.label"
     >
       <component
-        :is="total.to ? resolveComponent('UiLink') : 'div'"
+        :is="total.to ? UiLink : 'div'"
         :to="total.to"
         class="flex h-full items-center gap-3 rounded-tile bg-card p-4 line-inset md:gap-4 md:p-5"
         :class="{ 'hover:bg-well': total.to }"
