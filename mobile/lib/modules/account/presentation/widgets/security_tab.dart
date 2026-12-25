@@ -107,7 +107,7 @@ class _Blocks extends StatelessWidget {
     final t = context.t;
     return Load(
       AccountApi.blocks,
-      waiting: const SizedBox.shrink(),
+      extra: true,
       builder: (context, people, _) => people.isEmpty
           ? const SizedBox.shrink()
           : Column(

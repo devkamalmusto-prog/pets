@@ -44,3 +44,16 @@ class UiTap extends StatelessWidget {
     );
   }
 }
+
+/// Tells a screen reader that a button stays pressed, or is let go.
+class Toggled extends StatelessWidget {
+  const Toggled(this.on, {super.key, required this.child});
+
+  final bool on;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(toggled: on, child: child),
+  );
+}

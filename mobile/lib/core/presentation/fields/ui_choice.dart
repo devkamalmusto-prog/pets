@@ -144,8 +144,8 @@ class UiToggle extends StatelessWidget {
     onChanged: (now) => onChanged?.call(now == true),
     builder: (context, link) {
       final on = link.value == true;
-      return Semantics(
-        toggled: on,
+      return Toggled(
+        on,
         child: UiTap(
           onTap: enabled ? () => link.change(!on) : null,
           radius: 16,

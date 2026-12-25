@@ -57,7 +57,7 @@ class _RecordListState extends State<RecordList> {
           if (_kind == 'weight')
             Load(
               _care.weights,
-              waiting: const SizedBox.shrink(),
+              extra: true,
               builder: (context, points, _) => points.isEmpty
                   ? const SizedBox.shrink()
                   : UiTrend(label: t('record.weight_trend'), points: [for (final point in points) (on: point.on, value: point.kg)], format: show.weight),

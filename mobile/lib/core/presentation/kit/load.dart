@@ -11,12 +11,26 @@ import 'ui_page.dart';
 
 /// Reads one address and draws it: at once when it was seen before, then again when a fresh answer or a change arrives.
 class Load<T> extends StatefulWidget {
-  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const [], this.live = const [], this.shut});
+  const Load(
+    this.to, {
+    super.key,
+    this.query = const {},
+    required this.builder,
+    this.waiting,
+    this.extra = false,
+    this.fresh = false,
+    this.beside = const [],
+    this.live = const [],
+    this.shut,
+  });
 
   final Endpoint<T> to;
   final Json query;
   final Widget Function(BuildContext context, T data, Json meta) builder;
   final Widget? waiting;
+
+  /// The page does well without it: nothing shows while it loads, or when it cannot.
+  final bool extra;
 
   /// Shows nothing older than this visit, for a form that edits what it reads.
   final bool fresh;
@@ -115,6 +129,7 @@ class _LoadState<T> extends State<Load<T>> {
   Widget build(BuildContext context) {
     final t = context.t;
     if (_answer case final answer? when _failure?.status != 404) return widget.builder(context, answer.data, answer.meta);
+    if (widget.extra) return const SizedBox.shrink();
     return switch (_failure) {
       null => widget.waiting ?? const UiSkeleton(),
       Failure(status: 403 || 404) when widget.shut != null => widget.shut!,

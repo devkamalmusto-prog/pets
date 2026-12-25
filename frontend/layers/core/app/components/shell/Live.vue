@@ -6,6 +6,7 @@ const chats = useUnreadChats()
 const { say } = useToast()
 const { t } = useI18n()
 const route = useRoute()
+const localePath = useLocalePath()
 
 watch(() => me.value?.id, () => {
   live.follow()
@@ -15,6 +16,8 @@ watch(() => me.value?.id, () => {
 live.on('notice', ({ text, link }) => {
   unread.value++
   say(text, { link: { to: link, label: t('common.open') } })
+  // The news is about the page in front of the person, so it shows there too.
+  if (localePath(link.split('?')[0]!) === route.path) void refreshNuxtData()
 })
 live.on('message', ({ conversation_id, message }) => {
   if (message.sender.id === me.value?.id || route.path.endsWith(conversation_id)) return

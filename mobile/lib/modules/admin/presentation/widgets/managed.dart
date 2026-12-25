@@ -75,8 +75,8 @@ class _ManagedState<T> extends State<Managed<T>> {
                   child: UiText(kind: TextKind.search, icon: 'search', placeholder: t('common.search'), onChanged: _type, value: _term),
                 ),
               if (widget.bin)
-                Semantics(
-                  toggled: _deleted,
+                Toggled(
+                  _deleted,
                   child: UiButton.icon(
                     'trash-2',
                     label: t('common.deleted'),

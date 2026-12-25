@@ -64,6 +64,9 @@ abstract interface class Voice {
   /// Runs the work while the question shows its progress. False when the person backs out.
   Future<bool> ask(Question question, [Future<void> Function()? run]);
   void say(String? text, {bool bad = false, Future<void> Function()? undo, (String label, String path)? link});
+
+  /// Takes the last message away.
+  void hush();
 }
 
 /// Moves between pages. The session and notifications use it without knowing the router.

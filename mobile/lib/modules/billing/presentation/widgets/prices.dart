@@ -162,7 +162,7 @@ class BestOffer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Load(
     BillingApi.plans,
-    waiting: const SizedBox.shrink(),
+    extra: true,
     builder: (context, plans, _) {
       final offers = [
         for (final plan in plans)

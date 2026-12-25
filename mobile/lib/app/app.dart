@@ -104,7 +104,10 @@ class PetyApp extends ChangeNotifier {
 
   void _notice(Json news) {
     session.unread.value++;
-    voice.say(news.text('text'), link: (kernel.words('common.open'), news.text('link')));
+    final link = news.text('link');
+    voice.say(news.text('text'), link: (kernel.words('common.open'), link));
+    // The news is about the page in front of the person, so it shows there too.
+    if (Uri.parse(link).path == navigation.path) _answers.age();
   }
 
   /// Someone wrote. Their open conversation shows it by itself.

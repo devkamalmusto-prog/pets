@@ -41,23 +41,27 @@ class AppVoice implements Voice {
     _timer = Timer(_stay, hush);
   }
 
+  @override
   void hush() => note.value = null;
 }
 
-/// Every window of the app: a sheet from below, under the thumb.
-Future<T?> openSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
-  context: context,
-  useRootNavigator: true,
-  isScrollControlled: true,
-  backgroundColor: Shade.card,
-  barrierColor: Shade.veil,
-  sheetAnimationStyle: const AnimationStyle(duration: Duration(milliseconds: 200), reverseDuration: Duration(milliseconds: 140)),
-  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-  builder: (context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SafeArea(top: false, child: builder(context)),
-  ),
-);
+/// Every window of the app: a sheet from below, under the thumb. A message still floating there makes way.
+Future<T?> openSheet<T>(BuildContext context, WidgetBuilder builder) {
+  context.kernel.voice.hush();
+  return showModalBottomSheet<T>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    backgroundColor: Shade.card,
+    barrierColor: Shade.veil,
+    sheetAnimationStyle: const AnimationStyle(duration: Duration(milliseconds: 200), reverseDuration: Duration(milliseconds: 140)),
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (context) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(top: false, child: builder(context)),
+    ),
+  );
+}
 
 class _QuestionSheet extends StatefulWidget {
   const _QuestionSheet(this.question, this.run);

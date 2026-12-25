@@ -219,7 +219,7 @@ class _Passport extends StatelessWidget {
             Load(
               CareApi(Door.owner, pet.id).records,
               query: const {'kind': 'vaccine', 'per_page': _most},
-              waiting: const SizedBox.shrink(),
+              extra: true,
               builder: (context, vaccines, _) => vaccines.isEmpty ? const SizedBox.shrink() : _vaccines(context, vaccines),
             ),
             Text(t('print.note', {'date': show.date(Calendar.day())}), style: Letter.tiny),

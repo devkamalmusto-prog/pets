@@ -16,8 +16,8 @@ class NoticeKinds extends StatelessWidget {
   Widget _toggle(BuildContext context, NotificationKind kind, String way, String icon) {
     final t = context.t;
     final on = kind.raw.flag(way);
-    return Semantics(
-      toggled: on,
+    return Toggled(
+      on,
       child: UiButton(
         t('messaging.way.$way'),
         icon: on ? 'check' : icon,
