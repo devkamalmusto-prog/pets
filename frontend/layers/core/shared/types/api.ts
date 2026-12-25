@@ -60,4 +60,5 @@ export interface Option {
   slug?: string
   key?: string
   kind?: string
+  repeat_days?: number | null
 }

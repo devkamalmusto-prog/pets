@@ -63,7 +63,10 @@ const route = (branch: Branch) => `https://www.google.com/maps/dir/?api=1&destin
             >
               <dt>{{ weekday(number) }}</dt>
               <dd class="tabular-nums">
-                <bdi v-if="branch.working_hours[day]" dir="ltr">{{ branch.working_hours[day]!.open }} - {{ branch.working_hours[day]!.close }}</bdi>
+                <bdi
+                  v-if="branch.working_hours[day]"
+                  dir="ltr"
+                >{{ branch.working_hours[day]!.open }} - {{ branch.working_hours[day]!.close }}</bdi>
                 <template v-else>
                   {{ $t('directory.closed') }}
                 </template>

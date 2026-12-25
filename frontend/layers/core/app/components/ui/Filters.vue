@@ -32,7 +32,10 @@ const flags = computed(() => ([['emergency', 'ambulance'], ['verified', 'badge-c
 </script>
 
 <template>
-  <div class="flex flex-col gap-2.5">
+  <div
+    class="flex flex-col gap-2.5"
+    :class="{ 'md:flex-row': !has('q') }"
+  >
     <div class="flex gap-2.5">
       <UiText
         v-if="has('q')"
@@ -82,7 +85,7 @@ const flags = computed(() => ([['emergency', 'ambulance'], ['verified', 'badge-c
       :is="open ? resolveComponent('UiDialog') : 'div'"
       v-model="open"
       :title="$t('common.filters')"
-      :class="{ 'max-md:hidden': !open }"
+      :class="open ? '' : 'max-md:hidden md:flex-1'"
     >
       <div
         class="grid gap-2.5"

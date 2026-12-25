@@ -4,7 +4,7 @@ import type { FieldProps } from '../../composables/useField'
 export interface Choice { value: string, label: string, icon: string }
 
 /** Large picture buttons for a short list: species, gender, kind of place. */
-const props = withDefaults(defineProps<FieldProps & { choices: Choice[], columns?: number, small?: boolean }>(), { columns: 4 })
+const props = withDefaults(defineProps<FieldProps & { choices: Choice[], columns?: number, wide?: number, small?: boolean }>(), { columns: 4 })
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
 const { id, value, state, message, required, inForm } = useField<string | null>(props, emit)
 
@@ -21,8 +21,8 @@ function pick(choice: string) {
     v-bind="{ label, state, message, required, inForm }"
   >
     <div
-      class="grid gap-2 md:gap-2.5"
-      :style="{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }"
+      class="grid grid-cols-(--narrow) gap-2 md:grid-cols-(--wide) md:gap-2.5"
+      :style="{ '--narrow': `repeat(${columns}, minmax(0, 1fr))`, '--wide': `repeat(${wide ?? columns}, minmax(0, 1fr))` }"
     >
       <button
         v-for="choice in choices"

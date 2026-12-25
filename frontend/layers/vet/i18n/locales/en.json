@@ -1,1 +1,34 @@
-{}
+{
+  "vet": {
+    "patients": "Pets treated",
+    "sealed_month": "Records this month",
+    "sealed_total": "All sealed records",
+    "open": "Open files",
+    "upcoming": "Coming up",
+    "no_open": "No open files",
+    "no_open_body": "Ask the owner for the card code and PIN.",
+    "no_upcoming": "Nothing coming up",
+    "until": "Open until {time}",
+    "open_file": "Open a file",
+    "open_sub": "Both codes are on the owner's phone.",
+    "code_hint": "8 characters under the QR",
+    "pin": "Visit PIN",
+    "pin_hint": "6 digits from the \"Vet code\" button",
+    "closed": "The visit has ended",
+    "closed_body": "Ask the owner for a new code to open the file.",
+    "allergic": "Allergic to: {to}",
+    "visit_open": "The file is open for this visit",
+    "owner": "Owner: {name}",
+    "seal_new": "New sealed record",
+    "confirm_age": "Confirm the age",
+    "records": "Medical record",
+    "about": "Pet details",
+    "chip": "Microchip number",
+    "blood": "Blood type",
+    "emergency": "Emergency instructions",
+    "birth": "Date of birth",
+    "estimated": "Estimated from the check-up",
+    "age_ask": "Confirm that {name} is {age} old?",
+    "age_body": "The owner cannot change the date afterwards."
+  }
+}

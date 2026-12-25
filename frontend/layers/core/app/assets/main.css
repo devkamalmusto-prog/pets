@@ -86,3 +86,9 @@
   .no-print { display: none !important; }
   html, body { background: #fff; }
 }
+
+/* Arabic letters reach below the line. A cut-off line must not cut their dots. */
+.truncate {
+  margin-block: -0.2em;
+  padding-block: 0.2em;
+}

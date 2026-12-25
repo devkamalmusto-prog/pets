@@ -79,8 +79,8 @@ const health = computed(() => [
       :sub="$t(card.owner.type === 'organization' ? 'card.kept_by' : 'card.owned_by')"
     />
     <SocialFollowButton
-      type="pet"
       :id="card.id"
+      type="pet"
       :name="card.name"
     />
     <SocialShareButton :title="card.name" />

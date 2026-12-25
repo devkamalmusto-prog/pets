@@ -75,7 +75,8 @@
   "unit": {
     "kg": "{n} kg",
     "km": "{n} km",
-    "near": "Under 1 km"
+    "near": "Under 1 km",
+    "celsius": "{n} °C"
   },
   "place": {
     "governorate": "Governorate",
@@ -261,5 +262,64 @@
       "vet": "Vet",
       "staff": "Staff"
     }
+  },
+  "record": {
+    "new": "New record",
+    "edit": "Edit record",
+    "amend": "Correct this record",
+    "open": "Open {title}",
+    "step_what": "What and when",
+    "step_more": "Details",
+    "kind": "Kind of record",
+    "kinds": {
+      "visit": "Visit",
+      "vaccine": "Vaccine",
+      "deworming": "Deworming",
+      "medication": "Medicine",
+      "surgery": "Surgery",
+      "lab": "Lab test",
+      "allergy": "Allergy",
+      "weight": "Weight"
+    },
+    "plan": "From the schedule",
+    "title": "Title",
+    "title_hint": "Such as yearly check-up",
+    "on": "Date",
+    "next_on": "Next due",
+    "next_hint": "Leave empty to use the schedule",
+    "weight": "Weight in kg",
+    "weight_trend": "Weight over time",
+    "new_doctor": "Or type a new vet's name",
+    "reason": "Reason for the visit",
+    "symptoms": "Symptoms",
+    "diagnosis": "Diagnosis",
+    "temperature": "Temperature",
+    "notes": "Notes",
+    "files": "Photos and reports",
+    "medicines": "Medicines",
+    "medicine": "Medicine",
+    "dose": "Dose",
+    "add_medicine": "Add a medicine",
+    "sealed": "Sealed",
+    "sealed_long": "Sealed by a vet and cannot be changed",
+    "by_owner": "Owner entry",
+    "save_ask": "Save this record?",
+    "seal": "Seal the record",
+    "seal_ask": "Seal this record under your name?",
+    "seal_body": "A sealed record never changes. A new record can correct it.",
+    "seal_yes": "Yes, seal",
+    "none": "No records yet",
+    "none_deleted": "No deleted records",
+    "delete_ask": "Delete {title}?",
+    "delete_body": "It moves to deleted, and you can restore it.",
+    "restore_ask": "Restore {title}?"
+  },
+  "review": {
+    "pending": "Under review",
+    "approved": "Verified",
+    "rejected": "Needs changes",
+    "pending_body": "Our team checks the details before they appear in the directory.",
+    "approved_body": "Shown in the public directory.",
+    "rejected_body": "Correct the details and save to send them again."
   }
 }

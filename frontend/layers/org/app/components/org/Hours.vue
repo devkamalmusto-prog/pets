@@ -1,0 +1,56 @@
+<script setup lang="ts">
+import type { Weekday, WorkingHours } from '#layers/core/shared/types/directory'
+
+/** Opening hours of the week. A day that is switched off is a day off. */
+const form = inject(FORM)!
+const { weekday } = useFormat()
+const hours = computed(() => (form.values.working_hours ?? {}) as WorkingHours)
+const days = Object.keys(WEEK) as Weekday[]
+
+function set(day: Weekday, value: WorkingHours[Weekday] | null) {
+  const { [day]: _old, ...rest } = hours.value
+  form.change('working_hours', value ? { ...rest, [day]: value } : rest)
+}
+const first = computed(() => Object.values(hours.value)[0] ?? { open: '09:00', close: '18:00' })
+</script>
+
+<template>
+  <ul class="flex flex-col gap-2">
+    <li
+      v-for="day in days"
+      :key="day"
+      class="flex min-h-15 items-center gap-2 rounded-2xl bg-page px-3 py-1.5"
+    >
+      <button
+        type="button"
+        role="switch"
+        :aria-checked="!!hours[day]"
+        class="flex min-h-11 flex-1 items-center gap-3 text-start font-bold"
+        @click="set(day, hours[day] ? null : { ...first })"
+      >
+        <UiIcon
+          :name="hours[day] ? 'circle-check' : 'circle-x'"
+          :size="28"
+          :class="hours[day] ? 'text-mint-ink' : 'text-mute'"
+        />
+        {{ weekday(WEEK[day]) }}
+      </button>
+      <template v-if="hours[day]">
+        <input
+          v-for="part in (['open', 'close'] as const)"
+          :key="part"
+          type="time"
+          dir="ltr"
+          :value="hours[day]![part]"
+          :aria-label="`${weekday(WEEK[day])} ${$t(`org.${part}`)}`"
+          class="h-11 w-28 rounded-xl bg-card px-2 text-center font-bold line-inset"
+          @change="set(day, { ...hours[day]!, [part]: ($event.target as HTMLInputElement).value })"
+        >
+      </template>
+      <span
+        v-else
+        class="px-2 text-mute"
+      >{{ $t('directory.closed') }}</span>
+    </li>
+  </ul>
+</template>

@@ -33,7 +33,7 @@ const search = useTemplateRef('search')
 const rows = useTemplateRef<HTMLElement[]>('rows')
 
 /** Arabic is written many ways; searching should not care which. */
-const plain = (word: string) => word.toLowerCase().normalize('NFKD').replace(/[\u064B-\u0652\u0640\u0300-\u036F]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+const plain = (word: string) => word.toLowerCase().normalize('NFKD').replace(/\p{M}|\u0640/gu, '').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
 const shown = computed(() => {
   const wanted = plain(term.value.trim())
   return wanted ? all.value.filter(option => plain(option.label).includes(wanted)) : all.value

@@ -47,8 +47,8 @@ usePageSeo(() => person.value && {
           </UiTag>
         </template>
         <SocialFollowButton
-          type="user"
           :id="person.id"
+          type="user"
           :name="person.name"
         />
         <SocialShareButton :title="person.name" />

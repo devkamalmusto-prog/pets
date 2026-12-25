@@ -76,8 +76,8 @@ usePageSeo(() => row.value && {
           {{ $t('common.call') }}
         </UiButton>
         <SocialFollowButton
-          type="organization"
           :id="row.id"
+          type="organization"
           :name="row.name"
         />
         <SocialShareButton :title="row.name" />

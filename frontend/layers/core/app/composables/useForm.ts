@@ -83,7 +83,7 @@ export function useForm<T extends object, R = unknown>(options: FormOptions<T, R
   function reset(next: T = options.initial()) {
     timers.forEach(clearTimeout)
     checked.clear()
-    Object.keys(statuses).forEach(name => delete statuses[name])
+    Object.keys(statuses).forEach(name => set(name, 'idle'))
     Object.assign(values, next)
     saved.value = JSON.stringify(values)
   }
@@ -97,16 +97,20 @@ export function useForm<T extends object, R = unknown>(options: FormOptions<T, R
   }
 
   const busy = ref(false)
+  /** Why the last attempt failed, for screens that offer a way forward. */
+  const refusal = shallowRef<ApiError | null>(null)
   async function submit(ask: Question | null, silent = false): Promise<Envelope<R> | null> {
     let answer: Envelope<R> | null = null
     const run = async () => {
       busy.value = true
+      refusal.value = null
       try {
         answer = await api.send(method, options.to(), body())
         saved.value = JSON.stringify(values)
         if (!silent) say(answer.message)
       }
       catch (error) {
+        refusal.value = error instanceof ApiError ? error : null
         refuse(error)
         explain(error)
       }
@@ -136,6 +140,7 @@ export function useForm<T extends object, R = unknown>(options: FormOptions<T, R
     ...form,
     values: values as T,
     busy,
+    refusal,
     dirty: computed(() => JSON.stringify(values) !== saved.value),
     /** Whether the button may open. A running check never closes it. */
     ready: computed(() => filled(required) && Object.values(statuses).every(status => status.state !== 'bad')),
