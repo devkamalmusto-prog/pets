@@ -17,12 +17,14 @@ class AuthFrame extends StatelessWidget {
   final String picture;
   final List<Widget> children;
 
-  static const _picture = 148.0;
+  static const _picture = 128.0;
 
   @override
   Widget build(BuildContext context) => UiPage(
     children: [
-      Center(child: UiBrand(picture, width: _picture, height: _picture)),
+      Center(
+        child: ClipOval(child: UiBrand.photo(picture, width: _picture, height: _picture)),
+      ),
       Semantics(header: true, child: Text(title, textAlign: TextAlign.center, style: Letter.hero)),
       if (sub != null) Text(sub!, textAlign: TextAlign.center, style: Letter.body.on(Shade.mute)),
       ...children,

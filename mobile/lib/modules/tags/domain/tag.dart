@@ -15,6 +15,12 @@ extension type const QrLook(Json raw) {
   String? get caption => raw.maybe('caption');
 
   static const shapes = {'card': 'id-card', 'round': 'circle-dot', 'bone': 'bone', 'bracelet': 'link', 'heart': 'heart', 'house': 'house'};
+  /// How wide each shape is printed, in millimetres: small and large.
+  static const sizes = {'card': (32, 45), 'round': (34, 46), 'heart': (42, 54), 'house': (34, 46), 'bone': (58, 76), 'bracelet': (130, 170)};
+
+  /// The same look with some of it changed.
+  QrLook but(Json change) => QrLook({...raw, ...change});
+
   static const dotKinds = ['square', 'round', 'soft', 'diamond'];
   static const cornerKinds = ['square', 'soft', 'round'];
   static const centers = {'none': 'ban', 'paw': 'paw-print', 'species': 'cat', 'photo': 'camera', 'brand': 'house-heart'};

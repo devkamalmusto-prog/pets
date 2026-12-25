@@ -11,12 +11,18 @@ import 'ui_page.dart';
 
 /// Reads one address and draws it: at once when it was seen before, then again when a fresh answer or a change arrives.
 class Load<T> extends StatefulWidget {
-  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting});
+  const Load(this.to, {super.key, this.query = const {}, required this.builder, this.waiting, this.fresh = false, this.beside = const []});
 
   final Endpoint<T> to;
   final Json query;
   final Widget Function(BuildContext context, T data, Json meta) builder;
   final Widget? waiting;
+
+  /// Shows nothing older than this visit, for a form that edits what it reads.
+  final bool fresh;
+
+  /// What the builder reads next, asked for at the same moment.
+  final List<Endpoint<Object?>> beside;
 
   @override
   State<Load<T>> createState() => _LoadState<T>();
@@ -65,9 +71,10 @@ class _LoadState<T> extends State<Load<T>> {
 
   void _open() {
     _key = _answers.keyOf(widget.to, widget.query);
-    _answer = _answers.peek(widget.to, widget.query);
+    _answer = widget.fresh ? null : _answers.peek(widget.to, widget.query);
     _failure = null;
-    if (_answer == null) _recall();
+    if (_answer == null && !widget.fresh) _recall();
+    widget.beside.forEach(_answers.warm);
     _fetch();
   }
 
@@ -123,14 +130,23 @@ class _LoadState<T> extends State<Load<T>> {
 
 /// The same, with a whole page around it while it is on its way.
 class LoadPage<T> extends StatelessWidget {
-  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}});
+  const LoadPage(this.to, {super.key, required this.builder, this.query = const {}, this.fresh = false, this.beside = const []});
 
   final Endpoint<T> to;
   final Json query;
   final Widget Function(BuildContext context, T data) builder;
+  final bool fresh;
+  final List<Endpoint<Object?>> beside;
 
   @override
-  Widget build(BuildContext context) => Load(to, query: query, waiting: const UiPage(children: [UiSkeleton(rows: 1, tall: true), UiSkeleton(rows: 4)]), builder: (context, data, _) => builder(context, data));
+  Widget build(BuildContext context) => Load(
+    to,
+    query: query,
+    fresh: fresh,
+    beside: beside,
+    waiting: const UiPage(children: [UiSkeleton(rows: 1, tall: true), UiSkeleton(rows: 4)]),
+    builder: (context, data, _) => builder(context, data),
+  );
 }
 
 /// A list with previous and next pages. Works with the API's cursor lists and its page lists.

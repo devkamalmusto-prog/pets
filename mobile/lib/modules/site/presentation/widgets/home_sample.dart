@@ -38,7 +38,7 @@ class _HomeSampleState extends State<HomeSample> {
       children: [
         PetPassport(
           _sample(context),
-          picture: UiBrand(_kind, width: PetPassport.photo, height: PetPassport.photo),
+          picture: UiBrand.photo(_kind, width: PetPassport.photo, height: PetPassport.photo),
           child: _lost
               ? PetStrip(icon: 'phone', title: t('home.sample.lost'), sub: t('home.sample.lost_sub'))
               : PetStrip(icon: 'syringe', title: t('home.sample.next'), sub: t('home.sample.next_sub')),

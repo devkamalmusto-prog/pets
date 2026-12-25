@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../context.dart';
@@ -176,9 +178,13 @@ class UiTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    child: Row(
-      spacing: 4,
-      children: [for (final tab in tabs) _Tab(tab, key: ValueKey(tab.key), selected: tab.key == open, onTap: () => onOpen(tab.key))],
+    child: Semantics(
+      role: SemanticsRole.tabBar,
+      explicitChildNodes: true,
+      child: Row(
+        spacing: 4,
+        children: [for (final tab in tabs) _Tab(tab, key: ValueKey(tab.key), selected: tab.key == open, onTap: () => onOpen(tab.key))],
+      ),
     ),
   );
 }
@@ -195,8 +201,8 @@ class _Tab extends StatelessWidget {
     final ink = selected ? Shade.brand : Shade.mute;
     final shape = RoundedRectangleBorder(borderRadius: Shade.round(16));
     return Semantics(
+      role: SemanticsRole.tab,
       selected: selected,
-      button: true,
       child: Material(
         color: selected ? Shade.well : Shade.clear,
         shape: shape,
@@ -233,12 +239,13 @@ typedef TabView = ({String key, String label, String icon, int count, List<Widge
 
 /// One page split into tabs instead of a long scroll. Only the open tab is built.
 class UiTabbed extends StatefulWidget {
-  const UiTabbed({super.key, required this.tabs, this.open, this.panel = true});
+  const UiTabbed({super.key, required this.tabs, this.open, this.onOpen, this.panel = true});
 
   final List<TabView> tabs;
 
   /// The tab a link asked for.
   final String? open;
+  final ValueChanged<String>? onOpen;
 
   /// Puts tabs and content in one panel.
   final bool panel;
@@ -263,7 +270,10 @@ class _UiTabbedState extends State<UiTabbed> {
       UiTabs(
         tabs: [for (final tab in widget.tabs) (key: tab.key, label: tab.label, icon: tab.icon, count: tab.count)],
         open: now.key,
-        onOpen: (key) => setState(() => _open = key),
+        onOpen: (key) {
+          setState(() => _open = key);
+          widget.onOpen?.call(key);
+        },
       ),
       KeyedSubtree(
         key: ValueKey(now.key),

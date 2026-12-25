@@ -44,3 +44,30 @@ class UiPaper extends StatelessWidget {
     ),
   };
 }
+
+/// Files of a record or a message as small tiles. A tap opens one.
+class UiPapers extends StatelessWidget {
+  const UiPapers(this.files, {super.key, required this.label});
+
+  final List<Media> files;
+
+  /// Read aloud for a file without a name.
+  final String label;
+
+  static const _side = 92.0;
+
+  @override
+  Widget build(BuildContext context) => UiWrap([
+    for (final file in files)
+      UiTap(
+        color: Shade.page,
+        radius: 18,
+        label: file.name ?? label,
+        onTap: () => context.kernel.device.open(file.url),
+        child: SizedBox.square(
+          dimension: _side,
+          child: file.isPicture ? UiPicture(file.small, width: _side, height: _side) : Center(child: UiIcon('file-text', size: 44, color: Shade.brand)),
+        ),
+      ),
+  ]);
+}

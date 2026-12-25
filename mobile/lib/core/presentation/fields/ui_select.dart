@@ -12,7 +12,7 @@ import 'ui_text.dart';
 /// The one drop-down of the platform: a sheet from below with search inside.
 /// Give it [options], or the name of a managed [list] and, for a list under another, its [parent].
 class UiSelect extends StatefulWidget {
-  const UiSelect({super.key, this.name, this.label, this.icon, this.hint, this.placeholder, this.options, this.list, this.parent, this.needsParent = false, this.many = false, this.value, this.onChanged, this.onOption});
+  const UiSelect({super.key, this.name, this.label, this.icon, this.hint, this.placeholder, this.options, this.list, this.parent, this.needsParent = false, this.only, this.many = false, this.value, this.onChanged, this.onOption});
 
   final String? name;
   final String? label;
@@ -25,6 +25,9 @@ class UiSelect extends StatefulWidget {
 
   /// The list opens only after its parent is chosen.
   final bool needsParent;
+
+  /// Leaves out the lines of the list that do not fit here.
+  final bool Function(Option option)? only;
   final bool many;
   final Object? value;
   final ValueChanged<Object?>? onChanged;
@@ -40,7 +43,10 @@ class _UiSelectState extends State<UiSelect> {
   List<Option> _rows = const [];
 
   bool get _closed => widget.needsParent && (widget.parent == null || widget.parent!.isEmpty);
-  List<Option> get _all => widget.options ?? (_closed ? const [] : _rows);
+  List<Option> get _all {
+    final rows = widget.options ?? (_closed ? const <Option>[] : _rows);
+    return widget.only == null ? rows : rows.where(widget.only!).toList();
+  }
 
   @override
   void initState() {

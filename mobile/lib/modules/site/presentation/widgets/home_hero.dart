@@ -25,7 +25,11 @@ class HomeHero extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 14,
           children: [
-            Center(child: Semantics(image: true, label: t('home.dog_alt'), child: const UiBrand('dog', width: 210, height: 210))),
+            Semantics(
+              image: true,
+              label: t('home.dog_alt'),
+              child: ClipRRect(borderRadius: Shade.round(22), child: const UiBrand.photo('dog', height: 230)),
+            ),
             Semantics(header: true, child: Text(site.texts.text('hero_title'), style: Letter.hero.on(white))),
             Text(site.texts.text('hero_subtitle'), style: Letter.body.on(white.withValues(alpha: 0.88))),
             UiTap(

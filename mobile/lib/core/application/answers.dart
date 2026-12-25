@@ -22,7 +22,11 @@ class Answers {
   static const _most = 150;
   static const _longest = 40;
 
+  /// An answer this young needs no second request, so a page opens on what a finger already asked for.
+  static const _new = Duration(milliseconds: 1500);
+
   final _seen = <String, Json>{};
+  final _asked = <String, (DateTime, int)>{};
   final _running = <String, Future<Json>>{};
 
   /// Grows with every change the person makes, so open screens know their data is old.
@@ -53,24 +57,35 @@ class Answers {
     return age > rule.longest ? null : open(to, kept['answer'] as Json);
   }
 
+  bool _isNew(String key) => switch (_asked[key]) { (final at, final version) => version == this.version.value && DateTime.now().difference(at) < _new, null => false };
+
   /// Asks the API. Two askers of the same thing share one request.
   Future<Answer<T>> fetch<T>(Endpoint<T> to, [Json query = const {}]) async {
     final key = keyOf(to, query);
+    if (_seen[key] case final seen? when _isNew(key)) return open(to, seen);
     final request = _running[key] ??= _ask(key, to.path, clean(query));
     return open(to, await request);
   }
 
   Future<Json> _ask(String key, String path, Json query) async {
+    final version = this.version.value;
     try {
       final envelope = await _gateway.read(path, query);
       _seen.remove(key);
       _seen[key] = envelope;
-      if (_seen.length > _most) _seen.remove(_seen.keys.first);
+      _asked[key] = (DateTime.now(), version);
+      if (_seen.length > _most) _asked.remove(_drop(_seen));
       if (!path.startsWith('admin') && envelope['data'] != null) _keep(key, envelope);
       return envelope;
     } finally {
       _running.remove(key)?.ignore();
     }
+  }
+
+  static String _drop(Map<String, Json> from) {
+    final oldest = from.keys.first;
+    from.remove(oldest);
+    return oldest;
   }
 
   void _keep(String key, Json envelope) {
@@ -83,7 +98,7 @@ class Answers {
 
   /// Starts a request before its screen opens, when a finger is already on the link.
   void warm(Endpoint<Object?> to, [Json query = const {}]) {
-    if (peek(to, query) == null) fetch(to, query).ignore();
+    fetch(to, query).ignore();
   }
 
   /// Everything shown may have changed.
@@ -91,6 +106,7 @@ class Answers {
 
   Future<void> forget() async {
     _seen.clear();
+    _asked.clear();
     _running.clear();
     await _shelf.clear();
     age();

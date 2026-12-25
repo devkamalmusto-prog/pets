@@ -34,7 +34,9 @@ class UiForm extends StatefulWidget {
     this.verb = Verb.post,
     this.shape,
     this.watch = const {},
+    this.accepts,
     this.ask,
+    this.onRefused,
     this.send,
     this.sendIcon,
     this.tone = ButtonTone.brand,
@@ -51,6 +53,12 @@ class UiForm extends StatefulWidget {
   final Set<String> watch;
   final List<Widget> Function(BuildContext context, FormController form)? builder;
   final List<FormStep>? steps;
+
+  /// What the whole form needs besides its required fields.
+  final bool Function(FormController form)? accepts;
+
+  /// Hears why it was not saved, when there is another way forward.
+  final void Function(FormController form)? onRefused;
 
   /// The question before sending. Without one it is sent at once.
   final Question Function(FormController form)? ask;
@@ -100,10 +108,13 @@ class UiFormState extends State<UiForm> {
     super.dispose();
   }
 
+  bool get ready => form.ready && (widget.accepts?.call(form) ?? true);
+
   Future<void> submit() async {
-    if (!form.ready || form.busy) return;
+    if (!ready || form.busy) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final kernel = context.kernel;
+    form.refusal = null;
     Json? envelope;
     Future<void> run() async {
       try {
@@ -117,7 +128,9 @@ class UiFormState extends State<UiForm> {
 
     final question = widget.ask?.call(form);
     await (question == null ? run() : kernel.voice.ask(question, run));
-    if (envelope != null && mounted) widget.onSaved(envelope!, form);
+    if (!mounted) return;
+    if (envelope != null) return widget.onSaved(envelope!, form);
+    if (form.refusal != null) widget.onRefused?.call(form);
   }
 
   void _move(int by) {
@@ -186,7 +199,7 @@ class UiSubmit extends StatelessWidget {
     final state = FormScope.maybeOf(context)!;
     return ListenableBuilder(
       listenable: state.form,
-      builder: (_, _) => UiButton(text, icon: icon, tone: tone, size: ButtonSize.lg, wide: true, enabled: state.form.ready, busy: state.form.busy, onTap: state.submit),
+      builder: (_, _) => UiButton(text, icon: icon, tone: tone, size: ButtonSize.lg, wide: true, enabled: state.ready, busy: state.form.busy, onTap: state.submit),
     );
   }
 }
