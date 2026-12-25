@@ -53,6 +53,8 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
     // Small fonts stay files, so the security policy needs no exception for them.
     build: { assetsInlineLimit: 0 },
+    // Parts many pages share travel together instead of in a hundred tiny files.
+    $client: { build: { rollupOptions: { output: { codeSplitting: { groups: [{ name: 'shared', test: /layers\/core\/app/, minShareCount: 5 }] } } } } },
   },
 
   typescript: { strict: true },

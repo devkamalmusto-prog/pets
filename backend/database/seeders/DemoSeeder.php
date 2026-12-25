@@ -17,7 +17,10 @@ use Modules\Community\Application\PublishPost;
 use Modules\Community\Application\Toggle;
 use Modules\Community\Domain\Group;
 use Modules\Community\Domain\Report;
+use Modules\Content\Domain\Block;
 use Modules\Content\Domain\Page;
+use Modules\Control\Domain\AppPlatform;
+use Modules\Control\Domain\AppRelease;
 use Modules\Directory\Application\CreateOrganization;
 use Modules\Directory\Domain\ReviewStatus;
 use Modules\Directory\Domain\Service;
@@ -36,6 +39,7 @@ use Modules\Identity\Domain\User;
 use Modules\Lineage\Domain\WrittenRelative;
 use Modules\Media\Application\StoreUpload;
 use Modules\Media\Domain\MediaCollection;
+use Modules\Messaging\Domain\Broadcast;
 use Modules\Occasions\Application\PlanOccasion;
 use Modules\Pets\Application\RegisterPet;
 use Modules\Pets\Domain\AdoptionRequest;
@@ -104,6 +108,26 @@ final class DemoSeeder extends Seeder
         $this->looks($luna);
         $this->orders($admin, $sarah, $luna, $rex);
         $this->waiting($sarah, $omar, $luna);
+        $this->control($admin);
+    }
+
+    /** What the team manages from the control center: a section of the first page, versions of the app and a sent message. */
+    private function control(User $admin): void
+    {
+        Block::query()->create([
+            'title' => ['ar' => 'يوم التلقيح المجاني', 'en' => 'Free vaccination day'],
+            'body' => ['ar' => 'كل سبت في عيادات دمشق وحلب. أحضر حيوانك وهويته، واللقاح علينا.', 'en' => 'Every Saturday at clinics in Damascus and Aleppo. Bring your pet and its identity. The vaccine is on us.'],
+            'button' => ['ar' => 'العيادات القريبة', 'en' => 'Clinics near you'],
+            'link' => '/directory', 'icon' => 'syringe', 'picture_id' => $this->photo('dog', MediaCollection::Site, $admin), 'is_shown' => true,
+        ]);
+        foreach (AppPlatform::cases() as $platform) {
+            AppRelease::query()->create(['platform' => $platform, 'version' => '0.9.0', 'notes' => ['ar' => 'النسخة التجريبية.', 'en' => 'The trial version.'], 'is_required' => false, 'is_stopped' => true]);
+            AppRelease::query()->create(['platform' => $platform, 'version' => '1.0.0', 'notes' => ['ar' => 'أول نسخة لكل الناس.', 'en' => 'The first version for everyone.'], 'is_required' => false, 'is_stopped' => false]);
+        }
+        Broadcast::query()->create([
+            'author_id' => $admin->id, 'text' => ['ar' => 'تلقيح مجاني يوم السبت في دمشق وحلب.', 'en' => 'Free vaccination on Saturday in Damascus and Aleppo.'],
+            'link' => '/directory', 'push' => true, 'mail' => false, 'people_count' => 6, 'pushed_count' => 4, 'finished' => true,
+        ]);
     }
 
     /** A made-up rate and account numbers, so that every step of a purchase can be tried. */

@@ -99,6 +99,8 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
             // Dates written without a zone, and days counted in SQL, follow the same clock as PHP.
             'timezone' => env('APP_TIMEZONE', 'Asia/Damascus'),
+            // Opening a connection costs more than most requests, so each PHP worker keeps its own.
+            'options' => [PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', true)],
         ],
 
         'sqlsrv' => [
@@ -152,7 +154,8 @@ return [
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
             'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
-            'persistent' => env('REDIS_PERSISTENT', false),
+            // Kept open like the database. Laravel picks the numbered database again each time it takes a connection.
+            'persistent' => env('REDIS_PERSISTENT', true),
         ],
 
         'default' => [

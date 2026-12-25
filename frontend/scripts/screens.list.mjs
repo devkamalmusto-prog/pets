@@ -131,6 +131,7 @@ export async function screens(get, post) {
         { name: 'adoption-request', title: 'تفاصيل طلب تبني', path: `/app/requests/${requests[0].id}` },
         { name: 'account-menu', title: 'قائمة الحساب', path: '/app', press: 'القائمة' },
         { name: 'question', title: 'رسالة التأكيد قبل أي عملية', path: `${pet}?tab=card`, press: 'حذف' },
+        { name: 'contact-change', title: 'تغيير رقم الهاتف أو البريد برمز', path: '/app/profile/contact?kind=phone' },
       ],
     },
     {
@@ -167,11 +168,30 @@ export async function screens(get, post) {
         { name: 'orders', title: 'طلبات الطباعة', path: '/admin/orders' },
         { name: 'order', title: 'تجهيز طلب طباعة', path: `/admin/orders/${(orders.find(one => one.status === 'paid') ?? orders[0]).id}` },
         { name: 'row', title: 'تعديل باقة', path: `/admin/lists/plans/${rows[1].id}` },
-        ...lists.map(list => ({ name: `list-${list.key.replaceAll('_', '-')}`, title: `قائمة ${LISTS[list.key] ?? list.key}`, path: `/admin/lists?list=${list.key}` })),
+        ...lists.filter(list => list.key !== 'site_blocks').map(list => ({ name: `list-${list.key.replaceAll('_', '-')}`, title: `قائمة ${LISTS[list.key] ?? list.key}`, path: `/admin/lists?list=${list.key}` })),
         { name: 'account-menu', title: 'قائمة الحساب', path: '/admin', press: 'القائمة' },
+        { name: 'messaging', title: 'الرسائل والإشعارات', path: '/admin/messaging', tabs: true },
+        { name: 'broadcast-new', title: 'إشعار جديد', path: '/admin/messaging/new' },
+        { name: 'list-site-blocks', title: 'قائمة أقسام الصفحة الأولى', path: '/admin/lists?list=site_blocks' },
+        { name: 'control', title: 'مركز التحكم', path: '/admin/control', tabs: true },
+        { name: 'look', title: 'الألوان والمقاسات', path: '/admin/control/look', tabs: true },
+        { name: 'home', title: 'أقسام الصفحة الأولى وترتيبها', path: '/admin/control/home', tabs: true },
+        { name: 'menus', title: 'القوائم', path: '/admin/control/menus', tabs: true },
+        ...Object.entries(GROUPS).map(([key, title]) => ({ name: `control-${key.replaceAll('_', '-')}`, title, path: `/admin/control/${key}` })),
+        { name: 'words', title: 'كل نصوص المنصة', path: '/admin/control/words', tabs: true },
+        { name: 'word', title: 'تعديل نص', path: '/admin/control/words/edit?scope=ui&key=nav.logout_ask' },
+        { name: 'caches', title: 'التحكم بالكاش', path: '/admin/control/caches' },
+        { name: 'releases', title: 'نسخ تطبيق الموبايل', path: '/admin/control/releases', tabs: true },
+        { name: 'release-new', title: 'نشر نسخة', path: '/admin/control/releases/new' },
       ],
     },
   ]
+}
+
+/** Groups of settings that share one form in the control center. */
+const GROUPS = {
+  brand: 'الاسم والصور', banner: 'الشريط الإعلاني', contact: 'بيانات التواصل', map: 'الخريطة', tag_colors: 'ألوان الرموز', service: 'وضع الصيانة', security: 'حماية الطلبات', accounts: 'الحسابات والدخول',
+  visits: 'زيارات الأطباء', alerts: 'بلاغات الفقدان', files: 'الصور والملفات', community: 'حدود المجتمع', tags: 'حدود تصاميم الرموز', family: 'حدود شجرة العائلة', billing: 'تذكير الاشتراكات',
 }
 
 const LISTS = {
