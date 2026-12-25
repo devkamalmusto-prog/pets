@@ -57,6 +57,19 @@ final class FamilyTree
     }
 
     /**
+     * The other parents of a pet's children.
+     *
+     * @param  Collection<int, Pet>  $offspring
+     * @return Collection<string, Pet>
+     */
+    public function mates(Pet $pet, Collection $offspring): Collection
+    {
+        $ids = $offspring->flatMap(static fn (Pet $child): array => [$child->sire_id, $child->dam_id])->filter()->unique()->reject(static fn (string $id): bool => $id === $pet->id)->values()->all();
+
+        return $ids === [] ? new Collection : $this->pets(array_values($ids));
+    }
+
+    /**
      * Close ancestors that two pets share, counting the pets themselves.
      *
      * @return Collection<string, Pet>

@@ -45,7 +45,7 @@ final class RecordController
 
     public function store(SaveRecordRequest $request, string $id, SaveRecord $save): JsonResponse
     {
-        $record = $save->byOwner($this->access->managed($request->user(), $id), $request->user(), $request->validated());
+        $record = $save->byOwner($this->access->writable($request->user(), $id), $request->user(), $request->validated());
 
         return ApiResponse::created(new RecordResource($record->load(RecordResource::RELATIONS)), __('shared::messages.created'));
     }

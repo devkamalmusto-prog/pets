@@ -19,6 +19,7 @@ enum Permission: string
     case ModerateCommunity = 'community.moderate';
     case MonitorEmergency = 'emergency.monitor';
     case ViewAudit = 'audit.view';
+    case ManageBilling = 'billing.manage';
 
     /** @return list<string> */
     public static function values(): array

@@ -8,4 +8,5 @@ return [
     'loop' => 'A pet cannot be its own ancestor.',
     'parent_younger' => 'This pet was born after its supposed child.',
     'kinship' => 'The parents share close ancestors. Confirm if you want to continue.',
+    'too_many' => 'This pet already has the most written relatives it can have.',
 ];

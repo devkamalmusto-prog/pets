@@ -33,7 +33,9 @@ final class OverviewController
                    (SELECT COUNT(*) FROM organizations WHERE status = 'pending' AND deleted_at IS NULL) AS waiting_organizations,
                    (SELECT COUNT(*) FROM vet_profiles WHERE status = 'pending' AND deleted_at IS NULL) AS waiting_vets,
                    (SELECT COUNT(*) FROM content_reports WHERE status = 'open' AND deleted_at IS NULL) AS open_reports,
-                   (SELECT COUNT(*) FROM lost_pet_alerts WHERE status = 'active' AND deleted_at IS NULL) AS active_alerts
+                   (SELECT COUNT(*) FROM lost_pet_alerts WHERE status = 'active' AND deleted_at IS NULL) AS active_alerts,
+                   (SELECT COUNT(*) FROM payments WHERE status = 'pending' AND deleted_at IS NULL) AS waiting_payments,
+                   (SELECT COUNT(*) FROM print_orders WHERE status IN ('paid', 'printing') AND deleted_at IS NULL) AS open_orders
             SQL);
 
         return ['totals' => array_slice($row, 0, 5), 'waiting' => array_slice($row, 5)];

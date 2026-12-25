@@ -15,17 +15,18 @@ enum MediaCollection: string
     case Site = 'site';
     case Medical = 'medical';
     case License = 'license';
+    case Receipt = 'receipt';
 
     public function isPrivate(): bool
     {
-        return $this === self::Medical || $this === self::License;
+        return in_array($this, [self::Medical, self::License, self::Receipt], true);
     }
 
     public function maxEdge(): int
     {
         return match ($this) {
             self::Avatar => 640,
-            self::Medical, self::License => 2200,
+            self::Medical, self::License, self::Receipt => 2200,
             default => 1600,
         };
     }

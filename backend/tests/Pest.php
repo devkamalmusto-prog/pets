@@ -5,6 +5,9 @@ declare(strict_types=1);
 use Illuminate\Http\UploadedFile;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
+use Modules\Billing\Domain\Plan;
+use Modules\Billing\Domain\Subscription;
+use Modules\Billing\Domain\SubscriptionStatus;
 use Modules\Directory\Domain\ReviewStatus;
 use Modules\Directory\Domain\VetProfile;
 use Modules\Geo\Domain\City;
@@ -42,6 +45,17 @@ function vet(): User
     $user = User::factory()->role(Role::VET)->create();
     VetProfile::query()->create([
         'user_id' => $user->id, 'slug' => 'vet-'.$user->slug, 'license_number' => 'V-'.random_int(1000, 9999), 'status' => ReviewStatus::Approved, 'phone' => '+963944000111',
+    ]);
+
+    return $user;
+}
+
+/** Gives a person a paid plan with room for every pet. */
+function subscribed(User $user): User
+{
+    Subscription::query()->create([
+        'user_id' => $user->id, 'plan_id' => Plan::query()->where('price_usd', '>', 0)->firstOrFail()->id, 'months' => 1,
+        'status' => SubscriptionStatus::Active, 'starts_on' => today(), 'ends_on' => today()->addMonth(),
     ]);
 
     return $user;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Shared\Http\Resources;
 
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Shared\Application\Reference\ReferenceList;
@@ -36,6 +37,7 @@ final class ReferenceResource extends JsonResource
             $row[$field->name] = match (true) {
                 $value instanceof TranslatedText => $value->values,
                 $value instanceof GeoPoint => $value->toArray(),
+                $value instanceof CarbonInterface => $value->toDateString(),
                 default => $value,
             };
         }

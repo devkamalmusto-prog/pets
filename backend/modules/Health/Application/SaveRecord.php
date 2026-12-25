@@ -7,8 +7,11 @@ namespace Modules\Health\Application;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Modules\Directory\Domain\VetProfile;
+use Modules\Health\Domain\Appointment;
+use Modules\Health\Domain\AppointmentStatus;
 use Modules\Health\Domain\CareChanged;
 use Modules\Health\Domain\MedicalRecord;
+use Modules\Health\Domain\Medicine;
 use Modules\Health\Domain\PetDoctor;
 use Modules\Identity\Domain\User;
 use Modules\Media\Application\AttachMedia;
@@ -17,7 +20,8 @@ use Modules\Shared\Domain\BusinessException;
 
 final class SaveRecord
 {
-    private const array DOCTOR_FIELDS = ['doctor_name', 'clinic_name', 'doctor_phone'];
+    /** Parts of the form that are kept somewhere else. */
+    private const array ELSEWHERE = ['doctor_name', 'clinic_name', 'doctor_phone', 'appointment_id', 'attachments'];
 
     public function __construct(private readonly AttachMedia $attach) {}
 
@@ -71,7 +75,7 @@ final class SaveRecord
             $seen = $doctor();
             $isNew = ! $record->exists;
             $record->fill([
-                ...Arr::except($fields, [...self::DOCTOR_FIELDS, 'attachments']),
+                ...Arr::except($fields, self::ELSEWHERE),
                 'pet_id' => $pet->id,
                 'doctor_id' => $seen?->id,
             ])->save();
@@ -83,11 +87,43 @@ final class SaveRecord
                     'last_visit_on' => $seen->last_visit_on?->gt($record->recorded_on) ? $seen->last_visit_on : $record->recorded_on,
                 ]);
             }
+            if ($isNew) {
+                $this->startMedicines($record);
+                $this->closeAppointment($record, $fields['appointment_id'] ?? null);
+            }
             $this->updateWeight($pet, $record);
             CareChanged::dispatch($pet->id);
 
             return $record->refresh();
         });
+    }
+
+    /** A prescription that says how often it is taken goes straight to the medicine schedule. */
+    private function startMedicines(MedicalRecord $record): void
+    {
+        foreach ($record->prescriptions ?? [] as $item) {
+            if (! isset($item['times_per_day'])) {
+                continue;
+            }
+            Medicine::query()->create([
+                'pet_id' => $record->pet_id,
+                'vet_profile_id' => $record->vet_profile_id,
+                'record_id' => $record->id,
+                'name' => $item['name'],
+                'dose' => $item['dose'] ?? null,
+                'times_per_day' => $item['times_per_day'],
+                'starts_on' => $record->recorded_on,
+                'ends_on' => isset($item['days']) ? $record->recorded_on->addDays($item['days'] - 1) : null,
+            ]);
+        }
+    }
+
+    private function closeAppointment(MedicalRecord $record, ?string $appointmentId): void
+    {
+        if ($appointmentId !== null) {
+            Appointment::query()->open()->where('pet_id', $record->pet_id)->find($appointmentId)
+                ?->update(['status' => AppointmentStatus::Done, 'record_id' => $record->id]);
+        }
     }
 
     /** The pet's card shows the most recent weight. */

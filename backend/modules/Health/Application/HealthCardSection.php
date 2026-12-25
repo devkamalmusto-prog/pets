@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Health\Application;
 
 use Modules\Health\Domain\MedicalRecord;
+use Modules\Health\Domain\Medicine;
 use Modules\Health\Domain\PetDoctor;
 use Modules\Health\Domain\RecordKind;
 use Modules\Health\Domain\Reminder;
@@ -42,6 +43,8 @@ final class HealthCardSection implements CardSection
             $section['doctor'] = $doctor ? ['name' => $doctor->name, 'clinic' => $doctor->clinic_name, 'phone' => $doctor->phone] : null;
         }
         if ($audience === CardAudience::Caretaker) {
+            $section['medicines'] = Medicine::query()->current()->where('pet_id', $pet->id)->orderBy('id')->limit(15)->get()
+                ->map(fn (Medicine $medicine): array => $medicine->only(['name', 'dose', 'times_per_day', 'instructions']));
             $section['next'] = Reminder::query()->where('pet_id', $pet->id)->with('protocol')->orderBy('due_on')->limit(5)->get()
                 ->map(fn (Reminder $reminder): array => ['title' => $reminder->text(), 'due_on' => $reminder->due_on->toDateString()]);
         }

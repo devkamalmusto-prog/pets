@@ -27,6 +27,30 @@ final class ProtocolSeeder extends Seeder
             ['دواء الديدان', 'Deworming', RecordKind::Deworming, 6, 90, false],
             ['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 52, 365, false],
         ],
+        'horse' => [
+            ['لقاح الكزاز', 'Tetanus vaccine', RecordKind::Vaccine, 20, 365, true],
+            ['لقاح إنفلونزا الخيل', 'Equine influenza vaccine', RecordKind::Vaccine, 24, 180, true],
+            ['دواء الديدان', 'Deworming', RecordKind::Deworming, 8, 90, false],
+            ['فحص الأسنان', 'Dental check', RecordKind::Visit, 104, 365, false],
+        ],
+        'sheep' => [
+            ['لقاح الحمى القلاعية', 'Foot-and-mouth vaccine', RecordKind::Vaccine, 12, 180, true],
+            ['لقاح التسمم المعوي', 'Enterotoxaemia vaccine', RecordKind::Vaccine, 8, 180, true],
+            ['دواء الديدان', 'Deworming', RecordKind::Deworming, 8, 120, false],
+        ],
+        'goat' => [
+            ['لقاح الحمى القلاعية', 'Foot-and-mouth vaccine', RecordKind::Vaccine, 12, 180, true],
+            ['لقاح التسمم المعوي', 'Enterotoxaemia vaccine', RecordKind::Vaccine, 8, 180, true],
+            ['دواء الديدان', 'Deworming', RecordKind::Deworming, 8, 120, false],
+        ],
+        'cow' => [
+            ['لقاح الحمى القلاعية', 'Foot-and-mouth vaccine', RecordKind::Vaccine, 16, 180, true],
+            ['دواء الديدان', 'Deworming', RecordKind::Deworming, 12, 180, false],
+        ],
+        'chicken' => [['لقاح نيوكاسل', 'Newcastle vaccine', RecordKind::Vaccine, 1, 90, true]],
+        'hedgehog' => [['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 26, 365, false]],
+        'turtle' => [['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 52, 365, false]],
+        'parrot' => [['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 26, 365, false]],
         'rabbit' => [['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 26, 365, false]],
         'bird' => [['فحص سنوي', 'Yearly check-up', RecordKind::Visit, 26, 365, false]],
     ];

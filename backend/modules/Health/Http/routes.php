@@ -1,12 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Health\Http\Controllers\AgendaController;
+use Modules\Health\Http\Controllers\AppointmentController;
 use Modules\Health\Http\Controllers\DoctorController;
+use Modules\Health\Http\Controllers\MedicineController;
 use Modules\Health\Http\Controllers\RecordController;
 use Modules\Health\Http\Controllers\ReminderController;
 use Modules\Health\Http\Controllers\VetController;
 
 Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUuid(['id', 'record', 'doctor'])->group(function (): void {
+    Route::get('agenda', AgendaController::class);
     Route::get('reminders', [ReminderController::class, 'index']);
     Route::get('pets/{id}/next-due', [ReminderController::class, 'forPet']);
     Route::post('pets/{id}/vet-pin', [ReminderController::class, 'pin'])->middleware('throttle:10,10');
@@ -36,3 +40,25 @@ Route::prefix('vet')->middleware(['auth:sanctum', 'can:medical.sign'])->whereUui
     Route::post('pets/{id}/medical-records', 'store');
     Route::post('pets/{id}/verify-age', 'verifyAge');
 });
+
+// The same schedule for both sides: CareDesk checks which door was used.
+foreach (['owner' => 'pets.manage', 'vet' => 'medical.sign'] as $area => $permission) {
+    Route::prefix("{$area}/pets/{id}")->middleware(['auth:sanctum', "can:{$permission}"])->whereUuid(['id', 'appointment', 'medicine'])->group(function (): void {
+        Route::controller(AppointmentController::class)->prefix('appointments')->group(function (): void {
+            Route::get('/', 'index');
+            Route::post('/', 'store');
+            Route::get('{appointment}', 'show');
+            Route::put('{appointment}', 'update');
+            Route::post('{appointment}/close', 'close');
+        });
+        Route::controller(MedicineController::class)->prefix('medicines')->group(function (): void {
+            Route::get('/', 'index');
+            Route::post('/', 'store');
+            Route::get('{medicine}', 'show');
+            Route::put('{medicine}', 'update');
+            Route::post('{medicine}/stop', 'stop');
+            Route::post('{medicine}/doses', 'give');
+            Route::delete('{medicine}/doses', 'takeBack');
+        });
+    });
+}

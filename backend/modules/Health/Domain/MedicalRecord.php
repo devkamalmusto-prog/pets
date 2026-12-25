@@ -25,7 +25,7 @@ use Modules\Shared\Domain\Model;
  * @property string|null $symptoms
  * @property string|null $diagnosis
  * @property string|null $notes
- * @property list<array{name: string, dose: string|null}>|null $prescriptions
+ * @property list<array{name: string, dose?: string|null, times_per_day?: int|null, days?: int|null}>|null $prescriptions
  * @property string|null $weight_kg
  * @property string|null $temperature
  * @property CarbonImmutable $recorded_on

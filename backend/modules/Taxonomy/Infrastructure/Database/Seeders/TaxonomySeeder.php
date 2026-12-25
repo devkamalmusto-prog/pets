@@ -11,40 +11,33 @@ use Modules\Taxonomy\Domain\Species;
 
 final class TaxonomySeeder extends Seeder
 {
-    /** key => [Arabic, English, icon, breeds] */
-    private const array SPECIES = [
-        'cat' => ['قط', 'Cat', 'cat', [
-            ['بلدي', 'Local shorthair'], ['شيرازي', 'Persian'], ['سيامي', 'Siamese'], ['أنغورا تركي', 'Turkish Angora'], ['سكوتش فولد', 'Scottish Fold'],
-            ['بريطاني قصير الشعر', 'British Shorthair'], ['ماين كون', 'Maine Coon'], ['راغدول', 'Ragdoll'], ['بنغال', 'Bengal'], ['سفينكس', 'Sphynx'], ['هملايا', 'Himalayan'], ['مختلط', 'Mixed'],
-        ]],
-        'dog' => ['كلب', 'Dog', 'dog', [
-            ['بلدي', 'Local breed'], ['سلوقي', 'Saluki'], ['راعي ألماني', 'German Shepherd'], ['غولدن ريتريفر', 'Golden Retriever'], ['لابرادور', 'Labrador Retriever'],
-            ['هاسكي', 'Siberian Husky'], ['روت وايلر', 'Rottweiler'], ['بيتبول', 'Pit Bull Terrier'], ['دوبرمان', 'Doberman'], ['كانغال', 'Kangal'], ['شيواوا', 'Chihuahua'],
-            ['بودل', 'Poodle'], ['شيتزو', 'Shih Tzu'], ['بيشون', 'Bichon Frise'], ['بوميرانيان', 'Pomeranian'], ['كوكر سبانيل', 'Cocker Spaniel'], ['بيغل', 'Beagle'], ['مالينو', 'Belgian Malinois'], ['مختلط', 'Mixed'],
-        ]],
-        'bird' => ['طائر', 'Bird', 'bird', [
-            ['كناري', 'Canary'], ['حسون', 'Goldfinch'], ['بادجي', 'Budgerigar'], ['كوكتيل', 'Cockatiel'], ['روز', 'Lovebird'], ['كاسكو', 'African Grey'], ['حمام', 'Pigeon'], ['فينش', 'Finch'],
-        ]],
-        'rabbit' => ['أرنب', 'Rabbit', 'rabbit', [['بلدي', 'Local rabbit'], ['هولندي', 'Dutch'], ['لوب', 'Holland Lop'], ['أنغورا', 'Angora']]],
-        'fish' => ['سمك', 'Fish', 'fish', [['ذهبية', 'Goldfish'], ['بيتا', 'Betta'], ['غوبي', 'Guppy'], ['سيكليد', 'Cichlid']]],
-        'turtle' => ['سلحفاة', 'Turtle', 'turtle', [['برية', 'Tortoise'], ['مائية', 'Pond turtle']]],
-        'hamster' => ['هامستر', 'Hamster', 'rat', [['سوري', 'Syrian'], ['قزم', 'Dwarf']]],
-        'squirrel' => ['سنجاب', 'Squirrel', 'squirrel', []],
-        'other' => ['نوع آخر', 'Other', 'paw-print', []],
-    ];
-
+    /** Adds what is missing and leaves everything an administrator has changed, so it is safe to run again. */
     public function run(): void
     {
-        foreach (array_keys(self::SPECIES) as $sort => $key) {
-            [$ar, $en, $icon, $breeds] = self::SPECIES[$key];
-            $species = Species::query()->firstOrCreate(['key' => $key], ['name' => compact('ar', 'en'), 'icon' => $icon, 'sort' => $sort]);
+        /** @var array<string, array{string, string, string, string}> $all */
+        $all = require __DIR__.'/taxonomy.php';
+        foreach (array_keys($all) as $sort => $key) {
+            [$ar, $en, $icon, $breeds] = $all[$key];
+            $species = Species::query()->withTrashed()->firstOrCreate(['key' => $key], ['name' => compact('ar', 'en'), 'icon' => $icon, 'sort' => $sort]);
+            $known = Breed::query()->withTrashed()->where('species_id', $species->id)->pluck('slug')->flip();
 
-            foreach ($breeds as [$breedAr, $breedEn]) {
-                Breed::query()->firstOrCreate(
-                    ['species_id' => $species->id, 'slug' => Str::slug($breedEn)],
-                    ['name' => ['ar' => $breedAr, 'en' => $breedEn]],
-                );
+            foreach ($this->breeds($breeds) as $slug => $name) {
+                if (! $known->has($slug)) {
+                    Breed::query()->create(['species_id' => $species->id, 'slug' => $slug, 'name' => $name]);
+                }
             }
         }
+    }
+
+    /** @return array<string, array{ar: string, en: string}> */
+    private function breeds(string $list): array
+    {
+        $breeds = [];
+        foreach (preg_split('/[,\n]/', $list, flags: PREG_SPLIT_NO_EMPTY) ?: [] as $entry) {
+            [$ar, $en] = array_map(trim(...), explode('=', $entry));
+            $breeds[Str::slug($en)] = compact('ar', 'en');
+        }
+
+        return $breeds;
     }
 }

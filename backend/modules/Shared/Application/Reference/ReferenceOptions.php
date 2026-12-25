@@ -7,6 +7,7 @@ namespace Modules\Shared\Application\Reference;
 use Illuminate\Support\Facades\Cache;
 use Modules\Shared\Application\TextNormalizer;
 use Modules\Shared\Domain\Model;
+use Modules\Shared\Domain\ValueObjects\TranslatedText;
 
 /** Feeds every drop-down of the platform. A whole small list is cached per language, then filtered in memory. */
 final class ReferenceOptions
@@ -42,7 +43,7 @@ final class ReferenceOptions
         $key = implode(':', ['options', $list->key(), $version, app()->getLocale(), $parent ?? '-']);
 
         return Cache::remember($key, now()->addDay(), function () use ($list, $parent): array {
-            $query = $list->query()->limit(self::LIMIT);
+            $query = $list->options()->limit(self::LIMIT);
 
             if ($parent !== null && $list->parent() !== null) {
                 $query->where($list->parent(), $parent);
@@ -65,7 +66,11 @@ final class ReferenceOptions
         }
         foreach ($list->optionColumns() as $column) {
             $value = $row->getAttribute($column);
-            $option[$column] = is_object($value) && method_exists($value, 'toArray') ? $value->toArray() : $value;
+            $option[$column] = match (true) {
+                $value instanceof TranslatedText => (string) $value,
+                is_object($value) && method_exists($value, 'toArray') => $value->toArray(),
+                default => $value,
+            };
         }
 
         return $option;

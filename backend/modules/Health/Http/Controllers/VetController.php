@@ -8,12 +8,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Health\Application\SaveRecord;
 use Modules\Health\Application\VetVisit;
+use Modules\Health\Domain\Appointment;
 use Modules\Health\Domain\MedicalRecord;
 use Modules\Health\Domain\VetAccess;
 use Modules\Health\Http\Requests\OpenVisitRequest;
 use Modules\Health\Http\Requests\RecordFilterRequest;
 use Modules\Health\Http\Requests\SaveRecordRequest;
 use Modules\Health\Http\Requests\VerifyAgeRequest;
+use Modules\Health\Http\Resources\AppointmentResource;
 use Modules\Health\Http\Resources\RecordResource;
 use Modules\Identity\Application\Notify;
 use Modules\Pets\Application\PetCard;
@@ -35,7 +37,11 @@ final class VetController
         $upcoming = (clone $mine)->whereBetween('next_due_on', [today(), today()->addDays(30)])->whereHas('pet')
             ->with(['pet.species', 'pet.breed', 'pet.photo'])->orderBy('next_due_on')->limit(30)->get();
 
+        $booked = Appointment::query()->open()->where('vet_profile_id', $vet->id)->whereHas('pet')
+            ->with([...AppointmentResource::RELATIONS, 'pet.species', 'pet.breed', 'pet.photo'])->orderBy('starts_at')->limit(30)->get();
+
         return ApiResponse::ok([
+            'appointments' => AppointmentResource::collection($booked),
             'sealed_total' => (clone $mine)->count(),
             'sealed_this_month' => (clone $mine)->where('recorded_on', '>=', today()->startOfMonth())->count(),
             'patients_total' => (clone $mine)->distinct()->count('pet_id'),

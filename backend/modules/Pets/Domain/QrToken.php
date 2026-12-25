@@ -27,6 +27,7 @@ final class QrToken extends Model
         'show_owner' => true,
         'show_area' => true,
         'show_health' => true,
+        'show_family' => true,
         'show_phone' => false,
         'lost_show_phone' => true,
         'lost_show_health' => true,

@@ -44,6 +44,17 @@ final class Field
         return new self($name, 'number', ['integer', "between:{$min},{$max}"]);
     }
 
+    /** @param string ...$rules more rules, such as lt:price_usd */
+    public static function money(string $name, string ...$rules): self
+    {
+        return new self($name, 'money', ['numeric', 'decimal:0,2', 'between:0,99999', ...array_values($rules)]);
+    }
+
+    public static function date(string $name): self
+    {
+        return new self($name, 'date', ['date_format:Y-m-d']);
+    }
+
     public static function toggle(string $name): self
     {
         return new self($name, 'toggle', ['boolean']);

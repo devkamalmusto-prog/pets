@@ -71,6 +71,16 @@ abstract class ReferenceList
         return ($this->model())::query();
     }
 
+    /**
+     * Rows offered in drop-downs. The admin table always shows them all.
+     *
+     * @return Builder<Model>
+     */
+    public function options(): Builder
+    {
+        return $this->query();
+    }
+
     /** @return array<string, mixed> */
     public function rules(?string $id): array
     {

@@ -51,6 +51,9 @@ final class PetController
 
     public function store(SavePetRequest $request, RegisterPet $register): JsonResponse
     {
+        if ($request->validated('organization_id') === null) {
+            $this->access->ensureRoom($request->user());
+        }
         $pet = $register->handle($request->user(), $request->fields());
 
         return ApiResponse::created($this->resource($pet), __('pets::messages.registered', ['name' => $pet->name]));
@@ -94,6 +97,10 @@ final class PetController
 
     public function restore(Request $request, string $id, TrashBin $trash): JsonResponse
     {
+        if ($this->access->query($request->user())->onlyTrashed()->findOrFail($id)->organization_id === null) {
+            $this->access->ensureRoom($request->user());
+        }
+
         return ApiResponse::ok($this->resource($trash->restore($this->access->query($request->user()), $id)), __('shared::messages.restored'));
     }
 

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Shared\Domain;
 
+use Illuminate\Contracts\Debug\ShouldntReport;
 use RuntimeException;
 
-/** A business rule said no. The renderer turns it into the unified error envelope. */
-final class BusinessException extends RuntimeException
+/** A business rule said no. The renderer turns it into the unified error envelope; it is an answer, not a fault, so it is never logged. */
+final class BusinessException extends RuntimeException implements ShouldntReport
 {
     /** @param array<string, mixed> $meta */
     private function __construct(

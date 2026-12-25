@@ -7,6 +7,11 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Modules\Billing\Application\DecidePayment;
+use Modules\Billing\Application\Subscribe;
+use Modules\Billing\Domain\ExchangeRate;
+use Modules\Billing\Domain\PaymentMethod;
+use Modules\Billing\Domain\Plan;
 use Modules\Community\Application\PublishPost;
 use Modules\Community\Application\Toggle;
 use Modules\Community\Domain\Group;
@@ -18,14 +23,20 @@ use Modules\Directory\Domain\VetProfile;
 use Modules\Emergency\Application\ReportLost;
 use Modules\Geo\Domain\City;
 use Modules\Health\Application\SaveRecord;
+use Modules\Health\Domain\Appointment;
+use Modules\Health\Domain\Medicine;
 use Modules\Health\Domain\Protocol;
 use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
+use Modules\Lineage\Domain\WrittenRelative;
 use Modules\Media\Application\StoreUpload;
 use Modules\Media\Domain\MediaCollection;
+use Modules\Occasions\Application\PlanOccasion;
 use Modules\Pets\Application\RegisterPet;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\PetStatus;
+use Modules\Tags\Application\SaveDesign;
+use Modules\Tags\Domain\Look;
 use Modules\Taxonomy\Domain\Breed;
 use Modules\Taxonomy\Domain\Species;
 use RuntimeException;
@@ -43,6 +54,10 @@ final class DemoSeeder extends Seeder
         private readonly PublishPost $publish,
         private readonly CreateOrganization $createOrganization,
         private readonly Toggle $toggle,
+        private readonly Subscribe $subscribe,
+        private readonly DecidePayment $decidePayment,
+        private readonly PlanOccasion $planOccasion,
+        private readonly SaveDesign $saveDesign,
     ) {}
 
     public function run(ReportLost $reportLost): void
@@ -51,18 +66,19 @@ final class DemoSeeder extends Seeder
             throw new RuntimeException('The demo data belongs to an empty development database.');
         }
 
-        $this->person('مدير المنصة', 'admin', Role::ADMIN, 'دمشق');
+        $admin = $this->person('مدير المنصة', 'admin', Role::ADMIN, 'دمشق');
         $this->person('مشرف المجتمع', 'moderator', Role::MODERATOR, 'حمص');
         $sarah = $this->person('سارة الأحمد', 'owner', Role::OWNER, 'دمشق');
         $omar = $this->person('عمر حداد', 'omar', Role::OWNER, 'حلب');
         $manager = $this->person('رنا منصور', 'org', Role::OWNER, 'دمشق');
         $hala = $this->vet('هالة نصر', 'vet', 'دمشق');
         $this->vet('كريم سلوم', 'vet2', 'اللاذقية');
+        $this->billing($admin, $sarah, $omar);
 
-        $luna = $this->pet($sarah, 'لونا', 'cat', 'female', '2022-04-10', 'catface', ['color' => 'أبيض ورمادي', 'temperament' => 'هادئة وتحب الأطفال', 'weight_kg' => 4.1]);
-        $rex = $this->pet($sarah, 'ريكس', 'dog', 'male', '2020-09-01', 'dogface', ['color' => 'بني ذهبي', 'allergies' => 'الدجاج', 'emergency_instructions' => 'ودود. نادِه باسمه بهدوء.', 'weight_kg' => 24]);
-        $simba = $this->pet($omar, 'سيمبا', 'cat', 'male', '2021-01-15', 'cat');
-        $this->pet($omar, 'لوكي', 'dog', 'male', '2023-06-20', 'dog');
+        $luna = $this->pet($sarah, 'لونا', 'cat', 'female', '2022-04-10', 'catface', 'turkish-van', ['color' => 'أبيض ورمادي', 'temperament' => 'هادئة وتحب الأطفال', 'weight_kg' => 4.1]);
+        $rex = $this->pet($sarah, 'ريكس', 'dog', 'male', '2020-09-01', 'dogface', 'golden-retriever', ['color' => 'بني ذهبي', 'allergies' => 'الدجاج', 'emergency_instructions' => 'ودود. نادِه باسمه بهدوء.', 'weight_kg' => 24]);
+        $simba = $this->pet($omar, 'سيمبا', 'cat', 'male', '2021-01-15', 'cat', 'turkish-van');
+        $this->pet($omar, 'لوكي', 'dog', 'male', '2023-06-20', 'dog', 'golden-retriever');
 
         $this->health($luna, $sarah, $hala);
         $this->organizations($manager, $sarah);
@@ -71,6 +87,64 @@ final class DemoSeeder extends Seeder
             ...$this->place('دمشق'), 'last_seen_at' => now()->subHours(5), 'notes' => 'يرتدي طوقاً بنفسجياً.', 'reward' => 'مكافأة لمن يجده',
         ]);
         $this->community($sarah, $omar, $luna, $simba);
+        $this->family($luna);
+        $this->schedule($luna, $rex, $hala);
+        $this->occasions($sarah, $omar, $luna, $simba);
+        $this->looks($luna);
+    }
+
+    /** A made-up rate and account numbers, so that every step of a purchase can be tried. */
+    private function billing(User $admin, User ...$subscribers): void
+    {
+        ExchangeRate::query()->create(['rate' => 120, 'round_to' => 5, 'created_by' => $admin->id]);
+        PaymentMethod::query()->update(['is_active' => true, 'instructions' => ['ar' => 'حوّل المبلغ إلى الرقم التجريبي 0900000000 ثم اكتب رقم العملية.', 'en' => 'Send the amount to the demo number 0900000000, then write the transfer number.']]);
+        $family = Plan::query()->where('is_featured', true)->firstOrFail();
+        foreach ($subscribers as $person) {
+            $payment = $this->subscribe->handle($person, $family, ['method_id' => PaymentMethod::query()->firstOrFail()->id, 'reference' => (string) random_int(100000, 999999)]);
+            $this->decidePayment->confirm($payment->id, $admin);
+        }
+    }
+
+    private function family(Pet $luna): void
+    {
+        $relatives = [
+            ['ancestor', 's', 'فهد', 2019, 'cat'], ['ancestor', 'd', 'ياسمين', 2020, 'catface'], ['ancestor', 'ss', 'سلطان', 2015, null], ['ancestor', 'sd', 'لؤلؤة', 2016, null],
+            ['ancestor', 'ds', 'برق', 2014, null], ['ancestor', 'dd', 'نجمة', 2016, 'cat'], ['ancestor', 'dds', 'رعد', 2011, null], ['sibling', null, 'توتو', 2022, 'cat'],
+        ];
+        foreach ($relatives as [$kind, $place, $name, $year, $photo]) {
+            WrittenRelative::query()->create([
+                'pet_id' => $luna->id, 'kind' => $kind, 'place' => $place, 'name' => $name, 'birth_year' => $year, 'breed_id' => $luna->breed_id,
+                'photo_id' => $photo ? $this->photo($photo, MediaCollection::Pet, $luna->owner) : null,
+            ]);
+        }
+    }
+
+    private function schedule(Pet $luna, Pet $rex, VetProfile $vet): void
+    {
+        Appointment::query()->create(['pet_id' => $luna->id, 'vet_profile_id' => $vet->id, 'kind' => 'visit', 'title' => 'مراجعة بعد اللقاح', 'starts_at' => now()->addDays(3)->setTime(8, 30)]);
+        Appointment::query()->create(['pet_id' => $rex->id, 'kind' => 'lab', 'title' => 'تحليل دم', 'starts_at' => now()->addDays(9)->setTime(14, 0)]);
+        Medicine::query()->create([
+            'pet_id' => $luna->id, 'vet_profile_id' => $vet->id, 'name' => 'فيتامين للشعر', 'dose' => 'نصف مل', 'times_per_day' => 2,
+            'starts_on' => today()->subDays(2), 'ends_on' => today()->addDays(8), 'instructions' => 'بعد الطعام.',
+        ]);
+    }
+
+    private function occasions(User $sarah, User $omar, Pet $luna, Pet $simba): void
+    {
+        $this->planOccasion->create($omar, $simba, [
+            'kind' => 'outing', 'title' => 'نزهة القطط في الحديقة', 'about' => 'لقاء هادئ، والقطط بأطواقها.', 'starts_at' => now()->addDays(6)->setTime(13, 0),
+            'is_public' => true, 'max_guests' => 12, 'address' => 'الحديقة العامة', 'photo_id' => $this->photo('cat', MediaCollection::Pet, $omar), ...$this->place('حلب'),
+        ]);
+        $this->planOccasion->create($sarah, $luna, [
+            'kind' => 'marriage', 'title' => 'زواج لونا وسيمبا', 'starts_at' => now()->addDays(20)->setTime(15, 0), 'is_public' => false, 'guest_code' => $simba->qr->code, ...$this->place('دمشق'),
+        ]);
+    }
+
+    private function looks(Pet $luna): void
+    {
+        foreach ([['الأساسي', []], ['للسوارة', ['shape' => 'bracelet', 'dots' => 'round', 'ink' => '#0f5c46', 'accent' => '#7c3aed', 'caption' => 'أنا لونا']], ['عظمة', ['shape' => 'bone', 'center' => 'species', 'ink' => '#a3143a', 'accent' => '#f5b83d']]] as [$name, $look]) {
+            $this->saveDesign->add($luna, ['name' => $name, 'look' => [...Look::DEFAULT, ...$look]]);
+        }
     }
 
     private function person(string $name, string $login, string $role, string $governorate): User
@@ -96,13 +170,13 @@ final class DemoSeeder extends Seeder
     }
 
     /** @param array<string, mixed> $more */
-    private function pet(User $owner, string $name, string $species, string $gender, string $birthDate, string $photo, array $more = []): Pet
+    private function pet(User $owner, string $name, string $species, string $gender, string $birthDate, string $photo, string $breed, array $more = []): Pet
     {
         $speciesId = Species::query()->where('key', $species)->sole()->id;
 
         return $this->registerPet->handle($owner, [
             'name' => $name, 'species_id' => $speciesId, 'gender' => $gender, 'birth_date' => $birthDate, 'is_public' => true,
-            'breed_id' => Breed::query()->where('species_id', $speciesId)->firstOrFail()->id,
+            'breed_id' => Breed::query()->where('species_id', $speciesId)->where('slug', $breed)->sole()->id,
             'photo_id' => $this->photo($photo, MediaCollection::Pet, $owner),
             'governorate_id' => $owner->governorate_id, 'city_id' => $owner->city_id,
             ...$more,
@@ -160,8 +234,8 @@ final class DemoSeeder extends Seeder
         ]);
 
         $shelter = DB::table('organizations')->where('kind', 'shelter')->value('id');
-        foreach ([['مشمش', 'cat', 'female', 'catface'], ['بندق', 'dog', 'male', 'dogface']] as [$name, $species, $gender, $photo]) {
-            $this->pet($manager, $name, $species, $gender, '2024-03-01', $photo, ['organization_id' => $shelter])->update(['status' => PetStatus::ForAdoption]);
+        foreach ([['مشمش', 'cat', 'female', 'catface', 'mixed-breed'], ['بندق', 'dog', 'male', 'dogface', 'mixed-breed']] as [$name, $species, $gender, $photo, $breed]) {
+            $this->pet($manager, $name, $species, $gender, '2024-03-01', $photo, $breed, ['organization_id' => $shelter])->update(['status' => PetStatus::ForAdoption]);
         }
     }
 

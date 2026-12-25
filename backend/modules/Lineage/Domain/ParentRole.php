@@ -11,6 +11,12 @@ enum ParentRole: string
     case Sire = 'sire';
     case Dam = 'dam';
 
+    /** Who stands at a place in the tree: "sd" ends with d, so it is a mother. */
+    public static function at(string $place): self
+    {
+        return str_ends_with($place, 's') ? self::Sire : self::Dam;
+    }
+
     public function column(): string
     {
         return $this->value.'_id';

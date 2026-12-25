@@ -7,7 +7,7 @@ namespace Modules\Lineage\Http\Controllers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Modules\Lineage\Application\FamilyTree;
+use Modules\Lineage\Application\FamilyChart;
 use Modules\Lineage\Application\LinkParent;
 use Modules\Lineage\Application\RegisterLitter;
 use Modules\Lineage\Domain\Litter;
@@ -18,26 +18,26 @@ use Modules\Lineage\Http\Requests\LinkParentRequest;
 use Modules\Lineage\Http\Requests\LitterRequest;
 use Modules\Lineage\Http\Resources\ClaimResource;
 use Modules\Pets\Application\PetAccess;
+use Modules\Pets\Application\PetCard;
 use Modules\Pets\Domain\Gender;
-use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\RequestStatus;
-use Modules\Pets\Http\Resources\PetSummaryResource;
 use Modules\Shared\Domain\BusinessException;
 use Modules\Shared\Http\ApiResponse;
 use Modules\Shared\Http\ListRequest;
 
 final class LineageController
 {
-    public function __construct(private readonly PetAccess $access, private readonly FamilyTree $tree) {}
+    public function __construct(private readonly PetAccess $access, private readonly FamilyChart $chart) {}
 
     public function tree(Request $request, string $id): JsonResponse
     {
         $pet = $this->access->managed($request->user(), $id);
 
+        $chart = $this->chart->draw($pet);
+
         return ApiResponse::ok([
-            'ancestors' => (object) array_map(fn (Pet $ancestor) => new PetSummaryResource($ancestor), $this->tree->ancestors($pet)),
-            'siblings' => PetSummaryResource::collection($this->tree->siblings($pet)),
-            'offspring' => PetSummaryResource::collection($this->tree->offspring($pet)),
+            ...$chart,
+            'ancestors' => (object) $chart['ancestors'],
             'pending' => ParentClaim::query()->where('pet_id', $pet->id)->where('status', RequestStatus::Pending)->pluck('role'),
             'litters' => $pet->gender === Gender::Female
                 ? Litter::query()->where('dam_id', $pet->id)->orderByDesc('born_on')->limit(20)->get()->map(fn (Litter $litter): array => [
@@ -52,7 +52,7 @@ final class LineageController
 
     public function link(LinkParentRequest $request, string $id, LinkParent $link): JsonResponse
     {
-        $pet = $this->access->managed($request->user(), $id);
+        $pet = $this->access->writable($request->user(), $id);
         $role = ParentRole::from($request->validated('role'));
         $parent = $link->find($request->validated('parent_code'), $role, $pet->species_id, 'parent_code');
         $claim = $link->handle($request->user(), $pet, $parent, $role);
@@ -63,6 +63,7 @@ final class LineageController
     public function unlink(Request $request, string $id, ParentRole $role): JsonResponse
     {
         $this->access->managed($request->user(), $id)->update([$role->column() => null]);
+        PetCard::forget($id);
 
         return ApiResponse::ok(message: __('lineage::messages.unlinked'));
     }
@@ -72,6 +73,9 @@ final class LineageController
         $dam = $this->access->managed($request->user(), $id, ['owner']);
         if ($dam->gender === Gender::Male) {
             throw BusinessException::because('lineage::errors.not_dam', 409);
+        }
+        if ($dam->organization_id === null) {
+            $this->access->ensureRoom($request->user(), count($request->validated('newborns')));
         }
 
         $litter = $register->handle($request->user(), $dam, $request->validated());

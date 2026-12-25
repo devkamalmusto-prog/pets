@@ -11,8 +11,11 @@ use Modules\Health\Application\HealthCardSection;
 use Modules\Health\Application\LinkKnownVet;
 use Modules\Health\Application\ProtocolList;
 use Modules\Health\Application\RefreshCarePlan;
+use Modules\Health\Domain\Appointment;
 use Modules\Health\Domain\CareChanged;
 use Modules\Health\Domain\MedicalRecord;
+use Modules\Health\Domain\Medicine;
+use Modules\Health\Domain\MedicineDose;
 use Modules\Health\Domain\PetDoctor;
 use Modules\Health\Domain\Protocol;
 use Modules\Health\Domain\Reminder;
@@ -37,6 +40,9 @@ final class HealthServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         Relation::morphMap([
+            'appointment' => Appointment::class,
+            'medicine' => Medicine::class,
+            'medicine_dose' => MedicineDose::class,
             'medical_record' => MedicalRecord::class,
             'pet_doctor' => PetDoctor::class,
             'protocol' => Protocol::class,
