@@ -1,0 +1,31 @@
+{
+  "auth": {
+    "login_title": "Welcome back",
+    "login_sub": "Sign in with your email or phone number.",
+    "login": "Email or phone number",
+    "login_hint": "For example 0944123456",
+    "password": "Password",
+    "new_password": "New password",
+    "password_hint": "At least 8 characters with a letter and a number",
+    "forgot": "Forgot password",
+    "register_title": "Create your account",
+    "register_sub": "Free, and it takes a minute.",
+    "register_ask": "Create the account with these details?",
+    "register_body": "We send a confirmation code to your email or phone.",
+    "register_yes": "Yes, create",
+    "name": "Name",
+    "have_account": "I have an account",
+    "verify_title": "Confirm your account",
+    "verify_sub": "We sent a 6-digit code to {login}",
+    "code": "Confirmation code",
+    "confirm": "Confirm",
+    "resend": "Send a new code",
+    "later": "Later",
+    "forgot_title": "Recover your account",
+    "forgot_sub": "We send a code, then you choose a new password.",
+    "step_login": "Account",
+    "step_code": "Code",
+    "send_code": "Send the code",
+    "reset_ask": "Save the new password?"
+  }
+}

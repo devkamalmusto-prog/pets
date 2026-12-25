@@ -1,0 +1,184 @@
+{
+  "home": {
+    "search": "Search for a vet, a clinic or a pet",
+    "start": "Create your pet's card",
+    "lost": "Lost pets",
+    "dog_alt": "A golden retriever wearing a collar",
+    "totals": {
+      "pets": "Registered pets",
+      "vets": "Verified vets",
+      "organizations": "Clinics and organizations",
+      "reunited": "Pets back home"
+    },
+    "doors": {
+      "title": "Parts of the platform",
+      "vets": "Vets",
+      "clinics": "Clinics",
+      "shelters": "Shelters",
+      "stores": "Pet shops",
+      "adopt": "Adoption",
+      "community": "Community"
+    },
+    "card": {
+      "title": "Everything about your pet on one card",
+      "identity": "An identity with a QR code",
+      "identity_body": "Print it on the collar. It opens without an app.",
+      "health": "Vaccines and appointments",
+      "health_body": "Records sealed by the vet, and a reminder before each date.",
+      "family": "A family tree",
+      "family_body": "Parents and grandparents, with a warning about close kin.",
+      "lost": "Lost mode",
+      "lost_body": "One tap changes the card and alerts people nearby."
+    },
+    "sample": {
+      "dog": "Max",
+      "cat": "Luna",
+      "dog_kind": "Dog",
+      "cat_kind": "Cat",
+      "dog_breed": "Golden Retriever",
+      "cat_breed": "Tabby Persian",
+      "next": "Rabies vaccine",
+      "next_sub": "In 6 days",
+      "lost": "Call my owner",
+      "lost_sub": "The number shows only when I am lost",
+      "note": "A sample card. Try the buttons."
+    },
+    "steps": {
+      "title": "Four steps",
+      "account": "Create your account",
+      "account_body": "With an email or a phone number.",
+      "pet": "Add your pet",
+      "pet_body": "Species, name and photo.",
+      "tag": "Print the code",
+      "tag_body": "And hang it on the collar.",
+      "care": "Follow the dates",
+      "care_body": "We remind you before each vaccine."
+    },
+    "syria": {
+      "title": "In every Syrian governorate",
+      "body": "Choose your governorate to see its clinics, vets and shelters."
+    },
+    "faq": "Common questions"
+  },
+  "search": {
+    "title_for": "Results for {q}",
+    "start": "What are you looking for?",
+    "start_body": "Type a word, or choose a governorate or a species.",
+    "none": "Nothing matches",
+    "none_body": "Try a shorter word or clear some filters.",
+    "pet": "Pets",
+    "vet": "Vets",
+    "organization": "Places",
+    "post": "Posts",
+    "group": "Groups",
+    "one": {
+      "pet": "Pet",
+      "vet": "Vet",
+      "organization": "Place",
+      "post": "Post",
+      "group": "Group"
+    }
+  },
+  "adopt": {
+    "title": "Pets waiting for a home",
+    "sub": "Adoption is always free.",
+    "description": "Cats, dogs and other pets for free adoption from owners and shelters across Syria.",
+    "none": "No pets for adoption here right now",
+    "none_body": "Widen the area or come back later.",
+    "strip": "{name} needs a home",
+    "free": "Adoption is free",
+    "ask": "Adopt",
+    "ask_title": "Ask to adopt {name}",
+    "ask_confirm": "Send your request to adopt {name}?",
+    "ask_note": "The owner will see your name and phone number to reach you.",
+    "message": "Tell them about you and your home",
+    "message_hint": "Where do you live, and do you have other pets?"
+  },
+  "lost": {
+    "title": "Lost pets",
+    "sub": "Seen one of them? Tell the owner with one tap.",
+    "description": "Lost pet reports in Syria with photos and last seen places. Help them get home.",
+    "none": "No lost pets reported here",
+    "report": "Report a lost pet",
+    "seen_ago": "Last seen {ago}",
+    "last_seen": "Last seen",
+    "where": "Place",
+    "reward": "Reward",
+    "notes": "Notes",
+    "approach": "How to approach",
+    "page_title": "{name} is lost in {area}",
+    "call": "Call the owner",
+    "i_saw": "I saw this pet",
+    "details": "Report details",
+    "sighting_ask": "Send this sighting to the owner?",
+    "sighting_body": "They get the place and time at once.",
+    "where_seen": "Where did you see it?",
+    "when_seen": "When?",
+    "your_phone": "Your phone, if you like"
+  },
+  "card": {
+    "title": "{name}'s card",
+    "description": "{name}, {kind}, {area}. Digital identity card on Pety.",
+    "lost_description": "{name} is lost. {kind}, last seen in {area}. If you see it, tell the owner.",
+    "lost_strip": "This pet is lost",
+    "help": "Help",
+    "kept_by": "Kept by",
+    "owned_by": "Owner",
+    "sealed": "Sealed by a vet",
+    "no_vaccines": "No vaccines on record"
+  },
+  "scan": {
+    "lost": "{name} is lost",
+    "lost_sub": "Stay close if you can, and call now.",
+    "found": "Did you find {name}?",
+    "found_sub": "Send your location to the owner.",
+    "call": "Call the owner",
+    "send_place": "Send my location to the owner",
+    "send_ask": "Send this location to the owner?",
+    "send_body": "Only the spot you chose is sent.",
+    "full_card": "Full card"
+  },
+  "care": {
+    "title": "Caring for {name}",
+    "with": "In the care of {name}",
+    "until": "Until {date}",
+    "guide": "Care guide",
+    "notes": "Notes from the owner"
+  },
+  "profile": {
+    "person_description": "Pets and posts by {name} on Pety."
+  },
+  "feed": {
+    "title": "Community",
+    "description": "Stories, tips and questions from pet owners in Syria.",
+    "everyone": "Everyone",
+    "following": "Following",
+    "groups": "Groups",
+    "sign_in": "Sign in to see who you follow",
+    "no_following": "Nothing new from those you follow",
+    "no_following_body": "Follow pets and people to see them here.",
+    "post_title": "Post by {name}",
+    "your_comment": "Your comment",
+    "sign_in_comment": "Sign in to comment",
+    "comment_ask": "Publish this comment?",
+    "comment_delete": "Delete this comment?",
+    "no_comments": "Be the first to comment"
+  },
+  "groups": {
+    "title": "Groups",
+    "description": "Groups by species and governorate for pet owners.",
+    "create": "New group",
+    "create_ask": "Create this group?",
+    "none": "No groups here yet",
+    "name": "Group name",
+    "about": "About",
+    "cover": "Group picture",
+    "members": "1 member | {n} members",
+    "join": "Join",
+    "leave": "Leave",
+    "join_ask": "Join {name}?",
+    "leave_ask": "Leave {name}?",
+    "join_yes": "Yes, join",
+    "leave_yes": "Yes, leave"
+  }
+}

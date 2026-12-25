@@ -1,0 +1,89 @@
+<script setup lang="ts">
+const { items, isOpen } = useNav()
+const { me, ready, unread } = useSession()
+const { locale } = useI18n()
+const switchTo = useSwitchLocalePath()
+const other = computed(() => locale.value === 'ar' ? 'en' : 'ar')
+const menu = ref(false)
+</script>
+
+<template>
+  <header class="no-print sticky top-0 z-30 border-b border-line bg-card">
+    <div class="wrap flex h-15 items-center gap-4 md:h-19 lg:gap-6">
+      <ShellLogo />
+      <nav
+        :aria-label="$t('nav.main')"
+        class="mx-auto hidden gap-1 md:flex"
+      >
+        <UiLink
+          v-for="item in items"
+          :key="item.to"
+          :to="item.to"
+          :aria-current="isOpen(item.to) ? 'page' : undefined"
+          class="flex h-13 items-center gap-2.5 rounded-2xl px-3 font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white lg:px-4.5"
+        >
+          <UiIcon
+            :name="item.icon"
+            :size="26"
+          />
+          {{ item.label }}
+        </UiLink>
+      </nav>
+      <div class="ms-auto flex items-center gap-1 md:ms-0">
+        <UiButton
+          to="/search"
+          tone="ghost"
+          icon="search"
+          class="hidden md:inline-flex"
+          :label="$t('nav.search')"
+        />
+        <NuxtLink
+          :to="switchTo(other)"
+          :lang="other"
+          class="grid h-11 place-items-center rounded-xl px-2.5 text-[15px] font-bold text-brand hover:bg-well"
+        >
+          {{ $t('nav.language') }}
+        </NuxtLink>
+        <template v-if="me">
+          <span class="relative">
+            <UiButton
+              to="/app/notifications"
+              tone="ghost"
+              icon="bell"
+              :label="$t('nav.notifications')"
+            />
+            <span
+              v-if="unread"
+              class="pointer-events-none absolute end-2.5 top-2.5 size-3 rounded-full border-2 border-card bg-red"
+            />
+          </span>
+          <button
+            type="button"
+            :aria-label="$t('nav.menu')"
+            aria-haspopup="dialog"
+            @click="menu = true"
+          >
+            <UiAvatar
+              :media="me.avatar"
+              :size="44"
+              ring="mint"
+            />
+          </button>
+        </template>
+        <UiButton
+          v-else
+          to="/login"
+          size="sm"
+          icon="log-in"
+          :class="{ invisible: !ready }"
+        >
+          {{ $t('nav.login') }}
+        </UiButton>
+      </div>
+    </div>
+    <ShellMenu
+      v-if="me"
+      v-model="menu"
+    />
+  </header>
+</template>

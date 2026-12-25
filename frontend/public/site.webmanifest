@@ -1,0 +1,13 @@
+{
+  "name": "Pety | بيتي",
+  "short_name": "Pety",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f4ff",
+  "theme_color": "#3e0a69",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
