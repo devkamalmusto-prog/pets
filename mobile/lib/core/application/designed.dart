@@ -22,6 +22,7 @@ const Json designed = {
     'zoom': 6,
   },
   'service': <String, dynamic>{'closed': false, 'message': null},
+  'app_links': <String, dynamic>{},
   'community': <String, dynamic>{'photos_per_post': 4},
   'tags': <String, dynamic>{'designs_per_pet': 12},
   'tag_colors': <String, dynamic>{},

@@ -3,7 +3,7 @@ import type { ReferenceField } from '#layers/admin/shared/types/admin'
 /** The parts of the control page. Groups the API adds later land in the last one by themselves. */
 export const CONTROL_PARTS = {
   face: ['look', 'brand', 'home', 'menus', 'banner', 'contact', 'map', 'tag_colors'],
-  running: ['service'],
+  running: ['service', 'app_links'],
   limits: [] as string[],
 }
 

@@ -79,6 +79,12 @@ final class ScreenSettings
                 Field::pin('center')->required()->default(['lat' => 34.9, 'lng' => 38.2]),
                 Field::number('zoom', 3, 16)->required()->default(6),
             ], shared: true),
+            // Who may open links of the site inside the phone app, as Google and Apple ask for it.
+            new SettingGroup('app_links', 'smartphone', fn (): array => [
+                Field::text('android_app', 160),
+                Field::text('android_prints', 400),
+                Field::text('apple_app', 160),
+            ], shared: true),
             new SettingGroup('service', 'power', fn (): array => [
                 Field::toggle('closed')->default(false),
                 Field::longText('message', 400),

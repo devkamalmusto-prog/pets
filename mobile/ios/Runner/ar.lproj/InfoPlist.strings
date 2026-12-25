@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "بيتي";
+"NSCameraUsageDescription" = "لقراءة الرمز على طوق الحيوان والتقاط صورته.";
+"NSPhotoLibraryUsageDescription" = "لإضافة صور حيوانك وأوراقه.";
+"NSPhotoLibraryAddUsageDescription" = "لحفظ بطاقة الحيوان ورمزه في صورك.";
+"NSLocationWhenInUseUsageDescription" = "لتحديد مكان فقدان الحيوان أو مشاهدته، وعرض ما هو قريب منك.";

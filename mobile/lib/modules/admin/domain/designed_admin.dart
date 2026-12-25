@@ -27,7 +27,7 @@ const listIcons = <String, String>{
 /// The parts of the control page. Groups the API adds later land in the last one by themselves.
 const controlParts = <String, List<String>>{
   'face': ['look', 'brand', 'home', 'menus', 'banner', 'contact', 'map', 'tag_colors'],
-  'running': ['service'],
+  'running': ['service', 'app_links'],
   'limits': [],
 };
 

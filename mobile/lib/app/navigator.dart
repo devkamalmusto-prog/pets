@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart' show MaterialPage;
 
 import '../core/application/ports.dart';
 import '../core/application/session.dart';
+import '../core/application/words.dart';
 import 'menu.dart';
 import 'missing_page.dart';
 import 'shell.dart';
@@ -107,11 +108,22 @@ class AppNavigation implements Navigation {
 
   /// A page behind a sign-in sends the visitor there first and brings them back after it.
   Future<String?> _guard(BuildContext _, GoRouterState state) async {
+    if (plain(state.uri) case final address?) return address;
     final stop = _guards[state.topRoute?.path];
     if (stop == null || stop.isOpen) return null;
     await _session.settle();
     if (!_session.signedIn) return signIn('${state.uri}');
     return stop.permission == null || _session.can(stop.permission!) ? null : missingPath;
+  }
+
+  static final _language = RegExp('^/(?:${Words.languages.join('|')})(?=/|\$)');
+
+  /// A link of the site as an address of the app, or null when it is one already. The person reads the page in their own
+  /// language, whatever the link names.
+  static String? plain(Uri link) {
+    final path = link.path.replaceFirst(_language, '');
+    final address = '${Uri(path: path.isEmpty ? '/' : path, query: link.hasQuery ? link.query : null)}';
+    return address == '$link' ? null : address;
   }
 
   static String signIn(String next) => '${Uri(path: '/login', queryParameters: {'next': next})}';

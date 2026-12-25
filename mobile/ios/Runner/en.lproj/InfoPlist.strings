@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Pety";
+"NSCameraUsageDescription" = "To read the code on a pet’s collar, and to take its photo.";
+"NSPhotoLibraryUsageDescription" = "To add photos of your pet and its papers.";
+"NSPhotoLibraryAddUsageDescription" = "To save a pet’s card and code to your photos.";
+"NSLocationWhenInUseUsageDescription" = "To mark where a pet was lost or seen, and to show what is near you.";

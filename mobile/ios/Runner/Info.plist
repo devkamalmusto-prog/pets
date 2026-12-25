@@ -66,5 +66,22 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>To read the code on a pet’s collar, and to take its photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>To add photos of your pet and its papers.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>To save a pet’s card and code to your photos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>To mark where a pet was lost or seen, and to show what is near you.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 </dict>
 </plist>

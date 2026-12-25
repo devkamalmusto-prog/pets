@@ -12,6 +12,7 @@ export interface Settings {
   contact: Partial<Record<'phone' | 'email' | 'whatsapp' | 'facebook' | 'instagram' | 'telegram' | 'youtube', string | null>>
   map: { tiles: string, center: GeoPoint, zoom: number }
   service: { closed: boolean, message: string | null }
+  app_links: Partial<Record<'android_app' | 'android_prints' | 'apple_app', string | null>>
   community: { photos_per_post: number }
   tags: { designs_per_pet: number }
   tag_colors: Record<string, string | null>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark inside the part of an icon that no phone cuts away. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/mark_white" android:insetLeft="23%" android:insetTop="24%" android:insetRight="23%" android:insetBottom="25%" />
