@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Shared\Application\Reference;
 
+use Closure;
 use Illuminate\Validation\Rule;
 
 /** One field of a managed list: its validation rules, and what the admin form needs to draw it. */
@@ -15,6 +16,11 @@ final class Field
 
     /** @var list<string> */
     private array $choices = [];
+
+    /** @var array{int|float, int|float}|null */
+    private ?array $between = null;
+
+    private mixed $default = null;
 
     /** @param list<mixed> $rules */
     private function __construct(
@@ -41,7 +47,10 @@ final class Field
 
     public static function number(string $name, int $min = 0, int $max = 100000): self
     {
-        return new self($name, 'number', ['integer', "between:{$min},{$max}"]);
+        $field = new self($name, 'number', ['integer', "between:{$min},{$max}"]);
+        $field->between = [$min, $max];
+
+        return $field;
     }
 
     /** @param string ...$rules more rules, such as lt:price_usd */
@@ -88,6 +97,36 @@ final class Field
         return $field;
     }
 
+    /**
+     * Parts that can be hidden and put in order. The value holds the shown ones, first to last.
+     *
+     * @param  list<string>  $choices
+     */
+    public static function order(string $name, array $choices): self
+    {
+        $field = new self($name, 'order', []);
+        $field->choices = $choices;
+
+        return $field;
+    }
+
+    public static function color(string $name): self
+    {
+        return new self($name, 'color', ['string', 'regex:/^#[0-9a-f]{6}$/i']);
+    }
+
+    /** An address outside the platform. */
+    public static function link(string $name): self
+    {
+        return new self($name, 'link', ['string', 'max:300', 'url:https,http']);
+    }
+
+    /** A picture of the site itself, uploaded by the team. */
+    public static function picture(string $name): self
+    {
+        return new self($name, 'picture', ['uuid', Rule::exists('media', 'id')->where('collection', 'site')->withoutTrashed()]);
+    }
+
     /** A drop-down fed by another managed list. */
     public static function reference(string $name, string $list, string $table): self
     {
@@ -102,6 +141,19 @@ final class Field
         $this->required = true;
 
         return $this;
+    }
+
+    /** What a setting holds until someone changes it. */
+    public function default(mixed $value): self
+    {
+        $this->default = $value;
+
+        return $this;
+    }
+
+    public function initial(): mixed
+    {
+        return $this->default;
     }
 
     /** @return array<string, mixed> */
@@ -123,6 +175,7 @@ final class Field
                 $this->name => [$presence, 'array'],
                 $this->name.'.*' => [Rule::in($this->choices)],
             ],
+            'order' => [$this->name => ['present', 'array', $this->eachOnce(...)]],
             'pin' => [
                 $this->name => [$presence, 'array:lat,lng'],
                 $this->name.'.lat' => ["required_with:{$this->name}", 'numeric', 'between:-90,90'],
@@ -141,6 +194,15 @@ final class Field
             'required' => $this->required,
             'options' => $this->options,
             'choices' => $this->choices,
+            'between' => $this->between,
+            'default' => $this->default,
         ], fn (mixed $value): bool => $value !== null && $value !== []);
+    }
+
+    private function eachOnce(string $attribute, mixed $value, Closure $fail): void
+    {
+        if (array_diff($value, $this->choices) !== [] || count($value) !== count(array_unique($value))) {
+            $fail('validation.in')->translate();
+        }
     }
 }

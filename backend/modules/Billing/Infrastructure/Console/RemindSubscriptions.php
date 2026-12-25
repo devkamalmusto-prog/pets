@@ -7,20 +7,19 @@ namespace Modules\Billing\Infrastructure\Console;
 use Illuminate\Console\Command;
 use Modules\Billing\Domain\Subscription;
 use Modules\Identity\Application\Notify;
+use Modules\Shared\Application\Settings\Settings;
 
 final class RemindSubscriptions extends Command
 {
-    private const int DAYS_AHEAD = 5;
-
     protected $signature = 'billing:remind';
 
     protected $description = 'Tell people whose subscription ends this week and who have not renewed it';
 
-    public function handle(Notify $notify): int
+    public function handle(Notify $notify, Settings $settings): int
     {
         Subscription::query()->running()
             ->whereNull('reminded_at')
-            ->where('ends_on', '<=', today()->addDays(self::DAYS_AHEAD))
+            ->where('ends_on', '<=', today()->addDays($settings->int('billing.remind_days')))
             ->whereNotExists(fn ($later) => $later->from('subscriptions', 'later')
                 ->whereColumn('later.user_id', 'subscriptions.user_id')->where('later.status', 'active')->whereNull('later.deleted_at')
                 ->whereColumn('later.ends_on', '>', 'subscriptions.ends_on'))

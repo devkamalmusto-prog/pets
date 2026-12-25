@@ -11,29 +11,28 @@ use Modules\Health\Domain\Medicine;
 use Modules\Health\Domain\Reminder;
 use Modules\Identity\Application\Notify;
 use Modules\Pets\Domain\Pet;
+use Modules\Shared\Application\Settings\Settings;
 
 final class SendReminders extends Command
 {
-    private const int DAYS_AHEAD = 7;
-
     protected $signature = 'care:remind';
 
     protected $description = 'Tell owners about appointments in the coming week';
 
-    public function handle(Notify $notify): int
+    public function handle(Notify $notify, Settings $settings): int
     {
-        $this->routines($notify);
+        $this->routines($notify, $settings->int('visits.remind_days'));
         $this->appointments($notify);
         $this->medicines($notify);
 
         return self::SUCCESS;
     }
 
-    private function routines(Notify $notify): void
+    private function routines(Notify $notify, int $days): void
     {
         Reminder::query()
             ->whereNull('notified_at')
-            ->where('due_on', '<=', today()->addDays(self::DAYS_AHEAD))
+            ->where('due_on', '<=', today()->addDays($days))
             ->whereHas('pet')
             ->with(['pet.owner', 'protocol'])
             ->lazyById(200)

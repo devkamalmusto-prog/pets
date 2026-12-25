@@ -6,7 +6,10 @@ namespace Modules\Tags\Infrastructure;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Modules\Pets\Application\Contracts\CardSection;
+use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
+use Modules\Shared\Application\Settings\SettingGroup;
+use Modules\Shared\Application\Settings\SettingRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 use Modules\Tags\Application\DesignCardSection;
 use Modules\Tags\Application\PrintProductList;
@@ -27,5 +30,8 @@ final class TagsServiceProvider extends ModuleServiceProvider
 
         Relation::morphMap(['qr_design' => QrDesign::class, 'print_product' => PrintProduct::class, 'print_order' => PrintOrder::class]);
         $this->app->make(ReferenceRegistry::class)->add(new PrintProductList);
+        $this->app->make(SettingRegistry::class)->add(new SettingGroup('tags', 'qr-code', fn (): array => [
+            Field::number('designs_per_pet', 1, 100)->required()->default(12),
+        ]));
     }
 }

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Shared\Application\Reference;
 
-use Illuminate\Support\Facades\Cache;
+use Modules\Shared\Application\Caching\CacheArea;
+use Modules\Shared\Application\Caching\PlatformCache;
 use Modules\Shared\Application\TextNormalizer;
 use Modules\Shared\Domain\Model;
 use Modules\Shared\Domain\ValueObjects\TranslatedText;
@@ -13,6 +14,8 @@ use Modules\Shared\Domain\ValueObjects\TranslatedText;
 final class ReferenceOptions
 {
     private const int LIMIT = 500;
+
+    public function __construct(private readonly PlatformCache $cache) {}
 
     /** @return list<array<string, mixed>> */
     public function get(ReferenceList $list, ?string $parent = null, ?string $term = null): array
@@ -31,18 +34,16 @@ final class ReferenceOptions
         ));
     }
 
-    public static function forget(ReferenceList $list): void
+    /** The site shows these names on every page, so its kept pages go too. */
+    public function forget(): void
     {
-        Cache::put("options:{$list->key()}:version", (string) now()->getTimestampMs());
+        $this->cache->clear(CacheArea::Options, CacheArea::Site, CacheArea::Pages, CacheArea::Cards);
     }
 
     /** @return list<array<string, mixed>> */
     private function all(ReferenceList $list, ?string $parent): array
     {
-        $version = Cache::get("options:{$list->key()}:version", '0');
-        $key = implode(':', ['options', $list->key(), $version, app()->getLocale(), $parent ?? '-']);
-
-        return Cache::remember($key, now()->addDay(), function () use ($list, $parent): array {
+        return $this->cache->remember(CacheArea::Options, implode(':', [$list->key(), app()->getLocale(), $parent ?? '-']), function () use ($list, $parent): array {
             $query = $list->options()->limit(self::LIMIT);
 
             if ($parent !== null && $list->parent() !== null) {

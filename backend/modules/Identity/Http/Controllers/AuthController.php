@@ -19,6 +19,7 @@ use Modules\Identity\Http\Requests\ResetPasswordRequest;
 use Modules\Identity\Http\Requests\SignInRequest;
 use Modules\Identity\Http\Requests\VerifyRequest;
 use Modules\Identity\Http\Resources\AccountResource;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Http\ApiResponse;
 
 final class AuthController
@@ -107,7 +108,7 @@ final class AuthController
     {
         $token = $user->createToken(
             mb_substr((string) $request->userAgent(), 0, 120) ?: 'web',
-            expiresAt: now()->addMinutes((int) config('sanctum.expiration')),
+            expiresAt: now()->addDays(app(Settings::class)->int('accounts.session_days')),
         );
 
         return ApiResponse::ok(

@@ -11,6 +11,9 @@ use Modules\Lineage\Domain\ParentClaim;
 use Modules\Lineage\Domain\WrittenRelative;
 use Modules\Pets\Application\Contracts\CardSection;
 use Modules\Pets\Domain\Pet;
+use Modules\Shared\Application\Reference\Field;
+use Modules\Shared\Application\Settings\SettingGroup;
+use Modules\Shared\Application\Settings\SettingRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 
 final class LineageServiceProvider extends ModuleServiceProvider
@@ -25,6 +28,10 @@ final class LineageServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         Relation::morphMap(['litter' => Litter::class, 'parent_claim' => ParentClaim::class, 'written_relative' => WrittenRelative::class]);
+
+        $this->app->make(SettingRegistry::class)->add(new SettingGroup('family', 'network', fn (): array => [
+            Field::number('written_per_pet', 5, 500)->required()->default(60),
+        ]));
 
         // A pet that appears in another pet's family tree can never be erased.
         Pet::resolveRelationUsing('fathered', fn (Pet $pet) => $pet->hasMany(Pet::class, 'sire_id'));

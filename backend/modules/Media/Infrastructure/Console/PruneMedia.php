@@ -34,6 +34,9 @@ final class PruneMedia extends Command
             }
         }
 
+        // Pictures of the site itself are named inside its settings.
+        $query->whereRaw("NOT EXISTS (SELECT 1 FROM settings WHERE settings.values::text LIKE '%' || media.id || '%')");
+
         $count = 0;
         $query->lazyById(200)->each(function (Media $media) use (&$count): void {
             Storage::disk($media->disk)->delete($media->paths());

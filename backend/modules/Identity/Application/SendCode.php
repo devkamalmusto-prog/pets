@@ -13,13 +13,12 @@ use Modules\Identity\Domain\Permission;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Domain\VerificationCode;
 use Modules\Identity\Infrastructure\Mail\CodeMail;
+use Modules\Shared\Application\Settings\Settings;
 
 /** One live code per person and purpose, sent to one email or phone. Only its hash is stored. */
 final class SendCode
 {
-    private const int MINUTES = 15;
-
-    public function __construct(private readonly SmsGateway $sms) {}
+    public function __construct(private readonly SmsGateway $sms, private readonly Settings $settings) {}
 
     public function handle(User $user, CodePurpose $purpose, Login $to): void
     {
@@ -29,6 +28,7 @@ final class SendCode
             return;
         }
 
+        $minutes = $this->settings->int('accounts.code_minutes');
         $code = $trial ?? (string) random_int(100000, 999999);
         VerificationCode::query()->where('user_id', $user->id)->where('purpose', $purpose)->forceDelete();
         VerificationCode::query()->create([
@@ -36,12 +36,12 @@ final class SendCode
             'purpose' => $purpose,
             'sent_to' => $to->value,
             'code_hash' => Hash::make($code),
-            'expires_at' => now()->addMinutes(self::MINUTES),
+            'expires_at' => now()->addMinutes($minutes),
         ]);
 
         match (true) {
-            $to->isEmail() => Mail::to($to->value)->locale(app()->getLocale())->queue(new CodeMail($purpose, $code, self::MINUTES)),
-            $trial === null => SendText::dispatch($to->value, __("identity::messages.code_{$purpose->value}", ['code' => $code, 'minutes' => self::MINUTES])),
+            $to->isEmail() => Mail::to($to->value)->locale(app()->getLocale())->queue(new CodeMail($purpose, $code, $minutes)),
+            $trial === null => SendText::dispatch($to->value, __("identity::messages.code_{$purpose->value}", ['code' => $code, 'minutes' => $minutes])),
             default => null,
         };
     }

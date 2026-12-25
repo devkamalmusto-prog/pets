@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Modules\Content\Http;
 
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Modules\Content\Domain\Faq;
 use Modules\Content\Domain\Page;
 use Modules\Content\Domain\SiteText;
+use Modules\Shared\Application\Caching\CacheArea;
+use Modules\Shared\Application\Caching\PlatformCache;
 use Modules\Shared\Http\ApiResponse;
 
 final class SiteController
@@ -17,9 +18,9 @@ final class SiteController
     private const int SITEMAP_CHUNK = 5000;
 
     /** Copy, questions and real totals for the public site, in one small answer. */
-    public function show(): JsonResponse
+    public function show(PlatformCache $cache): JsonResponse
     {
-        $site = Cache::flexible('site:'.app()->getLocale(), [60, 600], fn (): array => [
+        $site = $cache->remember(CacheArea::Site, app()->getLocale(), fn (): array => [
             'texts' => SiteText::query()->get()->mapWithKeys(fn (SiteText $text): array => [$text->key => (string) $text->value])->all(),
             'faqs' => Faq::query()->orderBy('sort')->orderBy('id')->limit(30)->get()
                 ->map(fn (Faq $faq): array => ['question' => (string) $faq->question, 'answer' => (string) $faq->answer])->all(),
@@ -33,8 +34,7 @@ final class SiteController
                 SQL),
         ]);
 
-        return ApiResponse::ok([...$site, 'faqs' => $site['faqs'], 'texts' => (object) $site['texts']])
-            ->withHeaders(['Cache-Control' => 'public, max-age=60, stale-while-revalidate=600']);
+        return ApiResponse::ok([...$site, 'texts' => (object) $site['texts']]);
     }
 
     public function page(string $slug): JsonResponse

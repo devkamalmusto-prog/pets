@@ -25,7 +25,10 @@ use Modules\Pets\Application\Contracts\CardSection;
 use Modules\Pets\Application\PetCard;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\PetChanged;
+use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
+use Modules\Shared\Application\Settings\SettingGroup;
+use Modules\Shared\Application\Settings\SettingRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 
 final class HealthServiceProvider extends ModuleServiceProvider
@@ -62,6 +65,12 @@ final class HealthServiceProvider extends ModuleServiceProvider
         Event::listen(VetApproved::class, LinkKnownVet::class);
 
         $this->app->make(ReferenceRegistry::class)->add(new ProtocolList);
+        $this->app->make(SettingRegistry::class)->add(new SettingGroup('visits', 'stethoscope', fn (): array => [
+            Field::number('pin_minutes', 2, 240)->required()->default(15),
+            Field::number('pin_tries', 3, 20)->required()->default(5),
+            Field::number('access_hours', 1, 168)->required()->default(4),
+            Field::number('remind_days', 1, 60)->required()->default(7),
+        ]));
         $this->commands([SendReminders::class]);
     }
 }

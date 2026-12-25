@@ -21,7 +21,7 @@ use Modules\Shared\Http\Resources\ReferenceResource;
 /** One admin CRUD for every managed list. */
 final class ReferenceController
 {
-    public function __construct(private readonly ReferenceRegistry $registry, private readonly TrashBin $trash) {}
+    public function __construct(private readonly ReferenceRegistry $registry, private readonly TrashBin $trash, private readonly ReferenceOptions $options) {}
 
     public function lists(): JsonResponse
     {
@@ -82,7 +82,7 @@ final class ReferenceController
     {
         $definition = $this->authorized($list);
         $definition->query()->findOrFail($id)->delete();
-        ReferenceOptions::forget($definition);
+        $this->options->forget();
 
         return ApiResponse::ok(message: __('shared::messages.deleted'));
     }
@@ -111,7 +111,7 @@ final class ReferenceController
 
     private function saved(ReferenceList $list, Model $record, string $message, int $status = 200): JsonResponse
     {
-        ReferenceOptions::forget($list);
+        $this->options->forget();
         ReferenceResource::using($list);
 
         return ApiResponse::ok(new ReferenceResource($record), __("shared::messages.{$message}"), status: $status);

@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Modules\Content\Http;
 
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Modules\Shared\Application\Caching\CacheArea;
+use Modules\Shared\Application\Caching\PlatformCache;
 use Modules\Shared\Http\ApiResponse;
 
 /** What the admin sees first: totals, what is waiting, and the last month's growth. */
@@ -14,9 +15,9 @@ final class OverviewController
 {
     private const int DAYS = 30;
 
-    public function __invoke(): JsonResponse
+    public function __invoke(PlatformCache $cache): JsonResponse
     {
-        return ApiResponse::ok(Cache::flexible('overview:'.app()->getLocale(), [30, 600], fn (): array => [
+        return ApiResponse::ok($cache->remember(CacheArea::Overview, app()->getLocale(), fn (): array => [
             ...$this->totals(), 'growth' => $this->growth(), 'by_governorate' => $this->byGovernorate(),
         ]));
     }

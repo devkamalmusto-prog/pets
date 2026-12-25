@@ -6,8 +6,9 @@ namespace Modules\Search\Application;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Cache;
 use Modules\Search\Domain\SearchDocument;
+use Modules\Shared\Application\Caching\CacheArea;
+use Modules\Shared\Application\Caching\PlatformCache;
 use Modules\Shared\Application\TextNormalizer;
 use Modules\Shared\Domain\ValueObjects\GeoPoint;
 
@@ -16,6 +17,8 @@ final class SearchPlatform
 {
     /** A very common word matches a great many rows. Only this many are scored, which keeps the slowest search fast. */
     private const int MAX_SCORED = 3000;
+
+    public function __construct(private readonly PlatformCache $cache) {}
 
     /**
      * @param  array<string, mixed>  $filters
@@ -56,7 +59,7 @@ final class SearchPlatform
         unset($filters['type'], $filters['page'], $filters['per_page'], $filters['q']);
         ksort($filters);
 
-        return Cache::flexible('search-counts:'.sha1($words.json_encode($filters)), [30, 300], fn (): array => $this->matching($words, $filters)
+        return $this->cache->remember(CacheArea::Search, sha1($words.json_encode($filters)), fn (): array => $this->matching($words, $filters)
             ->toBase()->selectRaw('type, COUNT(*) AS total')->groupBy('type')->pluck('total', 'type')
             ->map(fn (mixed $total): int => (int) $total)->all());
     }

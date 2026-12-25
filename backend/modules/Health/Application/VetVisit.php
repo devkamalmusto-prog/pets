@@ -11,20 +11,19 @@ use Modules\Identity\Application\Notify;
 use Modules\Identity\Domain\User;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\QrToken;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Domain\BusinessException;
 
 /** The owner shows a short code; the vet types it in; the pet's file opens for a few hours. */
 final class VetVisit
 {
-    private const int PIN_ATTEMPTS = 5;
-
-    public function __construct(private readonly Notify $notify) {}
+    public function __construct(private readonly Notify $notify, private readonly Settings $settings) {}
 
     /** @return array{pin: string, expires_at: string} */
     public function issuePin(Pet $pet): array
     {
         $pin = (string) random_int(100000, 999999);
-        $expires = now()->addMinutes((int) config('pety.vet_pin_minutes'));
+        $expires = now()->addMinutes($this->settings->int('visits.pin_minutes'));
         $pet->qr->update(['vet_pin_hash' => Hash::make($pin), 'vet_pin_expires_at' => $expires, 'vet_pin_attempts' => 0]);
 
         return ['pin' => $pin, 'expires_at' => $expires->toIso8601String()];
@@ -33,7 +32,7 @@ final class VetVisit
     public function open(VetProfile $vet, string $code, string $pin): VetAccess
     {
         $qr = QrToken::query()->where('code', mb_strtoupper($code))->whereHas('pet')->with('pet.owner')->first();
-        $live = $qr?->vet_pin_expires_at?->isFuture() && $qr->vet_pin_attempts < self::PIN_ATTEMPTS;
+        $live = $qr?->vet_pin_expires_at?->isFuture() && $qr->vet_pin_attempts < $this->settings->int('visits.pin_tries');
 
         if ($qr === null || ! $live || ! Hash::check($pin, (string) $qr->vet_pin_hash)) {
             $qr?->increment('vet_pin_attempts');
@@ -44,7 +43,7 @@ final class VetVisit
         $access = VetAccess::query()->create([
             'pet_id' => $qr->pet_id,
             'vet_user_id' => $vet->user_id,
-            'expires_at' => now()->addHours((int) config('pety.vet_access_hours')),
+            'expires_at' => now()->addHours($this->settings->int('visits.access_hours')),
         ])->refresh();
         $this->notify->handle($qr->pet->owner, 'health::notifications.file_opened', ['pet' => $qr->pet->name, 'vet' => $vet->user->name], "/app/pets/{$qr->pet_id}", 'stethoscope');
 

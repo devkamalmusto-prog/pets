@@ -14,7 +14,10 @@ use Modules\Billing\Domain\PaymentMethod;
 use Modules\Billing\Domain\Plan;
 use Modules\Billing\Domain\Subscription;
 use Modules\Billing\Infrastructure\Console\RemindSubscriptions;
+use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
+use Modules\Shared\Application\Settings\SettingGroup;
+use Modules\Shared\Application\Settings\SettingRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 
 final class BillingServiceProvider extends ModuleServiceProvider
@@ -36,6 +39,9 @@ final class BillingServiceProvider extends ModuleServiceProvider
             'payment' => Payment::class,
         ]);
         $this->app->make(ReferenceRegistry::class)->add(new PlanList, new PaymentMethodList);
+        $this->app->make(SettingRegistry::class)->add(new SettingGroup('billing', 'credit-card', fn (): array => [
+            Field::number('remind_days', 1, 60)->required()->default(5),
+        ]));
         $this->commands([RemindSubscriptions::class]);
     }
 }

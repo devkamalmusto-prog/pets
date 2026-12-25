@@ -7,16 +7,19 @@ namespace Modules\Tags\Application;
 use Illuminate\Support\Facades\DB;
 use Modules\Pets\Application\PetCard;
 use Modules\Pets\Domain\Pet;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Domain\BusinessException;
 use Modules\Tags\Domain\QrDesign;
 
 final class SaveDesign
 {
+    public function __construct(private readonly Settings $settings) {}
+
     /** @param array{name: string, look: array<string, string|null>} $fields */
     public function add(Pet $pet, array $fields): QrDesign
     {
         $count = QrDesign::query()->where('pet_id', $pet->id)->count();
-        if ($count >= QrDesign::PER_PET) {
+        if ($count >= $this->settings->int('tags.designs_per_pet')) {
             throw BusinessException::because('tags::errors.too_many', 409);
         }
 

@@ -21,6 +21,7 @@ enum Permission: string
     case ViewAudit = 'audit.view';
     case ManageBilling = 'billing.manage';
     case ManageMessaging = 'messaging.manage';
+    case ManagePlatform = 'platform.manage';
 
     /** @return list<string> */
     public static function values(): array

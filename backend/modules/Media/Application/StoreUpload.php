@@ -11,6 +11,7 @@ use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\ImageInterface;
 use Modules\Media\Domain\Media;
 use Modules\Media\Domain\MediaCollection;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Domain\BusinessException;
 use Throwable;
 
@@ -20,9 +21,7 @@ use Throwable;
  */
 final class StoreUpload
 {
-    private const int THUMB_EDGE = 360;
-
-    public function __construct(private readonly ImageManager $images) {}
+    public function __construct(private readonly ImageManager $images, private readonly Settings $settings) {}
 
     public function handle(UploadedFile $file, MediaCollection $collection, ?string $uploaderId): Media
     {
@@ -60,9 +59,11 @@ final class StoreUpload
             throw BusinessException::because('media::errors.unreadable_image', field: 'file');
         }
 
-        $full = $this->webp($image->scaleDown($collection->maxEdge(), $collection->maxEdge()));
+        $edge = min($collection->maxEdge(), $collection->isPrivate() ? PHP_INT_MAX : $this->settings->int('files.photo_edge'));
+        $full = $this->webp($image->scaleDown($edge, $edge));
         $size = ['width' => $image->width(), 'height' => $image->height()];
-        $thumb = $this->webp($image->scaleDown(self::THUMB_EDGE, self::THUMB_EDGE));
+        $small = $this->settings->int('files.thumb_edge');
+        $thumb = $this->webp($image->scaleDown($small, $small));
 
         Storage::disk($disk)->put("{$base}.webp", $full);
         Storage::disk($disk)->put("{$base}-s.webp", $thumb);
@@ -72,6 +73,6 @@ final class StoreUpload
 
     private function webp(ImageInterface $image): string
     {
-        return $image->encodeUsingMediaType('image/webp', quality: (int) config('media.webp_quality'))->toString();
+        return $image->encodeUsingMediaType('image/webp', quality: $this->settings->int('files.quality'))->toString();
     }
 }

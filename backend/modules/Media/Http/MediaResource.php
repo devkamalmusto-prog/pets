@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 use Modules\Media\Domain\Media;
+use Modules\Shared\Application\Settings\Settings;
 
 /**
  * Addresses are built here from relative paths, so the storage can change without touching the data.
@@ -42,7 +43,7 @@ final class MediaResource extends JsonResource
         $disk = Storage::disk($media->disk);
 
         return $media->collection->isPrivate()
-            ? $disk->temporaryUrl($path, now()->addMinutes((int) config('media.signed_url_minutes')))
+            ? $disk->temporaryUrl($path, now()->addMinutes(app(Settings::class)->int('files.link_minutes')))
             : $disk->url($path);
     }
 }

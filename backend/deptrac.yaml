@@ -20,6 +20,7 @@ deptrac:
         - { name: Emergency, collectors: [{ type: classLike, value: ^Modules\\Emergency\\.* }] }
         - { name: Community, collectors: [{ type: classLike, value: ^Modules\\Community\\.* }] }
         - { name: Content, collectors: [{ type: classLike, value: ^Modules\\Content\\.* }] }
+        - { name: Control, collectors: [{ type: classLike, value: ^Modules\\Control\\.* }] }
     ruleset:
         Shared: []
         Geo: [Shared]
@@ -38,3 +39,4 @@ deptrac:
         Emergency: [Shared, Geo, Media, Identity, Pets]
         Community: [Shared, Geo, Media, Identity, Taxonomy, Search, Directory, Pets]
         Content: [Shared]
+        Control: [Shared, Media]

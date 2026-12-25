@@ -30,8 +30,6 @@ final class WrittenRelative extends Model
 {
     use Audited;
 
-    public const int PER_PET = 60;
-
     protected function casts(): array
     {
         return ['kind' => RelativeKind::class, 'gender' => Gender::class];

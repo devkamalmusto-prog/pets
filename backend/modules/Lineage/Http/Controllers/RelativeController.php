@@ -12,13 +12,14 @@ use Modules\Lineage\Http\Resources\RelativeResource;
 use Modules\Pets\Application\PetAccess;
 use Modules\Pets\Application\PetCard;
 use Modules\Pets\Domain\Pet;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Domain\BusinessException;
 use Modules\Shared\Http\ApiResponse;
 
 /** Relatives that never had a card. The owner writes them down, with a photo if one exists. */
 final class RelativeController
 {
-    public function __construct(private readonly PetAccess $access) {}
+    public function __construct(private readonly PetAccess $access, private readonly Settings $settings) {}
 
     public function show(Request $request, string $id, string $relative): JsonResponse
     {
@@ -28,7 +29,7 @@ final class RelativeController
     public function store(SaveRelativeRequest $request, string $id): JsonResponse
     {
         $pet = $this->access->writable($request->user(), $id);
-        if (WrittenRelative::query()->where('pet_id', $pet->id)->count() >= WrittenRelative::PER_PET) {
+        if (WrittenRelative::query()->where('pet_id', $pet->id)->count() >= $this->settings->int('family.written_per_pet')) {
             throw BusinessException::because('lineage::errors.too_many', 409);
         }
         $relative = WrittenRelative::query()->create([...$request->fields(), 'pet_id' => $pet->id])->refresh();

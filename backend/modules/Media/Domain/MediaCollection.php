@@ -27,7 +27,7 @@ enum MediaCollection: string
         return match ($this) {
             self::Avatar => 640,
             self::Medical, self::License, self::Receipt => 2200,
-            default => 1600,
+            default => 4000,
         };
     }
 

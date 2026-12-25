@@ -10,10 +10,13 @@ use Modules\Emergency\Domain\LostAlert;
 use Modules\Identity\Domain\User;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\PetStatus;
+use Modules\Shared\Application\Settings\Settings;
 use Modules\Shared\Domain\BusinessException;
 
 final class ReportLost
 {
+    public function __construct(private readonly Settings $settings) {}
+
     /**
      * The card turns red as soon as this returns; the neighbours are told from the queue.
      *
@@ -31,11 +34,10 @@ final class ReportLost
             return LostAlert::query()->create([...$fields, 'pet_id' => $pet->id, 'reported_by' => $reporter->id])->refresh();
         });
 
-        /** @var array{int, int} $radii */
-        $radii = config('pety.broadcast_km');
-        BroadcastAlert::dispatch($alert->id, $radii[0], 0)->afterCommit();
-        BroadcastAlert::dispatch($alert->id, $radii[1], $radii[0])
-            ->delay(now()->addMinutes((int) config('pety.broadcast_widen_after_minutes')))->afterCommit();
+        [$near, $wide] = [$this->settings->int('alerts.near_km'), $this->settings->int('alerts.wide_km')];
+        BroadcastAlert::dispatch($alert->id, $near, 0)->afterCommit();
+        BroadcastAlert::dispatch($alert->id, $wide, $near)
+            ->delay(now()->addMinutes($this->settings->int('alerts.widen_minutes')))->afterCommit();
 
         return $alert;
     }

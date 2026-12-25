@@ -11,8 +11,5 @@ return [
         'public' => "media-{$store}",
         'private' => "media-private-{$store}",
     ],
-    'signed_url_minutes' => 20,
-    'max_upload_kb' => 10240,
     'max_edge' => 5000,
-    'webp_quality' => 78,
 ];

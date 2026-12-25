@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Pets\Application;
 
-use Illuminate\Support\Facades\Cache;
 use Modules\Geo\Http\AddressResource;
 use Modules\Media\Http\MediaResource;
 use Modules\Pets\Application\Contracts\CardSection;
 use Modules\Pets\Domain\CardAudience;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\QrToken;
+use Modules\Shared\Application\Caching\CacheArea;
+use Modules\Shared\Application\Caching\PlatformCache;
 
 /** Builds the public card. Contact details and health notes appear only as far as the owner and the situation allow. */
 final class PetCard
@@ -18,14 +19,14 @@ final class PetCard
     private const array RELATIONS = [...Pet::SUMMARY, 'qr', 'owner.avatar', 'governorate', 'city', 'organization.logo'];
 
     /** @param iterable<CardSection> $sections */
-    public function __construct(private readonly iterable $sections) {}
+    public function __construct(private readonly iterable $sections, private readonly PlatformCache $cache) {}
 
     /** @return array<string, mixed> */
     public function public(string $petId): array
     {
-        return Cache::remember(
+        return $this->cache->remember(
+            CacheArea::Cards,
             self::cacheKey($petId, app()->getLocale()),
-            now()->addMinutes(10),
             function () use ($petId): array {
                 $pet = Pet::query()->with(self::RELATIONS)->findOrFail($petId);
 
@@ -88,13 +89,13 @@ final class PetCard
         /** @var list<string> $locales */
         $locales = config('app.supported_locales');
         foreach ($locales as $locale) {
-            Cache::forget(self::cacheKey($petId, $locale));
+            app(PlatformCache::class)->forget(CacheArea::Cards, self::cacheKey($petId, $locale));
         }
     }
 
     private static function cacheKey(string $petId, string $locale): string
     {
-        return "pet-card:{$petId}:{$locale}";
+        return "{$petId}:{$locale}";
     }
 
     private function mayShowHealth(QrToken $qr, CardAudience $audience): bool

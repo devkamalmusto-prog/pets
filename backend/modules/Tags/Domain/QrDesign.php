@@ -18,8 +18,6 @@ use Modules\Shared\Domain\Model;
  */
 final class QrDesign extends Model
 {
-    public const int PER_PET = 12;
-
     protected function casts(): array
     {
         return ['look' => 'array', 'is_main' => 'boolean'];

@@ -6,6 +6,7 @@ use App\Providers\AppServiceProvider;
 use Modules\Billing\Infrastructure\BillingServiceProvider;
 use Modules\Community\Infrastructure\CommunityServiceProvider;
 use Modules\Content\Infrastructure\ContentServiceProvider;
+use Modules\Control\Infrastructure\ControlServiceProvider;
 use Modules\Directory\Infrastructure\DirectoryServiceProvider;
 use Modules\Emergency\Infrastructure\EmergencyServiceProvider;
 use Modules\Geo\Infrastructure\GeoServiceProvider;
@@ -40,4 +41,5 @@ return [
     EmergencyServiceProvider::class,
     CommunityServiceProvider::class,
     ContentServiceProvider::class,
+    ControlServiceProvider::class,
 ];

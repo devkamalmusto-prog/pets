@@ -15,7 +15,10 @@ use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Domain\VerificationCode;
 use Modules\Identity\Infrastructure\Console\MakeAdmin;
+use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
+use Modules\Shared\Application\Settings\SettingGroup;
+use Modules\Shared\Application\Settings\SettingRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 
 final class IdentityServiceProvider extends ModuleServiceProvider
@@ -36,6 +39,13 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         );
 
         $this->app->make(ReferenceRegistry::class)->add(new RoleList);
+        $this->app->make(SettingRegistry::class)->add(new SettingGroup('accounts', 'key-round', fn (): array => [
+            Field::number('session_days', 1, 365)->required()->default(30),
+            Field::number('sign_in_tries', 3, 20)->required()->default(5),
+            Field::number('lock_minutes', 1, 1440)->required()->default(5),
+            Field::number('code_minutes', 2, 120)->required()->default(15),
+            Field::number('code_tries', 3, 20)->required()->default(5),
+        ]));
         $this->commands([MakeAdmin::class]);
     }
 }
