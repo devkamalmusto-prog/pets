@@ -60,6 +60,18 @@ final class User extends Authenticatable
         ];
     }
 
+    /** Where this person hears from us first. */
+    public function login(): Login
+    {
+        return Login::parse((string) ($this->email ?? $this->phone));
+    }
+
+    /** A person may switch off messages that leave the platform. They still find everything in the app. */
+    public function allows(string $channel): bool
+    {
+        return $this->settings[$channel] ?? true;
+    }
+
     public function holds(string $permission): bool
     {
         return in_array($permission, $this->role->permissions, true);

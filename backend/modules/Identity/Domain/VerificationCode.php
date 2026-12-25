@@ -9,21 +9,18 @@ use Modules\Shared\Domain\Model;
 
 /**
  * @property string $user_id
- * @property string $purpose
+ * @property CodePurpose $purpose
+ * @property string $sent_to
  * @property string $code_hash
  * @property int $attempts
  * @property CarbonImmutable $expires_at
  */
 final class VerificationCode extends Model
 {
-    public const string VERIFY = 'verify';
-
-    public const string RESET = 'reset';
-
     protected $hidden = ['code_hash'];
 
     protected function casts(): array
     {
-        return ['expires_at' => 'immutable_datetime'];
+        return ['purpose' => CodePurpose::class, 'expires_at' => 'immutable_datetime'];
     }
 }

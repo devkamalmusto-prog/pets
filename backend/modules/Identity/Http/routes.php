@@ -26,6 +26,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('me', [AccountController::class, 'show']);
     Route::patch('me', [AccountController::class, 'update']);
     Route::patch('me/password', [AccountController::class, 'password'])->middleware('throttle:auth');
+    Route::post('me/contact', [AccountController::class, 'contact'])->middleware('throttle:auth');
+    Route::post('me/contact/confirm', [AccountController::class, 'confirmContact'])->middleware('throttle:auth');
+    Route::delete('me/contact/{column}', [AccountController::class, 'removeContact'])->whereIn('column', ['email', 'phone']);
     Route::get('me/notifications', [NotificationController::class, 'index']);
     Route::post('me/notifications/read', [NotificationController::class, 'read']);
 

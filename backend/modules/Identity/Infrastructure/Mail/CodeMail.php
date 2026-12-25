@@ -5,16 +5,18 @@ declare(strict_types=1);
 namespace Modules\Identity\Infrastructure\Mail;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Modules\Identity\Domain\CodePurpose;
 
-final class CodeMail extends Mailable implements ShouldQueue
+final class CodeMail extends Mailable implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private readonly string $text) {}
+    public function __construct(private readonly CodePurpose $purpose, private readonly string $code, private readonly int $minutes) {}
 
     public function envelope(): Envelope
     {
@@ -23,8 +25,10 @@ final class CodeMail extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        $direction = app()->getLocale() === 'ar' ? 'rtl' : 'ltr';
-
-        return new Content(htmlString: '<p dir="'.$direction.'" style="font:16px sans-serif">'.e($this->text).'</p>');
+        return new Content(view: 'shared::mail', with: [
+            'title' => __('identity::messages.code_subject'),
+            'text' => __("identity::messages.mail_{$this->purpose->value}", ['minutes' => $this->minutes]),
+            'code' => $this->code,
+        ]);
     }
 }

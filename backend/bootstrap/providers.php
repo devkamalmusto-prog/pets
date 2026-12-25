@@ -13,6 +13,7 @@ use Modules\Health\Infrastructure\HealthServiceProvider;
 use Modules\Identity\Infrastructure\IdentityServiceProvider;
 use Modules\Lineage\Infrastructure\LineageServiceProvider;
 use Modules\Media\Infrastructure\MediaServiceProvider;
+use Modules\Messaging\Infrastructure\MessagingServiceProvider;
 use Modules\Occasions\Infrastructure\OccasionsServiceProvider;
 use Modules\Pets\Infrastructure\PetsServiceProvider;
 use Modules\Search\Infrastructure\SearchServiceProvider;
@@ -26,6 +27,7 @@ return [
     GeoServiceProvider::class,
     MediaServiceProvider::class,
     IdentityServiceProvider::class,
+    MessagingServiceProvider::class,
     BillingServiceProvider::class,
     TaxonomyServiceProvider::class,
     SearchServiceProvider::class,

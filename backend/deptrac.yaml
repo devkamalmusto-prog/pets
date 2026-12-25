@@ -7,6 +7,7 @@ deptrac:
         - { name: Geo, collectors: [{ type: classLike, value: ^Modules\\Geo\\.* }] }
         - { name: Media, collectors: [{ type: classLike, value: ^Modules\\Media\\.* }] }
         - { name: Identity, collectors: [{ type: classLike, value: ^Modules\\Identity\\.* }] }
+        - { name: Messaging, collectors: [{ type: classLike, value: ^Modules\\Messaging\\.* }] }
         - { name: Billing, collectors: [{ type: classLike, value: ^Modules\\Billing\\.* }] }
         - { name: Taxonomy, collectors: [{ type: classLike, value: ^Modules\\Taxonomy\\.* }] }
         - { name: Search, collectors: [{ type: classLike, value: ^Modules\\Search\\.* }] }
@@ -24,6 +25,7 @@ deptrac:
         Geo: [Shared]
         Media: [Shared]
         Identity: [Shared, Geo, Media]
+        Messaging: [Shared, Geo, Identity]
         Billing: [Shared, Media, Identity]
         Taxonomy: [Shared, Media]
         Search: [Shared, Geo, Media, Taxonomy]

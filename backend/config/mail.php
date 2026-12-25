@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    'default' => env('MAIL_MAILER', 'platform'),
 
     /*
     |--------------------------------------------------------------------------
@@ -36,6 +36,12 @@ return [
     */
 
     'mailers' => [
+
+        // The SMTP server written in the admin area. Until there is one, messages go to the fallback.
+        'platform' => [
+            'transport' => 'platform',
+            'fallback' => env('MAIL_FALLBACK', 'log'),
+        ],
 
         'smtp' => [
             'transport' => 'smtp',

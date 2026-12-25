@@ -10,9 +10,9 @@ use Modules\Identity\Application\CheckCode;
 use Modules\Identity\Application\RegisterUser;
 use Modules\Identity\Application\SendCode;
 use Modules\Identity\Application\SignIn;
+use Modules\Identity\Domain\CodePurpose;
 use Modules\Identity\Domain\Login;
 use Modules\Identity\Domain\User;
-use Modules\Identity\Domain\VerificationCode;
 use Modules\Identity\Http\Requests\ForgotPasswordRequest;
 use Modules\Identity\Http\Requests\RegisterRequest;
 use Modules\Identity\Http\Requests\ResetPasswordRequest;
@@ -58,7 +58,7 @@ final class AuthController
     public function verify(VerifyRequest $request, CheckCode $check): JsonResponse
     {
         $user = $request->user();
-        $check->handle($user, VerificationCode::VERIFY, $request->validated('code'));
+        $check->handle($user, CodePurpose::Verify, $request->validated('code'));
         $user->update(['verified_at' => now()]);
 
         return ApiResponse::ok(new AccountResource($user->load(AccountResource::RELATIONS)), __('identity::messages.verified'));
@@ -66,27 +66,29 @@ final class AuthController
 
     public function resend(Request $request, SendCode $send): JsonResponse
     {
-        if ($request->user()->verified_at === null) {
-            $send->handle($request->user(), VerificationCode::VERIFY);
+        $user = $request->user();
+        if ($user->verified_at === null) {
+            $send->handle($user, CodePurpose::Verify, $user->login());
         }
 
-        return ApiResponse::ok(message: __('identity::messages.code_sent'));
+        return ApiResponse::ok(message: __('identity::messages.code_sent'), meta: $send->receipt($user->login()));
     }
 
     /** Answers the same whether the account exists or not. */
     public function forgot(ForgotPasswordRequest $request, SendCode $send): JsonResponse
     {
-        if ($user = $this->find($request->validated('login'))) {
-            $send->handle($user, VerificationCode::RESET);
+        $login = Login::parse($request->validated('login'));
+        if ($user = $this->find($login)) {
+            $send->handle($user, CodePurpose::Reset, $login);
         }
 
-        return ApiResponse::ok(message: __('identity::messages.code_sent'));
+        return ApiResponse::ok(message: __('identity::messages.code_sent'), meta: $send->receipt($login));
     }
 
     public function reset(ResetPasswordRequest $request, CheckCode $check): JsonResponse
     {
-        $user = $this->find($request->validated('login'));
-        $check->handle($user, VerificationCode::RESET, $request->validated('code'));
+        $user = $this->find(Login::parse($request->validated('login')));
+        $check->handle($user, CodePurpose::Reset, $request->validated('code'));
 
         // The code reached the person's own email or phone, so it confirms that too.
         $user?->update(['password' => $request->validated('password'), 'verified_at' => $user->verified_at ?? now()]);
@@ -95,10 +97,8 @@ final class AuthController
         return ApiResponse::ok(message: __('identity::messages.password_changed'));
     }
 
-    private function find(string $typed): ?User
+    private function find(Login $login): ?User
     {
-        $login = Login::parse($typed);
-
         return User::query()->where($login->column, $login->value)->first();
     }
 

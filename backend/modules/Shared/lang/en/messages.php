@@ -7,4 +7,6 @@ return [
     'restored' => 'Restored.',
     'purged' => 'Deleted for good.',
     'sent' => 'Sent.',
+    'brand' => 'Pety · بيتي',
+    'open' => 'Open in Pety',
 ];

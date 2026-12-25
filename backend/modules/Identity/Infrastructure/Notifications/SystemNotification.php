@@ -6,7 +6,11 @@ namespace Modules\Identity\Infrastructure\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
 use Illuminate\Notifications\Notification;
+use Modules\Identity\Application\Contracts\DeliveryRules;
+use Modules\Identity\Domain\User;
+use Modules\Identity\Infrastructure\Mail\NoticeMail;
 
 final class SystemNotification extends Notification implements ShouldQueue
 {
@@ -14,22 +18,35 @@ final class SystemNotification extends Notification implements ShouldQueue
 
     /** @param array<string, string|int> $params */
     public function __construct(
-        private readonly string $key,
-        private readonly array $params,
-        private readonly string $link,
-        private readonly string $icon,
+        public readonly string $key,
+        public readonly array $params,
+        public readonly string $link,
+        public readonly string $icon,
     ) {
         $this->afterCommit();
     }
 
     /** @return list<string> */
-    public function via(object $notifiable): array
+    public function via(User $notifiable): array
     {
-        return ['database'];
+        return ['database', ...app(DeliveryRules::class)->channels($this->key, $notifiable)];
+    }
+
+    /** The words in the reader's own language. */
+    public function textFor(User $reader): string
+    {
+        return __($this->key, $this->params, $reader->locale);
+    }
+
+    public function toMail(User $notifiable): Mailable
+    {
+        $text = $this->textFor($notifiable);
+
+        return (new NoticeMail($text, $text, config('pety.web_url').$this->link))->to($notifiable->email)->locale($notifiable->locale);
     }
 
     /** @return array<string, mixed> */
-    public function toArray(object $notifiable): array
+    public function toArray(User $notifiable): array
     {
         return ['key' => $this->key, 'params' => $this->params, 'link' => $this->link, 'icon' => $this->icon];
     }

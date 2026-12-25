@@ -7,6 +7,7 @@ namespace Modules\Identity\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Notifications\DatabaseNotification;
+use Modules\Shared\Domain\ValueObjects\TranslatedText;
 
 /** @property DatabaseNotification $resource */
 final class NotificationResource extends JsonResource
@@ -14,12 +15,12 @@ final class NotificationResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
-        /** @var array{key: string, params: array<string, string>, link: string, icon: string} $data */
+        /** @var array{key?: string, params?: array<string, string>, text?: array<string, string>, link: string, icon: string} $data */
         $data = $this->resource->getAttribute('data');
 
         return [
             'id' => $this->resource->id,
-            'text' => __($data['key'], $data['params']),
+            'text' => isset($data['text']) ? (string) new TranslatedText($data['text']) : __($data['key'] ?? '', $data['params'] ?? []),
             'link' => $data['link'],
             'icon' => $data['icon'],
             'read' => $this->resource->getAttribute('read_at') !== null,

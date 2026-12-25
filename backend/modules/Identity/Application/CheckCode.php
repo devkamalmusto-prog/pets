@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modules\Identity\Application;
 
 use Illuminate\Support\Facades\Hash;
+use Modules\Identity\Domain\CodePurpose;
+use Modules\Identity\Domain\Login;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Domain\VerificationCode;
 use Modules\Shared\Domain\BusinessException;
@@ -13,8 +15,8 @@ final class CheckCode
 {
     private const int ATTEMPTS = 5;
 
-    /** Uses the code up, or throws. */
-    public function handle(?User $user, string $purpose, string $code): void
+    /** Uses the code up and tells where it had been sent, or throws. */
+    public function handle(?User $user, CodePurpose $purpose, string $code): Login
     {
         $stored = $user === null ? null : VerificationCode::query()
             ->where('user_id', $user->id)->where('purpose', $purpose)
@@ -27,5 +29,7 @@ final class CheckCode
         }
 
         $stored->forceDelete();
+
+        return Login::parse($stored->sent_to);
     }
 }

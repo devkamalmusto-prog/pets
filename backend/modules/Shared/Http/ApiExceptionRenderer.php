@@ -32,7 +32,7 @@ final class ApiExceptionRenderer
 
     private function business(BusinessException $e): JsonResponse
     {
-        $message = __($e->key);
+        $message = __($e->key, array_filter($e->meta, is_scalar(...)));
 
         return ApiResponse::error(
             $message,

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use ReflectionClass;
 
-/** Wires a module by convention: migrations, translations and routes are found from the module's folder. */
+/** Wires a module by convention: migrations, translations, views and routes are found from the module's folder. */
 abstract class ModuleServiceProvider extends ServiceProvider
 {
     public function boot(): void
@@ -17,6 +17,7 @@ abstract class ModuleServiceProvider extends ServiceProvider
 
         $this->loadMigrationsFrom($root.'/Infrastructure/Database/Migrations');
         $this->loadTranslationsFrom($root.'/lang', strtolower(basename($root)));
+        $this->loadViewsFrom($root.'/views', strtolower(basename($root)));
 
         $routes = $root.'/Http/routes.php';
 

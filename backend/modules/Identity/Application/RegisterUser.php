@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Modules\Identity\Application;
 
 use Illuminate\Support\Facades\DB;
+use Modules\Identity\Domain\CodePurpose;
 use Modules\Identity\Domain\Login;
 use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
-use Modules\Identity\Domain\VerificationCode;
 use Modules\Shared\Application\SlugGenerator;
 
 final class RegisterUser
@@ -26,7 +26,7 @@ final class RegisterUser
             'locale' => app()->getLocale(),
         ])->refresh());
 
-        $this->sendCode->handle($user, VerificationCode::VERIFY);
+        $this->sendCode->handle($user, CodePurpose::Verify, $login);
 
         return $user;
     }

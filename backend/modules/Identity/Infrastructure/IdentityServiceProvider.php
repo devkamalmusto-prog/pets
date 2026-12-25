@@ -9,24 +9,17 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
-use Modules\Identity\Application\Contracts\SmsGateway;
 use Modules\Identity\Application\References\RoleList;
 use Modules\Identity\Domain\Permission;
 use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Domain\VerificationCode;
 use Modules\Identity\Infrastructure\Console\MakeAdmin;
-use Modules\Identity\Infrastructure\Sms\LogSmsGateway;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
 use Modules\Shared\Infrastructure\ModuleServiceProvider;
 
 final class IdentityServiceProvider extends ModuleServiceProvider
 {
-    public function register(): void
-    {
-        $this->app->bind(SmsGateway::class, LogSmsGateway::class);
-    }
-
     public function boot(): void
     {
         parent::boot();
