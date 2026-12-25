@@ -27,6 +27,12 @@ final class Member extends Model
         return ['role' => MemberRole::class, 'abilities' => 'array', 'accepted_at' => 'immutable_datetime'];
     }
 
+    protected static function booted(): void
+    {
+        self::saved(static fn (self $member) => TeamChanged::dispatch($member->organization_id, $member->user_id, $member->accepted_at === null ? [] : $member->allowed()));
+        self::deleted(static fn (self $member) => TeamChanged::dispatch($member->organization_id, $member->user_id, []));
+    }
+
     /** @return list<WorkAbility> */
     public function allowed(): array
     {

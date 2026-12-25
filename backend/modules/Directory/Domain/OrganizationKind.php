@@ -15,6 +15,8 @@ enum OrganizationKind: string
     case Grooming = 'grooming';
     case Training = 'training';
 
+    public const array BY_APPOINTMENT = [self::Clinic, self::Grooming, self::Training, self::Hotel];
+
     public function icon(): string
     {
         return match ($this) {
@@ -27,6 +29,12 @@ enum OrganizationKind: string
             self::Grooming => 'scissors',
             self::Training => 'bone',
         };
+    }
+
+    /** Kinds that see animals by appointment, so they have a reception desk. */
+    public function takesVisits(): bool
+    {
+        return in_array($this, self::BY_APPOINTMENT, true);
     }
 
     /** Kinds that treat animals must show a licence before they are approved. */

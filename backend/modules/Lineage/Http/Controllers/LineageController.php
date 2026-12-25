@@ -104,7 +104,7 @@ final class LineageController
             throw BusinessException::because('lineage::errors.not_dam', 409);
         }
         if ($dam->organization_id === null) {
-            $this->access->ensureRoom($request->user(), count($request->validated('newborns')));
+            $this->access->ensureRoomForLitter($request->user(), $request->validated('born_on'), count($request->validated('newborns')));
         }
 
         $litter = $register->handle($request->user(), $dam, $request->validated());

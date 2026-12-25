@@ -53,14 +53,14 @@ interface UnderReview {
   created_at: string
 }
 
-export interface ManagedOrganization extends Organization, UnderReview { deleted_at: string | null }
+export interface ManagedOrganization extends Organization, UnderReview { has_desk: boolean, deleted_at: string | null }
 
 export interface Membership {
   id: string
   role: MemberRole
   abilities: WorkAbility[]
   accepted: boolean
-  organization: Named & { slug: string, kind: OrganizationKind, icon: string, status: ReviewStatus }
+  organization: Named & { slug: string, kind: OrganizationKind, icon: string, status: ReviewStatus, has_desk: boolean }
 }
 
 export interface Vet {

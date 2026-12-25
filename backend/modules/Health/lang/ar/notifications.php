@@ -2,10 +2,10 @@
 
 return [
     'due' => 'اقترب موعد :pet: :title بتاريخ :date.',
-    'file_opened' => 'فتح الطبيب :vet الملف الطبي لـ :pet.',
-    'sealed' => 'ختم الطبيب :vet سجلاً جديداً لـ :pet: :title.',
-    'booked' => 'حجز الطبيب :vet موعداً لـ :pet: :title بتاريخ :date.',
+    'file_opened' => 'فُتح الملف الطبي لـ :pet من د. :vet.',
+    'sealed' => 'سجل جديد مختوم لـ :pet من د. :vet: :title.',
+    'booked' => 'موعد جديد لـ :pet من د. :vet: :title بتاريخ :date.',
     'booking_cancelled' => 'أُلغي موعد :pet: :title بتاريخ :date.',
-    'prescribed' => 'وصف الطبيب :vet دواء لـ :pet: :title.',
+    'prescribed' => 'دواء جديد لـ :pet من د. :vet: :title.',
     'medicines' => 'أدوية :pet اليوم: :list.',
 ];

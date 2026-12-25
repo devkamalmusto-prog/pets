@@ -95,3 +95,5 @@ export const COMFORTS: readonly (readonly [Comfort, string])[] = [['always_home'
 
 export const MEMBER_ROLES: Record<MemberRole, string> = { manager: 'settings', vet: 'stethoscope', staff: 'user' }
 export const WORK_ABILITIES: Record<WorkAbility, string> = { desk: 'calendar-check', bills: 'receipt', chat: 'message-circle', settings: 'settings', posts: 'message-circle-heart', pets: 'paw-print' }
+/** What is done at the reception desk. Any one of these opens it. */
+export const AT_DESK: WorkAbility[] = ['desk', 'bills', 'chat', 'settings']

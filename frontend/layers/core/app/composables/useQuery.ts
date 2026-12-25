@@ -21,6 +21,8 @@ export interface QueryOptions {
   client?: boolean
   /** The page is about this one thing: when it does not exist, neither does the page. */
   vital?: boolean
+  /** The answer is the same for everyone and seldom changes, such as the plans. */
+  same?: boolean
 }
 
 /** Reads one address and keeps it fresh when the address, the filters or the language change. */
@@ -46,6 +48,12 @@ export function useQuery<T>(to: () => Endpoint<T>, options: QueryOptions = {}) {
     server: !options.client,
     lazy: import.meta.client,
   })
+
+  // The first page may be a kept copy, drawn a while ago for nobody in particular. A signed-in reader gets their own answer right after.
+  if (import.meta.client && app.isHydrating && !options.client && !options.same) {
+    const { me } = useSession()
+    onMounted(() => watch(me, now => now && refresh(), { once: true, immediate: !!me.value }))
+  }
 
   const data = computed(() => (answer.value?.data ?? null) as T | null)
   return {

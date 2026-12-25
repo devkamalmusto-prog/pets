@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'invited' => ':host يدعو :pet إلى «:title».',
-    'asked' => ':pet يريد الانضمام إلى «:title».',
-    'accepted' => ':pet سيشارك في «:title».',
+    'invited' => 'دعوة من :host لمشاركة :pet في «:title».',
+    'asked' => 'طلب مشاركة :pet في «:title».',
+    'accepted' => 'تأكدت مشاركة :pet في «:title».',
     'declined' => 'اعتذار عن مشاركة :pet في «:title».',
     'changed' => 'تغيّر موعد أو مكان «:title».',
     'cancelled' => 'أُلغيت «:title».',

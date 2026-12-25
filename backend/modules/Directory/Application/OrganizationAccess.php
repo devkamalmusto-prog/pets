@@ -22,11 +22,12 @@ final class OrganizationAccess
     }
 
     /** Acting in the name of an approved place: only someone the manager lets do that. */
-    public function represented(User $user, string $organizationId, WorkAbility $ability): Organization
+    public function represented(User $user, string $organizationId, WorkAbility ...$any): Organization
     {
         $organization = $this->query($user, MemberRole::cases())->where('status', ReviewStatus::Approved)
             ->with(['members' => fn (Relation $members) => $members->where('user_id', $user->id)])->findOrFail($organizationId);
-        if (! $organization->members->sole()->can($ability)) {
+        $member = $organization->members->sole();
+        if (array_filter($any, $member->can(...)) === []) {
             throw BusinessException::because('directory::errors.not_allowed', 403);
         }
 

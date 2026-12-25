@@ -6,9 +6,6 @@ const props = defineProps<{ query?: Query, title?: string, body?: string, client
 const list = useList(() => openApi.feed, { query: () => ({ per_page: 12, ...props.query }), client: props.client })
 const grid = useTemplateRef('grid')
 useSeenPosts(grid, list.items)
-/** A signed-in reader sees their own likes, which the shared page cannot know. */
-const { me } = useSession()
-watch(me, now => now && list.refresh())
 defineExpose({ refresh: list.refresh })
 </script>
 

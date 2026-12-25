@@ -5,10 +5,6 @@ const localePath = useLocalePath()
 const { data: post, loading, error, refresh } = useQuery(() => openApi.post(id), { vital: true })
 const { public: { siteUrl } } = useRuntimeConfig()
 
-/** A signed-in reader sees their own reaction, which the shared page cannot know. */
-const { me } = useSession()
-watch(me, now => now && refresh())
-
 usePageSeo(() => post.value && {
   title: t('feed.post_title', { name: post.value.organization?.name ?? post.value.author.name }),
   description: post.value.body,

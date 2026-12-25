@@ -7,7 +7,7 @@ export interface NavItem { to: string, icon: string, label: string, /** Other pa
 const MINE = ['/app', '/org', '/chat', '/desk']
 
 /** The parts of a desk and what a member needs to open each. */
-const DESK_LINKS = [
+export const DESK_LINKS = [
   ['', 'calendar-check', 'day', 'desk'],
   ['/bookings', 'calendar-days', 'bookings', 'desk'],
   ['/patients', 'paw-print', 'patients', 'desk'],
@@ -65,7 +65,7 @@ export function useNav() {
     site: item('/search', 'search', 'search'),
     owner: item('/app/pets/new', 'plus', 'add'),
     vet: item('/vet/open', 'key-round', 'open_visit'),
-    desk: item(`/desk/${desk.value}/bookings/new`, 'calendar-plus', 'book'),
+    desk: duties.value[desk.value!]?.includes('desk') ?? true ? item(`/desk/${desk.value}/bookings/new`, 'calendar-plus', 'book') : null,
     admin: null,
   })[area.value])
 

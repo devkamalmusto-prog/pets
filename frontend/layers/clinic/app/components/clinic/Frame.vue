@@ -4,10 +4,16 @@ import type { Desk } from '#layers/core/shared/types/clinic'
 /** Every page of a desk: it knows the practice and what the reader may do there. "task" is a page with one thing to do. */
 const props = defineProps<{ title: string, icon: string, sub?: string, back?: string, task?: boolean, wide?: boolean }>()
 defineSlots<{ default: (scope: { desk: Desk, refresh: () => Promise<unknown> }) => unknown, actions: (scope: { desk: Desk }) => unknown }>()
-const id = String(useRoute().params.desk)
-const { data: desk, loading, error, refresh } = useQuery(() => deskApi.one(id), { client: true, vital: true })
-const duties = useDuties()
-watch(desk, now => now && (duties.value = { ...duties.value, [id]: now.abilities }), { immediate: true })
+const route = useRoute()
+const { id, data: desk, loading, error, refresh } = useDesk()
+const localePath = useLocalePath()
+watch(desk, (now) => {
+  // The desk opens on the day's list. Someone who only answers messages starts there instead.
+  if (now && route.path === localePath(`/desk/${id}`) && !now.abilities.includes('desk')) {
+    const first = DESK_LINKS.find(([, , , ability]) => now.abilities.includes(ability))
+    if (first) void navigateTo(localePath(`/desk/${id}${first[0]}`), { replace: true })
+  }
+}, { immediate: true })
 usePageSeo(() => ({ title: props.title, hidden: true }))
 </script>
 

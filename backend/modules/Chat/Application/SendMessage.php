@@ -35,8 +35,6 @@ final class SendMessage
         if ($conversation->organization_id === null) {
             $other = $conversation->participants()->whereKeyNot($side->id)->value('user_id');
             $this->conversations->ensureOpen($sender->id, (string) $other);
-        } else {
-            $this->conversations->refreshTeam($conversation);
         }
 
         $message = DB::transaction(function () use ($sender, $side, $conversation, $fields): Message {

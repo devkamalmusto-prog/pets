@@ -41,6 +41,7 @@ final class BillingServiceProvider extends ModuleServiceProvider
         $this->app->make(ReferenceRegistry::class)->add(new PlanList, new PaymentMethodList);
         $this->app->make(SettingRegistry::class)->add(new SettingGroup('billing', 'credit-card', fn (): array => [
             Field::number('remind_days', 1, 60)->required()->default(5),
+            Field::number('newborn_free_days', 0, 365)->required()->default(60),
         ]));
         $this->commands([RemindSubscriptions::class]);
     }

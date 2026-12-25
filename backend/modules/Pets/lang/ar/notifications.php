@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'transfer_offered' => ':person يريد نقل ملكية :pet إليك.',
-    'transfer_accepted' => ':person استلم :pet.',
-    'transfer_declined' => ':person اعتذر عن استلام :pet.',
-    'adoption_asked' => ':person يريد تبني :pet.',
-    'adoption_declined' => 'اعتذر المالك عن طلب تبني :pet.',
-    'spotted' => 'شخص مسح بطاقة :pet وشارك موقعه.',
-    'adoption_accepted' => 'وافق المالك على تبنيك :pet. بقي أن تؤكد الاستلام.',
+    'transfer_offered' => 'طلب من :person: نقل ملكية :pet إليك.',
+    'transfer_accepted' => 'تم تسليم :pet إلى :person.',
+    'transfer_declined' => 'اعتذار من :person عن استلام :pet.',
+    'adoption_asked' => 'طلب تبني :pet من :person.',
+    'adoption_declined' => 'اعتذار عن طلبك تبني :pet.',
+    'spotted' => 'جرى مسح بطاقة :pet ومشاركة المكان.',
+    'adoption_accepted' => 'تمت الموافقة على تبنيك :pet. بقي أن تؤكد الاستلام.',
 ];

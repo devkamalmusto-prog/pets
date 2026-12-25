@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** One line about the best running offer. It leads to the prices and shows nothing when there is none. */
-const { data } = useQuery(() => openApi.plans)
+const { data } = useQuery(() => openApi.plans, { same: true })
 const { usd, syp } = useFormat()
 const best = computed(() => data.value?.filter(plan => plan.price.saving > 0).sort((a, b) => Number(b.is_featured) - Number(a.is_featured) || b.price.saving - a.price.saving)[0])
 </script>

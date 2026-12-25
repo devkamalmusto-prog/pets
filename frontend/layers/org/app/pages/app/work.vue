@@ -85,7 +85,7 @@ usePageSeo(() => ({ title: t('nav.work'), hidden: true }))
           </template>
           <template v-else>
             <UiButton
-              v-if="row.role === 'manager' || row.abilities.some(one => ['desk', 'bills', 'chat', 'settings'].includes(one))"
+              v-if="row.organization.has_desk && row.organization.status === 'approved' && row.abilities.some(one => AT_DESK.includes(one))"
               to="/desk"
               tone="mint"
               size="sm"

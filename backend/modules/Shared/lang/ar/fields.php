@@ -165,6 +165,7 @@ return [
     'near' => 'وزن القرب',
     'near_km' => 'المدى الأول',
     'needs_reference' => 'يحتاج رقم عملية',
+    'newborn_free_days' => 'أيام مجانية للمواليد',
     'newborns' => 'المواليد',
     'newborns.*.gender' => 'جنس المولود',
     'newborns.*.name' => 'اسم المولود',

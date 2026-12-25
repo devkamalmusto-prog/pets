@@ -68,19 +68,6 @@ final class Conversations
         return $side;
     }
 
-    /** Before each message: people who joined the team take part, and people who left it no longer hear a word. */
-    public function refreshTeam(Conversation $conversation): void
-    {
-        $place = $conversation->organization_id === null ? null : Organization::query()->with('members')->find($conversation->organization_id);
-        if ($place !== null) {
-            $team = $place->team(WorkAbility::Chat);
-            $conversation->participants()->where('for_place', true)->whereNotIn('user_id', $team)->forceDelete();
-            foreach (array_diff($team, $conversation->people()) as $id) {
-                $conversation->participants()->createOrFirst(['user_id' => $id], ['for_place' => true]);
-            }
-        }
-    }
-
     public function ensureOpen(string $one, string $other): void
     {
         if (Blocks::between($one, $other)) {

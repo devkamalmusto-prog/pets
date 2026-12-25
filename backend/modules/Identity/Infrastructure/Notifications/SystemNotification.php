@@ -35,6 +35,16 @@ final class SystemNotification extends Notification implements ShouldQueue
         return [...($this->kept ? ['database'] : []), ...app(DeliveryRules::class)->channels($this->key, $notifiable)];
     }
 
+    /**
+     * The line in the list is written at once, so whoever looks right after a live notice finds it there. Mail and push wait their turn.
+     *
+     * @return array<string, string>
+     */
+    public function viaConnections(): array
+    {
+        return ['database' => 'sync'];
+    }
+
     /** The words in the reader's own language. */
     public function textFor(User $reader): string
     {

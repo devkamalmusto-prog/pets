@@ -2,7 +2,7 @@
 import type { Option } from '#layers/core/shared/types/api'
 
 /** The governorates placed by their real positions, drawn without loading a map. */
-const { data } = useQuery(() => endpoint<Option[]>('public/options/governorates'))
+const { data } = useQuery(() => endpoint<Option[]>('public/options/governorates'), { same: true })
 const BOX = { west: 35.4, east: 42.3, south: 32.3, north: 37.4 }
 const places = computed(() => {
   const spots = (data.value ?? []).filter(row => row.location).map(row => ({

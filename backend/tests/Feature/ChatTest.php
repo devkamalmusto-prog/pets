@@ -119,7 +119,14 @@ it('lets the whole team of a clinic answer its clients, and nobody after they le
     actAs($client);
     $this->getJson('/api/v1/chat')->assertJsonPath('data.0.unread', 1);
 
-    $place->members()->where('user_id', $clerk->id)->delete();
+    $member = $place->members()->where('user_id', $clerk->id)->sole();
+    $member->update(['abilities' => ['desk']]);
+    actAs($clerk);
+    $this->getJson('/api/v1/chat')->assertJsonCount(0, 'data');
+    $member->update(['abilities' => ['chat']]);
+    $this->getJson('/api/v1/chat')->assertJsonCount(1, 'data')->assertJsonPath('data.0.unread', 0);
+
+    $member->delete();
     actAs($clerk);
     $this->getJson('/api/v1/chat')->assertJsonCount(0, 'data');
     $this->getJson("/api/v1/chat/{$chat}/messages")->assertNotFound();

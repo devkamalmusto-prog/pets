@@ -4,7 +4,7 @@ import type { CacheState } from '#layers/core/shared/types/setup'
 export interface FinishedPage { status: number, headers: Record<string, string>, body: Buffer, tag: string }
 
 /** Pages everyone sees the same way. Signed-in areas, searches and private links are never kept. */
-const KEPT = /^\/(?:en(?=[/?]|$)\/?)?(?:$|\?|(?:pages|adopt|lost|community|pricing|occasions|pets|vets|directory|people)(?:[/?]|$))/
+const KEPT = /^\/(?:en(?=[/?]|$)\/?)?(?:$|\?|(?:pages|adopt|lost|community|pricing|occasions|pets|vets|directory|people|hosts)(?:[/?]|$))/
 const MOST = 2000
 /** After its time a page is still shown for a while, as the new one is drawn behind it. */
 const STALE = 5

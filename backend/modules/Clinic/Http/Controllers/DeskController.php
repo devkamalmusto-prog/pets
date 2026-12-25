@@ -41,7 +41,7 @@ final class DeskController
 
     public function show(Request $request, string $practice): JsonResponse
     {
-        return ApiResponse::ok($this->desk($request, $this->access->desk($request->user(), $practice, WorkAbility::Desk)));
+        return ApiResponse::ok($this->desk($request, $this->access->desk($request->user(), $practice, ...WorkAbility::AT_DESK)));
     }
 
     public function update(SavePracticeRequest $request, string $practice): JsonResponse

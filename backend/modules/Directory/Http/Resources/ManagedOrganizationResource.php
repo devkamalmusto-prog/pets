@@ -25,6 +25,7 @@ final class ManagedOrganizationResource extends JsonResource
 
         return [
             ...(new OrganizationResource($row))->toArray($request),
+            'has_desk' => $row->kind->takesVisits(),
             'license_number' => $row->license_number,
             'license' => MediaResource::of($row->license),
             'status' => $row->status,

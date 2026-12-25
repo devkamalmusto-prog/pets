@@ -4,6 +4,7 @@ import type { Stay } from '#layers/core/shared/types/hosting'
 definePageMeta({ needs: 'pets.manage' })
 const id = String(useRoute().params.id)
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { day, syp } = useFormat()
 const act = useAct()
 const { data: row, loading, error, refresh } = useQuery(() => hostingApi.stay(id), { client: true, vital: true })
@@ -34,7 +35,8 @@ const answer = (stay: Stay, yes: boolean) => act({
     icon: yes ? 'handshake' : 'circle-x',
     tone: yes ? 'mint' : 'red',
   },
-}).then(done => done && refresh())
+  // An offer that was taken becomes the stay itself: its host, phone and guide are there.
+}).then(done => done && (yes && stay.id !== id ? navigateTo(localePath(`/app/stays/${stay.id}`), { replace: true }) : refresh()))
 const cancel = () => act({ method: 'post', to: hostingApi.cancel(id), ask: { title: t('stay.cancel_ask'), body: t('stay.cancel_body'), yes: t('stay.cancel'), icon: 'ban', tone: 'red' } }).then(done => done && refresh())
 const giveBack = () => act({ method: 'post', to: hostingApi.giveBack(id), ask: { title: t('stay.return_ask', { name: row.value!.pet.name }), body: t('stay.return_body'), yes: t('stay.return'), icon: 'house-heart', tone: 'mint' } }).then(done => done && refresh())
 usePageSeo(() => ({ title: row.value?.pet.name ?? t('nav.stays'), hidden: true }))
@@ -128,7 +130,7 @@ usePageSeo(() => ({ title: row.value?.pet.name ?? t('nav.stays'), hidden: true }
             {{ $t('stay.decline') }}
           </UiButton>
         </div>
-        <section v-if="row.side === 'owner' && row.status === 'open'">
+        <section v-if="row.side === 'owner' && ['open', 'settled'].includes(row.status)">
           <h2 class="mb-2 text-lg">
             {{ $t('stay.offers_title') }}
           </h2>

@@ -11,7 +11,7 @@ const props = defineProps<{
   member?: boolean
 }>()
 const { t } = useI18n()
-const { data, loading, error, refresh } = useQuery(() => openApi.plans)
+const { data, loading, error, refresh } = useQuery(() => openApi.plans, { same: true })
 const plans = computed(() => (data.value ?? []).filter(plan => !props.member || !plan.is_free))
 
 const size = (plan: Plan) => plan.pet_limit === null ? t('price.any_pets') : t('price.pets', { n: plan.pet_limit }, plan.pet_limit)

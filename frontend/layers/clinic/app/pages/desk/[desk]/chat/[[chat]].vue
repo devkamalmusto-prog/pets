@@ -1,7 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ needs: 'account', key: 'desk-chat', full: 'chat' })
-const id = String(useRoute().params.desk)
-const { data: desk } = useQuery(() => deskApi.one(id), { client: true, vital: true })
+const { id, data: desk } = useDesk()
 </script>
 
 <template>

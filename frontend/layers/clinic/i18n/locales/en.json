@@ -67,7 +67,9 @@
       "done": "Finish this visit?",
       "missed": "Mark as missed?",
       "cancelled": "Cancel this booking?"
-    }
+    },
+    "week_before": "Week before",
+    "week_after": "Week after"
   },
   "bill": {
     "one": "Bill",

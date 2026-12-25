@@ -1,11 +1,9 @@
 <script setup lang="ts">
 const slug = String(useRoute().params.slug)
 const { t } = useI18n()
-const { me } = useSession()
 const act = useAct()
 const signedIn = useSignedIn()
 const { data: group, loading, error, refresh } = useQuery(() => openApi.group(slug), { vital: true })
-watch(me, now => now && refresh())
 
 const join = () => signedIn(async () => {
   if (!group.value) return

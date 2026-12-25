@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Modules\Billing\Domain\Plan;
 use Modules\Identity\Domain\User;
+use Modules\Pets\Domain\Gender;
 use Modules\Pets\Domain\Pet;
 
 it('links own pets at once and refuses impossible parents', function () {
@@ -152,4 +154,13 @@ it('tells the owner when a birth is near, once', function (): void {
     $this->artisan('family:remind')->assertSuccessful();
     $this->artisan('family:remind')->assertSuccessful();
     expect($owner->notifications()->where('data->key', 'lineage::notifications.birth_near')->count())->toBe(1);
+});
+
+it('lets newborns in without taking room in the plan until they grow', function (): void {
+    $owner = signedIn();
+    $dam = pet($owner, ['gender' => Gender::Female, 'birth_date' => '2022-01-01']);
+    Plan::query()->create(['name' => ['ar' => 'باقة', 'en' => 'Plan'], 'pet_limit' => 1, 'months' => 1, 'price_usd' => 0]);
+
+    $this->postJson("api/v1/owner/pets/{$dam->id}/litters", ['born_on' => today()->subDays(3)->toDateString(), 'newborns' => [['name' => 'قمر', 'gender' => 'female'], ['name' => 'سكر', 'gender' => 'male']]])->assertCreated();
+    $this->postJson("api/v1/owner/pets/{$dam->id}/litters", ['born_on' => today()->subDays(200)->toDateString(), 'newborns' => [['name' => 'كبير', 'gender' => 'male']]])->assertStatus(402);
 });

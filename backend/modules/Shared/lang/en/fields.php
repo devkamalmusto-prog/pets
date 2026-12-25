@@ -165,6 +165,7 @@ return [
     'near' => 'Weight of being near',
     'near_km' => 'First distance',
     'needs_reference' => 'Needs a transfer number',
+    'newborn_free_days' => 'Free days for newborns',
     'newborns' => 'newborns',
     'newborns.*.gender' => 'newborn’s gender',
     'newborns.*.name' => 'newborn’s name',

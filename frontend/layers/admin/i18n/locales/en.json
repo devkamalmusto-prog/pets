@@ -628,7 +628,8 @@
       "seen": "Less for posts already seen",
       "spread": "Less for the same author again",
       "half_life_hours": "Hours until newness counts half",
-      "window_days": "Days a post stays in the running"
+      "window_days": "Days a post stays in the running",
+      "newborn_free_days": "Days a newborn does not count in the plan"
     },
     "hint": {
       "tiles": "A link with {'{z} {x} {y}'} from the map provider",

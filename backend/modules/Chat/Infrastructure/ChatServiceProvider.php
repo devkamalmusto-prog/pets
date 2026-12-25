@@ -8,7 +8,9 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Modules\Chat\Application\SeatTeamMember;
 use Modules\Chat\Application\StickerList;
 use Modules\Chat\Application\StickerPackList;
 use Modules\Chat\Domain\Conversation;
@@ -16,6 +18,7 @@ use Modules\Chat\Domain\Message;
 use Modules\Chat\Domain\Participant;
 use Modules\Chat\Domain\Sticker;
 use Modules\Chat\Domain\StickerPack;
+use Modules\Directory\Domain\TeamChanged;
 use Modules\Identity\Domain\User;
 use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Reference\ReferenceRegistry;
@@ -37,6 +40,8 @@ final class ChatServiceProvider extends ModuleServiceProvider
 
         Broadcast::channel('person.{id}', static fn (User $user, string $id): bool => $user->id === $id);
         RateLimiter::for('chat', fn (Request $request) => Limit::perMinute($this->app->make(Settings::class)->int('chat.per_minute'))->by('chat:'.$request->user()?->getAuthIdentifier()));
+
+        Event::listen(TeamChanged::class, SeatTeamMember::class);
 
         $references = $this->app->make(ReferenceRegistry::class);
         $references->add(new StickerPackList);

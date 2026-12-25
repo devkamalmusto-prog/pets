@@ -27,7 +27,7 @@ watch(() => [props.offer, props.doctor], () => picked.value = null)
         tone="soft"
         icon="chevron-right"
         class="ltr:[&_svg]:rotate-180"
-        :label="$t('common.previous')"
+        :label="$t('booking.week_before')"
         :disabled="week === 0"
         @click="week--"
       />
@@ -41,7 +41,7 @@ watch(() => [props.offer, props.doctor], () => picked.value = null)
         tone="soft"
         icon="chevron-left"
         class="ltr:[&_svg]:rotate-180"
-        :label="$t('common.next')"
+        :label="$t('booking.week_after')"
         :disabled="week >= lastWeek"
         @click="week++"
       />

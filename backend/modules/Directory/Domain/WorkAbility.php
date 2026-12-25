@@ -14,6 +14,9 @@ enum WorkAbility: string
     case Posts = 'posts';
     case Pets = 'pets';
 
+    /** What is done at the reception desk. Any one of these opens it. */
+    public const array AT_DESK = [self::Desk, self::Bills, self::Chat, self::Settings];
+
     public function icon(): string
     {
         return match ($this) {

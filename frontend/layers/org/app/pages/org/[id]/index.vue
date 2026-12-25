@@ -30,7 +30,7 @@ usePageSeo(() => ({ title: row.value?.name ?? t('nav.work'), hidden: true }))
         :icon="row.icon"
       >
         <UiButton
-          v-if="row.status === 'approved'"
+          v-if="row.status === 'approved' && row.has_desk"
           to="/desk"
           tone="mint"
           icon="calendar-check"

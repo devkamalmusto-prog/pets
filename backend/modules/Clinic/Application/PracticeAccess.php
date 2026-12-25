@@ -17,16 +17,13 @@ use Modules\Identity\Domain\User;
 /** Decides who sits at which desk. A vet has a desk of their own, and a place gives its people the parts it chooses. */
 final class PracticeAccess
 {
-    /** Places that see animals by appointment. */
-    private const array KINDS = [OrganizationKind::Clinic, OrganizationKind::Grooming, OrganizationKind::Training, OrganizationKind::Hotel];
-
     public function __construct(private readonly OrganizationAccess $organizations) {}
 
-    public function desk(User $user, string $practiceId, WorkAbility $ability): Practice
+    public function desk(User $user, string $practiceId, WorkAbility ...$any): Practice
     {
         $practice = Practice::query()->with(Practice::RELATIONS)->findOrFail($practiceId);
         if ($practice->organization_id !== null) {
-            $this->organizations->represented($user, $practice->organization_id, $ability);
+            $this->organizations->represented($user, $practice->organization_id, ...$any);
         } else {
             abort_unless($practice->vet?->user_id === $user->id && $practice->vet->isApproved(), 404);
         }
@@ -88,6 +85,7 @@ final class PracticeAccess
     private function memberships(User $user): Collection
     {
         return Member::query()->where('user_id', $user->id)->whereNotNull('accepted_at')
-            ->whereHas('organization', fn ($q) => $q->where('status', ReviewStatus::Approved)->whereIn('kind', self::KINDS))->get();
+            ->whereHas('organization', fn ($q) => $q->where('status', ReviewStatus::Approved)->whereIn('kind', OrganizationKind::BY_APPOINTMENT))->get()
+            ->filter(fn (Member $member): bool => array_filter(WorkAbility::AT_DESK, $member->can(...)) !== [])->values();
     }
 }

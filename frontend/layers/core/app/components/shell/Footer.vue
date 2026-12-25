@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: site } = useQuery(() => openApi.site)
+const { data: site } = useQuery(() => openApi.site, { same: true })
 const { t } = useI18n()
 const { brand, picture, of } = useSetup()
 const menus = of('menus')

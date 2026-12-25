@@ -28,6 +28,7 @@ final class MemberResource extends JsonResource
                 'kind' => $this->resource->organization->kind,
                 'icon' => $this->resource->organization->kind->icon(),
                 'status' => $this->resource->organization->status,
+                'has_desk' => $this->resource->organization->kind->takesVisits(),
             ]),
         ];
     }
