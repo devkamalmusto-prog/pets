@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Search\Application;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Modules\Search\Domain\SearchDocument;
+use Modules\Shared\Application\TextNormalizer;
+use Modules\Shared\Domain\ValueObjects\GeoPoint;
+
+/** Word prefixes find exact matches, trigrams forgive typos, and distance breaks ties when a place is given. */
+final class SearchPlatform
+{
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return Collection<int, SearchDocument> up to one row more than asked, to tell whether another page exists
+     */
+    public function page(string $term, array $filters, int $page, int $perPage): Collection
+    {
+        $words = TextNormalizer::normalize($term);
+        $query = $this->matching($words, $filters)
+            ->when($filters['type'] ?? null, fn (Builder $q, string $type) => $q->where('type', $type))
+            ->with('image')
+            ->select('search_documents.*');
+
+        if ($words !== '') {
+            $query->selectRaw('ts_rank(vector, to_tsquery(\'simple\', ?)) * 2 + word_similarity(?, normalized) + is_verified::int * 0.1 AS score', [$this->prefixes($words), $words])
+                ->orderByDesc('score');
+        }
+        if ($center = GeoPoint::fromArray($filters)) {
+            $query->selectRaw('ROUND((ST_Distance(location, ST_GeogFromText(?)) / 1000)::numeric, 1)::float AS distance_km', [$center->toEwkt()])
+                ->orderByRaw('distance_km ASC NULLS LAST');
+        }
+
+        return $query->orderByDesc('id')->offset(($page - 1) * $perPage)->limit($perPage + 1)->get();
+    }
+
+    /**
+     * How many results each kind has, for the tabs above the list.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return array<string, int>
+     */
+    public function counts(string $term, array $filters): array
+    {
+        return $this->matching(TextNormalizer::normalize($term), $filters)
+            ->toBase()->selectRaw('type, COUNT(*) AS total')->groupBy('type')->pluck('total', 'type')
+            ->map(fn (mixed $total): int => (int) $total)->all();
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return Builder<SearchDocument>
+     */
+    private function matching(string $words, array $filters): Builder
+    {
+        return SearchDocument::query()
+            ->when($words !== '', fn (Builder $q) => $q->where(fn (Builder $either) => $either
+                ->whereRaw("vector @@ to_tsquery('simple', ?)", [$this->prefixes($words)])
+                ->orWhereRaw('? <% normalized', [$words])))
+            ->when($filters['species_id'] ?? null, fn (Builder $q, string $id) => $q->where('species_id', $id))
+            ->when($filters['governorate_id'] ?? null, fn (Builder $q, string $id) => $q->where('governorate_id', $id))
+            ->when($filters['city_id'] ?? null, fn (Builder $q, string $id) => $q->where('city_id', $id))
+            ->when(filter_var($filters['verified'] ?? false, FILTER_VALIDATE_BOOL), fn (Builder $q) => $q->where('is_verified', true))
+            ->when(isset($filters['km']) ? GeoPoint::fromArray($filters) : null, fn (Builder $q, GeoPoint $center) => $q->whereRaw(
+                'ST_DWithin(location, ST_GeogFromText(?), ?)', [$center->toEwkt(), (float) $filters['km'] * 1000],
+            ));
+    }
+
+    /** "لولو قط" becomes "لولو:* & قط:*". The words hold letters and digits only, so nothing needs escaping. */
+    private function prefixes(string $words): string
+    {
+        return implode(' & ', array_map(static fn (string $word): string => $word.':*', explode(' ', $words)));
+    }
+}

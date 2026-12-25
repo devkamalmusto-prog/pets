@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Health\Application;
+
+use Illuminate\Support\Facades\Hash;
+use Modules\Directory\Domain\VetProfile;
+use Modules\Health\Domain\VetAccess;
+use Modules\Identity\Application\Notify;
+use Modules\Identity\Domain\User;
+use Modules\Pets\Domain\Pet;
+use Modules\Pets\Domain\QrToken;
+use Modules\Shared\Domain\BusinessException;
+
+/** The owner shows a short code; the vet types it in; the pet's file opens for a few hours. */
+final class VetVisit
+{
+    private const int PIN_ATTEMPTS = 5;
+
+    public function __construct(private readonly Notify $notify) {}
+
+    /** @return array{pin: string, expires_at: string} */
+    public function issuePin(Pet $pet): array
+    {
+        $pin = (string) random_int(100000, 999999);
+        $expires = now()->addMinutes((int) config('pety.vet_pin_minutes'));
+        $pet->qr->update(['vet_pin_hash' => Hash::make($pin), 'vet_pin_expires_at' => $expires, 'vet_pin_attempts' => 0]);
+
+        return ['pin' => $pin, 'expires_at' => $expires->toIso8601String()];
+    }
+
+    public function open(VetProfile $vet, string $code, string $pin): VetAccess
+    {
+        $qr = QrToken::query()->where('code', mb_strtoupper($code))->whereHas('pet')->with('pet.owner')->first();
+        $live = $qr?->vet_pin_expires_at?->isFuture() && $qr->vet_pin_attempts < self::PIN_ATTEMPTS;
+
+        if ($qr === null || ! $live || ! Hash::check($pin, (string) $qr->vet_pin_hash)) {
+            $qr?->increment('vet_pin_attempts');
+            throw BusinessException::because('health::errors.wrong_pin', field: 'pin');
+        }
+
+        $qr->update(['vet_pin_hash' => null, 'vet_pin_expires_at' => null]);
+        $access = VetAccess::query()->create([
+            'pet_id' => $qr->pet_id,
+            'vet_user_id' => $vet->user_id,
+            'expires_at' => now()->addHours((int) config('pety.vet_access_hours')),
+        ])->refresh();
+        $this->notify->handle($qr->pet->owner, 'health::notifications.file_opened', ['pet' => $qr->pet->name, 'vet' => $vet->user->name], "/app/pets/{$qr->pet_id}", 'stethoscope');
+
+        return $access;
+    }
+
+    /** @param list<string> $with */
+    public function pet(User $vet, string $petId, array $with = []): Pet
+    {
+        $open = VetAccess::query()->where('vet_user_id', $vet->id)->where('pet_id', $petId)->where('expires_at', '>', now())->exists();
+
+        if (! $open) {
+            throw BusinessException::because('health::errors.visit_closed', 403);
+        }
+
+        return Pet::query()->with($with)->findOrFail($petId);
+    }
+
+    public function profile(User $user): VetProfile
+    {
+        return VetProfile::query()->approved()->where('user_id', $user->id)->with(['user', 'memberships.organization'])->first()
+            ?? throw BusinessException::because('health::errors.not_a_vet', 403);
+    }
+}

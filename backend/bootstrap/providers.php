@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Providers\AppServiceProvider;
+use Modules\Community\Infrastructure\CommunityServiceProvider;
+use Modules\Content\Infrastructure\ContentServiceProvider;
+use Modules\Directory\Infrastructure\DirectoryServiceProvider;
+use Modules\Emergency\Infrastructure\EmergencyServiceProvider;
+use Modules\Geo\Infrastructure\GeoServiceProvider;
+use Modules\Health\Infrastructure\HealthServiceProvider;
+use Modules\Identity\Infrastructure\IdentityServiceProvider;
+use Modules\Lineage\Infrastructure\LineageServiceProvider;
+use Modules\Media\Infrastructure\MediaServiceProvider;
+use Modules\Pets\Infrastructure\PetsServiceProvider;
+use Modules\Search\Infrastructure\SearchServiceProvider;
+use Modules\Shared\Infrastructure\SharedServiceProvider;
+use Modules\Taxonomy\Infrastructure\TaxonomyServiceProvider;
+
+return [
+    AppServiceProvider::class,
+    SharedServiceProvider::class,
+    GeoServiceProvider::class,
+    MediaServiceProvider::class,
+    IdentityServiceProvider::class,
+    TaxonomyServiceProvider::class,
+    SearchServiceProvider::class,
+    DirectoryServiceProvider::class,
+    PetsServiceProvider::class,
+    LineageServiceProvider::class,
+    HealthServiceProvider::class,
+    EmergencyServiceProvider::class,
+    CommunityServiceProvider::class,
+    ContentServiceProvider::class,
+];

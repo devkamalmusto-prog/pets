@@ -1,0 +1,26 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 7
+    paths:
+        - app
+        - modules
+        - config
+        - routes
+        - database
+    excludePaths:
+        - modules/*/lang/*
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # Table and column names in these three come from our own classes; every value from outside is a bound parameter.
+        -
+            message: '#expects .*literal-string, .*string given#'
+            paths:
+                - modules/Geo/Domain/HasAddress.php
+                - modules/Community/Application/Toggle.php
+                - modules/Shared/Http/Controllers/ReferenceController.php
+        # The bin takes any soft-deleting model, which a generic type cannot say.
+        -
+            message: '#undefined method .*::(restore|onlyTrashed)\(\)#'
+            path: modules/Shared/Application/TrashBin.php
