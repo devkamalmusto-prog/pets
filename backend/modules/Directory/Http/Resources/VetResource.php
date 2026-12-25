@@ -30,6 +30,8 @@ final class VetResource extends JsonResource
             'experience_years' => $row->experience_years,
             'verified' => $row->isApproved(),
             'followers_count' => $row->followers_count,
+            'rating' => $row->rating(),
+            'takes_bookings' => $row->takes_bookings,
             'address' => new AddressResource($row),
             'works_at' => MemberResource::collection($row->memberships),
             'distance_km' => $row->getAttributes()['distance_km'] ?? null,

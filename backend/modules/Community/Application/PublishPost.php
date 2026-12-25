@@ -8,6 +8,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Modules\Community\Domain\Post;
 use Modules\Directory\Application\OrganizationAccess;
+use Modules\Directory\Domain\WorkAbility;
 use Modules\Identity\Domain\User;
 use Modules\Media\Application\AttachMedia;
 
@@ -21,7 +22,7 @@ final class PublishPost
     public function handle(User $author, array $fields, ?Post $post = null): Post
     {
         if (isset($fields['organization_id'])) {
-            $this->organizations->represented($author, $fields['organization_id']);
+            $this->organizations->represented($author, $fields['organization_id'], WorkAbility::Posts);
         }
 
         return DB::transaction(function () use ($author, $fields, $post): Post {

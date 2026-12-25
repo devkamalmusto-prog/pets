@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Modules\Health\Application\CareDesk;
 use Modules\Health\Domain\Appointment;
 use Modules\Health\Domain\AppointmentStatus;
+use Modules\Health\Domain\BookedVisitCancelled;
 use Modules\Health\Http\Requests\CloseAppointmentRequest;
 use Modules\Health\Http\Requests\SaveAppointmentRequest;
 use Modules\Health\Http\Resources\AppointmentResource;
@@ -56,6 +57,9 @@ final class AppointmentController
     {
         $booked = $this->open($request, $id, $appointment);
         $this->desk->ensureAuthor($request, $booked);
+        if ($booked->booking_id !== null) {
+            throw BusinessException::because('health::errors.booked_at_clinic', 409);
+        }
         $booked->fill($request->fields());
         if ($booked->isDirty('starts_at')) {
             $booked->reminded_at = null;
@@ -71,7 +75,7 @@ final class AppointmentController
         $booked = $this->open($request, $id, $appointment);
         $booked->update(['status' => $request->validated('status')]);
         if ($booked->status === AppointmentStatus::Cancelled) {
-            $this->tellOtherSide($request, $booked);
+            $booked->booking_id === null ? $this->tellOtherSide($request, $booked) : BookedVisitCancelled::dispatch($booked->booking_id);
         }
 
         return ApiResponse::ok($this->resource($booked), __('health::messages.'.$booked->status->value));

@@ -31,6 +31,8 @@ final class AppointmentResource extends JsonResource
             'notes' => $appointment->notes,
             'by_vet' => $appointment->vet?->user->name,
             'doctor' => $appointment->doctor ? new DoctorResource($appointment->doctor) : null,
+            'place' => $appointment->place,
+            'booking_id' => $appointment->booking_id,
             'record_id' => $appointment->record_id,
             'pet' => new PetSummaryResource($this->whenLoaded('pet')),
         ];

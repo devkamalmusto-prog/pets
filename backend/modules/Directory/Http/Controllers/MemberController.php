@@ -10,6 +10,7 @@ use Modules\Directory\Application\OrganizationAccess;
 use Modules\Directory\Domain\Member;
 use Modules\Directory\Domain\MemberRole;
 use Modules\Directory\Http\Requests\InviteMemberRequest;
+use Modules\Directory\Http\Requests\SaveMemberRequest;
 use Modules\Directory\Http\Resources\MemberResource;
 use Modules\Identity\Application\Notify;
 use Modules\Identity\Domain\Login;
@@ -39,7 +40,7 @@ final class MemberController
             throw BusinessException::because('directory::errors.already_member', field: 'login');
         }
 
-        $member = $organization->members()->create(['user_id' => $person->id, 'role' => $request->validated('role')]);
+        $member = $organization->members()->create(['user_id' => $person->id, ...$request->safe(['role', 'abilities'])]);
         $notify->handle($person, 'directory::notifications.invited', ['name' => $organization->name], '/app/work', 'building-2');
 
         return ApiResponse::created(new MemberResource($member->load('user.avatar')), __('directory::messages.invited'));
@@ -52,6 +53,18 @@ final class MemberController
         return ApiResponse::ok(message: __('directory::messages.joined'));
     }
 
+    /** The last manager stays a manager, so a place is never left without one. */
+    public function update(SaveMemberRequest $request, string $id, string $member): JsonResponse
+    {
+        $record = $this->access->managed($request->user(), $id)->members()->with('user.avatar')->findOrFail($member);
+        if ($request->validated('role') !== MemberRole::Manager->value) {
+            $this->ensureManagerStays($record);
+        }
+        $record->update($request->validated());
+
+        return ApiResponse::ok(new MemberResource($record), __('shared::messages.updated'));
+    }
+
     /** A manager removes someone, or a person leaves. The last manager cannot go. */
     public function destroy(Request $request, string $member): JsonResponse
     {
@@ -61,12 +74,17 @@ final class MemberController
             $this->access->managed($request->user(), $record->organization_id);
         }
 
-        $managers = Member::query()->where('organization_id', $record->organization_id)->where('role', MemberRole::Manager)->whereNotNull('accepted_at');
-        if ($record->role === MemberRole::Manager && $managers->whereKeyNot($record->id)->doesntExist()) {
-            throw BusinessException::because('directory::errors.last_manager', 409);
-        }
+        $this->ensureManagerStays($record);
         $record->delete();
 
         return ApiResponse::ok(message: __('directory::messages.left'));
+    }
+
+    private function ensureManagerStays(Member $record): void
+    {
+        $others = Member::query()->where('organization_id', $record->organization_id)->where('role', MemberRole::Manager)->whereNotNull('accepted_at')->whereKeyNot($record->id);
+        if ($record->role === MemberRole::Manager && $others->doesntExist()) {
+            throw BusinessException::because('directory::errors.last_manager', 409);
+        }
     }
 }

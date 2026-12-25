@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::delete('{id}/branches/{branch}', [BranchController::class, 'destroy']);
         Route::get('{id}/members', [MemberController::class, 'index']);
         Route::post('{id}/members', [MemberController::class, 'store']);
+        Route::put('{id}/members/{member}', [MemberController::class, 'update']);
         Route::post('members/{member}/accept', [MemberController::class, 'accept']);
         Route::delete('members/{member}', [MemberController::class, 'destroy']);
     });

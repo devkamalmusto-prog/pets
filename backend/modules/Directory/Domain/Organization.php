@@ -13,7 +13,9 @@ use Modules\Media\Domain\Media;
 use Modules\Search\Domain\Searchable;
 use Modules\Search\Domain\SearchEntry;
 use Modules\Shared\Domain\Audit\Audited;
+use Modules\Shared\Domain\Concerns\HasRating;
 use Modules\Shared\Domain\Contracts\HasDependents;
+use Modules\Shared\Domain\Contracts\Rated;
 use Modules\Shared\Domain\Model;
 
 /**
@@ -31,24 +33,46 @@ use Modules\Shared\Domain\Model;
  * @property list<string>|null $services
  * @property bool $is_emergency
  * @property int $followers_count
+ * @property bool $takes_bookings
  * @property-read Collection<int, Branch> $branches
  * @property-read Collection<int, Member> $members
  * @property-read Branch|null $mainBranch
  * @property-read Media|null $logo
  * @property-read Media|null $cover
  */
-final class Organization extends Model implements HasDependents
+final class Organization extends Model implements HasDependents, Rated
 {
-    use Audited, Reviewable, Searchable;
+    use Audited, HasRating, Reviewable, Searchable;
 
     protected function casts(): array
     {
-        return ['kind' => OrganizationKind::class, 'services' => 'array', 'is_emergency' => 'boolean'];
+        return ['kind' => OrganizationKind::class, 'services' => 'array', 'is_emergency' => 'boolean', 'takes_bookings' => 'boolean'];
     }
 
     public function dependents(): array
     {
         return ['members', 'branches'];
+    }
+
+    public function ratingsLink(): string
+    {
+        return "/directory/{$this->slug}?tab=ratings";
+    }
+
+    public function mayAnswerRatings(string $userId): bool
+    {
+        return in_array($userId, $this->team(WorkAbility::Chat), true);
+    }
+
+    public function ratedPeople(): array
+    {
+        return $this->team(WorkAbility::Settings);
+    }
+
+    /** @return list<string> ids of the people in the place who may do that */
+    public function team(WorkAbility $ability): array
+    {
+        return array_values($this->members->filter(fn (Member $member): bool => $member->can($ability))->pluck('user_id')->all());
     }
 
     public function searchEntry(): ?SearchEntry

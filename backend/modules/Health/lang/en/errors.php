@@ -11,4 +11,5 @@ return [
     'appointment_closed' => 'This appointment is closed.',
     'medicine_over' => 'This medicine has ended.',
     'no_dose_left' => 'All of today’s doses are given.',
+    'booked_at_clinic' => 'This visit is booked at a clinic. Change it from the booking page.',
 ];

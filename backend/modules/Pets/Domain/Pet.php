@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Modules\Directory\Domain\MemberRole;
 use Modules\Directory\Domain\Organization;
+use Modules\Directory\Domain\WorkAbility;
 use Modules\Geo\Domain\HasAddress;
 use Modules\Identity\Domain\User;
 use Modules\Media\Domain\Media;
@@ -132,7 +133,8 @@ final class Pet extends Model implements HasDependents
             ->where($this->qualifyColumn('owner_id'), $user->id)
             ->orWhereRaw('pets.organization_id = ANY(ARRAY(
                 SELECT organization_id FROM organization_members
-                WHERE user_id = ? AND role = ? AND accepted_at IS NOT NULL AND deleted_at IS NULL))', [$user->id, MemberRole::Manager->value]));
+                WHERE user_id = ? AND (role = ? OR abilities @> ?::jsonb) AND accepted_at IS NOT NULL AND deleted_at IS NULL))',
+                [$user->id, MemberRole::Manager->value, json_encode([WorkAbility::Pets])]));
     }
 
     /** @return BelongsTo<User, $this> */

@@ -40,12 +40,19 @@ final class VetVisit
         }
 
         $qr->update(['vet_pin_hash' => null, 'vet_pin_expires_at' => null]);
+
+        return $this->grant($vet, $qr->pet);
+    }
+
+    /** Opens the file for a visit the owner agreed to, with a code or with a booking that shares it. */
+    public function grant(VetProfile $vet, Pet $pet): VetAccess
+    {
         $access = VetAccess::query()->create([
-            'pet_id' => $qr->pet_id,
+            'pet_id' => $pet->id,
             'vet_user_id' => $vet->user_id,
             'expires_at' => now()->addHours($this->settings->int('visits.access_hours')),
         ])->refresh();
-        $this->notify->handle($qr->pet->owner, 'health::notifications.file_opened', ['pet' => $qr->pet->name, 'vet' => $vet->user->name], "/app/pets/{$qr->pet_id}", 'stethoscope');
+        $this->notify->handle($pet->owner, 'health::notifications.file_opened', ['pet' => $pet->name, 'vet' => $vet->user->name], "/app/pets/{$pet->id}", 'stethoscope');
 
         return $access;
     }

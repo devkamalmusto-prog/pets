@@ -11,12 +11,14 @@ deptrac:
         - { name: Billing, collectors: [{ type: classLike, value: ^Modules\\Billing\\.* }] }
         - { name: Taxonomy, collectors: [{ type: classLike, value: ^Modules\\Taxonomy\\.* }] }
         - { name: Search, collectors: [{ type: classLike, value: ^Modules\\Search\\.* }] }
+        - { name: Ratings, collectors: [{ type: classLike, value: ^Modules\\Ratings\\.* }] }
         - { name: Directory, collectors: [{ type: classLike, value: ^Modules\\Directory\\.* }] }
         - { name: Pets, collectors: [{ type: classLike, value: ^Modules\\Pets\\.* }] }
         - { name: Lineage, collectors: [{ type: classLike, value: ^Modules\\Lineage\\.* }] }
         - { name: Tags, collectors: [{ type: classLike, value: ^Modules\\Tags\\.* }] }
         - { name: Occasions, collectors: [{ type: classLike, value: ^Modules\\Occasions\\.* }] }
         - { name: Health, collectors: [{ type: classLike, value: ^Modules\\Health\\.* }] }
+        - { name: Clinic, collectors: [{ type: classLike, value: ^Modules\\Clinic\\.* }] }
         - { name: Emergency, collectors: [{ type: classLike, value: ^Modules\\Emergency\\.* }] }
         - { name: Community, collectors: [{ type: classLike, value: ^Modules\\Community\\.* }] }
         - { name: Content, collectors: [{ type: classLike, value: ^Modules\\Content\\.* }] }
@@ -30,12 +32,14 @@ deptrac:
         Billing: [Shared, Media, Identity]
         Taxonomy: [Shared, Media]
         Search: [Shared, Geo, Media, Taxonomy]
+        Ratings: [Shared, Media, Identity]
         Directory: [Shared, Geo, Media, Identity, Taxonomy, Search]
         Pets: [Shared, Geo, Media, Identity, Billing, Taxonomy, Search, Directory]
         Lineage: [Shared, Media, Identity, Billing, Taxonomy, Pets]
         Tags: [Shared, Geo, Media, Identity, Billing, Pets]
         Occasions: [Shared, Geo, Media, Identity, Taxonomy, Search, Pets, Lineage]
         Health: [Shared, Media, Identity, Taxonomy, Directory, Pets]
+        Clinic: [Shared, Geo, Media, Identity, Ratings, Directory, Pets, Health]
         Emergency: [Shared, Geo, Media, Identity, Pets]
         Community: [Shared, Geo, Media, Identity, Taxonomy, Search, Directory, Pets]
         Content: [Shared, Media]

@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Directory\Domain;
+
+/** What a manager may let one person of the team do in the name of the place. */
+enum WorkAbility: string
+{
+    case Desk = 'desk';
+    case Bills = 'bills';
+    case Chat = 'chat';
+    case Settings = 'settings';
+    case Posts = 'posts';
+    case Pets = 'pets';
+
+    public function icon(): string
+    {
+        return match ($this) {
+            self::Desk => 'calendar-check',
+            self::Bills => 'receipt',
+            self::Chat => 'message-circle',
+            self::Settings => 'settings',
+            self::Posts => 'message-circle-heart',
+            self::Pets => 'paw-print',
+        };
+    }
+}

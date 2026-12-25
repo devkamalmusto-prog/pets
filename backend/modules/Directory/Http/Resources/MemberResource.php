@@ -18,6 +18,7 @@ final class MemberResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'role' => $this->resource->role,
+            'abilities' => $this->resource->allowed(),
             'accepted' => $this->resource->accepted_at !== null,
             'person' => new PersonResource($this->whenLoaded('user')),
             'organization' => $this->whenLoaded('organization', fn () => [

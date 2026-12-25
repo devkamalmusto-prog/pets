@@ -59,7 +59,7 @@ class _FamilyTreeState extends State<FamilyTree> {
     return lives(up) || _editable && lives(up - 1);
   }
 
-  bool _canFill(String place) => _editable && !widget.pending.contains(place) && (place.length == 1 || _at(place.substring(0, place.length - 1)) != null);
+  bool _canFill(String place) => _editable && !widget.pending.contains(place) && (place.length < 2 || _at(place.substring(0, place.length - 1)) != null);
 
   void _choose(String? place, [FamilyNode? other]) => setState(() {
     _place = place;

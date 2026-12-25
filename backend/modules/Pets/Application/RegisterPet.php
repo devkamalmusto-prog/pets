@@ -7,6 +7,7 @@ namespace Modules\Pets\Application;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Modules\Directory\Application\OrganizationAccess;
+use Modules\Directory\Domain\WorkAbility;
 use Modules\Identity\Domain\User;
 use Modules\Pets\Domain\Pet;
 use Modules\Pets\Domain\QrToken;
@@ -27,7 +28,7 @@ final class RegisterPet
     public function handle(User $owner, array $fields, string $reason = 'registered'): Pet
     {
         if (isset($fields['organization_id'])) {
-            $this->organizations->represented($owner, $fields['organization_id']);
+            $this->organizations->represented($owner, $fields['organization_id'], WorkAbility::Pets);
         }
 
         return DB::transaction(function () use ($owner, $fields, $reason): Pet {

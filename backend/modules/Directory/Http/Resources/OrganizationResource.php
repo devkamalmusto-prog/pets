@@ -36,6 +36,8 @@ final class OrganizationResource extends JsonResource
             'is_emergency' => $row->is_emergency,
             'verified' => $row->isApproved(),
             'followers_count' => $row->followers_count,
+            'rating' => $row->rating(),
+            'takes_bookings' => $row->takes_bookings,
             'branches' => BranchResource::collection($row->branches),
             'distance_km' => $row->getAttributes()['distance_km'] ?? null,
         ];

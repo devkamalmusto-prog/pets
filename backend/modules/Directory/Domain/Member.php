@@ -13,6 +13,7 @@ use Modules\Shared\Domain\Model;
  * @property string $organization_id
  * @property string $user_id
  * @property MemberRole $role
+ * @property list<string>|null $abilities chosen by the manager; empty means what the role gives
  * @property CarbonImmutable|null $accepted_at
  * @property-read User $user
  * @property-read Organization $organization
@@ -23,7 +24,20 @@ final class Member extends Model
 
     protected function casts(): array
     {
-        return ['role' => MemberRole::class, 'accepted_at' => 'immutable_datetime'];
+        return ['role' => MemberRole::class, 'abilities' => 'array', 'accepted_at' => 'immutable_datetime'];
+    }
+
+    /** @return list<WorkAbility> */
+    public function allowed(): array
+    {
+        return $this->abilities === null || $this->role === MemberRole::Manager
+            ? $this->role->abilities()
+            : array_values(array_filter(array_map(WorkAbility::tryFrom(...), $this->abilities)));
+    }
+
+    public function can(WorkAbility $ability): bool
+    {
+        return $this->accepted_at !== null && in_array($ability, $this->allowed(), true);
     }
 
     /** @return BelongsTo<User, $this> */

@@ -14,6 +14,8 @@ use Modules\Media\Domain\Media;
 use Modules\Search\Domain\Searchable;
 use Modules\Search\Domain\SearchEntry;
 use Modules\Shared\Domain\Audit\Audited;
+use Modules\Shared\Domain\Concerns\HasRating;
+use Modules\Shared\Domain\Contracts\Rated;
 use Modules\Shared\Domain\Model;
 
 /**
@@ -25,13 +27,34 @@ use Modules\Shared\Domain\Model;
  * @property string|null $phone
  * @property int|null $experience_years
  * @property int $followers_count
+ * @property bool $takes_bookings
  * @property-read User $user
  * @property-read Specialty|null $specialty
  * @property-read Collection<int, Member> $memberships
  */
-final class VetProfile extends Model
+final class VetProfile extends Model implements Rated
 {
-    use Audited, HasAddress, Reviewable, Searchable;
+    use Audited, HasAddress, HasRating, Reviewable, Searchable;
+
+    protected function casts(): array
+    {
+        return ['takes_bookings' => 'boolean'];
+    }
+
+    public function ratingsLink(): string
+    {
+        return "/vets/{$this->slug}?tab=ratings";
+    }
+
+    public function mayAnswerRatings(string $userId): bool
+    {
+        return $userId === $this->user_id;
+    }
+
+    public function ratedPeople(): array
+    {
+        return [$this->user_id];
+    }
 
     public function searchEntry(): ?SearchEntry
     {

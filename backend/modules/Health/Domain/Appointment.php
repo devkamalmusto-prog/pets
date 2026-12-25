@@ -26,6 +26,8 @@ use Modules\Shared\Domain\Model;
  * @property string|null $notes
  * @property AppointmentStatus $status
  * @property CarbonImmutable|null $reminded_at
+ * @property string|null $place where it happens, when it was booked at a clinic
+ * @property string|null $booking_id the booking behind it, which is then the one that changes
  * @property-read Pet $pet
  * @property-read VetProfile|null $vet
  * @property-read PetDoctor|null $doctor
