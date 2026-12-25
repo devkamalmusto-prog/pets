@@ -10,13 +10,14 @@ const act = useAct()
 const share = useShare()
 const { data: designs, loading, error, refresh } = useQuery(() => ownerApi.designs(id), { client: true })
 const base = `/app/pets/${id}/qr`
-const MOST = 12
+const limits = useSetup().of('tags')
 
 const makeMain = (row: QrDesign) => act({ method: 'post', to: ownerApi.mainDesign(id, row.id), ask: { title: t('tag.main_ask', { name: row.name }), yes: t('tag.main_yes'), icon: 'star' } }).then(done => done && refresh())
 const remove = (row: QrDesign) => act({ method: 'delete', to: ownerApi.design(id, row.id), ask: { title: t('tag.delete_ask', { name: row.name }), body: t('tag.delete_body'), yes: t('common.yes_delete'), icon: 'trash-2', tone: 'red' } }).then(done => done && refresh())
+const { explain } = useToast()
 const save = (event: MouseEvent, name: string) => {
   const drawing = (event.currentTarget as HTMLElement).closest('li')?.querySelector<SVGSVGElement>('svg[data-tag]')
-  if (drawing) void saveTag(drawing, name)
+  if (drawing) void saveTag(drawing, name).catch(explain)
 }
 </script>
 
@@ -122,7 +123,7 @@ const save = (event: MouseEvent, name: string) => {
               />
             </div>
           </li>
-          <li v-if="(designs?.length ?? 0) < MOST">
+          <li v-if="(designs?.length ?? 0) < limits.designs_per_pet">
             <UiLink
               :to="`${base}/new`"
               class="flex h-full min-h-60 flex-col items-center justify-center gap-2 rounded-panel border-2 border-dashed border-edge p-6 text-center text-brand hover:border-brand hover:bg-card"

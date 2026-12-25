@@ -15,12 +15,13 @@ final class SaveDesign
 {
     public function __construct(private readonly Settings $settings) {}
 
-    /** @param array{name: string, look: array<string, string|null>} $fields */
+    /** @param array{name: string, look: array<string, string|int|null>, picture_id: string|null, backdrop_id: string|null} $fields */
     public function add(Pet $pet, array $fields): QrDesign
     {
         $count = QrDesign::query()->where('pet_id', $pet->id)->count();
-        if ($count >= $this->settings->int('tags.designs_per_pet')) {
-            throw BusinessException::because('tags::errors.too_many', 409);
+        $most = $this->settings->int('tags.designs_per_pet');
+        if ($count >= $most) {
+            throw BusinessException::because('tags::errors.too_many', 409, meta: ['count' => $most]);
         }
 
         $design = QrDesign::query()->create([...$fields, 'pet_id' => $pet->id, 'is_main' => $count === 0])->refresh();
@@ -29,7 +30,7 @@ final class SaveDesign
         return $design;
     }
 
-    /** @param array{name: string, look: array<string, string|null>} $fields */
+    /** @param array{name: string, look: array<string, string|int|null>, picture_id: string|null, backdrop_id: string|null} $fields */
     public function change(QrDesign $design, array $fields): QrDesign
     {
         $design->update($fields);

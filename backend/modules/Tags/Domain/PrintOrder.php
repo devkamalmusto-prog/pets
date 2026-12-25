@@ -20,7 +20,6 @@ use Modules\Shared\Domain\Model;
  * @property string $user_id
  * @property string $pet_id
  * @property string $product_id
- * @property array<string, string|null> $look
  * @property int $quantity
  * @property string $receiver
  * @property string $phone
@@ -34,7 +33,7 @@ use Modules\Shared\Domain\Model;
  */
 final class PrintOrder extends Model implements Payable
 {
-    use Audited, HasAddress;
+    use Audited, HasAddress, HasLook;
 
     protected function casts(): array
     {

@@ -23,6 +23,7 @@ async function advance() {
   await refresh()
 }
 usePageSeo(() => ({ title: t('nav.orders'), hidden: true }))
+const { explain } = useToast()
 </script>
 
 <template>
@@ -69,7 +70,7 @@ usePageSeo(() => ({ title: t('nav.orders'), hidden: true }))
           <UiButton
             tone="soft"
             icon="download"
-            @click="tag && saveTag(tag.$el, `${row.pet.slug}-${row.quantity}`)"
+            @click="tag && saveTag(tag.$el, `${row.pet.slug}-${row.quantity}`).catch(explain)"
           >
             {{ $t('tag.save') }}
           </UiButton>

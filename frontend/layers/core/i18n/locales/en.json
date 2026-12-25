@@ -85,7 +85,8 @@
     "kg": "{n} kg",
     "km": "{n} km",
     "near": "Under 1 km",
-    "celsius": "{n} °C"
+    "celsius": "{n} °C",
+    "percent": "{n}%"
   },
   "place": {
     "governorate": "Governorate",
@@ -475,7 +476,7 @@
   },
   "tag": {
     "title": "Code looks",
-    "sub": "One code for your pet, in any shape and colour you like.",
+    "sub": "One code for your pet, in any shape, colour and picture you like.",
     "alt": "QR code of {name}'s card",
     "default": "Basic look",
     "main": "Main",
@@ -486,13 +487,14 @@
     "delete_body": "Codes already printed with it keep working.",
     "save": "Save a picture to print",
     "new": "New look",
-    "new_body": "Choose the shape, colours and words",
+    "new_body": "Choose the shape, colours, pictures and words",
     "edit": "Edit look",
     "tab": {
       "shape": "Shape",
       "dots": "Dots",
       "colors": "Colours",
-      "words": "Centre and words"
+      "words": "Words",
+      "picture": "Pictures"
     },
     "shape": {
       "card": "Card",
@@ -500,19 +502,29 @@
       "bone": "Bone",
       "bracelet": "Collar band",
       "heart": "Heart",
-      "house": "House"
+      "house": "House",
+      "cat": "Cat head",
+      "paw": "Paw",
+      "fish": "Fish",
+      "shield": "Shield",
+      "capsule": "Capsule"
     },
     "dots": {
       "square": "Square",
       "round": "Round",
       "soft": "Joined",
-      "diamond": "Diamond"
+      "diamond": "Diamond",
+      "bars": "Bars",
+      "leaf": "Leaves",
+      "heart": "Hearts",
+      "star": "Stars"
     },
     "corners_label": "Corners",
     "corners": {
       "square": "Sharp",
       "soft": "Soft",
-      "round": "Round"
+      "round": "Round",
+      "leaf": "Leaf"
     },
     "center_label": "Centre of the code",
     "center": {
@@ -520,7 +532,8 @@
       "paw": "Paw",
       "species": "Its species",
       "photo": "Its photo",
-      "brand": "Pety logo"
+      "brand": "Pety logo",
+      "picture": "My own picture"
     },
     "palettes": "Ready colours",
     "ink": "Code",
@@ -531,7 +544,71 @@
     "name": "Name of the look",
     "keep": "Save look",
     "save_ask": "Save the look \"{name}\"?",
-    "save_body": "The code itself does not change."
+    "save_body": "The code itself does not change.",
+    "readable": "A camera reads it",
+    "unreadable": "A camera cannot read it. Darken the code or lighten the background",
+    "surprise": "Mix it up",
+    "line_label": "Frame line",
+    "line": {
+      "thin": "Thin",
+      "thick": "Thick",
+      "dashed": "Dashed",
+      "none": "No frame"
+    },
+    "ornament_label": "Ornament",
+    "ornament": {
+      "paw": "Paw",
+      "bone": "Bone",
+      "heart": "Heart",
+      "star": "Star",
+      "fish": "Fish",
+      "none": "None"
+    },
+    "dots_label": "Dots",
+    "pupils_label": "Inside the corners",
+    "pupils": {
+      "square": "Square",
+      "soft": "Soft",
+      "round": "Circle",
+      "diamond": "Diamond",
+      "heart": "Heart",
+      "star": "Star"
+    },
+    "ink_n": "Code {n}",
+    "none": "None",
+    "as_code": "Same as the code",
+    "as_corners": "Same as the corners",
+    "blend_label": "Spread of the colours",
+    "blend": {
+      "slant": "Slanted",
+      "down": "Downwards",
+      "across": "Sideways",
+      "ring": "Ring",
+      "confetti": "Confetti"
+    },
+    "eye": "Corners",
+    "pupil": "Inside the corners",
+    "lettering": "Words",
+    "paper_2": "Second background",
+    "accent_2": "Second frame",
+    "picture": "Picture in the centre",
+    "size_label": "Size of the centre",
+    "size": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "edge_label": "Edges of the picture",
+    "edge": {
+      "round": "Round",
+      "soft": "Soft square"
+    },
+    "backdrop": "Picture behind the whole tag",
+    "backdrop_hint": "Fills the tag, with the code clear above it",
+    "use_photo": "Use {name}'s photo",
+    "veil_label": "Ground behind the code",
+    "note": "A small second line",
+    "note_hint": "Such as your phone number, for whoever finds it"
   },
   "order": {
     "new": "Order a print",

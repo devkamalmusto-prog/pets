@@ -13,11 +13,12 @@ use Modules\Shared\Domain\Model;
  *
  * @property string $pet_id
  * @property string $name
- * @property array<string, string|null> $look
  * @property bool $is_main
  */
 final class QrDesign extends Model
 {
+    use HasLook;
+
     protected function casts(): array
     {
         return ['look' => 'array', 'is_main' => 'boolean'];

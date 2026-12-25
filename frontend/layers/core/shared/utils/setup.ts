@@ -19,6 +19,7 @@ export const DESIGNED: Settings = {
   map: { tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', center: { lat: 34.9, lng: 38.2 }, zoom: 6 },
   service: { closed: false, message: null },
   community: { photos_per_post: 4 },
+  tags: { designs_per_pet: 12 },
   tag_colors: {},
 }
 

@@ -50,7 +50,7 @@ final class SavePetRequest extends ApiRequest
             'chronic_conditions' => ['nullable', 'string', 'max:500'],
             'dietary_notes' => ['nullable', 'string', 'max:1000'],
             'emergency_instructions' => ['nullable', 'string', 'max:1000'],
-            'photo_id' => MediaRules::one(MediaCollection::Pet, $this->user()->getKey()),
+            'photo_id' => MediaRules::one(MediaCollection::Pet, $this->user()->getKey(), $pet?->photo_id),
             'is_public' => ['sometimes', 'boolean'],
             'seeks_mate' => ['sometimes', 'boolean'],
             'organization_id' => [$pet === null ? 'nullable' : 'prohibited', 'uuid'],

@@ -105,7 +105,7 @@ final class DemoSeeder extends Seeder
         $this->family($luna);
         $this->schedule($luna, $rex, $hala);
         $this->occasions($sarah, $omar, $luna, $simba);
-        $this->looks($luna);
+        $this->looks($luna, $sarah);
         $this->orders($admin, $sarah, $luna, $rex);
         $this->waiting($sarah, $omar, $luna);
         $this->control($admin);
@@ -178,10 +178,14 @@ final class DemoSeeder extends Seeder
         ]);
     }
 
-    private function looks(Pet $luna): void
+    private function looks(Pet $luna, User $sarah): void
     {
-        foreach ([['الأساسي', []], ['للسوارة', ['shape' => 'bracelet', 'dots' => 'round', 'ink' => '#0f5c46', 'accent' => '#7c3aed', 'caption' => 'أنا لونا']], ['عظمة', ['shape' => 'bone', 'center' => 'species', 'ink' => '#a3143a', 'accent' => '#f5b83d']]] as [$name, $look]) {
-            $this->saveDesign->add($luna, ['name' => $name, 'look' => [...Look::DEFAULT, ...$look]]);
+        $photo = $this->photo('cat', MediaCollection::Design, $sarah);
+        foreach ([['الأساسي', []], ['للسوارة', ['shape' => 'bracelet', 'dots' => 'round', 'ink' => '#0f5c46', 'accent' => '#7c3aed', 'caption' => 'أنا لونا']], ['عظمة', ['shape' => 'bone', 'center' => 'species', 'ink' => '#a3143a', 'accent' => '#f5b83d']],
+            ['ألوان', ['shape' => 'cat', 'dots' => 'heart', 'corners' => 'round', 'pupils' => 'heart', 'ink' => '#5b1a99', 'ink_2' => '#c2185b', 'ink_3' => '#0b5f7a', 'blend' => 'confetti', 'eye' => '#5b1a99', 'pupil' => '#c2185b', 'accent' => '#f0a23c', 'accent_2' => '#c2185b']],
+            ['صورتها', ['shape' => 'round', 'center' => 'picture', 'center_size' => 'large', 'ink_2' => '#0b5f47', 'eye' => '#3e0a69', 'veil' => 80, 'caption' => 'لونا', 'note' => '0944 111 222']]] as [$name, $look]) {
+            $pictures = ($look['center'] ?? null) === 'picture' ? ['picture_id' => $photo, 'backdrop_id' => $photo] : ['picture_id' => null, 'backdrop_id' => null];
+            $this->saveDesign->add($luna, ['name' => $name, 'look' => [...Look::DEFAULT, ...$look], ...$pictures]);
         }
     }
 

@@ -175,7 +175,8 @@ const print = () => window.print()
       <QrTag
         bare
         :value="url"
-        :look="{ ...plain, center: 'paw' }"
+        :look="{ ...plain, center: media ? 'photo' : 'paw' }"
+        :photo="media"
         :name="name"
         :x="x(712, 220)"
         y="262"

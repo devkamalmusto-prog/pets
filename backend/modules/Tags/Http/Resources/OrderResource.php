@@ -14,7 +14,7 @@ use Modules\Tags\Domain\PrintOrder;
 /** @property PrintOrder $resource */
 final class OrderResource extends JsonResource
 {
-    public const array RELATIONS = ['pet.species', 'pet.breed', 'pet.photo', 'pet.qr', 'product', 'payment.method', 'governorate', 'city'];
+    public const array RELATIONS = ['pet.species', 'pet.breed', 'pet.photo', 'pet.qr', 'product', 'payment.method', 'governorate', 'city', ...PrintOrder::PICTURES];
 
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
@@ -28,7 +28,7 @@ final class OrderResource extends JsonResource
             'pet' => new PetSummaryResource($order->pet),
             'code_url' => $order->pet->qr->url(),
             'product' => ['id' => $order->product_id, 'name' => (string) $order->product->name, 'icon' => $order->product->icon],
-            'look' => $order->look,
+            'look' => new LookResource($order),
             'quantity' => $order->quantity,
             'receiver' => $order->receiver,
             'phone' => $order->phone,

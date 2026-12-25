@@ -13,7 +13,8 @@ export interface Settings {
   map: { tiles: string, center: GeoPoint, zoom: number }
   service: { closed: boolean, message: string | null }
   community: { photos_per_post: number }
-  tag_colors: Record<string, string>
+  tags: { designs_per_pet: number }
+  tag_colors: Record<string, string | null>
 }
 
 export type BrandPicture = 'mark' | 'mark_white' | 'word' | 'dog' | 'cat' | 'share'

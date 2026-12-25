@@ -1,6 +1,6 @@
 import type { Media } from '#layers/core/shared/types/api'
 
-export type Collection = 'avatar' | 'pet' | 'post' | 'organization' | 'sighting' | 'site' | 'medical' | 'license' | 'receipt' | 'chat' | 'host'
+export type Collection = 'avatar' | 'pet' | 'post' | 'organization' | 'sighting' | 'site' | 'medical' | 'license' | 'receipt' | 'chat' | 'host' | 'design'
 
 const MAX_EDGE = 2200
 const SMALL_ENOUGH = 700 * 1024

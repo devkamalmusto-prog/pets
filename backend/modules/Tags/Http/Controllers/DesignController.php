@@ -19,7 +19,7 @@ final class DesignController
 
     public function index(Request $request, string $id): JsonResponse
     {
-        $designs = QrDesign::query()->where('pet_id', $this->access->managed($request->user(), $id)->id)->orderByDesc('is_main')->orderByDesc('id')->get();
+        $designs = QrDesign::query()->with(QrDesign::PICTURES)->where('pet_id', $this->access->managed($request->user(), $id)->id)->orderByDesc('is_main')->orderByDesc('id')->get();
 
         return ApiResponse::ok(DesignResource::collection($designs));
     }

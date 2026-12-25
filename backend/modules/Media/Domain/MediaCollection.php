@@ -18,6 +18,7 @@ enum MediaCollection: string
     case Receipt = 'receipt';
     case Chat = 'chat';
     case Host = 'host';
+    case Design = 'design';
 
     public function isPrivate(): bool
     {
@@ -28,6 +29,7 @@ enum MediaCollection: string
     {
         return match ($this) {
             self::Avatar => 640,
+            self::Design => 1600,
             self::Medical, self::License, self::Receipt => 2200,
             default => 4000,
         };

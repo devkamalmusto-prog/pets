@@ -33,7 +33,7 @@ final class TagsServiceProvider extends ModuleServiceProvider
         $this->app->make(ReferenceRegistry::class)->add(new PrintProductList);
         $this->app->make(SettingRegistry::class)->add(new SettingGroup('tags', 'qr-code', fn (): array => [
             Field::number('designs_per_pet', 1, 100)->required()->default(12),
-        ]), new SettingGroup('tag_colors', 'swatch-book', $this->colors(...), shared: true));
+        ], shared: true), new SettingGroup('tag_colors', 'swatch-book', $this->colors(...), shared: true));
     }
 
     /** @return list<Field> */
@@ -41,11 +41,12 @@ final class TagsServiceProvider extends ModuleServiceProvider
     {
         $fields = [];
 
-        foreach (Look::COLORS as $at => [$ink, $paper, $accent]) {
+        foreach (Look::COLORS as $at => [$ink, $paper, $accent, $second]) {
             $number = $at + 1;
             array_push(
                 $fields,
                 Field::color("ink_{$number}")->required()->default($ink),
+                Field::color("mix_{$number}")->default($second),
                 Field::color("paper_{$number}")->required()->default($paper),
                 Field::color("accent_{$number}")->required()->default($accent),
             );

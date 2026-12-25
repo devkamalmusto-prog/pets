@@ -9,8 +9,8 @@ defineEmits<{ pick: [value: string] }>()
 
 <template>
   <fieldset
-    class="grid gap-2.5"
-    :class="bare ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3'"
+    class="grid gap-2 md:gap-2.5"
+    :class="bare ? 'grid-cols-4' : 'grid-cols-3 xl:grid-cols-4'"
   >
     <legend
       class="mb-1.5 font-bold"
@@ -23,7 +23,7 @@ defineEmits<{ pick: [value: string] }>()
       :key="option.value"
       type="button"
       :aria-pressed="chosen === option.value"
-      class="flex flex-col items-center gap-2 rounded-tile bg-page p-3 font-bold hover:bg-well aria-pressed:bg-well aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_3px_var(--color-brand)]"
+      class="flex min-w-0 flex-col items-center gap-1.5 rounded-tile bg-page p-2 text-sm font-bold hover:bg-well aria-pressed:bg-well aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_3px_var(--color-brand)]"
       @click="$emit('pick', option.value)"
     >
       <QrTag
@@ -33,7 +33,8 @@ defineEmits<{ pick: [value: string] }>()
         :icon="pet.species.icon"
         :photo="pet.photo"
         :bare="bare"
-        class="h-28 w-full"
+        :class="bare ? 'h-14 sm:h-20' : 'h-20 sm:h-24'"
+        class="w-full"
       />
       {{ names[option.value] }}
     </button>

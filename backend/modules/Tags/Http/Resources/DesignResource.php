@@ -14,6 +14,6 @@ final class DesignResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
-        return ['id' => $this->resource->id, 'name' => $this->resource->name, 'look' => $this->resource->look, 'is_main' => $this->resource->is_main];
+        return ['id' => $this->resource->id, 'name' => $this->resource->name, 'look' => new LookResource($this->resource), 'is_main' => $this->resource->is_main];
     }
 }

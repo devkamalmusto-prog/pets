@@ -15,6 +15,9 @@ final class PrintProductSeeder extends Seeder
         ['سوارة رقبة', 'Neck band', 'link', 'bracelet', 8, 6, 'سوارة ناعمة على الرقبة وعليها الرمز', 'A soft band around the neck with the code on it'],
         ['قلادة دائرية', 'Round tag', 'circle-dot', 'round', 6, 5, 'تُعلَّق في الطوق', 'Hangs from the collar'],
         ['قلادة عظمة', 'Bone tag', 'bone', 'bone', 6, 5, 'شكل عظمة للكلاب', 'Bone shaped, for dogs'],
+        ['قلادة سمكة', 'Fish tag', 'fish', 'fish', 6, 5, 'شكل سمكة للقطط', 'Fish shaped, for cats'],
+        ['كبسولة معدنية', 'Metal capsule', 'badge-check', 'capsule', 9, 7, 'معدن محفور لا يتقشر', 'Engraved metal that never peels'],
+        ['ملصق كف', 'Paw sticker', 'paw-print', 'paw', 3, null, 'للقفص أو صندوق السفر', 'For a cage or a travel box'],
         ['بطاقة محفظة', 'Wallet card', 'id-card', 'card', 4, null, 'بقياس بطاقة البنك', 'The size of a bank card'],
     ];
 

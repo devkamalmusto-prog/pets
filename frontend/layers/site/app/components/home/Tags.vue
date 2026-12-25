@@ -4,13 +4,14 @@ import type { QrLook } from '#layers/core/shared/types/tags'
 /** One code in the shapes an owner can choose for a collar. */
 const { public: { siteUrl } } = useRuntimeConfig()
 const { colors } = useQrColors()
-const looks = computed(() => [
-  { icon: 'cat', name: 'cat', look: { shape: 'bone', dots: 'round', corners: 'round', center: 'paw', ...colors.value[0]! } },
-  { icon: 'dog', name: 'dog', look: { shape: 'round', dots: 'soft', corners: 'soft', center: 'species', ...colors.value[1]! } },
-  { icon: 'cat', name: 'cat', look: { shape: 'heart', dots: 'round', corners: 'round', center: 'paw', ...colors.value[2]! } },
-  { icon: 'dog', name: 'dog', look: { shape: 'house', dots: 'square', corners: 'square', center: 'species', ...colors.value[4]! } },
-] as { icon: string, name: string, look: Omit<QrLook, 'caption'> }[])
-const band = computed(() => ({ shape: 'bracelet', dots: 'round', corners: 'soft', center: 'paw', ...colors.value[3]!, caption: null }) as QrLook)
+const { t } = useI18n()
+const looks = computed(() => ([
+  ['cat', 0, { shape: 'cat', dots: 'heart', corners: 'round', pupils: 'heart' }],
+  ['dog', 7, { shape: 'round', dots: 'soft', pupils: 'round', center: 'species' }],
+  ['cat', 6, { shape: 'heart', dots: 'round', corners: 'round', pupils: 'round' }],
+  ['dog', 4, { shape: 'bone', dots: 'square', corners: 'leaf', pupils: 'star', center: 'species' }],
+  ['dog', 3, { shape: 'bracelet' }],
+] as [string, number, Partial<QrLook>][]).map(([kind, color, look]) => ({ icon: kind, name: t(`home.sample.${kind}`), look: { ...DEFAULT_LOOK, ...colors.value[color], ...look } })))
 </script>
 
 <template>
@@ -35,17 +36,11 @@ const band = computed(() => ({ shape: 'bracelet', dots: 'round', corners: 'soft'
         v-for="one in looks"
         :key="one.look.shape"
         :value="siteUrl"
-        :look="{ ...one.look, caption: null }"
-        :name="$t(`home.sample.${one.name}`)"
+        :look="one.look"
+        :name="one.name"
         :icon="one.icon"
-        class="max-h-48 w-full"
-      />
-      <QrTag
-        :value="siteUrl"
-        :look="band"
-        :name="$t('home.sample.dog')"
-        icon="dog"
-        class="col-span-full w-full"
+        class="w-full"
+        :class="one.look.shape === 'bracelet' ? 'col-span-full' : 'max-h-48'"
       />
     </div>
   </section>

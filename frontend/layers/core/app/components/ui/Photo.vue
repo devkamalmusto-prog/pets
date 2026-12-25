@@ -5,7 +5,7 @@ import type { Collection } from '../../composables/useUpload'
 
 /** One picture. It is shrunk, sent at once, and the form keeps only its id. */
 const props = withDefaults(defineProps<FieldProps & { collection: Collection, current?: Media | null, wide?: boolean }>(), { icon: 'camera' })
-const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>()
+const emit = defineEmits<{ 'update:modelValue': [value: string | null], 'picked': [media: Media | null] }>()
 const { id, value, state, message, required, inForm } = useField<string | null>(props, emit)
 const { upload, uploading } = useUpload(() => props.collection)
 
@@ -20,11 +20,13 @@ async function choose(event: Event) {
   if (!sent) return
   media.value = sent
   value.value = sent.id
+  emit('picked', sent)
 }
 
 function remove() {
   media.value = null
   value.value = null
+  emit('picked', null)
 }
 </script>
 
@@ -36,8 +38,8 @@ function remove() {
   >
     <div class="flex items-center gap-4">
       <label
-        class="relative grid shrink-0 cursor-pointer place-items-center overflow-hidden rounded-tile border-2 border-dashed border-edge bg-page text-brand focus-within:outline-3 focus-within:outline-mint hover:border-brand"
-        :class="wide ? 'h-32 w-full' : 'size-32'"
+        class="relative grid cursor-pointer place-items-center overflow-hidden rounded-tile border-2 border-dashed border-edge bg-page text-brand focus-within:outline-3 focus-within:outline-mint hover:border-brand"
+        :class="wide ? 'h-32 min-w-0 flex-1' : 'size-32 shrink-0'"
       >
         <img
           v-if="media"
@@ -69,7 +71,7 @@ function remove() {
         v-if="media"
         tone="ghost"
         icon="trash-2"
-        class="text-red"
+        class="shrink-0 text-red"
         :label="$t('form.remove_photo')"
         @click="remove"
       />

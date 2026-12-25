@@ -25,6 +25,8 @@ use Modules\Shared\Domain\Model;
  * @property string $slug
  * @property string|null $about
  * @property string|null $logo_id
+ * @property string|null $cover_id
+ * @property string|null $license_id
  * @property string|null $phone
  * @property string|null $whatsapp
  * @property string|null $email

@@ -13,6 +13,8 @@ import type { CareStay, LostAlert, LostAlertDetails, PetCard, PetSummary } from 
 /** What anyone may read. */
 export const openApi = {
   site: endpoint<Site>('public/site'),
+  /** Where a page may read an uploaded public picture, not only show it. */
+  picture: (file: string) => `public/media/${file}`,
   page: (slug: string) => endpoint<ContentPage>(`public/pages/${segment(slug)}`),
   search: endpoint<SearchHit[]>('public/search'),
 

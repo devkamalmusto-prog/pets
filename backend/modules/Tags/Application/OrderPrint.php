@@ -28,12 +28,13 @@ final class OrderPrint
      */
     public function handle(User $buyer, Pet $pet, PrintProduct $product, ?string $designId, array $delivery, array $payment): PrintOrder
     {
-        $look = $designId === null ? Look::DEFAULT : QrDesign::query()->where('pet_id', $pet->id)->findOrFail($designId)->look;
+        $design = $designId === null ? null : QrDesign::query()->where('pet_id', $pet->id)->findOrFail($designId);
 
-        return DB::transaction(function () use ($buyer, $pet, $product, $look, $delivery, $payment): PrintOrder {
+        return DB::transaction(function () use ($buyer, $pet, $product, $design, $delivery, $payment): PrintOrder {
             // The product decides the outline; the owner's colours and dots stay.
             $order = PrintOrder::query()->create([
-                ...$delivery, 'user_id' => $buyer->id, 'pet_id' => $pet->id, 'product_id' => $product->id, 'look' => [...$look, 'shape' => $product->shape],
+                ...$delivery, 'user_id' => $buyer->id, 'pet_id' => $pet->id, 'product_id' => $product->id,
+                'look' => [...$design->look ?? Look::DEFAULT, 'shape' => $product->shape], 'picture_id' => $design?->picture_id, 'backdrop_id' => $design?->backdrop_id,
             ])->refresh();
             $this->open->handle($buyer, $order, $product->name, $product, $payment, $order->quantity);
 
