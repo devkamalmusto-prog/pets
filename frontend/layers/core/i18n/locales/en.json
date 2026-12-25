@@ -620,7 +620,7 @@
     "cancel_yes": "Yes, cancel it"
   },
   "family": {
-    "self": "Itself",
+    "self": "This pet",
     "back_to": "Back to {name}",
     "climb": "Its family",
     "empty_place": "This place is still empty."

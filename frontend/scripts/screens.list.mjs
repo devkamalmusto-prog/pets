@@ -129,6 +129,8 @@ export async function screens(get, post) {
         { name: 'report', title: 'الإبلاغ عن محتوى', path: `/app/report/post/${(feed.find(one => !one.mine) ?? posts[0]).id}` },
         { name: 'adopt', title: 'طلب تبني', path: `/app/adopt/${seg(available.slug)}` },
         { name: 'adoption-request', title: 'تفاصيل طلب تبني', path: `/app/requests/${requests[0].id}` },
+        { name: 'account-menu', title: 'قائمة الحساب', path: '/app', press: 'القائمة' },
+        { name: 'question', title: 'رسالة التأكيد قبل أي عملية', path: `${pet}?tab=card`, press: 'حذف' },
       ],
     },
     {
@@ -166,6 +168,7 @@ export async function screens(get, post) {
         { name: 'order', title: 'تجهيز طلب طباعة', path: `/admin/orders/${(orders.find(one => one.status === 'paid') ?? orders[0]).id}` },
         { name: 'row', title: 'تعديل باقة', path: `/admin/lists/plans/${rows[1].id}` },
         ...lists.map(list => ({ name: `list-${list.key.replaceAll('_', '-')}`, title: `قائمة ${LISTS[list.key] ?? list.key}`, path: `/admin/lists?list=${list.key}` })),
+        { name: 'account-menu', title: 'قائمة الحساب', path: '/admin', press: 'القائمة' },
       ],
     },
   ]

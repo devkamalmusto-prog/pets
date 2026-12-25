@@ -4,6 +4,7 @@ const open = defineModel<boolean>({ required: true })
 const { me, can, leave } = useSession()
 const { t } = useI18n()
 const confirm = useConfirm()
+const { items, bar, main } = useNav()
 
 const tiles = computed(() => [
   can('pets.manage') && { to: '/app', icon: 'paw-print', label: t('nav.my_pets') },
@@ -18,6 +19,9 @@ const tiles = computed(() => [
   { to: '/app/profile', icon: 'settings', label: t('nav.account') },
   { to: '/', icon: 'globe', label: t('nav.back_to_site') },
 ].filter(tile => tile !== false))
+
+/** Links of this area that found no room in the phone's bottom bar. */
+const hidden = computed(() => items.value.filter(({ to }) => ![...bar.value, main.value, ...tiles.value].some(shown => shown?.to === to)))
 
 const route = useRoute()
 watch(() => route.fullPath, () => open.value = false)
@@ -35,10 +39,11 @@ async function out() {
   >
     <div class="grid grid-cols-3 gap-2">
       <UiLink
-        v-for="tile in tiles"
+        v-for="(tile, at) in [...hidden, ...tiles]"
         :key="tile.to"
         :to="tile.to"
         class="flex min-h-26 flex-col items-center justify-center gap-2 rounded-tile text-center font-bold line-inset hover:shadow-[inset_0_0_0_2px_var(--color-brand)]"
+        :class="{ 'md:hidden': at < hidden.length }"
       >
         <UiWell
           :icon="tile.icon"

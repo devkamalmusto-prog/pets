@@ -118,6 +118,11 @@ async function shoot(area, screen, sizeKey) {
   await page.addStyleTag({ content: 'html { scrollbar-gutter: auto !important }' })
   await settle(page)
 
+  if (screen.press) {
+    await page.getByRole('button', { name: screen.press, exact: true }).first().click()
+    await settle(page)
+  }
+
   const shots = []
   const save = async (name, title) => {
     await capture(page, join(OUT, area.key, sizeKey, `${name}.webp`), size)
