@@ -36,6 +36,8 @@ final class PostResource extends JsonResource
             'reactions_count' => $post->reactions_count,
             'comments_count' => $post->comments_count,
             'reacted' => (bool) ($post->getAttributes()['reacted'] ?? false),
+            'saved' => (bool) ($post->getAttributes()['saved'] ?? false),
+            'tags' => $post->tags,
             'mine' => $post->author_id === $request->user('sanctum')?->getKey(),
             'created_at' => $post->created_at,
             'deleted_at' => $post->deleted_at,

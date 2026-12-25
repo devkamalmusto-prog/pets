@@ -121,6 +121,9 @@ final class Pet extends Model implements HasDependents
             governorateId: $this->governorate_id,
             cityId: $this->city_id,
             verified: $this->is_age_verified,
+            breedId: $this->breed_id,
+            marks: [$this->status->value, $this->gender?->value, $this->is_neutered ? 'neutered' : null],
+            at: $this->created_at,
         );
     }
 

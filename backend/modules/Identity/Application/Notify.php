@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Identity\Application;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Notification;
 use Modules\Identity\Domain\User;
 use Modules\Identity\Infrastructure\Notifications\SystemNotification;
@@ -26,6 +27,37 @@ final class Notify
         foreach (collect($people)->groupBy('locale') as $locale => $readers) {
             $this->live->tell(array_values($readers->map(static fn (User $reader): string => $reader->id)->all()), 'notice', ['text' => __($key, $params, (string) $locale), 'link' => $link, 'icon' => $icon]);
         }
+    }
+
+    /**
+     * Likes and follows come in crowds. While the last line about the same thing is unread it grows
+     * ("Rana and 4 others") and moves up, instead of being followed by another one.
+     *
+     * @param  int  $others  how many people did the same before
+     * @param  array<string, string|int>  $params
+     */
+    public function gather(User $person, int $others, string $key, array $params, string $link, string $icon): void
+    {
+        $many = $others > 0 ? "{$key}_many" : $key;
+        $params = [...$params, 'count' => $others];
+        $line = $person->unreadNotifications()->where('data->link', $link)->whereIn('data->key', [$key, "{$key}_many"])->first();
+        if ($line === null) {
+            $this->handle($person, $many, $params, $link, $icon);
+
+            return;
+        }
+        $line->forceFill(['data' => ['key' => $many, 'params' => $params, 'link' => $link, 'icon' => $icon], 'created_at' => now()])->save();
+        $this->live->tell([$person->id], 'notice', ['text' => __($many, $params, $person->locale), 'link' => $link, 'icon' => $icon]);
+    }
+
+    /**
+     * Something waits for the platform's own team: everyone whose role covers it hears about it.
+     *
+     * @param  array<string, string|int>  $params
+     */
+    public function team(string $permission, string $key, array $params, string $link, string $icon): void
+    {
+        $this->handle(User::query()->whereHas('role', fn (Builder $role) => $role->whereJsonContains('permissions', $permission))->get()->filter->isActive(), $key, $params, $link, $icon);
     }
 
     /**

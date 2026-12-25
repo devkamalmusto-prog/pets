@@ -27,7 +27,7 @@ final class PublishPost
 
         return DB::transaction(function () use ($author, $fields, $post): Post {
             $post ??= new Post(['author_id' => $author->id]);
-            $post->fill(Arr::except($fields, self::LINKS))->save();
+            $post->fill([...Arr::except($fields, self::LINKS), 'tags' => PostTags::in($fields['body'])])->save();
 
             if (array_key_exists('pet_ids', $fields)) {
                 $post->pets()->sync($fields['pet_ids'] ?? []);

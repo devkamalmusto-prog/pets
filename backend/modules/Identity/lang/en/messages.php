@@ -20,4 +20,6 @@ return [
     'contact_removed' => 'Removed from your account.',
     'contact_subject' => 'Your sign-in details changed',
     'contact_changed' => 'The email or phone number of your account was changed. If this was not you, change your password now and contact us.',
+    'blocked' => 'Blocked. You will not see their posts or get their messages.',
+    'unblocked' => 'Unblocked.',
 ];

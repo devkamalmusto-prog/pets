@@ -77,6 +77,8 @@ final class Occasion extends Model
             speciesId: $this->host->species_id,
             governorateId: $this->governorate_id,
             cityId: $this->city_id,
+            marks: [$this->kind->value],
+            at: $this->starts_at,
         );
     }
 

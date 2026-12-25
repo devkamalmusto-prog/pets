@@ -18,7 +18,7 @@ final class SearchPlatform
     /** A very common word matches a great many rows. Only this many are scored, which keeps the slowest search fast. */
     private const int MAX_SCORED = 3000;
 
-    public function __construct(private readonly PlatformCache $cache) {}
+    public function __construct(private readonly PlatformCache $cache, private readonly Synonyms $synonyms) {}
 
     /**
      * @param  array<string, mixed>  $filters
@@ -34,9 +34,16 @@ final class SearchPlatform
             ->limit(self::MAX_SCORED)
             ->select('id');
         $query = SearchDocument::query()->whereIn('id', $candidates)->with('image')->select('search_documents.*');
+        $sort = $filters['sort'] ?? ($words === '' && $center !== null ? 'nearest' : 'best');
+        match ($sort) {
+            'newest' => $query->orderByDesc('born_at'),
+            'rating' => $query->orderByRaw('rating DESC NULLS LAST'),
+            'nearest' => $center === null ? null : $query->orderByRaw('location <-> ST_GeogFromText(?)', [$center->toEwkt()]),
+            default => null,
+        };
 
         if ($words !== '') {
-            $query->selectRaw('ts_rank(vector, to_tsquery(\'simple\', ?)) * 2 + word_similarity(?, normalized) + is_verified::int * 0.1 AS score', [$this->prefixes($words), $words])
+            $query->selectRaw('ts_rank(vector, to_tsquery(\'simple\', ?)) * 2 + word_similarity(?, normalized) + is_verified::int * 0.1 + COALESCE(rating, 0) * 0.04 AS score', [$this->prefixes($words), $words])
                 ->orderByDesc('score');
         }
         if ($center !== null) {
@@ -45,6 +52,16 @@ final class SearchPlatform
         }
 
         return $query->orderByDesc('id')->offset(($page - 1) * $perPage)->limit($perPage + 1)->get();
+    }
+
+    /**
+     * The records of one kind that match some words, for lists that have filters of their own.
+     *
+     * @return Builder<SearchDocument>
+     */
+    public function idsOf(string $type, string $term): Builder
+    {
+        return $this->matching(TextNormalizer::normalize($term), [])->where('type', $type)->limit(self::MAX_SCORED)->select('entity_id');
     }
 
     /**
@@ -75,6 +92,9 @@ final class SearchPlatform
                 ->whereRaw("vector @@ to_tsquery('simple', ?)", [$this->prefixes($words)])
                 ->orWhereRaw('? <% normalized', [$words])))
             ->when($filters['species_id'] ?? null, fn (Builder $q, string $id) => $q->where('species_id', $id))
+            ->when($filters['breed_id'] ?? null, fn (Builder $q, string $id) => $q->where('breed_id', $id))
+            ->when($filters['marks'] ?? null, fn (Builder $q, array $marks) => $q->whereJsonContains('marks', array_values($marks)))
+            ->when($filters['rating'] ?? null, fn (Builder $q, mixed $least) => $q->where('rating', '>=', (int) $least))
             ->when($filters['governorate_id'] ?? null, fn (Builder $q, string $id) => $q->where('governorate_id', $id))
             ->when($filters['city_id'] ?? null, fn (Builder $q, string $id) => $q->where('city_id', $id))
             ->when(filter_var($filters['verified'] ?? false, FILTER_VALIDATE_BOOL), fn (Builder $q) => $q->where('is_verified', true))
@@ -83,9 +103,11 @@ final class SearchPlatform
             ));
     }
 
-    /** "لولو قط" becomes "لولو:* & قط:*". The words hold letters and digits only, so nothing needs escaping. */
+    /** "لولو قط" becomes "(لولو:*) & (قط:* | هر:*)". The words hold letters and digits only, so nothing needs escaping. */
     private function prefixes(string $words): string
     {
-        return implode(' & ', array_map(static fn (string $word): string => $word.':*', explode(' ', $words)));
+        $any = static fn (string $phrase): string => '('.implode(' <-> ', array_map(static fn (string $part): string => $part.':*', explode(' ', $phrase))).')';
+
+        return implode(' & ', array_map(fn (string $word): string => '('.implode(' | ', array_map($any, $this->synonyms->of($word))).')', explode(' ', $words)));
     }
 }

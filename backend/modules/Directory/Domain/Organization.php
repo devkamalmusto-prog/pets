@@ -94,6 +94,9 @@ final class Organization extends Model implements HasDependents, Rated
             cityId: $branch?->city_id,
             location: $branch?->location,
             verified: true,
+            marks: [$this->kind->value, $this->is_emergency ? 'emergency' : null, $this->takes_bookings ? 'bookable' : null],
+            rating: $this->rating()['stars'] ?? null,
+            at: $this->created_at,
         );
     }
 

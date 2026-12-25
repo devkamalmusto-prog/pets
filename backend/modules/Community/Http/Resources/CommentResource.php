@@ -20,6 +20,7 @@ final class CommentResource extends JsonResource
             'body' => $this->resource->body,
             'person' => new PersonResource($this->resource->user),
             'mine' => $this->resource->user_id === $request->user('sanctum')?->getKey(),
+            'replies' => self::collection($this->whenLoaded('replies')),
             'created_at' => $this->resource->created_at,
         ];
     }

@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Community\Application\Toggle;
+use Modules\Community\Application\ToggleFollow;
 use Modules\Community\Domain\Comment;
 use Modules\Community\Domain\Group;
 use Modules\Community\Domain\Post;
@@ -20,6 +21,8 @@ use Modules\Community\Http\Requests\ReportRequest;
 use Modules\Community\Http\Requests\SaveGroupRequest;
 use Modules\Community\Http\Resources\GroupResource;
 use Modules\Community\Http\Resources\ReportResource;
+use Modules\Identity\Application\Notify;
+use Modules\Identity\Domain\User;
 use Modules\Shared\Application\SlugGenerator;
 use Modules\Shared\Domain\Contracts\Reportable;
 use Modules\Shared\Http\ApiResponse;
@@ -27,14 +30,13 @@ use Modules\Shared\Http\ListRequest;
 
 final class SocialController
 {
-    public function follow(FollowRequest $request, Toggle $toggle): JsonResponse
+    public function follow(FollowRequest $request, ToggleFollow $follow): JsonResponse
     {
         /** @var class-string<Model> $model */
         $model = Relation::getMorphedModel($request->validated('type'));
         $target = $model::query()->whereKey($request->validated('id'))->firstOrFail();
-        $row = ['user_id' => $request->user()->id, 'target_type' => $request->validated('type'), 'target_id' => $target->getKey()];
 
-        return ApiResponse::ok(['following' => $toggle->handle('follows', $row, $target, 'followers_count')]);
+        return ApiResponse::ok(['following' => $follow->handle($request->user(), $request->validated('type'), $target)]);
     }
 
     /** Ids the person follows, by kind, so any page can mark its buttons without asking about each one. */
@@ -62,15 +64,21 @@ final class SocialController
         return ApiResponse::created(new GroupResource($group->load(GroupResource::RELATIONS)), __('shared::messages.created'));
     }
 
-    public function join(Request $request, string $id, Toggle $toggle): JsonResponse
+    public function join(Request $request, string $id, Toggle $toggle, Notify $notify): JsonResponse
     {
         $group = Group::query()->findOrFail($id);
         $on = $toggle->handle('group_members', ['group_id' => $group->id, 'user_id' => $request->user()->id], $group, 'members_count');
 
+        $founder = User::query()->find($group->created_by);
+        if ($on && $founder !== null && $founder->id !== $request->user()->id) {
+            $others = (int) Group::query()->whereKey($group->id)->value('members_count') - 2;
+            $notify->gather($founder, max(0, $others), 'community::notifications.joined', ['person' => $request->user()->name, 'name' => $group->name], "/community/groups/{$group->slug}", 'users');
+        }
+
         return ApiResponse::ok(['joined' => $on]);
     }
 
-    public function report(ReportRequest $request): JsonResponse
+    public function report(ReportRequest $request, Notify $notify): JsonResponse
     {
         $model = (string) Relation::getMorphedModel($request->validated('type'));
         $subject = $model::query()->findOrFail($request->validated('id'));
@@ -80,6 +88,8 @@ final class SocialController
             'reason' => $request->validated('reason'),
             'note' => $request->validated('note'),
         ]);
+
+        $notify->team('community.moderate', 'community::notifications.reported', ['person' => $request->user()->name], '/admin/moderation', 'shield-alert');
 
         return ApiResponse::created(null, __('community::messages.reported'));
     }

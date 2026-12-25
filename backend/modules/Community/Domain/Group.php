@@ -51,6 +51,7 @@ final class Group extends Model implements HasDependents
             words: [$this->about],
             speciesId: $this->species_id,
             governorateId: $this->governorate_id,
+            at: $this->created_at,
         );
     }
 

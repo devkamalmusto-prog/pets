@@ -19,6 +19,11 @@ final class FeedRequest extends ListRequest
             'species_id' => ['nullable', 'uuid'],
             'governorate_id' => ['nullable', 'uuid'],
             'following' => ['nullable', 'boolean'],
+            'saved' => ['nullable', 'boolean'],
+            'photos' => ['nullable', 'boolean'],
+            'tag' => ['nullable', 'string', 'max:40'],
+            'sort' => ['nullable', 'in:for_you,latest,top'],
+            'period' => ['nullable', 'in:day,week,month,year'],
         ];
     }
 }

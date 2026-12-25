@@ -70,12 +70,16 @@ final class PostController
         return ApiResponse::ok(message: __('shared::messages.purged'));
     }
 
-    public function react(Request $request, string $id, Toggle $toggle): JsonResponse
+    public function react(Request $request, string $id, Toggle $toggle, Notify $notify): JsonResponse
     {
         $post = $this->feed->visibleTo($request->user())->findOrFail($id);
         $on = $toggle->handle('post_reactions', ['post_id' => $post->id, 'user_id' => $request->user()->id], $post, 'reactions_count');
+        $count = (int) Post::query()->whereKey($post->id)->value('reactions_count');
+        if ($on && $post->author_id !== $request->user()->id) {
+            $notify->gather($post->author, $count - 1, 'community::notifications.liked', ['person' => $request->user()->name], "/community/{$post->id}", 'heart');
+        }
 
-        return ApiResponse::ok(['reacted' => $on, 'reactions_count' => $post->fresh()?->reactions_count]);
+        return ApiResponse::ok(['reacted' => $on, 'reactions_count' => $count]);
     }
 
     public function comment(CommentRequest $request, string $id, Notify $notify): JsonResponse
@@ -85,11 +89,16 @@ final class PostController
         $comment = DB::transaction(function () use ($post, $user, $request): Comment {
             Post::query()->whereKey($post->id)->toBase()->increment('comments_count');
 
-            return $post->comments()->create(['user_id' => $user->id, 'body' => $request->validated('body')])->refresh();
+            return $post->comments()->create([...$request->validated(), 'user_id' => $user->id])->refresh();
         });
 
         if ($post->author_id !== $user->id) {
             $notify->handle($post->author, 'community::notifications.commented', ['person' => $user->name], "/community/{$post->id}", 'message-circle');
+        }
+
+        $answered = $comment->parent_id === null ? null : Comment::query()->with('user')->find($comment->parent_id)?->user;
+        if ($answered !== null && ! in_array($answered->id, [$user->id, $post->author_id], true)) {
+            $notify->handle($answered, 'community::notifications.replied', ['person' => $user->name], "/community/{$post->id}", 'message-circle');
         }
 
         return ApiResponse::created(new CommentResource($comment->load('user.avatar')));

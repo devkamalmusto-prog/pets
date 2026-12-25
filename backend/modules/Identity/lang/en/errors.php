@@ -10,4 +10,5 @@ return [
     'login_taken' => 'An account already uses this. Sign in instead.',
     'own_account' => 'You cannot change or delete your own account here.',
     'last_contact' => 'Add another email or phone number first, so you can still sign in.',
+    'block_yourself' => 'You cannot block yourself.',
 ];

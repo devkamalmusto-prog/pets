@@ -12,6 +12,7 @@ use Modules\Directory\Infrastructure\Database\Seeders\DirectorySeeder;
 use Modules\Geo\Infrastructure\Database\Seeders\GeoSeeder;
 use Modules\Health\Infrastructure\Database\Seeders\ProtocolSeeder;
 use Modules\Identity\Infrastructure\Database\Seeders\RoleSeeder;
+use Modules\Search\Infrastructure\Database\Seeders\SynonymSeeder;
 use Modules\Tags\Infrastructure\Database\Seeders\PrintProductSeeder;
 use Modules\Taxonomy\Infrastructure\Database\Seeders\TaxonomySeeder;
 
@@ -23,6 +24,7 @@ final class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class, GeoSeeder::class, TaxonomySeeder::class, DirectorySeeder::class, ProtocolSeeder::class,
             ContentSeeder::class, BillingSeeder::class, PrintProductSeeder::class, StickerSeeder::class,
+            SynonymSeeder::class,
         ]);
     }
 }

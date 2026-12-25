@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Community\Application\Feed;
+use Modules\Community\Application\PostTags;
+use Modules\Community\Application\RankPosts;
 use Modules\Community\Domain\Group;
 use Modules\Community\Http\Requests\FeedRequest;
 use Modules\Community\Http\Resources\CommentResource;
@@ -23,9 +25,15 @@ final class FeedController
 {
     public function __construct(private readonly Feed $feed) {}
 
-    public function index(FeedRequest $request): JsonResponse
+    public function index(FeedRequest $request, RankPosts $rank): JsonResponse
     {
-        return ApiResponse::page($this->feed->query($this->reader($request), $request->validated())->cursorPaginate($request->perPage()), PostResource::class);
+        $filters = $request->validated();
+        if (! in_array($request->input('sort'), ['for_you', 'top'], true)) {
+            return ApiResponse::page($this->feed->query($this->reader($request), $filters)->cursorPaginate($request->perPage()), PostResource::class);
+        }
+        ['posts' => $posts, 'next' => $next] = $rank->page($this->reader($request), $filters, $request->input('cursor'), $request->perPage());
+
+        return ApiResponse::ok(PostResource::collection($posts), meta: ['per_page' => $request->perPage(), 'next_cursor' => $next]);
     }
 
     public function show(Request $request, string $id): JsonResponse
@@ -36,9 +44,15 @@ final class FeedController
     public function comments(ListRequest $request, string $id): JsonResponse
     {
         $page = $this->feed->visibleTo($this->reader($request))->findOrFail($id)->comments()
-            ->with('user.avatar')->orderByDesc('id')->cursorPaginate($request->perPage());
+            ->whereNull('parent_id')->with(['user.avatar', 'replies.user.avatar'])->orderByDesc('id')->cursorPaginate($request->perPage());
 
         return ApiResponse::page($page, CommentResource::class);
+    }
+
+    /** What people talk about, for the row of tags above the feed. */
+    public function tags(PostTags $tags): JsonResponse
+    {
+        return ApiResponse::ok($tags->trending());
     }
 
     public function groups(FeedRequest $request): JsonResponse
@@ -66,6 +80,7 @@ final class FeedController
             'bio' => $person->bio,
             'governorate' => $person->governorate ? (string) $person->governorate->name : null,
             'followers_count' => $person->followers_count,
+            'takes_messages' => $person->takesMessages(),
             'joined_at' => $person->created_at,
         ]);
     }

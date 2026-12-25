@@ -24,6 +24,7 @@ use Modules\Shared\Domain\Model;
  * @property string|null $group_id
  * @property string $body
  * @property Visibility $visibility
+ * @property list<string> $tags
  * @property int $reactions_count
  * @property int $comments_count
  * @property-read User $author
@@ -37,7 +38,7 @@ final class Post extends Model implements Reportable
 
     protected function casts(): array
     {
-        return ['visibility' => Visibility::class];
+        return ['visibility' => Visibility::class, 'tags' => 'array'];
     }
 
     public function searchEntry(): ?SearchEntry
@@ -54,6 +55,8 @@ final class Post extends Model implements Reportable
             imageId: $this->attachments->first()?->id,
             words: [$this->body, ...$this->pets->map(fn (Pet $pet): string => $pet->name)->values()->all()],
             speciesId: $this->pets->first()?->species_id,
+            marks: [$this->attachments->isEmpty() ? null : 'photos'],
+            at: $this->created_at,
         );
     }
 

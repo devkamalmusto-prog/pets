@@ -62,18 +62,11 @@ return new class extends Migration
             $table->index(['conversation_id', 'id']);
             $table->unique(['sender_id', 'key']);
         });
-
-        Schema::create('chat_blocks', function (Blueprint $table): void {
-            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignUuid('blocked_id')->index()->constrained('users')->cascadeOnDelete();
-            $table->timestampTz('created_at')->useCurrent();
-            $table->primary(['user_id', 'blocked_id']);
-        });
     }
 
     public function down(): void
     {
-        foreach (['chat_blocks', 'chat_messages', 'conversation_participants', 'conversations', 'stickers', 'sticker_packs'] as $table) {
+        foreach (['chat_messages', 'conversation_participants', 'conversations', 'stickers', 'sticker_packs'] as $table) {
             Schema::dropIfExists($table);
         }
     }

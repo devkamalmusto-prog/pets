@@ -26,6 +26,8 @@ final class SearchResultResource extends JsonResource
             'icon' => $row->icon,
             'image' => MediaResource::of($row->image),
             'verified' => $row->is_verified,
+            'rating' => $row->rating,
+            'marks' => $row->marks,
             'distance_km' => $row->getAttributes()['distance_km'] ?? null,
         ];
     }

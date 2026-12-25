@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Identity\Http\Controllers\AccountController;
 use Modules\Identity\Http\Controllers\AuthController;
+use Modules\Identity\Http\Controllers\BlockController;
 use Modules\Identity\Http\Controllers\NotificationController;
 use Modules\Identity\Http\Controllers\UserAdminController;
 
@@ -31,6 +32,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::delete('me/contact/{column}', [AccountController::class, 'removeContact'])->whereIn('column', ['email', 'phone']);
     Route::get('me/notifications', [NotificationController::class, 'index']);
     Route::post('me/notifications/read', [NotificationController::class, 'read']);
+    Route::get('me/blocks', [BlockController::class, 'index']);
+    Route::post('me/blocks', [BlockController::class, 'store']);
+    Route::delete('me/blocks/{person}', [BlockController::class, 'destroy'])->whereUuid('person');
 
     Route::prefix('admin/users')->middleware('can:users.manage')->controller(UserAdminController::class)->group(function (): void {
         Route::get('/', 'index');

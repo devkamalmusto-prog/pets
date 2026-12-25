@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Chat\Http\Requests;
+namespace Modules\Identity\Http\Requests;
 
 use Illuminate\Validation\Rule;
 use Modules\Shared\Http\ApiRequest;

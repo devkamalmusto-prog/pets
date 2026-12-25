@@ -73,6 +73,9 @@ final class VetProfile extends Model implements Rated
             cityId: $this->city_id,
             location: $this->location,
             verified: true,
+            marks: [$this->takes_bookings ? 'bookable' : null],
+            rating: $this->rating()['stars'] ?? null,
+            at: $this->created_at,
         );
     }
 

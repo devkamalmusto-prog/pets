@@ -51,5 +51,7 @@ final class RateSubject
     private function shift(Model&Rated $subject, int $stars, int $count): void
     {
         $subject->newQuery()->whereKey($subject->id)->toBase()->incrementEach(['rating_sum' => $stars, 'ratings_count' => $count]);
+        // Whoever listens to the model, such as the search, learns the new average.
+        $subject->refresh()->touch();
     }
 }

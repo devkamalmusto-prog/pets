@@ -10,6 +10,7 @@ use Modules\Chat\Domain\Participant;
 use Modules\Directory\Application\OrganizationAccess;
 use Modules\Directory\Domain\Organization;
 use Modules\Directory\Domain\WorkAbility;
+use Modules\Identity\Application\Blocks;
 use Modules\Identity\Domain\User;
 use Modules\Shared\Domain\BusinessException;
 
@@ -82,9 +83,7 @@ final class Conversations
 
     public function ensureOpen(string $one, string $other): void
     {
-        $blocked = DB::table('chat_blocks')->where(fn ($q) => $q->where('user_id', $one)->where('blocked_id', $other))
-            ->orWhere(fn ($q) => $q->where('user_id', $other)->where('blocked_id', $one))->exists();
-        if ($blocked) {
+        if (Blocks::between($one, $other)) {
             throw BusinessException::because('chat::errors.blocked', 403);
         }
     }

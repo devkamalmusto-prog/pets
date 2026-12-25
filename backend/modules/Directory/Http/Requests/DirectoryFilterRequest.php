@@ -19,6 +19,10 @@ final class DirectoryFilterRequest extends ListRequest
             'service_id' => ['nullable', 'uuid'],
             'specialty_id' => ['nullable', 'uuid'],
             'emergency' => ['nullable', 'boolean'],
+            'open_now' => ['nullable', 'boolean'],
+            'bookable' => ['nullable', 'boolean'],
+            'rating' => ['nullable', 'integer', 'between:1,5'],
+            'sort' => ['nullable', 'in:newest,rating,nearest'],
             'page' => ['nullable', 'integer', 'between:1,100'],
             ...AddressRules::filters(),
         ];

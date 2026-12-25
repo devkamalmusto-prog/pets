@@ -19,6 +19,7 @@ use Modules\Pets\Http\Requests\PetFilterRequest;
 use Modules\Pets\Http\Requests\PingRequest;
 use Modules\Pets\Http\Resources\CareStayResource;
 use Modules\Pets\Http\Resources\PetSummaryResource;
+use Modules\Search\Application\SearchPlatform;
 use Modules\Shared\Http\ApiResponse;
 
 use function Illuminate\Support\defer;
@@ -28,7 +29,7 @@ final class PublicPetController
     public function __construct(private readonly PetCard $card) {}
 
     /** Pets anyone may browse: up for adoption, or the public pets of one person or organization. */
-    public function index(PetFilterRequest $request): JsonResponse
+    public function index(PetFilterRequest $request, SearchPlatform $search): JsonResponse
     {
         $page = Pet::query()
             ->with([...Pet::SUMMARY, 'governorate', 'city'])
@@ -41,6 +42,13 @@ final class PublicPetController
             ->when($request->input('species_id'), fn (Builder $q, string $id) => $q->where('species_id', $id))
             ->when($request->input('breed_id'), fn (Builder $q, string $id) => $q->where('breed_id', $id))
             ->when($request->input('gender'), fn (Builder $q, string $gender) => $q->where('gender', $gender))
+            ->when($request->term(), fn (Builder $q, string $term) => $q->whereIn('pets.id', $search->idsOf('pet', $term)))
+            ->when($request->boolean('photos'), fn (Builder $q) => $q->whereNotNull('photo_id'))
+            ->when($request->input('age'), fn (Builder $q, string $age) => match ($age) {
+                'young' => $q->where('birth_date', '>', today()->subYear()),
+                'adult' => $q->whereBetween('birth_date', [today()->subYears(7), today()->subYear()]),
+                default => $q->where('birth_date', '<', today()->subYears(7)),
+            })
             ->orderByDesc('id')
             ->cursorPaginate($request->perPage());
 

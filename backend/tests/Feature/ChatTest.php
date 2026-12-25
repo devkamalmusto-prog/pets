@@ -80,13 +80,13 @@ it('stops blocked people and people who take no messages', function (): void {
     $message = say($chat, ['body' => 'أهلاً'])->json('data.id');
 
     actAs($rana);
-    $this->postJson('/api/v1/chat/blocks', ['person_id' => $sami->id])->assertCreated();
-    $this->getJson('/api/v1/chat/blocks')->assertJsonCount(1, 'data');
+    $this->postJson('/api/v1/me/blocks', ['person_id' => $sami->id])->assertCreated();
+    $this->getJson('/api/v1/me/blocks')->assertJsonCount(1, 'data');
     $this->postJson('/api/v1/community/reports', ['type' => 'message', 'id' => $message, 'reason' => 'abuse'])->assertCreated();
     actAs($sami);
     say($chat, ['body' => 'لماذا؟'])->assertForbidden();
     actAs($rana);
-    $this->deleteJson("/api/v1/chat/blocks/{$sami->id}")->assertOk();
+    $this->deleteJson("/api/v1/me/blocks/{$sami->id}")->assertOk();
     say($chat, ['body' => 'لا بأس'])->assertCreated();
     $this->patchJson('/api/v1/me', ['preferences' => ['messages' => false]])->assertOk()->assertJsonPath('data.preferences.messages', false);
 

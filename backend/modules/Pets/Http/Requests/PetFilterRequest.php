@@ -16,6 +16,8 @@ final class PetFilterRequest extends ListRequest
             'species_id' => ['nullable', 'uuid'],
             'breed_id' => ['nullable', 'uuid'],
             'gender' => ['nullable', 'string', 'max:10'],
+            'age' => ['nullable', 'in:young,adult,senior'],
+            'photos' => ['nullable', 'boolean'],
             'organization_id' => ['nullable', 'uuid'],
             'owner' => ['nullable', 'string', 'max:80'],
             'organization' => ['nullable', 'string', 'max:80'],
