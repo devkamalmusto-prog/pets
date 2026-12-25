@@ -59,7 +59,7 @@ const answer = (row: AdoptionRequest, to: 'accept' | 'decline') => act({
       :name="reading.person.name"
       :to="`/people/${reading.person.slug}`"
       :avatar="reading.person.avatar"
-      :sub="reading.phone ?? undefined"
+      :sub="reading.phone ? leftToRight(reading.phone) : undefined"
     >
       <UiButton
         v-if="reading.phone"

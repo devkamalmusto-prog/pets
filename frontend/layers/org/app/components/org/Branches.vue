@@ -27,7 +27,7 @@ const remove = (branch: Branch) => act({ method: 'delete', to: orgApi.branch(pro
       icon="map-pin"
       :title="branch.name ?? area(branch.address)"
       :sub="[area(branch.address), branch.address.address].filter(Boolean).join(' - ')"
-      :when="branch.phone"
+      :when="branch.phone && leftToRight(branch.phone)"
     >
       <template #state>
         <UiTag

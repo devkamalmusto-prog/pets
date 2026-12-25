@@ -53,7 +53,7 @@ usePageSeo(() => ({ title: t('nav.users'), hidden: true }))
           v-for="user in list.items.value"
           :key="user.id"
           :title="user.name"
-          :sub="user.email ?? user.phone"
+          :sub="leftToRight(user.email ?? user.phone ?? '')"
           :when="date(user.created_at, 'medium')"
         >
           <template #lead>

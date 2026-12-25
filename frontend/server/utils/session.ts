@@ -1,4 +1,4 @@
-import type { H3Event } from 'h3'
+import { deleteCookie, getCookie, getRequestProtocol, setCookie, type H3Event } from 'h3'
 
 const TOKEN = 'pety_token'
 /** Tells the page that a session exists. It holds no secret. */

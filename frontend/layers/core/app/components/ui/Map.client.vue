@@ -53,7 +53,8 @@ onMounted(async () => {
   const [module] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')])
   if (!box.value) return
   library = module.default ?? module
-  map = library.map(box.value, { attributionControl: true, scrollWheelZoom: false })
+  map = library.map(box.value, { scrollWheelZoom: false })
+  map.attributionControl.setPrefix(false)
   library.tileLayer(mapTiles, { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map)
   layer = library.layerGroup().addTo(map)
   if (props.pick) {

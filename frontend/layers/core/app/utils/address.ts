@@ -8,3 +8,6 @@ export const addressFields = (address?: Address | null) => ({
   address: address?.address ?? '',
   location: address?.location ?? null as GeoPoint | null,
 })
+
+/** Phone numbers and emails keep their own direction inside Arabic text. */
+export const leftToRight = (text: string) => `\u2066${text}\u2069`

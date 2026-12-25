@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "types": "nuxt typecheck",
     "test": "vitest run",
+    "screens": "node scripts/screens.mjs",
     "check": "pnpm lint && pnpm types && pnpm test"
   },
   "dependencies": {

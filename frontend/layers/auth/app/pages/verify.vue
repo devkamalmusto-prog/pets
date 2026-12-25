@@ -23,7 +23,7 @@ usePageSeo(() => ({ title: t('auth.verify_title'), hidden: true }))
 <template>
   <AuthFrame
     :title="$t('auth.verify_title')"
-    :sub="$t('auth.verify_sub', { login: me?.email ?? me?.phone ?? '' })"
+    :sub="$t('auth.verify_sub', { login: leftToRight(me?.email ?? me?.phone ?? '') })"
   >
     <UiForm
       :form="form"
