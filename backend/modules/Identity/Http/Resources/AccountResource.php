@@ -40,7 +40,7 @@ final class AccountResource extends JsonResource
             'status' => $user->status,
             'locale' => $user->locale,
             'verified' => $user->verified_at !== null,
-            'preferences' => ['mail' => $user->settings['mail'] ?? true],
+            'preferences' => ['mail' => $user->settings['mail'] ?? true, 'messages' => $user->takesMessages()],
             'created_at' => $user->created_at,
             'deleted_at' => $user->deleted_at,
         ];

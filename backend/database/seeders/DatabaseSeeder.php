@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Modules\Billing\Infrastructure\Database\Seeders\BillingSeeder;
+use Modules\Chat\Infrastructure\Database\Seeders\StickerSeeder;
 use Modules\Content\Infrastructure\Database\Seeders\ContentSeeder;
 use Modules\Directory\Infrastructure\Database\Seeders\DirectorySeeder;
 use Modules\Geo\Infrastructure\Database\Seeders\GeoSeeder;
@@ -21,7 +22,7 @@ final class DatabaseSeeder extends Seeder
     {
         $this->call([
             RoleSeeder::class, GeoSeeder::class, TaxonomySeeder::class, DirectorySeeder::class, ProtocolSeeder::class,
-            ContentSeeder::class, BillingSeeder::class, PrintProductSeeder::class,
+            ContentSeeder::class, BillingSeeder::class, PrintProductSeeder::class, StickerSeeder::class,
         ]);
     }
 }

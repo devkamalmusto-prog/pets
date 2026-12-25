@@ -38,7 +38,7 @@ final class UpdateProfileRequest extends ApiRequest
             'avatar_id' => MediaRules::one(MediaCollection::Avatar, $user->id),
             'emergency_contact_name' => ['nullable', 'string', 'max:80'],
             'emergency_contact_phone' => ['nullable', ...$this->phoneRules()],
-            'preferences' => ['sometimes', 'array:mail'],
+            'preferences' => ['sometimes', 'array:mail,messages'],
             'preferences.*' => ['boolean'],
             'locale' => ['sometimes', Rule::in(config('app.supported_locales'))],
             ...AddressRules::make($this->input('governorate_id', $user->governorate_id)),

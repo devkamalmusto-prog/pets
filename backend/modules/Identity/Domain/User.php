@@ -16,6 +16,7 @@ use Modules\Geo\Domain\HasAddress;
 use Modules\Media\Domain\Media;
 use Modules\Shared\Domain\Audit\Audited;
 use Modules\Shared\Domain\Concerns\SoftDeletesWithActor;
+use Modules\Shared\Domain\Contracts\Reportable;
 
 /**
  * @property string $id
@@ -40,7 +41,7 @@ use Modules\Shared\Domain\Concerns\SoftDeletesWithActor;
  * @property-read Role $role
  * @property-read Media|null $avatar
  */
-final class User extends Authenticatable
+final class User extends Authenticatable implements Reportable
 {
     /** @use HasFactory<Factory<self>> */
     use Audited, HasAddress, HasApiTokens, HasFactory, HasUuids, Notifiable, SoftDeletesWithActor;
@@ -70,6 +71,29 @@ final class User extends Authenticatable
     public function wantsMail(): bool
     {
         return $this->email !== null && ($this->settings['mail'] ?? true);
+    }
+
+    public function reportedText(): string
+    {
+        return $this->name;
+    }
+
+    public function isSeenBy(string $userId): bool
+    {
+        return true;
+    }
+
+    /** The account is locked and every device is signed out. The team can open it again. */
+    public function takeDown(): void
+    {
+        $this->update(['status' => UserStatus::Suspended]);
+        $this->tokens()->delete();
+    }
+
+    /** New conversations from people who never wrote before. Old ones go on. */
+    public function takesMessages(): bool
+    {
+        return $this->settings['messages'] ?? true;
     }
 
     public function holds(string $permission): bool

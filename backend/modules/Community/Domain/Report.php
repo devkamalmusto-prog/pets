@@ -17,10 +17,12 @@ use Modules\Shared\Domain\Model;
  * @property string|null $note
  * @property string $status
  * @property-read User $reporter
- * @property-read Post|Comment|null $subject
+ * @property-read Model|null $subject what was reported, always a Reportable
  */
 final class Report extends Model
 {
+    public const array SUBJECTS = ['post', 'comment', 'message', 'user'];
+
     public const array REASONS = ['spam', 'abuse', 'cruelty', 'sale', 'other'];
 
     protected $table = 'content_reports';

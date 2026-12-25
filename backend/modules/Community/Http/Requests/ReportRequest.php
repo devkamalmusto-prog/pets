@@ -13,8 +13,8 @@ final class ReportRequest extends ApiRequest
     public function rules(): array
     {
         return [
-            'type' => ['required', Rule::in(['post', 'comment'])],
-            'id' => ['required', 'uuid', Rule::exists($this->input('type') === 'comment' ? 'post_comments' : 'posts', 'id')->withoutTrashed()],
+            'type' => ['required', Rule::in(Report::SUBJECTS)],
+            'id' => ['required', 'uuid'],
             'reason' => ['required', Rule::in(Report::REASONS)],
             'note' => ['nullable', 'string', 'max:300'],
         ];

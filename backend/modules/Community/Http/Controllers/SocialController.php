@@ -21,6 +21,7 @@ use Modules\Community\Http\Requests\SaveGroupRequest;
 use Modules\Community\Http\Resources\GroupResource;
 use Modules\Community\Http\Resources\ReportResource;
 use Modules\Shared\Application\SlugGenerator;
+use Modules\Shared\Domain\Contracts\Reportable;
 use Modules\Shared\Http\ApiResponse;
 use Modules\Shared\Http\ListRequest;
 
@@ -71,6 +72,9 @@ final class SocialController
 
     public function report(ReportRequest $request): JsonResponse
     {
+        $model = (string) Relation::getMorphedModel($request->validated('type'));
+        $subject = $model::query()->findOrFail($request->validated('id'));
+        abort_unless($subject instanceof Reportable && $subject->isSeenBy($request->user()->id), 404);
         Report::query()->firstOrCreate(['reporter_id' => $request->user()->id, 'subject_id' => $request->validated('id')], [
             'subject_type' => $request->validated('type'),
             'reason' => $request->validated('reason'),
@@ -95,8 +99,8 @@ final class SocialController
         $decision = $request->validated('decision');
 
         DB::transaction(function () use ($report, $decision, $request): void {
-            if ($decision === 'removed' && ($report->subject instanceof Post || $report->subject instanceof Comment)) {
-                $report->subject->delete();
+            if ($decision === 'removed' && $report->subject instanceof Reportable) {
+                $report->subject->takeDown();
             }
             Report::query()->where('subject_id', $report->subject_id)->where('status', 'open')
                 ->update(['status' => $decision, 'handled_by' => $request->user()->id]);

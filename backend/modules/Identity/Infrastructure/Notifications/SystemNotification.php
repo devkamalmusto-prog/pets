@@ -22,6 +22,8 @@ final class SystemNotification extends Notification implements ShouldQueue
         public readonly array $params,
         public readonly string $link,
         public readonly string $icon,
+        /** A chat message rings the phone, but does not fill the list of notifications. */
+        public readonly bool $kept = true,
     ) {
         $this->afterCommit();
     }
@@ -29,7 +31,7 @@ final class SystemNotification extends Notification implements ShouldQueue
     /** @return list<string> */
     public function via(User $notifiable): array
     {
-        return ['database', ...app(DeliveryRules::class)->channels($this->key, $notifiable)];
+        return [...($this->kept ? ['database'] : []), ...app(DeliveryRules::class)->channels($this->key, $notifiable)];
     }
 
     /** The words in the reader's own language. */

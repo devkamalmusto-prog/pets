@@ -6,6 +6,7 @@ namespace Modules\Community\Domain;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Identity\Domain\User;
+use Modules\Shared\Domain\Contracts\Reportable;
 use Modules\Shared\Domain\Model;
 
 /**
@@ -15,7 +16,7 @@ use Modules\Shared\Domain\Model;
  * @property-read User $user
  * @property-read Post $post
  */
-final class Comment extends Model
+final class Comment extends Model implements Reportable
 {
     protected $table = 'post_comments';
 
@@ -29,5 +30,21 @@ final class Comment extends Model
     public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class);
+    }
+
+    public function reportedText(): string
+    {
+        return $this->body;
+    }
+
+    /** Posts and comments are out in the open. */
+    public function isSeenBy(string $userId): bool
+    {
+        return true;
+    }
+
+    public function takeDown(): void
+    {
+        $this->delete();
     }
 }

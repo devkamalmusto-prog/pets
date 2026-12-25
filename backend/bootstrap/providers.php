@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Providers\AppServiceProvider;
 use Modules\Billing\Infrastructure\BillingServiceProvider;
+use Modules\Chat\Infrastructure\ChatServiceProvider;
 use Modules\Clinic\Infrastructure\ClinicServiceProvider;
 use Modules\Community\Infrastructure\CommunityServiceProvider;
 use Modules\Content\Infrastructure\ContentServiceProvider;
@@ -44,6 +45,7 @@ return [
     OccasionsServiceProvider::class,
     EmergencyServiceProvider::class,
     CommunityServiceProvider::class,
+    ChatServiceProvider::class,
     ContentServiceProvider::class,
     ControlServiceProvider::class,
 ];

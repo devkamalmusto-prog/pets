@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Community\Domain\Report;
 use Modules\Identity\Http\Resources\PersonResource;
+use Modules\Shared\Domain\Contracts\Reportable;
 
 /** @property Report $resource */
 final class ReportResource extends JsonResource
@@ -21,7 +22,7 @@ final class ReportResource extends JsonResource
             'reason' => $this->resource->reason,
             'note' => $this->resource->note,
             'status' => $this->resource->status,
-            'text' => $this->resource->subject?->body,
+            'text' => $this->resource->subject instanceof Reportable ? $this->resource->subject->reportedText() : null,
             'reporter' => new PersonResource($this->resource->reporter),
             'created_at' => $this->resource->created_at,
         ];

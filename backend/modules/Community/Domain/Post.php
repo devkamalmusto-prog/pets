@@ -15,6 +15,7 @@ use Modules\Media\Domain\HasAttachments;
 use Modules\Pets\Domain\Pet;
 use Modules\Search\Domain\Searchable;
 use Modules\Search\Domain\SearchEntry;
+use Modules\Shared\Domain\Contracts\Reportable;
 use Modules\Shared\Domain\Model;
 
 /**
@@ -30,7 +31,7 @@ use Modules\Shared\Domain\Model;
  * @property-read Group|null $group
  * @property-read Collection<int, Pet> $pets
  */
-final class Post extends Model
+final class Post extends Model implements Reportable
 {
     use HasAttachments, Searchable;
 
@@ -84,5 +85,21 @@ final class Post extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function reportedText(): string
+    {
+        return $this->body;
+    }
+
+    /** Posts and comments are out in the open. */
+    public function isSeenBy(string $userId): bool
+    {
+        return true;
+    }
+
+    public function takeDown(): void
+    {
+        $this->delete();
     }
 }

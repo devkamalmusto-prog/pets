@@ -9,6 +9,7 @@ use Modules\Media\Domain\Media;
 use Modules\Media\Http\MediaResource;
 use Modules\Shared\Application\Caching\CacheArea;
 use Modules\Shared\Application\Caching\PlatformCache;
+use Modules\Shared\Application\Live;
 use Modules\Shared\Application\Reference\Field;
 use Modules\Shared\Application\Settings\PlatformVersion;
 use Modules\Shared\Application\Settings\SettingGroup;
@@ -28,6 +29,7 @@ final class Setup
         private readonly PlatformCache $cache,
         private readonly EditedWords $words,
         private readonly AppVersions $versions,
+        private readonly Live $live,
     ) {}
 
     /** @return array<string, mixed> */
@@ -41,6 +43,7 @@ final class Setup
             'words' => $this->words->in(EditedWords::SCREENS, $locale),
             'caches' => ['pages' => $this->cache->state(CacheArea::Pages), 'app' => $this->cache->state(CacheArea::App)],
             'downloads' => $this->versions->downloads(),
+            'live' => $this->live->address(),
         ]);
     }
 
