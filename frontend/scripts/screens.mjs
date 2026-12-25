@@ -1,6 +1,6 @@
 /**
  * Exports every screen as a picture in three sizes to /screens. Each one has a number, its address, the file that
- * draws it, and a gallery page for its area.
+ * draws it, and a gallery page for its area. Then it builds the page that shows them all: gallery.mjs.
  *
  *   node scripts/screens.mjs [area ...]
  *
@@ -10,6 +10,7 @@ import { glob, mkdir, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildGallery, KINDS } from './gallery.mjs'
 import { screens } from './screens.list.mjs'
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright')
@@ -25,9 +26,9 @@ const SHARPNESS = 2
 const TALLEST = 4000
 
 const SIZES = {
-  web: { title: 'ويب', width: 520, device: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 } },
-  tablet: { title: 'تابلت', width: 300, device: devices['iPad (gen 7)'] },
-  mobile: { title: 'موبايل', width: 170, device: devices['iPhone 14'] },
+  web: { title: KINDS.web.title, width: 520, device: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 } },
+  tablet: { title: KINDS.tablet.title, width: 300, device: devices['iPad (gen 7)'] },
+  mobile: { title: KINDS.mobile.title, width: 170, device: devices['iPhone 14'] },
 }
 
 const browser = await chromium.launch()
@@ -164,7 +165,8 @@ function gallery(area) {
 function index(areas) {
   return [
     '# واجهات بيتي', '', 'كل واجهة لها رقم ثابت، ورابط صفحتها، وتصميمها بثلاثة قياسات: ويب 1440، تابلت 810، موبايل 390.',
-    'اضغط على الرقم لترى الواجهة مع كل تبويباتها، وعلى الصفحة لترى ملفها.', '',
+    'اضغط على الرقم لترى الواجهة مع كل تبويباتها، وعلى الصفحة لترى ملفها.',
+    'لتراها كلها معاً افتح [`index.html`](index.html) بالمتصفح.', '',
     ...areas.flatMap(area => [
       `## ${area.title}`, '', `| الرقم | الواجهة | الصفحة | ${Object.values(SIZES).map(size => size.title).join(' | ')} |`, '|:---:|---|---|:---:|:---:|:---:|',
       ...area.screens.map(screen => `| [${screen.number}](${area.key}/README.md#${screen.number}) | ${screen.title} | ${link(screen, '../')} | ${Object.entries(SIZES).map(([key, size]) => `[${size.title}](${area.key}/${key}/${screen.file}.webp)`).join(' | ')} |`),
@@ -189,8 +191,10 @@ for (const page of pages.filter(page => !shown.has(page))) console.warn(`no scre
 const wanted = process.argv.slice(2)
 const jobs = []
 for (const area of areas.filter(({ key }) => !wanted.length || wanted.includes(key))) {
-  await rm(join(OUT, area.key), { recursive: true, force: true })
-  for (const size of Object.keys(SIZES)) await mkdir(join(OUT, area.key, size), { recursive: true })
+  for (const size of Object.keys(SIZES)) {
+    await rm(join(OUT, area.key, size), { recursive: true, force: true })
+    await mkdir(join(OUT, area.key, size), { recursive: true })
+  }
   area.found = []
   area.screens.forEach((screen, order) => {
     for (const size of Object.keys(SIZES)) jobs.push({ area, screen, size, order })
@@ -220,6 +224,7 @@ await browser.close()
 
 for (const area of areas.filter(({ found }) => found)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
 await writeFile(join(OUT, 'README.md'), index(areas))
+await buildGallery()
 const done = areas.flatMap(({ found }) => found ?? []).flat().length
 console.log(`${done} screens in ${Object.keys(SIZES).length} sizes, ${failed} failed`)
 process.exitCode = failed ? 1 : 0

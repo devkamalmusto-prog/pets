@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>واجهات بيتي</title>
+<meta name="description" content="{{screens}} واجهة من بيتي على الويب والتابلت والموبايل.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e0a69">
+<link rel="icon" href="assets/favicon.png">
+<style>
+{{style}}</style>
+</head>
+<body>
+<svg hidden>
+{{icons}}
+</svg>
+
+<header class="hero">
+  <div class="intro">
+    <img src="assets/logo.webp" width="320" height="302" alt="">
+    <h1>واجهات بيتي</h1>
+    <p>لكل حيوان هوية</p>
+    <dl>
+      <div><dt>واجهة</dt><dd>{{screens}}</dd></div>
+      <div><dt>شاشة مع التبويبات</dt><dd>{{tabs}}</dd></div>
+      <div><dt>صورة</dt><dd>{{pictures}}</dd></div>
+    </dl>
+  </div>
+  <div class="poster" id="poster" aria-hidden="true"></div>
+</header>
+
+<div class="tools" id="tools">
+  <form id="search" role="search">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="query" type="search" placeholder="رقم أو اسم أو عنوان" aria-label="ابحث عن واجهة" autocomplete="off" enterkeyhint="go">
+  </form>
+  <div class="areas" id="areas" role="group" aria-label="القسم"></div>
+  <div class="sizes" role="group" aria-label="القياس"></div>
+</div>
+
+<main id="main"></main>
+<p class="none" id="none" hidden>لا توجد واجهة بهذا الاسم أو الرقم. <button type="button" data-clear>اعرض كل الواجهات</button></p>
+<p class="quiet" id="status" role="status"></p>
+
+<dialog id="viewer" aria-labelledby="title">
+  <button type="button" class="round" data-close aria-label="إغلاق"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="about">
+    <b id="number"></b>
+    <h2 id="title"></h2>
+    <bdi id="path" dir="ltr"></bdi>
+  </div>
+  <a class="source" id="source" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-source"/></svg><span>ملف الصفحة</span></a>
+  <div class="tabs" id="tabs" role="group" aria-label="التبويبات"></div>
+  <div class="stage" id="stage"></div>
+  <button type="button" class="round" data-step="-1" aria-label="الواجهة السابقة"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+  <div class="sizes" role="group" aria-label="القياس"></div>
+  <button type="button" class="round" data-step="1" aria-label="الواجهة التالية"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+</dialog>
+
+<script id="data" type="application/json">{{data}}</script>
+<script type="module">
+{{script}}</script>
+</body>
+</html>
