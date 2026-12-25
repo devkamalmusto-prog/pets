@@ -13,6 +13,7 @@ use Modules\Directory\Infrastructure\DirectoryServiceProvider;
 use Modules\Emergency\Infrastructure\EmergencyServiceProvider;
 use Modules\Geo\Infrastructure\GeoServiceProvider;
 use Modules\Health\Infrastructure\HealthServiceProvider;
+use Modules\Hosting\Infrastructure\HostingServiceProvider;
 use Modules\Identity\Infrastructure\IdentityServiceProvider;
 use Modules\Lineage\Infrastructure\LineageServiceProvider;
 use Modules\Media\Infrastructure\MediaServiceProvider;
@@ -46,6 +47,7 @@ return [
     EmergencyServiceProvider::class,
     CommunityServiceProvider::class,
     ChatServiceProvider::class,
+    HostingServiceProvider::class,
     ContentServiceProvider::class,
     ControlServiceProvider::class,
 ];

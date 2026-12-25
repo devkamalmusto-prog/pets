@@ -6,6 +6,7 @@ namespace Modules\Health\Domain;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Directory\Domain\VetProfile;
 use Modules\Media\Domain\HasAttachments;
 use Modules\Pets\Domain\Pet;
 use Modules\Shared\Domain\Audit\Audited;
@@ -25,7 +26,9 @@ use Modules\Shared\Domain\Model;
  * @property string|null $symptoms
  * @property string|null $diagnosis
  * @property string|null $notes
- * @property list<array{name: string, dose?: string|null, times_per_day?: int|null, days?: int|null}>|null $prescriptions
+ * @property string|null $advice what to do at home
+ * @property string|null $rx_code opens the prescription for a pharmacy
+ * @property list<array{name: string, dose?: string|null, times_per_day?: int|null, days?: int|null, how?: string|null}>|null $prescriptions
  * @property string|null $weight_kg
  * @property string|null $temperature
  * @property CarbonImmutable $recorded_on
@@ -60,6 +63,12 @@ final class MedicalRecord extends Model
         };
         self::updating($guard);
         self::deleting($guard);
+    }
+
+    /** @return BelongsTo<VetProfile, $this> */
+    public function vet(): BelongsTo
+    {
+        return $this->belongsTo(VetProfile::class, 'vet_profile_id');
     }
 
     public function isSealed(): bool

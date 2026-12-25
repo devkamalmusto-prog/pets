@@ -46,7 +46,7 @@ it('opens the file with the owner’s code, seals what the vet writes, and locks
     $this->getJson("api/v1/vet/pets/{$pet->id}")->assertOk()->assertJsonPath('data.name', $pet->name);
 
     $record = $this->postJson("api/v1/vet/pets/{$pet->id}/medical-records", [
-        'kind' => 'visit', 'title' => 'التهاب أذن', 'diagnosis' => 'فطريات', 'recorded_on' => today()->toDateString(), 'weight_kg' => 4.2, 'prescriptions' => [['name' => 'قطرة', 'dose' => 'مرتان يومياً']],
+        'kind' => 'visit', 'title' => 'التهاب أذن', 'diagnosis' => 'فطريات', 'recorded_on' => today()->toDateString(), 'weight_kg' => 4.2, 'advice' => 'أبقِ الأذن جافة', 'prescriptions' => [['name' => 'قطرة', 'dose' => 'مرتان يومياً', 'how' => 'بعد التنظيف']],
     ])->assertCreated()->assertJsonPath('data.sealed', true)->json('data');
     $this->getJson("api/v1/vet/pets/{$pet->id}/medical-records/{$record['id']}")->assertOk()->assertJsonPath('data.prescriptions.0.name', 'قطرة');
     $this->postJson("api/v1/vet/pets/{$pet->id}/medical-records", ['kind' => 'visit', 'title' => 'تصحيح', 'recorded_on' => today()->toDateString(), 'amends_id' => $record['id']])->assertCreated();
@@ -57,6 +57,13 @@ it('opens the file with the owner’s code, seals what the vet writes, and locks
     actAs($owner);
     $url = "api/v1/owner/pets/{$pet->id}/records/{$record['id']}";
     $this->getJson($url)->assertOk()->assertJsonPath('data.diagnosis', 'فطريات');
+
+    // A pharmacy that scans the sheet reads the prescription, and nothing about the owner.
+    app('auth')->forgetGuards();
+    $sheet = $this->getJson("api/v1/public/prescriptions/{$record['rx_code']}")->assertOk()->assertJsonPath('data.advice', 'أبقِ الأذن جافة')
+        ->assertJsonPath('data.medicines.0.how', 'بعد التنظيف')->assertJsonPath('data.doctor.name', $vet->name)->assertJsonPath('data.sealed', true);
+    expect($sheet->getContent())->not->toContain($owner->name)->not->toContain($owner->phone);
+    $this->getJson('api/v1/public/prescriptions/'.str_repeat('a', 20))->assertNotFound();
     signedIn();
     $this->getJson($url)->assertNotFound();
     actAs($owner);

@@ -7,4 +7,5 @@ return [
     'adoption_asked' => ':person يريد تبني :pet.',
     'adoption_declined' => 'اعتذر المالك عن طلب تبني :pet.',
     'spotted' => 'شخص مسح بطاقة :pet وشارك موقعه.',
+    'adoption_accepted' => 'وافق المالك على تبنيك :pet. بقي أن تؤكد الاستلام.',
 ];

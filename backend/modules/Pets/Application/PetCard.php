@@ -68,8 +68,10 @@ final class PetCard
             'followers_count' => $pet->followers_count,
             'updated_at' => $pet->updated_at,
             'address' => $trusted || $qr->allows('show_area') ? AddressResource::area($pet) : null,
-            'owner' => $trusted || $qr->allows('show_owner') ? $this->owner($pet) : null,
+            'owner' => $trusted || $showPhone && $lost || $qr->allows('show_owner') ? $this->owner($pet) : null,
             'phone' => $showPhone ? $phone : null,
+            'contacts' => $lost && $showPhone ? $this->contacts($pet) : [],
+            'seeks_mate' => $pet->seeks_mate,
             'emergency_instructions' => $lost || $trusted ? $pet->emergency_instructions : null,
             'dietary_notes' => $trusted ? $pet->dietary_notes : null,
         ];
@@ -107,13 +109,30 @@ final class PetCard
         };
     }
 
+    /**
+     * Everyone who can be called about a lost pet, whoever finds it.
+     *
+     * @return list<array{role: string, name: string, phone: string}>
+     */
+    private function contacts(Pet $pet): array
+    {
+        $owner = $pet->owner;
+        $all = [
+            ['role' => 'organization', 'name' => $pet->organization?->name, 'phone' => $pet->organization?->phone],
+            ['role' => 'owner', 'name' => $owner->name, 'phone' => $owner->phone],
+            ['role' => 'emergency', 'name' => $owner->emergency_contact_name ?? $owner->name, 'phone' => $owner->emergency_contact_phone],
+        ];
+
+        return array_values(array_column(array_filter($all, static fn (array $one): bool => $one['name'] !== null && $one['phone'] !== null), null, 'phone'));
+    }
+
     /** @return array<string, mixed> */
     private function owner(Pet $pet): array
     {
         $organization = $pet->organization;
 
         return $organization
-            ? ['type' => 'organization', 'name' => $organization->name, 'slug' => $organization->slug, 'avatar' => MediaResource::of($organization->logo)]
-            : ['type' => 'person', 'name' => $pet->owner->name, 'slug' => $pet->owner->slug, 'avatar' => MediaResource::of($pet->owner->avatar)];
+            ? ['type' => 'organization', 'id' => $organization->id, 'name' => $organization->name, 'slug' => $organization->slug, 'avatar' => MediaResource::of($organization->logo)]
+            : ['type' => 'person', 'id' => $pet->owner->id, 'name' => $pet->owner->name, 'slug' => $pet->owner->slug, 'avatar' => MediaResource::of($pet->owner->avatar)];
     }
 }

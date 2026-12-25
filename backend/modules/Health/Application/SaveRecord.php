@@ -6,6 +6,7 @@ namespace Modules\Health\Application;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Modules\Directory\Domain\VetProfile;
 use Modules\Health\Domain\Appointment;
 use Modules\Health\Domain\AppointmentStatus;
@@ -78,6 +79,7 @@ final class SaveRecord
                 ...Arr::except($fields, self::ELSEWHERE),
                 'pet_id' => $pet->id,
                 'doctor_id' => $seen?->id,
+                'rx_code' => ($fields['prescriptions'] ?? []) === [] ? $record->rx_code : $record->rx_code ?? Str::lower(Str::random(20)),
             ])->save();
             $this->attach->handle($record, $fields['attachments'] ?? []);
 
@@ -111,6 +113,7 @@ final class SaveRecord
                 'record_id' => $record->id,
                 'name' => $item['name'],
                 'dose' => $item['dose'] ?? null,
+                'instructions' => $item['how'] ?? null,
                 'times_per_day' => $item['times_per_day'],
                 'starts_on' => $record->recorded_on,
                 'ends_on' => isset($item['days']) ? $record->recorded_on->addDays($item['days'] - 1) : null,

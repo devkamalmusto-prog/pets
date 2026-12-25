@@ -54,11 +54,12 @@ final class AdoptionController
     }
 
     /** Saying yes offers the pet to the person. The hand-over is theirs to confirm. */
-    public function accept(Request $request, string $id, TransferPet $transfers): JsonResponse
+    public function accept(Request $request, string $id, TransferPet $transfers, Notify $notify): JsonResponse
     {
         $adoption = $this->pending($request->user(), $id);
         $transfers->offer($adoption->pet, $request->user(), $adoption->user, null);
         $adoption->update(['status' => RequestStatus::Accepted]);
+        $notify->handle($adoption->user, 'pets::notifications.adoption_accepted', ['pet' => $adoption->pet->name], '/app/requests', 'badge-check');
 
         return ApiResponse::ok(message: __('pets::messages.adoption_accepted'));
     }

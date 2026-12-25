@@ -52,6 +52,7 @@ final class SavePetRequest extends ApiRequest
             'emergency_instructions' => ['nullable', 'string', 'max:1000'],
             'photo_id' => MediaRules::one(MediaCollection::Pet, $this->user()->getKey()),
             'is_public' => ['sometimes', 'boolean'],
+            'seeks_mate' => ['sometimes', 'boolean'],
             'organization_id' => [$pet === null ? 'nullable' : 'prohibited', 'uuid'],
             ...AddressRules::make($this->input('governorate_id', $pet?->governorate_id)),
         ];

@@ -6,7 +6,9 @@ namespace Modules\Lineage\Application;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Modules\Lineage\Domain\Mating;
 use Modules\Pets\Domain\Pet;
+use Modules\Pets\Domain\RequestStatus;
 
 /** Reads several generations with one recursive query, however large the family is. */
 final class FamilyTree
@@ -57,7 +59,7 @@ final class FamilyTree
     }
 
     /**
-     * The other parents of a pet's children.
+     * The other parents of a pet's children, and everyone it mated with.
      *
      * @param  Collection<int, Pet>  $offspring
      * @return Collection<string, Pet>
@@ -66,7 +68,12 @@ final class FamilyTree
     {
         $ids = $offspring->flatMap(static fn (Pet $child): array => [$child->sire_id, $child->dam_id])->filter()->unique()->reject(static fn (string $id): bool => $id === $pet->id)->values()->all();
 
-        return $ids === [] ? new Collection : $this->pets(array_values($ids));
+        $met = Mating::query()->involving($pet->id)->where('status', RequestStatus::Accepted)
+            ->where(static fn ($q) => $q->whereNull('met_on')->orWhere('met_on', '<=', today()))->get(['male_id', 'female_id'])
+            ->map(static fn (Mating $mating): string => $mating->male_id === $pet->id ? $mating->female_id : $mating->male_id)->all();
+        $all = array_values(array_unique([...array_values($ids), ...$met]));
+
+        return $all === [] ? new Collection : $this->pets($all);
     }
 
     /**

@@ -13,7 +13,8 @@ final class LitterRequest extends ApiRequest
     public function rules(): array
     {
         return [
-            'born_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today', 'after:'.today()->subYears(2)->toDateString()],
+            'born_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today', 'after:'.today()->subYears(40)->toDateString()],
+            'mating_id' => ['nullable', 'uuid'],
             'sire_code' => ['nullable', 'string', 'size:8', 'alpha_num:ascii'],
             'newborns' => ['required', 'array', 'between:1,20'],
             'newborns.*.name' => ['required', 'string', 'max:40'],

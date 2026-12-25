@@ -31,13 +31,14 @@ final class SpeciesList extends ReferenceList
         return [
             Field::translated('name')->required(),
             Field::icon()->required(),
+            Field::number('gestation_days', 1, 700),
             Field::number('sort', max: 999),
         ];
     }
 
     public function optionColumns(): array
     {
-        return ['icon', 'key'];
+        return ['icon', 'key', 'gestation_days'];
     }
 
     public function order(): array

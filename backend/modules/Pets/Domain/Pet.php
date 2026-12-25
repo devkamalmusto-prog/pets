@@ -42,6 +42,7 @@ use Modules\Taxonomy\Domain\Species;
  * @property string|null $weight_kg
  * @property string|null $blood_type
  * @property bool|null $is_neutered
+ * @property bool $seeks_mate the owner looks for a mate
  * @property string|null $distinctive_marks
  * @property string|null $temperament
  * @property string|null $allergies
@@ -82,6 +83,7 @@ final class Pet extends Model implements HasDependents
             'is_age_verified' => 'boolean',
             'is_neutered' => 'boolean',
             'is_public' => 'boolean',
+            'seeks_mate' => 'boolean',
         ];
     }
 
@@ -122,7 +124,7 @@ final class Pet extends Model implements HasDependents
             cityId: $this->city_id,
             verified: $this->is_age_verified,
             breedId: $this->breed_id,
-            marks: [$this->status->value, $this->gender?->value, $this->is_neutered ? 'neutered' : null],
+            marks: [$this->status->value, $this->gender?->value, $this->is_neutered ? 'neutered' : null, $this->seeks_mate ? 'seeks_mate' : null],
             at: $this->created_at,
         );
     }

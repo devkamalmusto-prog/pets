@@ -10,6 +10,8 @@ use Modules\Directory\Domain\ReviewStatus;
 use Modules\Directory\Domain\VetProfile;
 use Modules\Directory\Http\Requests\SaveVetProfileRequest;
 use Modules\Directory\Http\Resources\ManagedVetResource;
+use Modules\Identity\Application\Notify;
+use Modules\Identity\Domain\Permission;
 use Modules\Shared\Application\SlugGenerator;
 use Modules\Shared\Http\ApiResponse;
 
@@ -23,7 +25,7 @@ final class VetProfileController
     }
 
     /** A changed licence goes back to review; other edits do not. */
-    public function save(SaveVetProfileRequest $request, SlugGenerator $slugs): JsonResponse
+    public function save(SaveVetProfileRequest $request, SlugGenerator $slugs, Notify $notify): JsonResponse
     {
         $user = $request->user();
         $profile = VetProfile::query()->firstOrNew(['user_id' => $user->id]);
@@ -36,7 +38,11 @@ final class VetProfileController
         if ($isNew || $profile->isDirty(['license_number', 'license_id'])) {
             $profile->status = ReviewStatus::Pending;
         }
+        $toReview = $profile->isDirty('status') || $isNew;
         $profile->save();
+        if ($toReview) {
+            $notify->team(Permission::ReviewDirectory->value, 'directory::notifications.to_review', ['name' => $user->name], "/admin/reviews/vets/{$profile->id}", 'stethoscope');
+        }
 
         return ApiResponse::ok(
             new ManagedVetResource($profile->refresh()->load(ManagedVetResource::RELATIONS)),

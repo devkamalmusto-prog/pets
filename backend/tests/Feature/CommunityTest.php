@@ -19,7 +19,8 @@ it('publishes, likes, comments, and keeps the counters right', function () {
     $this->deleteJson("api/v1/community/comments/{$comment}")->assertOk();
     $this->getJson("api/v1/public/posts/{$post['id']}/comments")->assertJsonCount(0, 'data');
     $this->deleteJson("api/v1/community/posts/{$post['id']}")->assertNotFound();
-    expect($author->notifications()->count())->toBe(1)->and($reader->id)->not->toBe($author->id);
+    // One line for the like, one for the comment.
+    expect($author->notifications()->count())->toBe(2)->and($reader->id)->not->toBe($author->id);
 });
 
 it('shows followers-only posts to followers alone', function () {

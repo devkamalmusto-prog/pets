@@ -91,3 +91,65 @@ it('finds the other parents of a pet’s children', function (): void {
 
     $this->getJson("/api/v1/owner/pets/{$father->id}/pedigree")->assertJsonCount(1, 'data.mates')->assertJsonPath('data.mates.0.id', $mother->id);
 });
+
+it('writes a mating into both trees once the other owner agrees, then takes the birth from it', function (): void {
+    $other = User::factory()->create();
+    $male = pet($other, ['gender' => 'male', 'birth_date' => '2020-01-01']);
+    $owner = subscribed(signedIn());
+    $female = pet($owner, ['gender' => 'female', 'birth_date' => '2020-01-01']);
+    $url = "api/v1/owner/pets/{$female->id}/matings";
+    $day = today()->subDays(70)->toDateString();
+
+    $this->postJson($url, ['mate_code' => $female->qr->code])->assertUnprocessable()->assertJsonValidationErrors('mate_code');
+    $this->postJson($url, ['mate_code' => pet($other, ['gender' => 'female'])->qr->code])->assertUnprocessable();
+    $mating = $this->postJson($url, ['mate_code' => $male->qr->code, 'met_on' => $day])->assertCreated()->assertJsonPath('data.status', 'pending')->json('data');
+    expect($mating['expected_on'])->toBe(today()->subDays(5)->toDateString());
+    $this->postJson($url, ['mate_code' => $male->qr->code, 'met_on' => $day])->assertUnprocessable();
+    $this->postJson("api/v1/owner/matings/{$mating['id']}/respond", ['approve' => true])->assertNotFound();
+    $this->getJson("api/v1/owner/pets/{$female->id}/pedigree")->assertJsonCount(0, 'data.mates');
+
+    actAs($other);
+    $this->getJson('api/v1/owner/matings')->assertJsonPath('data.0.incoming', true);
+    $this->postJson("api/v1/owner/matings/{$mating['id']}/respond", ['approve' => true])->assertOk();
+    $this->getJson("api/v1/owner/pets/{$male->id}/pedigree")->assertJsonPath('data.mates.0.id', $female->id)->assertJsonPath('data.matings.0.id', $mating['id']);
+
+    actAs($owner);
+    $this->postJson("api/v1/owner/pets/{$female->id}/litters", ['born_on' => today()->subDays(6)->toDateString(), 'mating_id' => $mating['id'], 'newborns' => [['name' => 'لولو'], ['name' => 'سمسم', 'gender' => 'male']]])
+        ->assertCreated()->assertJsonPath('data.confirmed', true);
+    expect(Pet::query()->where(['sire_id' => $male->id, 'dam_id' => $female->id])->count())->toBe(2)
+        ->and($other->notifications()->where('data->key', 'lineage::notifications.born')->count())->toBe(1);
+    $this->deleteJson("api/v1/owner/matings/{$mating['id']}")->assertStatus(409);
+
+    actAs($other);
+    $this->getJson("api/v1/owner/pets/{$male->id}/pedigree")->assertJsonCount(2, 'data.offspring')->assertJsonPath('data.litters.0.mate', $female->name);
+});
+
+it('lets a parent claim a child on the platform, and let go of it', function (): void {
+    $other = User::factory()->create();
+    $child = pet($other, ['birth_date' => '2024-01-01']);
+    $father = pet(signedIn(), ['gender' => 'male', 'birth_date' => '2020-01-01']);
+    $url = "api/v1/owner/pets/{$father->id}/children";
+    $this->postJson($url, ['child_code' => 'AAAAAAAA'])->assertUnprocessable();
+    $this->postJson($url, ['child_code' => $child->qr->code])->assertCreated();
+    expect($child->refresh()->sire_id)->toBeNull();
+
+    $mine = $father->owner;
+    actAs($other);
+    $id = $this->getJson('api/v1/owner/pedigree-verifications')->assertJsonPath('data.0.incoming', true)->json('data.0.id');
+    $this->postJson("api/v1/owner/pedigree-verifications/{$id}/respond", ['approve' => true])->assertOk();
+    expect($child->refresh()->sire_id)->toBe($father->id);
+
+    actAs($mine);
+    $this->deleteJson("{$url}/{$child->id}")->assertOk();
+    expect($child->refresh()->sire_id)->toBeNull();
+});
+
+it('tells the owner when a birth is near, once', function (): void {
+    $owner = signedIn();
+    $female = pet($owner, ['gender' => 'female']);
+    $male = pet($owner, ['gender' => 'male']);
+    $this->postJson("api/v1/owner/pets/{$female->id}/matings", ['mate_id' => $male->id, 'met_on' => today()->subDays(60)->toDateString()])->assertCreated()->assertJsonPath('data.status', 'accepted');
+    $this->artisan('family:remind')->assertSuccessful();
+    $this->artisan('family:remind')->assertSuccessful();
+    expect($owner->notifications()->where('data->key', 'lineage::notifications.birth_near')->count())->toBe(1);
+});

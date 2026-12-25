@@ -17,6 +17,7 @@ enum MediaCollection: string
     case License = 'license';
     case Receipt = 'receipt';
     case Chat = 'chat';
+    case Host = 'host';
 
     public function isPrivate(): bool
     {

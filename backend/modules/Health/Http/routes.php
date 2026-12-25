@@ -5,9 +5,12 @@ use Modules\Health\Http\Controllers\AgendaController;
 use Modules\Health\Http\Controllers\AppointmentController;
 use Modules\Health\Http\Controllers\DoctorController;
 use Modules\Health\Http\Controllers\MedicineController;
+use Modules\Health\Http\Controllers\PrescriptionController;
 use Modules\Health\Http\Controllers\RecordController;
 use Modules\Health\Http\Controllers\ReminderController;
 use Modules\Health\Http\Controllers\VetController;
+
+Route::get('public/prescriptions/{code}', PrescriptionController::class)->where('code', '[a-z0-9]{20}')->middleware('throttle:scan');
 
 Route::prefix('owner')->middleware(['auth:sanctum', 'can:pets.manage'])->whereUuid(['id', 'record', 'doctor'])->group(function (): void {
     Route::get('agenda', AgendaController::class);

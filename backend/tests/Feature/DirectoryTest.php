@@ -9,14 +9,14 @@ use Modules\Identity\Domain\Role;
 use Modules\Identity\Domain\User;
 
 /** @return array<string, mixed> */
-function clinic(array $with = []): array
+function clinicForm(array $with = []): array
 {
     return ['kind' => 'clinic', 'name' => 'عيادة الرحمة البيطرية', 'phone' => '0114445566', 'license_number' => 'CL-77', ...place(), ...$with];
 }
 
 it('lists an organization with its place only after the admin approves it', function () {
     $owner = signedIn();
-    $org = $this->postJson('api/v1/org', clinic())->assertCreated()->json('data');
+    $org = $this->postJson('api/v1/org', clinicForm())->assertCreated()->json('data');
     $this->getJson("api/v1/public/organizations/{$org['slug']}")->assertNotFound();
 
     $admin = signedIn(Role::ADMIN);
@@ -32,7 +32,7 @@ it('lists an organization with its place only after the admin approves it', func
 
 it('separates one organization’s team from another', function () {
     signedIn();
-    $org = $this->postJson('api/v1/org', clinic())->json('data');
+    $org = $this->postJson('api/v1/org', clinicForm())->json('data');
     signedIn();
     $this->getJson("api/v1/org/{$org['id']}")->assertNotFound();
     $this->patchJson("api/v1/org/{$org['id']}", ['name' => 'مسروق'])->assertNotFound();
@@ -41,7 +41,7 @@ it('separates one organization’s team from another', function () {
 
 it('adds branches and invites a teammate who has to accept', function () {
     $owner = signedIn();
-    $org = $this->postJson('api/v1/org', clinic())->json('data');
+    $org = $this->postJson('api/v1/org', clinicForm())->json('data');
     $this->postJson("api/v1/org/{$org['id']}/branches", ['name' => 'فرع حلب', ...place('حلب')])->assertCreated();
 
     $mate = User::factory()->create();
@@ -73,7 +73,7 @@ it('turns a person into a vet once approved', function () {
 it('finds everything from one search box, spelling mistakes included', function () {
     $owner = signedIn();
     pet($owner, ['name' => 'فلافي', 'is_public' => true]);
-    $org = $this->postJson('api/v1/org', clinic())->json('data');
+    $org = $this->postJson('api/v1/org', clinicForm())->json('data');
     Organization::query()->whereKey($org['id'])->firstOrFail()->update(['status' => ReviewStatus::Approved]);
 
     $this->getJson('api/v1/public/search?q='.urlencode('الرحمه'))->assertOk()->assertJsonPath('data.0.type', 'organization');

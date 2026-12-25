@@ -7,7 +7,8 @@ namespace Modules\Occasions\Application;
 use Illuminate\Support\Facades\DB;
 use Modules\Identity\Application\Notify;
 use Modules\Identity\Domain\User;
-use Modules\Lineage\Application\FamilyTree;
+use Modules\Lineage\Application\CoupleRules;
+use Modules\Lineage\Application\RecordMating;
 use Modules\Occasions\Domain\Guest;
 use Modules\Occasions\Domain\Occasion;
 use Modules\Occasions\Domain\OccasionKind;
@@ -21,7 +22,7 @@ final class GuestList
 {
     private const array SEATED = [RequestStatus::Pending, RequestStatus::Accepted];
 
-    public function __construct(private readonly FamilyTree $family, private readonly Notify $notify) {}
+    public function __construct(private readonly CoupleRules $rules, private readonly RecordMating $matings, private readonly Notify $notify) {}
 
     public function invite(User $host, Occasion $occasion, string $code, bool $acceptKinship = false): Guest
     {
@@ -93,6 +94,9 @@ final class GuestList
             }
             $guest->update(['status' => RequestStatus::Accepted]);
             $occasion->increment('guests_count');
+            if ($occasion->kind === OccasionKind::Marriage) {
+                $this->matings->fromMarriage($occasion->host->owner, $occasion->host, $guest->pet, $occasion->starts_at->startOfDay());
+            }
 
             return $guest;
         });
@@ -119,16 +123,6 @@ final class GuestList
         if ($occasion->guests()->whereIn('status', self::SEATED)->exists()) {
             throw BusinessException::because('occasions::errors.has_partner', 409);
         }
-        if ($partner->species_id !== $host->species_id) {
-            throw BusinessException::because('occasions::errors.other_species', field: 'guest_code');
-        }
-        if ($partner->gender !== null && $partner->gender === $host->gender) {
-            throw BusinessException::because('occasions::errors.same_gender', field: 'guest_code');
-        }
-
-        $common = $acceptKinship ? null : $this->family->commonAncestors($host, $partner);
-        if ($common?->isNotEmpty()) {
-            throw BusinessException::because('lineage::errors.kinship', 409, 'guest_code', ['common' => $common->pluck('name')->values()->all()]);
-        }
+        $this->rules->ensure($host, $partner, $acceptKinship, 'guest_code');
     }
 }

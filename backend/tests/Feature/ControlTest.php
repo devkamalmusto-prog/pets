@@ -88,6 +88,19 @@ it('shows a picture chosen for the site and never prunes it', function () {
     expect(Media::query()->find($id))->not->toBeNull();
 });
 
+it('keeps every file a record points at, and deletes the ones nobody uses', function () {
+    Storage::fake('public');
+    Storage::fake('local');
+    $owner = signedIn();
+    $upload = fn (string $for): string => $this->postJson('api/v1/media', ['collection' => $for, 'file' => photo()])->assertCreated()->json('data.id');
+    [$used, $loose] = [$upload('pet'), $upload('pet')];
+    $this->postJson('api/v1/owner/pets/'.pet($owner)->id.'/relatives', ['kind' => 'sibling', 'name' => 'لولو', 'photo_id' => $used])->assertCreated();
+
+    $this->travel(2)->days();
+    $this->artisan('media:prune')->assertSuccessful();
+    expect(Media::query()->find($used))->not->toBeNull()->and(Media::query()->withTrashed()->find($loose))->toBeNull();
+});
+
 it('shows sections the team writes on the first page', function () {
     Storage::fake('public');
     signedIn(Role::ADMIN);

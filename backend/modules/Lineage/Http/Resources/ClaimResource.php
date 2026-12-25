@@ -31,7 +31,7 @@ final class ClaimResource extends JsonResource
             'parent' => new PetSummaryResource($claim->parent),
             'person' => new PersonResource($claim->requester),
             'status' => $claim->status,
-            'incoming' => $claim->requested_by !== $request->user()?->getKey(),
+            'incoming' => $claim->answer_by === $request->user()?->getKey(),
             'created_at' => $claim->created_at,
         ];
     }

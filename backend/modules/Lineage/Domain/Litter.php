@@ -15,6 +15,7 @@ use Modules\Shared\Domain\Model;
 /**
  * @property string $dam_id
  * @property string|null $sire_id
+ * @property string|null $mating_id
  * @property CarbonImmutable $born_on
  * @property list<array{name: string, gender: string|null}> $newborns
  * @property CarbonImmutable|null $confirmed_at

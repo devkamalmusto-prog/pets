@@ -33,6 +33,7 @@ final class PetSummaryResource extends JsonResource
             'is_age_verified' => $pet->is_age_verified,
             'photo' => MediaResource::of($pet->photo),
             'status' => $pet->status,
+            'seeks_mate' => $pet->seeks_mate,
             'address' => $this->when($pet->relationLoaded('governorate'), fn () => AddressResource::area($pet)),
         ];
     }

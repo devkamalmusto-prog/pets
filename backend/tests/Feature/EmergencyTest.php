@@ -20,6 +20,13 @@ it('tells people near the place, widens the ring once, and stops when the pet is
     $this->postJson($url, ['last_seen_at' => now()->subHour()->toIso8601String(), ...place()])->assertStatus(409);
     Queue::assertPushed(BroadcastAlert::class, 2);
 
+    $owner = $pet->owner;
+    $owner->update(['emergency_contact_name' => 'سلمى', 'emergency_contact_phone' => '+963944000111']);
+    $this->patchJson("api/v1/owner/pets/{$pet->id}/privacy", ['show_owner' => false])->assertOk();
+    $this->getJson("api/v1/public/qr/{$pet->qr->code}")->assertOk()->assertJsonPath('data.owner.name', $owner->name)
+        ->assertJsonPath('data.contacts.0', ['role' => 'owner', 'name' => $owner->name, 'phone' => $owner->phone])
+        ->assertJsonPath('data.contacts.1', ['role' => 'emergency', 'name' => 'سلمى', 'phone' => '+963944000111']);
+
     $alert = LostAlert::query()->sole();
     app()->call([new BroadcastAlert($alert->id, 5, 0), 'handle']);
     expect([$near->notifications()->count(), $farther->notifications()->count()])->toBe([1, 0]);

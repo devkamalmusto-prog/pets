@@ -12,13 +12,14 @@ use Modules\Shared\Domain\Audit\Audited;
 use Modules\Shared\Domain\Model;
 
 /**
- * "This pet's father is yours": a link to someone else's pet that waits for them to agree.
+ * "This pet's father is yours", or "yours is a son of mine": a link that waits for the other owner to agree.
  *
  * @property string|null $pet_id
  * @property string|null $litter_id
  * @property string $parent_id
  * @property ParentRole $role
  * @property string $requested_by
+ * @property string $answer_by the owner of the other pet
  * @property RequestStatus $status
  * @property-read Pet|null $pet
  * @property-read Litter|null $litter

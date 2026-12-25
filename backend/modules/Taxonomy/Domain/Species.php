@@ -13,6 +13,7 @@ use Modules\Shared\Domain\ValueObjects\TranslatedText;
  * @property string $key
  * @property TranslatedText $name
  * @property string $icon
+ * @property int|null $gestation_days from mating to birth, or from laying to hatching
  */
 final class Species extends Model implements HasDependents
 {
