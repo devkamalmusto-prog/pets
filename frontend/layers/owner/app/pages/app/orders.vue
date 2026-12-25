@@ -53,7 +53,7 @@ usePageSeo(() => ({ title: t('nav.orders'), hidden: true }))
             <p class="text-mute">
               {{ row.pet.name }} · {{ date(row.created_at, 'medium') }}
             </p>
-            <p class="text-[15px]">
+            <p class="text-[0.9375rem]">
               {{ $t('order.to', { name: row.receiver, area: area(row.address) }) }}
             </p>
             <UiTag

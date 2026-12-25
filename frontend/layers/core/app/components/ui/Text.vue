@@ -40,7 +40,7 @@ const ltr = computed(() => props.ltr || ['email', 'tel', 'url', 'number', 'passw
       :aria-describedby="`${id}-message`"
       :aria-invalid="state === 'bad'"
       :aria-required="required"
-      class="h-full min-h-12 w-full min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-[#7a698c] rtl:text-right"
+      class="h-full min-h-12 w-full min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-hint rtl:text-right"
       @blur="leave"
     >
     <button

@@ -88,6 +88,23 @@ it('shows a picture chosen for the site and never prunes it', function () {
     expect(Media::query()->find($id))->not->toBeNull();
 });
 
+it('shows sections the team writes on the first page', function () {
+    Storage::fake('public');
+    signedIn(Role::ADMIN);
+    $picture = $this->postJson('api/v1/media', ['collection' => 'site', 'file' => photo()])->json('data.id');
+    $block = ['title' => ['ar' => 'يوم التبني', 'en' => 'Adoption day'], 'picture_id' => $picture, 'button' => ['ar' => 'شارك'], 'link' => '/occasions', 'is_shown' => true, 'sort' => 1];
+
+    $this->postJson('api/v1/admin/reference/site_blocks', [...$block, 'link' => '//evil.example'])->assertUnprocessable();
+    $id = $this->postJson('api/v1/admin/reference/site_blocks', $block)->assertCreated()->assertJsonPath("data.pictures.{$picture}.id", $picture)->json('data.id');
+    nextRequest();
+    $this->getJson('api/v1/public/site')->assertJsonPath('data.blocks.0.title', 'يوم التبني')->assertJsonPath('data.blocks.0.picture.id', $picture);
+
+    $this->travel(1)->seconds();
+    $this->putJson("api/v1/admin/reference/site_blocks/{$id}", [...$block, 'is_shown' => false])->assertOk();
+    nextRequest();
+    $this->getJson('api/v1/public/site')->assertJsonPath('data.blocks', []);
+});
+
 it('rewrites the messages of the API and the texts of the screens', function () {
     signedIn(Role::ADMIN);
     $word = fn (array $body) => $this->putJson('api/v1/admin/words', $body);

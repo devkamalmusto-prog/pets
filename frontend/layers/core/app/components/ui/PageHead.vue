@@ -19,7 +19,7 @@ defineProps<{ title: string, sub?: string, icon?: string, back?: string }>()
       :size="60"
     />
     <div class="min-w-40 flex-1">
-      <h1 class="text-2xl md:text-[30px]">
+      <h1 class="text-2xl md:text-[1.875rem]">
         {{ title }}
       </h1>
       <p

@@ -69,7 +69,7 @@ usePageSeo(() => card.value && { title: card.value.name, hidden: true, image: ca
           <h1 class="text-5xl leading-none md:text-7xl">
             {{ card.name }}
           </h1>
-          <ul class="flex flex-wrap gap-2 text-[17px] font-bold">
+          <ul class="flex flex-wrap gap-2 text-[1.0625rem] font-bold">
             <li
               v-for="fact in about"
               :key="fact"

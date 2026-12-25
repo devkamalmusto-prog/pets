@@ -9,7 +9,7 @@ const menu = ref(false)
 
 <template>
   <header class="no-print sticky top-0 z-30 border-b border-line bg-card">
-    <div class="wrap flex h-15 items-center gap-4 md:h-19 lg:gap-6">
+    <div class="wrap flex h-15 items-center gap-1 md:h-19 md:gap-4 lg:gap-6">
       <ShellLogo />
       <nav
         :aria-label="$t('nav.main')"
@@ -19,9 +19,9 @@ const menu = ref(false)
           v-for="item in items"
           :key="item.to"
           :to="item.to"
-          :aria-current="isOpen(item.to) ? 'page' : undefined"
+          :aria-current="isOpen(item) ? 'page' : undefined"
           :title="item.label"
-          class="group flex h-13 items-center gap-2 rounded-2xl px-3 text-[15.5px] font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+          class="group flex h-13 items-center gap-2 rounded-2xl px-3 text-[0.96875rem] font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
         >
           <UiIcon
             :name="item.icon"
@@ -30,7 +30,7 @@ const menu = ref(false)
           <!-- Where there is no room for every label, only the open page keeps its own. -->
           <span
             class="whitespace-nowrap group-aria-[current=page]:not-sr-only"
-            :class="items.length > 7 ? 'max-[86rem]:sr-only' : 'max-lg:sr-only'"
+            :class="items.length > 8 ? 'sr-only' : items.length > 6 ? 'max-[84rem]:sr-only' : 'max-lg:sr-only'"
           >{{ item.label }}</span>
         </UiLink>
       </nav>
@@ -42,10 +42,12 @@ const menu = ref(false)
           class="hidden md:inline-flex"
           :label="$t('nav.search')"
         />
+        <!-- The other language is a page of its own: its words, direction and texts arrive together. -->
         <NuxtLink
+          external
           :to="switchTo(other)"
           :lang="other"
-          class="grid h-11 place-items-center rounded-xl px-2.5 text-[15px] font-bold text-brand hover:bg-well"
+          class="grid h-11 place-items-center rounded-xl px-1.5 text-[0.9375rem] md:px-2.5 font-bold text-brand hover:bg-well"
         >
           {{ $t('nav.language') }}
         </NuxtLink>
@@ -80,7 +82,7 @@ const menu = ref(false)
           to="/login"
           size="sm"
           icon="log-in"
-          :class="{ invisible: !ready }"
+          :class="['max-[24rem]:[&>svg]:hidden', { invisible: !ready }]"
         >
           {{ $t('nav.login') }}
         </UiButton>

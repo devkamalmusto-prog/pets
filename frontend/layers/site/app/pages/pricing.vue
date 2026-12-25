@@ -1,5 +1,7 @@
 <script setup lang="ts">
 /** What the platform costs: the plans, and what can be printed for a collar. */
+const { plain } = useQrColors()
+const { brand } = useSetup()
 const { t } = useI18n()
 const { usd, syp } = useFormat()
 const { me } = useSession()
@@ -15,7 +17,7 @@ usePageSeo(() => ({
   title: t('price.title'),
   description: t('price.description'),
   data: [
-    ...(plans.value?.length ? [{ '@type': 'Service', 'name': t('price.service'), 'serviceType': t('price.service'), 'provider': { '@type': 'Organization', 'name': 'Pety', 'url': siteUrl }, 'areaServed': 'SY', 'offers': plans.value.map(plan => offer(plan.name, plan.price)) }] : []),
+    ...(plans.value?.length ? [{ '@type': 'Service', 'name': t('price.service'), 'serviceType': t('price.service'), 'provider': { '@type': 'Organization', 'name': brand.value, 'url': siteUrl }, 'areaServed': 'SY', 'offers': plans.value.map(plan => offer(plan.name, plan.price)) }] : []),
     ...(products.value ?? []).map(product => ({ '@type': 'Product', 'name': product.name, 'description': product.summary, 'image': `${siteUrl}/icon-512.png`, 'offers': offer(product.name, product.price) })),
   ],
 }))
@@ -40,7 +42,7 @@ const NOTES = [['confirm', 'badge-check'], ['stay', 'shield-check'], ['change', 
         :size="40"
         class="text-brand"
       />
-      <span><b class="block">{{ $t(`price.note.${key}`) }}</b><span class="text-[15px]">{{ $t(`price.note.${key}_body`) }}</span></span>
+      <span><b class="block">{{ $t(`price.note.${key}`) }}</b><span class="text-[0.9375rem]">{{ $t(`price.note.${key}_body`) }}</span></span>
     </li>
   </ul>
   <section
@@ -59,7 +61,7 @@ const NOTES = [['confirm', 'badge-check'], ['stay', 'shield-check'], ['change', 
         <div class="grid h-36 place-items-center rounded-tile bg-page p-3 md:h-44 md:p-4">
           <QrTag
             :value="siteUrl"
-            :look="{ ...DEFAULT_LOOK, shape: product.shape }"
+            :look="{ ...plain, shape: product.shape }"
             :name="$t('home.sample.cat')"
             icon="cat"
             class="max-h-30 w-full md:max-h-36"

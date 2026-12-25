@@ -6,9 +6,11 @@ namespace Modules\Content\Http;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Modules\Content\Domain\Block;
 use Modules\Content\Domain\Faq;
 use Modules\Content\Domain\Page;
 use Modules\Content\Domain\SiteText;
+use Modules\Media\Http\MediaResource;
 use Modules\Shared\Application\Caching\CacheArea;
 use Modules\Shared\Application\Caching\PlatformCache;
 use Modules\Shared\Http\ApiResponse;
@@ -24,6 +26,11 @@ final class SiteController
             'texts' => SiteText::query()->get()->mapWithKeys(fn (SiteText $text): array => [$text->key => (string) $text->value])->all(),
             'faqs' => Faq::query()->orderBy('sort')->orderBy('id')->limit(30)->get()
                 ->map(fn (Faq $faq): array => ['question' => (string) $faq->question, 'answer' => (string) $faq->answer])->all(),
+            'blocks' => Block::query()->where('is_shown', true)->with('picture')->orderBy('sort')->orderBy('id')->limit(20)->get()
+                ->map(fn (Block $block): array => [
+                    'id' => $block->id, 'title' => (string) $block->title, 'body' => $block->body ? (string) $block->body : null, 'icon' => $block->icon,
+                    'picture' => MediaResource::of($block->picture)?->resolve(), 'button' => $block->button ? (string) $block->button : null, 'link' => $block->link,
+                ])->all(),
             'pages' => Page::query()->where('is_published', true)->orderBy('id')->limit(12)->get(['slug', 'title'])
                 ->map(fn (Page $page): array => ['slug' => $page->slug, 'title' => (string) $page->title])->all(),
             'totals' => (array) DB::selectOne(<<<'SQL'

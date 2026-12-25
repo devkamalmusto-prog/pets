@@ -6,7 +6,7 @@ defineProps<{ pet: Pick<PetSummary, 'photo' | 'species' | 'name'>, eager?: boole
 </script>
 
 <template>
-  <div class="grid place-items-center overflow-hidden bg-[#f2e8fe] text-brand">
+  <div class="grid place-items-center overflow-hidden bg-well text-brand">
     <img
       v-if="pet.photo"
       :src="full ? pet.photo.url : pet.photo.thumb_url ?? pet.photo.url"

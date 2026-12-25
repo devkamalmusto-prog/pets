@@ -42,7 +42,7 @@ function step(event: KeyboardEvent, move: number) {
       {{ tab.label }}
       <span
         v-if="tab.count"
-        class="grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-[13px] text-white tabular-nums"
+        class="grid h-6 min-w-6 place-items-center rounded-full bg-brand px-1.5 text-[0.8125rem] text-white tabular-nums"
       >{{ tab.count }}</span>
     </button>
   </div>

@@ -89,7 +89,7 @@ async function remove() {
     </SocialPersonLine>
     <p
       dir="auto"
-      class="whitespace-pre-line break-words text-[17px]"
+      class="whitespace-pre-line break-words text-[1.0625rem]"
       :class="{ 'line-clamp-5': !alone }"
     >
       {{ post.body }}

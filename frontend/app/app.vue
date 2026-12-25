@@ -1,5 +1,11 @@
 <script setup lang="ts">
 useSiteHead()
+
+/** While the platform is closed only the team gets in, through the sign-in page. */
+const service = useSetup().of('service')
+const { can } = useSession()
+const route = useRoute()
+const closed = computed(() => service.value.closed && !can('admin.view') && !/\/login$/.test(route.path))
 </script>
 
 <template>
@@ -8,7 +14,8 @@ useSiteHead()
     :height="4"
     :throttle="80"
   />
-  <NuxtLayout>
+  <ShellClosed v-if="closed" />
+  <NuxtLayout v-else>
     <NuxtPage />
   </NuxtLayout>
   <UiConfirmHost />

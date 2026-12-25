@@ -121,6 +121,12 @@ final class Field
         return new self($name, 'link', ['string', 'max:300', 'url:https,http']);
     }
 
+    /** Where a button leads: a page of the site, or an address outside it. */
+    public static function place(string $name): self
+    {
+        return new self($name, 'place', ['string', 'max:300', 'regex:#^(/(?![/\\\\])|https?://)\S*$#']);
+    }
+
     /** A picture of the site itself, uploaded by the team. */
     public static function picture(string $name): self
     {

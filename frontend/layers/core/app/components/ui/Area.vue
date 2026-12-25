@@ -20,7 +20,7 @@ const { id, value, state, message, required, inForm, leave } = useField<string |
       dir="auto"
       :aria-describedby="`${id}-message`"
       :aria-invalid="state === 'bad'"
-      class="w-full min-w-0 flex-1 resize-y bg-transparent py-3 text-ink outline-none placeholder:text-[#7a698c]"
+      class="w-full min-w-0 flex-1 resize-y bg-transparent py-3 text-ink outline-none placeholder:text-hint"
       @blur="leave"
     />
   </UiField>

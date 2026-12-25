@@ -120,7 +120,7 @@ const more = [['sibling', 'users'], ['child', 'baby'], ['mate', 'heart']] as con
       </div>
       <p
         v-if="tree.litters.length"
-        class="text-[15px] text-mute"
+        class="text-[0.9375rem] text-mute"
       >
         {{ $t('family.litters') }}: {{ join(tree.litters.map(litter => `${date(litter.born_on, 'medium')} (${litter.count})${litter.confirmed ? '' : ` ${$t('family.waiting')}`}`)) }}
       </p>

@@ -12,6 +12,7 @@ export const LIST_ICONS: Record<string, string> = {
   pages: 'file-text',
   faqs: 'circle-help',
   site_texts: 'pencil',
+  site_blocks: 'rows-3',
   plans: 'badge-percent',
   payment_methods: 'credit-card',
   print_products: 'printer',

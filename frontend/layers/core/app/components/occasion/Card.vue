@@ -48,7 +48,7 @@ const { area, clock, parts } = useFormat()
         {{ occasion.title }}
       </UiLink>
     </h3>
-    <ul class="flex flex-col gap-1 text-[15px] text-mute">
+    <ul class="flex flex-col gap-1 text-[0.9375rem] text-mute">
       <li class="flex items-center gap-2">
         <UiIcon
           name="clock"

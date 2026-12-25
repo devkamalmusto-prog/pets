@@ -24,13 +24,13 @@ const { age, area } = useFormat()
             {{ pet.name }}
           </component>
         </h3>
-        <p class="truncate text-[14.5px] text-mute">
+        <p class="truncate text-[0.90625rem] text-mute">
           {{ pet.breed ?? pet.species.name }}
         </p>
       </div>
       <PetStatus :status="pet.status" />
     </div>
-    <p class="flex items-center gap-1.5 truncate text-[14.5px] text-mute">
+    <p class="flex items-center gap-1.5 truncate text-[0.90625rem] text-mute">
       <UiIcon
         v-if="pet.gender"
         :name="GENDER_ICONS[pet.gender]"

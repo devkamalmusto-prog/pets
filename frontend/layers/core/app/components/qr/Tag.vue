@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<{
   bare?: boolean
 }>(), { icon: 'paw-print' })
 
+const { picture: pictureOf } = useSetup()
 const id = useId()
 const code = computed(() => drawCode(props.value, props.look))
 const frame = computed(() => QR_FRAMES[props.look.shape])
@@ -26,7 +27,7 @@ const middle = computed(() => {
   const side = code.value.hole.size * unit
   return { x: spot.value[0] + code.value.hole.from * unit, y: spot.value[1] + code.value.hole.from * unit, side }
 })
-const picture = computed(() => props.look.center === 'photo' ? props.photo?.thumb_url ?? props.photo?.url : props.look.center === 'brand' ? '/brand/mark.webp' : null)
+const picture = computed(() => props.look.center === 'photo' ? props.photo?.thumb_url ?? props.photo?.url : props.look.center === 'brand' ? pictureOf('mark') : null)
 const symbol = computed(() => icons[(props.look.center === 'species' ? props.icon : 'paw-print') as IconName] ?? icons['paw-print'])
 const paw = icons['paw-print']
 </script>

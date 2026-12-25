@@ -4,14 +4,13 @@ import type { GeoPoint } from '#layers/core/shared/types/api'
 
 export interface MapPin extends GeoPoint { id: string, label: string, tone?: 'brand' | 'red' | 'mint', to?: string }
 
-/** Middle of Syria: where a map opens when nothing else is known. */
-const HOME: GeoPoint = { lat: 34.9, lng: 38.2 }
-const TONES = { brand: '#3e0a69', red: '#c4204a', mint: '#0b5f47' }
+const TONES = { brand: 'brand', red: 'red', mint: 'mint-ink' }
 
 const props = defineProps<{ pins?: MapPin[], pick?: boolean, center?: GeoPoint | null }>()
 const point = defineModel<GeoPoint | null>()
 const box = useTemplateRef('box')
-const { public: { mapTiles } } = useRuntimeConfig()
+/** Where a map opens when nothing else is known, and where its pictures come from. */
+const home = useSetup().of('map')
 const localePath = useLocalePath()
 
 let library: typeof Leaflet
@@ -25,7 +24,7 @@ const marker = (at: GeoPoint, tone: keyof typeof TONES, label: string) => librar
     className: '',
     iconSize: [40, 48],
     iconAnchor: [20, 46],
-    html: `<svg width="40" height="48" viewBox="0 0 40 48"><path d="M20 47C20 47 37 31 37 18.500A17 17 0 0 0 3 18.500C3 31 20 47 20 47Z" fill="${TONES[tone]}" stroke="#fff" stroke-width="2.500"/><circle cx="20" cy="18.500" r="7" fill="#fff"/></svg>`,
+    html: `<svg width="40" height="48" viewBox="0 0 40 48"><path d="M20 47C20 47 37 31 37 18.500A17 17 0 0 0 3 18.500C3 31 20 47 20 47Z" style="fill:var(--color-${TONES[tone]})" stroke="#fff" stroke-width="2.500"/><circle cx="20" cy="18.500" r="7" fill="#fff"/></svg>`,
   }),
 })
 
@@ -45,7 +44,7 @@ function frame() {
   if (seen.length > 1) map?.fitBounds(library.latLngBounds(seen.map(at => [at.lat, at.lng])), { padding: [48, 48], maxZoom: 14 })
   else {
     const at = seen[0] ?? props.center
-    map?.setView([(at ?? HOME).lat, (at ?? HOME).lng], seen[0] ? 14 : at ? 11 : 6)
+    map?.setView([(at ?? home.value.center).lat, (at ?? home.value.center).lng], seen[0] ? 14 : at ? 11 : home.value.zoom)
   }
 }
 
@@ -55,7 +54,7 @@ onMounted(async () => {
   library = module.default ?? module
   map = library.map(box.value, { scrollWheelZoom: false })
   map.attributionControl.setPrefix(false)
-  library.tileLayer(mapTiles, { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map)
+  library.tileLayer(home.value.tiles, { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map)
   layer = library.layerGroup().addTo(map)
   if (props.pick) {
     map.on('click', ({ latlng }) => point.value = { lat: Number(latlng.lat.toFixed(6)), lng: Number(latlng.lng.toFixed(6)) })

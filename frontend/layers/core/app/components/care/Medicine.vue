@@ -38,12 +38,12 @@ async function tick(index: number) {
       </slot>
       <div class="min-w-0 flex-1">
         <b class="block text-lg leading-tight">{{ medicine.name }}</b>
-        <p class="text-[15px] text-mute">
+        <p class="text-[0.9375rem] text-mute">
           {{ [medicine.dose, $t('medicine.times', { n: medicine.times_per_day }, medicine.times_per_day), until].filter(Boolean).join(' · ') }}
         </p>
         <p
           v-if="medicine.instructions || medicine.by_vet"
-          class="text-[15px]"
+          class="text-[0.9375rem]"
         >
           {{ [medicine.instructions, medicine.by_vet && $t('visit.by_vet', { name: medicine.by_vet })].filter(Boolean).join(' ') }}
         </p>
@@ -67,7 +67,7 @@ async function tick(index: number) {
       role="group"
       :aria-label="$t('medicine.today')"
     >
-      <span class="text-[15px] font-bold">{{ $t('medicine.today') }}</span>
+      <span class="text-[0.9375rem] font-bold">{{ $t('medicine.today') }}</span>
       <button
         v-for="(done, index) in doses"
         :key="index"
@@ -76,7 +76,7 @@ async function tick(index: number) {
         :aria-label="$t('medicine.dose_n', { n: index + 1 })"
         :disabled="index > given || index < given - 1"
         class="grid size-12 place-items-center rounded-2xl transition-colors disabled:opacity-70"
-        :class="done ? 'bg-mint text-[#17042b]' : 'border-2 border-dashed border-edge bg-card text-brand enabled:hover:border-brand'"
+        :class="done ? 'bg-mint text-deep' : 'border-2 border-dashed border-edge bg-card text-brand enabled:hover:border-brand'"
         @click="tick(index)"
       >
         <UiIcon
@@ -84,7 +84,7 @@ async function tick(index: number) {
           :size="26"
         />
       </button>
-      <b class="ms-auto text-[15px] tabular-nums text-mute">{{ given }}/{{ medicine.times_per_day }}</b>
+      <b class="ms-auto text-[0.9375rem] tabular-nums text-mute">{{ given }}/{{ medicine.times_per_day }}</b>
     </div>
   </li>
 </template>

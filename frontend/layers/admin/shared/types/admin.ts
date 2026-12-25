@@ -1,3 +1,4 @@
+import type { Media } from '#layers/core/shared/types/api'
 import type { Account, Person } from '#layers/core/shared/types/people'
 
 export interface Overview {
@@ -30,10 +31,11 @@ export interface AuditEntry {
 }
 
 export type FieldType = 'text' | 'translated' | 'translated_long' | 'number' | 'toggle' | 'money' | 'date' | 'icon' | 'pin' | 'choice' | 'choices' | 'reference'
+  | 'color' | 'link' | 'place' | 'picture' | 'order'
 
-/** The API describes each managed list, so one screen edits them all. */
-export interface ReferenceField { name: string, type: FieldType, required: boolean, options?: string, choices?: string[] }
+/** The API describes each field, so one form edits every list and every group of settings. */
+export interface ReferenceField { name: string, type: FieldType, required: boolean, options?: string, choices?: string[], between?: [number, number], default?: unknown }
 export interface ReferenceList { key: string, label: string, parent: string | null, fields: ReferenceField[] }
-export interface ReferenceRow { id: string, label: string, deleted_at: string | null, [field: string]: unknown }
+export interface ReferenceRow { id: string, label: string, deleted_at: string | null, pictures?: Record<string, Media>, [field: string]: unknown }
 
 export type ManagedAccount = Account

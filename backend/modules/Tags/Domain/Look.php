@@ -21,6 +21,16 @@ final class Look
         'ink' => '#3e0a69', 'paper' => '#ffffff', 'accent' => '#4fc3a1', 'caption' => null,
     ];
 
+    /** Pairs that a camera reads easily and that look good on a collar: dots, ground, frame. */
+    public const array COLORS = [
+        ['#3e0a69', '#ffffff', '#4dc09c'],
+        ['#0b5f47', '#f2fbf7', '#7c3aed'],
+        ['#a3173c', '#fff7f9', '#f0a23c'],
+        ['#123c69', '#f4f9ff', '#f0a23c'],
+        ['#7d4300', '#fff8ec', '#c4204a'],
+        ['#1b1b1f', '#ffffff', '#4dc09c'],
+    ];
+
     /** Phone cameras need dark dots on a light ground, this many times darker. */
     private const float MIN_CONTRAST = 4.5;
 

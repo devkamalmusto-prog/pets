@@ -1,5 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ needs: 'account', layout: 'bare' })
+const { plain } = useQrColors()
+const { picture } = useSetup()
 const { t } = useI18n()
 const { params, query } = useRoute()
 const id = String(params.id)
@@ -7,7 +9,7 @@ const { date, age, weight, area } = useFormat()
 const { me } = useSession()
 const { data: pet, loading, error, refresh } = useQuery(() => ownerApi.pet(id), { client: true, vital: true })
 const designs = useQuery(() => ownerApi.designs(id), { client: true })
-const look = computed(() => (designs.data.value?.find(one => one.id === query.design) ?? designs.data.value?.find(one => one.is_main))?.look ?? DEFAULT_LOOK)
+const look = computed(() => (designs.data.value?.find(one => one.id === query.design) ?? designs.data.value?.find(one => one.is_main))?.look ?? plain.value)
 const vaccines = useQuery(() => careApi('owner', id).records, { client: true, query: () => ({ kind: 'vaccine', per_page: 12 }) })
 
 const TABS = [['tag', 'tag'], ['passport', 'plane']] as const
@@ -87,7 +89,7 @@ usePageSeo(() => ({ title: t('common.print'), hidden: true }))
           <div class="flex h-[54mm] w-[86mm] max-w-none items-center gap-[4mm] rounded-[4mm] border border-dashed border-edge p-[5mm] text-brand">
             <div class="flex min-w-0 flex-1 flex-col gap-[1.5mm]">
               <img
-                src="/brand/mark.webp"
+                :src="picture('mark')"
                 alt=""
                 class="size-[12mm]"
               >

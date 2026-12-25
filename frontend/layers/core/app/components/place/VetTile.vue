@@ -24,7 +24,7 @@ const { area, distance } = useFormat()
             {{ $t('directory.doctor', { name: row.person.name }) }}
           </UiLink>
         </h3>
-        <p class="truncate text-[14.5px] text-mute">
+        <p class="truncate text-[0.90625rem] text-mute">
           {{ row.specialty?.name ?? $t('directory.vet') }}
         </p>
       </div>

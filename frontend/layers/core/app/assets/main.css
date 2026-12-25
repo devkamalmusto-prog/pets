@@ -13,6 +13,7 @@
   --color-white: #fff;
   --color-brand: #3e0a69;
   --color-brand-2: #5c1a8c;
+  --color-deep: #17042b;
   --color-ink: #2a0b45;
   --color-mute: #66547a;
   --color-page: #f8f4ff;
@@ -31,6 +32,12 @@
   --color-amber: #f0a23c;
   --color-amber-ink: #7d4300;
   --color-amber-well: #ffeed6;
+  --color-male: #7fc4ff;
+  --color-female: #ff9dc2;
+  /* Mixed from the ones above, so they follow when the team changes those. */
+  --color-hint: color-mix(in srgb, var(--color-mute) 86%, var(--color-card));
+  --color-off: color-mix(in srgb, var(--color-well) 70%, var(--color-line) 30%);
+  --color-mint-deep: color-mix(in srgb, var(--color-mint-ink) 62%, var(--color-mint));
 
   --font-sans: "Plus Jakarta Sans Variable", Tajawal, "Segoe UI", Tahoma, sans-serif;
 
@@ -43,7 +50,7 @@
   --radius-tile: 22px;
   --radius-panel: 28px;
 
-  --shadow-pop: 0 14px 34px rgb(32 6 56 / 0.22);
+  --shadow-pop: 0 14px 34px color-mix(in srgb, var(--color-deep) 22%, transparent);
 
   --animate-up: up 0.18s ease-out;
   @keyframes up { from { transform: translateY(14px); } }
@@ -57,10 +64,11 @@
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; }
   svg { flex: none; }
+  .lucide { zoom: var(--icons, 1); }
   img { object-fit: cover; }
   /* Long words shorten inside their cell. They never push the page wider than a phone. */
   :where(.grid) > * { min-width: 0; }
-  input, textarea { font-size: 17px; }
+  input, textarea { font-size: 1.0625rem; }
   [popover] { inset: auto; margin: 0; }
 }
 

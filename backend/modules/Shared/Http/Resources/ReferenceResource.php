@@ -42,6 +42,10 @@ final class ReferenceResource extends JsonResource
             };
         }
 
+        if ($pictures = self::$list->pictures($this->resource)) {
+            $row['pictures'] = $pictures;
+        }
+
         return $row;
     }
 }

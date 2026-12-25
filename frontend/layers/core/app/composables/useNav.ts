@@ -1,5 +1,5 @@
 export type Area = 'site' | 'owner' | 'vet' | 'admin'
-export interface NavItem { to: string, icon: string, label: string }
+export interface NavItem { to: string, icon: string, label: string, /** Other parts this link leads to. It stays marked while one of them is open. */ holds?: string[] }
 
 /** Main links of each area. The bar at the top and the bar at the bottom read the same list. */
 export function useNav() {
@@ -13,18 +13,26 @@ export function useNav() {
 
   const item = (to: string, icon: string, key: string): NavItem => ({ to, icon, label: t(`nav.${key}`) })
 
+  const chosen = useSetup().of('menus')
+  const menu = (name: 'site' | 'owner' | 'vet') => chosenPlaces(MENU_LINKS[name], chosen.value[name]).map(place => item(place.to, place.icon, place.key))
+
   const items = computed<NavItem[]>(() => ({
-    site: () => [item('/', 'house', 'home'), item('/directory', 'hospital', 'directory'), item('/lost', 'siren', 'lost'), item('/adopt', 'house-heart', 'adopt'), item('/occasions', 'party-popper', 'occasions'), item('/community', 'users', 'community'), item('/pricing', 'badge-percent', 'pricing')],
-    owner: () => [item('/app', 'house', 'home'), item('/app/pets', 'paw-print', 'my_pets'), item('/app/agenda', 'calendar-days', 'agenda'), item('/app/occasions', 'party-popper', 'occasions'), item('/app/requests', 'inbox', 'requests'), item('/directory', 'hospital', 'directory'), item('/community', 'users', 'community')],
-    vet: () => [item('/vet', 'layout-dashboard', 'overview'), item('/vet/open', 'key-round', 'open_visit'), item('/directory', 'hospital', 'directory'), item('/community', 'users', 'community')],
+    site: () => menu('site'),
+    owner: () => menu('owner'),
+    vet: () => menu('vet'),
     admin: () => [
       item('/admin', 'layout-dashboard', 'overview'),
       ...(can('directory.review') ? [item('/admin/reviews', 'badge-check', 'reviews')] : []),
       ...(can('billing.manage') ? [item('/admin/payments', 'credit-card', 'payments'), item('/admin/orders', 'printer', 'printing')] : []),
       ...(can('community.moderate') || can('emergency.monitor') ? [item('/admin/moderation', 'flag', 'moderation')] : []),
       ...(can('users.manage') ? [item('/admin/users', 'users', 'users')] : []),
-      ...(can('messaging.manage') ? [item('/admin/messaging', 'bell', 'messaging')] : []),
-      ...(can('reference.manage') || can('content.manage') || can('roles.manage') ? [item('/admin/lists', 'list-checks', 'lists')] : []),
+      // The control center opens messages and lists too, so they need links of their own only without it.
+      ...(can('platform.manage')
+        ? [{ ...item('/admin/control', 'sliders-horizontal', 'control'), holds: ['/admin/messaging', '/admin/lists'] }]
+        : [
+            ...(can('messaging.manage') ? [item('/admin/messaging', 'bell', 'messaging')] : []),
+            ...(can('reference.manage') || can('content.manage') || can('roles.manage') ? [item('/admin/lists', 'list-checks', 'lists')] : []),
+          ]),
     ],
   })[area.value]())
 
@@ -40,7 +48,7 @@ export function useNav() {
   const bar = computed(() => items.value.filter(one => one.to !== main.value?.to).slice(0, main.value ? 4 : 5))
 
   const roots = ['/', '/app', '/vet', '/admin']
-  const isOpen = (to: string) => roots.includes(to) ? path.value === to : inside(to)
+  const isOpen = ({ to, holds = [] }: NavItem) => roots.includes(to) ? path.value === to : [to, ...holds].some(inside)
 
   return { area, items, bar, main, isOpen }
 }

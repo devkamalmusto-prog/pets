@@ -10,7 +10,7 @@ withDefaults(defineProps<{ icon: string, title: string, body?: string, heading?:
     />
     <component
       :is="heading"
-      class="text-[22px]"
+      class="text-[1.375rem]"
     >
       {{ title }}
     </component>

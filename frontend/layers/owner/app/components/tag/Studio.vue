@@ -3,13 +3,14 @@ import type { Pet } from '#layers/core/shared/types/pets'
 import type { QrDesign, QrLook } from '#layers/core/shared/types/tags'
 
 /** The look of a code, drawn again with every touch. */
+const { colors, plain } = useQrColors()
 const props = defineProps<{ pet: Pet, design?: QrDesign }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
 const form = useForm({
   to: () => props.design ? ownerApi.design(props.pet.id, props.design.id) : ownerApi.addDesign(props.pet.id),
   method: props.design ? 'put' : 'post',
-  initial: () => ({ name: props.design?.name ?? t('tag.shape.card'), ...DEFAULT_LOOK, ...props.design?.look, caption: props.design?.look.caption ?? '' }),
+  initial: () => ({ name: props.design?.name ?? t('tag.shape.card'), ...plain.value, ...props.design?.look, caption: props.design?.look.caption ?? '' }),
   required: ['name', 'ink', 'paper', 'accent'],
 })
 const { values } = form
@@ -109,19 +110,19 @@ async function save() {
             class="grid grid-cols-3 gap-2.5 sm:grid-cols-6"
           >
             <button
-              v-for="colors in QR_COLORS"
-              :key="colors.ink"
+              v-for="pair in colors"
+              :key="pair.ink"
               type="button"
-              :aria-label="colors.ink"
-              :aria-pressed="values.ink === colors.ink && values.paper === colors.paper && values.accent === colors.accent"
+              :aria-label="pair.ink"
+              :aria-pressed="values.ink === pair.ink && values.paper === pair.paper && values.accent === pair.accent"
               class="grid h-18 place-items-center rounded-2xl aria-pressed:outline-3 aria-pressed:outline-offset-3 aria-pressed:outline-brand"
-              :style="{ background: colors.paper, boxShadow: `inset 0 0 0 5px ${colors.accent}` }"
-              @click="paint(colors)"
+              :style="{ background: pair.paper, boxShadow: `inset 0 0 0 5px ${pair.accent}` }"
+              @click="paint(pair)"
             >
               <UiIcon
                 name="paw-print"
                 :size="34"
-                :style="{ color: colors.ink }"
+                :style="{ color: pair.ink }"
               />
             </button>
           </div>

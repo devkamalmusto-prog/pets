@@ -10,7 +10,7 @@ defineProps<{ icon: string, title: string, sub?: string }>()
       :size="38"
     />
     <div class="min-w-0 flex-1">
-      <b class="block text-[17px] leading-tight">{{ title }}</b>
+      <b class="block text-[1.0625rem] leading-tight">{{ title }}</b>
       <small
         v-if="sub"
         class="text-sm text-white/85"

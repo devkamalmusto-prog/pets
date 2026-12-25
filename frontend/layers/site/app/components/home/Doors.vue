@@ -1,18 +1,13 @@
 <script setup lang="ts">
 /** The parts of the platform, each one tap away. */
 const { t } = useI18n()
-const doors = computed(() => [
-  { to: '/vets', icon: 'stethoscope', key: 'vets' },
-  { to: '/directory?kind=clinic', icon: 'hospital', key: 'clinics' },
-  { to: '/directory?kind=shelter', icon: 'house-heart', key: 'shelters' },
-  { to: '/directory?kind=store', icon: 'store', key: 'stores' },
-  { to: '/adopt', icon: 'cat', key: 'adopt' },
-  { to: '/community', icon: 'users', key: 'community' },
-].map(door => ({ ...door, title: t(`home.doors.${door.key}`) })))
+const chosen = useSetup().of('home')
+const doors = computed(() => chosenPlaces(DOOR_LINKS, chosen.value.doors).map(door => ({ ...door, title: t(`home.doors.${door.key}`) })))
 </script>
 
 <template>
   <nav
+    v-if="doors.length"
     :aria-label="$t('home.doors.title')"
     class="grid grid-cols-3 gap-2.5 md:grid-cols-6 md:gap-4"
   >

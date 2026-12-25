@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { brand } = useSetup()
 const slug = String(useRoute().params.slug)
 const { t } = useI18n()
 const { area, day } = useFormat()
@@ -21,7 +22,7 @@ usePageSeo(() => occasion.value && {
     'image': (occasion.value.photo ?? occasion.value.host.photo)?.url,
     'description': occasion.value.about,
     'location': { '@type': 'Place', 'name': area(occasion.value.address), 'address': { '@type': 'PostalAddress', 'addressCountry': 'SY', 'addressRegion': occasion.value.address.governorate?.name, 'addressLocality': occasion.value.address.city?.name } },
-    'organizer': { '@type': 'Organization', 'name': 'Pety', 'url': siteUrl },
+    'organizer': { '@type': 'Organization', 'name': brand.value, 'url': siteUrl },
   },
 })
 </script>

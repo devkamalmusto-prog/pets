@@ -11,14 +11,15 @@ use Modules\Shared\Application\Settings\SettingGroup;
 final class ScreenSettings
 {
     private const array COLORS = [
-        'brand' => '#3e0a69', 'brand_2' => '#5c1a8c', 'deep' => '#17042b', 'ink' => '#2a0b45', 'mute' => '#66547a',
+        'brand' => '#3e0a69', 'brand_2' => '#5c1a8c', 'deep' => '#17042b', 'white' => '#ffffff', 'ink' => '#2a0b45', 'mute' => '#66547a',
         'page' => '#f8f4ff', 'card' => '#ffffff', 'well' => '#efe3fa', 'well_2' => '#e2cff4', 'line' => '#e3d6f0', 'edge' => '#a893bd',
         'mint' => '#4dc09c', 'mint_2' => '#63d0ad', 'mint_ink' => '#0b5f47', 'mint_well' => '#dcf4ec',
         'red' => '#c4204a', 'red_2' => '#a3173c', 'red_well' => '#fde6ec',
         'amber' => '#f0a23c', 'amber_ink' => '#7d4300', 'amber_well' => '#ffeed6',
+        'male' => '#7fc4ff', 'female' => '#ff9dc2',
     ];
 
-    private const array SECTIONS = ['hero', 'doors', 'card', 'app', 'tags', 'steps', 'plans', 'syria', 'faq'];
+    private const array SECTIONS = ['hero', 'doors', 'card', 'app', 'blocks', 'tags', 'steps', 'plans', 'syria', 'faq'];
 
     private const array DOORS = ['vets', 'clinics', 'shelters', 'stores', 'adopt', 'community', 'pharmacies', 'grooming', 'hotels', 'training', 'lost', 'occasions'];
 
@@ -37,6 +38,7 @@ final class ScreenSettings
                 // Parts of a hundred of the designed size.
                 Field::number('corners', 0, 200)->required()->default(100),
                 Field::number('letters', 85, 125)->required()->default(100),
+                Field::number('icons', 80, 130)->required()->default(100),
                 Field::number('spacing', 80, 125)->required()->default(100),
             ], shared: true),
             new SettingGroup('brand', 'badge-check', fn (): array => [
@@ -57,6 +59,11 @@ final class ScreenSettings
                 Field::order('owner', self::OWNER)->default(array_slice(self::OWNER, 0, 7)),
                 Field::order('vet', self::VET)->default(self::VET),
                 Field::order('footer', self::SITE)->default(['directory', 'vets', 'adopt', 'lost', 'community', 'occasions', 'pricing']),
+            ], shared: true),
+            new SettingGroup('banner', 'megaphone', fn (): array => [
+                Field::toggle('on')->default(false),
+                Field::translated('text', 160),
+                Field::place('link'),
             ], shared: true),
             new SettingGroup('contact', 'phone', fn (): array => [
                 Field::text('phone', 20),

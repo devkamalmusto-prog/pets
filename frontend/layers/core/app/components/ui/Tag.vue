@@ -3,7 +3,7 @@ const { tone = 'soft' } = defineProps<{ tone?: 'soft' | 'mint' | 'solid' | 'ambe
 const TONES = {
   soft: 'bg-well text-brand',
   mint: 'bg-mint-well text-mint-ink',
-  solid: 'bg-mint text-[#17042b]',
+  solid: 'bg-mint text-deep',
   amber: 'bg-amber-well text-amber-ink',
   red: 'bg-red-well text-red',
   light: 'bg-white text-red',

@@ -18,7 +18,7 @@ const steps = [['account', 'user-plus'], ['pet', 'paw-print'], ['tag', 'qr-code'
           :size="72"
         />
         <b class="text-lg leading-snug md:text-xl">{{ $t(`home.steps.${key}`) }}</b>
-        <span class="text-[15px] text-mute">{{ $t(`home.steps.${key}_body`) }}</span>
+        <span class="text-[0.9375rem] text-mute">{{ $t(`home.steps.${key}_body`) }}</span>
       </li>
     </ol>
   </section>

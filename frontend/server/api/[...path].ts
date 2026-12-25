@@ -20,6 +20,8 @@ export default defineEventHandler(async (event) => {
     if (value) setResponseHeader(event, name, value)
   }
 
+  // A change from the admin area shows on the next page, not some seconds later.
+  if (response.ok && !SAFE.includes(event.method) && path.startsWith('admin/')) forgetSetup()
   if (token && (response.status === 401 || path.startsWith('auth/logout'))) dropToken(event)
   if (response.status === 204) return null
   if (!path.startsWith('auth/')) return new Uint8Array(await response.arrayBuffer())

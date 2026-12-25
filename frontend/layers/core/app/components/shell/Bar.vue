@@ -17,7 +17,7 @@ const half = computed(() => main.value ? Math.ceil(bar.value.length / 2) : bar.v
         <UiLink
           v-if="main && index === half"
           :to="main.to"
-          class="flex flex-col items-center gap-1 text-[13.5px] font-bold text-brand"
+          class="flex flex-col items-center gap-1 text-[0.84375rem] font-bold text-brand"
         >
           <span class="-mt-7 grid size-15.5 place-items-center rounded-tile bg-brand text-white ring-5 ring-card"><UiIcon
             :name="main.icon"
@@ -27,8 +27,8 @@ const half = computed(() => main.value ? Math.ceil(bar.value.length / 2) : bar.v
         </UiLink>
         <UiLink
           :to="item.to"
-          :aria-current="isOpen(item.to) ? 'page' : undefined"
-          class="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl text-[13.5px] font-bold text-mute aria-[current=page]:text-brand aria-[current=page]:[&_svg]:fill-well"
+          :aria-current="isOpen(item) ? 'page' : undefined"
+          class="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl text-[0.84375rem] font-bold text-mute aria-[current=page]:text-brand aria-[current=page]:[&_svg]:fill-well"
         >
           <UiIcon
             :name="item.icon"

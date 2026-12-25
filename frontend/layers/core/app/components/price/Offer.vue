@@ -17,7 +17,7 @@ const best = computed(() => data.value?.filter(plan => plan.price.saving > 0).so
     />
     <span class="min-w-0 flex-1">
       <b class="block leading-snug">{{ $t('price.offer', { name: best.name, n: best.price.saving }) }}</b>
-      <span class="text-[15px]">
+      <span class="text-[0.9375rem]">
         <s class="opacity-70">{{ usd(best.price.list_usd) }}</s>
         {{ usd(best.price.usd) }}<template v-if="best.price.syp !== null"> · {{ syp(best.price.syp) }}</template>
       </span>

@@ -1,0 +1,54 @@
+{
+  "ago": {
+    "minute": "a minute ago | {n} minutes ago",
+    "hour": "an hour ago | {n} hours ago",
+    "day": "yesterday | {n} days ago",
+    "week": "a week ago | {n} weeks ago",
+    "month": "a month ago | {n} months ago",
+    "year": "a year ago | {n} years ago"
+  },
+  "ahead": {
+    "minute": "in a minute | in {n} minutes",
+    "hour": "in an hour | in {n} hours",
+    "day": "tomorrow | in {n} days",
+    "week": "in a week | in {n} weeks",
+    "month": "in a month | in {n} months",
+    "year": "in a year | in {n} years"
+  },
+  "calendar": {
+    "months": "January | February | March | April | May | June | July | August | September | October | November | December",
+    "months_short": "Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec",
+    "days": "Monday | Tuesday | Wednesday | Thursday | Friday | Saturday | Sunday",
+    "am": "am",
+    "pm": "pm",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "hour": "Hour",
+    "minute": "Minute"
+  },
+  "phone": {
+    "camera": "Take a photo",
+    "gallery": "Choose from photos",
+    "file": "Choose a file",
+    "choose_photo": "Where is the photo?",
+    "scan": "Scan a code",
+    "scan_title": "Point the camera at the pet's code",
+    "scan_body": "It is on the collar, the card or the bracelet",
+    "scan_other": "This code is not from Pety",
+    "scan_denied": "The camera is blocked. Allow it in the phone's settings.",
+    "scan_write": "Type the code",
+    "scan_code": "Card code",
+    "push_missing": "This device does not support them",
+    "push_denied": "You blocked them on this phone. Allow them in its settings.",
+    "push_ready": "Alerts reach you even when the app is closed",
+    "push_body": "Your phone will ask next. Choose Allow.",
+    "push_new": "You have a new notification",
+    "links": "Useful links",
+    "hue": "Colour",
+    "strength": "Strength",
+    "light": "Light",
+    "choose": "Choose",
+    "refresh": "Pull to refresh"
+  }
+}

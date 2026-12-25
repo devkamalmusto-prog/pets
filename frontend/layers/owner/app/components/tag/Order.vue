@@ -3,6 +3,7 @@ import type { Pet } from '#layers/core/shared/types/pets'
 import type { PrintProduct, QrDesign } from '#layers/core/shared/types/tags'
 
 /** Three steps: what is printed, where it goes, how it is paid. */
+const { plain } = useQrColors()
 const props = defineProps<{ pet: Pet, designs: QrDesign[], products: PrintProduct[] }>()
 const emit = defineEmits<{ saved: [] }>()
 const { t } = useI18n()
@@ -29,7 +30,7 @@ const form = useForm({
 })
 const { values } = form
 const product = computed(() => props.products.find(one => one.id === values.product_id)!)
-const look = computed(() => ({ ...(props.designs.find(one => one.id === values.design_id)?.look ?? DEFAULT_LOOK), shape: product.value.shape }))
+const look = computed(() => ({ ...(props.designs.find(one => one.id === values.design_id)?.look ?? plain.value), shape: product.value.shape }))
 
 const step = ref(0)
 const steps = computed(() => [{ label: t('order.step_product'), icon: 'printer' }, { label: t('order.step_place'), icon: 'truck' }, { label: t('order.step_pay'), icon: 'credit-card' }])

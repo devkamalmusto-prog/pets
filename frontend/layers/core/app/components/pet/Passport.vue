@@ -3,6 +3,7 @@ import type { PetSummary } from '#layers/core/shared/types/pets'
 import type { QrLook } from '#layers/core/shared/types/tags'
 
 /** The identity card. The same card for the owner, the vet and whoever scans the tag. */
+const { plain } = useQrColors()
 const props = defineProps<{
   pet: PetSummary & { is_birth_estimated?: boolean }
   /** Address inside the QR code. Left out, the card shows no code. */
@@ -57,11 +58,11 @@ const known = computed(() => [
       <div class="relative flex min-w-0 flex-col items-start gap-1.5 self-center md:gap-2 md:self-auto">
         <component
           :is="heading ?? 'h2'"
-          class="max-w-full truncate text-[28px] leading-tight md:text-[38px]"
+          class="max-w-full truncate text-[1.75rem] leading-tight md:text-[2.375rem]"
         >
           {{ pet.name }}
         </component>
-        <p class="max-w-full truncate text-[15px] text-white/85 md:text-[17px]">
+        <p class="max-w-full truncate text-[0.9375rem] text-white/85 md:text-[1.0625rem]">
           {{ pet.breed ?? pet.species.name }}
         </p>
         <UiTag
@@ -88,7 +89,7 @@ const known = computed(() => [
           <dt class="text-sm text-white/80">
             {{ fact.label }}
           </dt>
-          <dd class="truncate text-[17px] font-bold tabular-nums">
+          <dd class="truncate text-[1.0625rem] font-bold tabular-nums">
             <bdi :dir="fact.ltr ? 'ltr' : undefined">{{ fact.value }}</bdi>
           </dd>
         </div>
@@ -106,12 +107,12 @@ const known = computed(() => [
     >
       <div
         class="size-37 rounded-[20px] p-2"
-        :style="{ background: (look ?? DEFAULT_LOOK).paper }"
+        :style="{ background: (look ?? plain).paper }"
       >
         <QrTag
           bare
           :value="code"
-          :look="look ?? DEFAULT_LOOK"
+          :look="look ?? plain"
           :name="pet.name"
           :icon="pet.species.icon"
           :photo="pet.photo"

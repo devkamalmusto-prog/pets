@@ -37,7 +37,7 @@ usePageSeo(() => ({ title: t('lost.title'), description: t('lost.description') }
       :to="`/lost/${row.id}`"
     >
       <div class="flex w-full flex-col gap-2">
-        <p class="flex items-center gap-1.5 text-[14.5px] text-mute">
+        <p class="flex items-center gap-1.5 text-[0.90625rem] text-mute">
           <UiIcon
             name="map-pin"
             :size="20"

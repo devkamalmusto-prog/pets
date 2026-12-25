@@ -36,7 +36,7 @@ async function answer(agreed: boolean) {
         :size="92"
         :tone="TONES[question.tone ?? 'mint']"
       />
-      <h2 class="text-[25px]">
+      <h2 class="text-[1.5625rem]">
         {{ question.title }}
       </h2>
       <p

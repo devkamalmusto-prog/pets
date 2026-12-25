@@ -38,5 +38,5 @@ deptrac:
         Health: [Shared, Media, Identity, Taxonomy, Directory, Pets]
         Emergency: [Shared, Geo, Media, Identity, Pets]
         Community: [Shared, Geo, Media, Identity, Taxonomy, Search, Directory, Pets]
-        Content: [Shared]
+        Content: [Shared, Media]
         Control: [Shared, Media]

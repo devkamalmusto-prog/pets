@@ -3,6 +3,7 @@ import type { Site } from '#layers/core/shared/types/content'
 
 const props = defineProps<{ title: string, sub: string, totals?: Site['totals'] }>()
 const { number } = useFormat()
+const { picture } = useSetup()
 const localePath = useLocalePath()
 const term = ref('')
 const search = () => navigateTo({ path: localePath('/search'), query: term.value ? { q: term.value } : {} })
@@ -76,7 +77,7 @@ const totals = computed(() => ([['pets', 'paw-print'], ['vets', 'stethoscope'], 
         </div>
       </div>
       <img
-        src="/brand/dog.webp"
+        :src="picture('dog')"
         :alt="$t('home.dog_alt')"
         width="560"
         height="560"

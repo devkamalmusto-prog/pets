@@ -18,6 +18,7 @@ final class PruneMedia extends Command
         'organizations' => ['logo_id', 'cover_id', 'license_id'],
         'vet_profiles' => ['license_id'],
         'community_groups' => ['cover_id'],
+        'site_blocks' => ['picture_id'],
     ];
 
     protected $signature = 'media:prune';

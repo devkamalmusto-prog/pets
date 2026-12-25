@@ -22,7 +22,7 @@ watch(chosen, now => props.require('reference', !!now?.needs_reference))
   >
     <dl class="flex flex-wrap items-end justify-between gap-3 rounded-tile bg-well p-4 text-brand">
       <div>
-        <dt class="text-[15px]">
+        <dt class="text-[0.9375rem]">
           {{ $t('pay.total') }}
         </dt>
         <dd class="text-3xl font-extrabold tabular-nums">

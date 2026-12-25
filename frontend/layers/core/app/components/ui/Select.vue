@@ -113,8 +113,8 @@ const clear = () => value.value = props.multiple ? [] : null
       @keydown.down.prevent="open"
     >
       <span
-        class="min-w-0 flex-1 truncate text-[17px]"
-        :class="text ? 'text-ink' : 'text-[#7a698c]'"
+        class="min-w-0 flex-1 truncate text-[1.0625rem]"
+        :class="text ? 'text-ink' : 'text-hint'"
       >{{ text || placeholder || $t('form.choose') }}</span>
       <UiIcon
         name="chevron-down"

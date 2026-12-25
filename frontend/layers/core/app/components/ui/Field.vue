@@ -6,7 +6,7 @@ defineProps<{ for: string, label?: string, icon?: string, state: FieldState, mes
 const STATES: Record<FieldState, string> = {
   idle: 'text-mute shadow-[inset_0_0_0_1.5px_var(--color-edge)] focus-within:text-brand focus-within:shadow-[inset_0_0_0_2.5px_var(--color-brand)]',
   wait: 'text-brand shadow-[inset_0_0_0_2.5px_var(--color-brand)]',
-  ok: 'text-[#0b7355] shadow-[inset_0_0_0_2px_#1d8f6d]',
+  ok: 'text-mint-ink shadow-[inset_0_0_0_2px_var(--color-mint-deep)]',
   bad: 'text-red shadow-[inset_0_0_0_2px_var(--color-red)]',
 }
 </script>

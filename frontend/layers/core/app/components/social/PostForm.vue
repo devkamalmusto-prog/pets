@@ -5,6 +5,7 @@ import type { Post } from '#layers/core/shared/types/community'
 const props = defineProps<{ post?: Post | null, groupId?: string, organizationId?: string }>()
 const emit = defineEmits<{ saved: [post: Post] }>()
 const { t } = useI18n()
+const limits = useSetup().of('community')
 
 const initial = () => ({
   body: props.post?.body ?? '',
@@ -50,6 +51,7 @@ async function save() {
       name="attachments"
       collection="post"
       :current="post?.photos"
+      :max="limits.photos_per_post"
       :label="$t('social.photos')"
     />
     <div class="grid gap-x-4 md:grid-cols-2">

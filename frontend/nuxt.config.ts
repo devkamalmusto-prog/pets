@@ -13,13 +13,8 @@ export default defineNuxtConfig({
     head: {
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#3e0a69' },
       ],
-      link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        { rel: 'manifest', href: '/site.webmanifest' },
-      ],
+      link: [{ rel: 'manifest', href: '/site.webmanifest' }],
     },
   },
 
@@ -32,14 +27,10 @@ export default defineNuxtConfig({
     trustProxy: false,
     public: {
       siteUrl: 'http://localhost:3000',
-      mapTiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     },
   },
 
   routeRules: {
-    // Public pages: rendered on the server, answered from cache, refreshed in the background.
-    ...forPages(['/', '/pages/**', '/adopt', '/lost', '/community', '/community/groups', '/pricing', '/occasions'], { swr: 60 }),
-    ...forPages(['/pets/**', '/vets/**', '/directory/**', '/people/**', '/lost/**', '/community/**', '/occasions/**'], { swr: 30 }),
     // Signed-in areas are an app: one small shell, then data only.
     ...forPages(['/app/**', '/vet/**', '/org/**', '/admin/**', '/verify'], { ssr: false, robots: false, headers: { 'X-Robots-Tag': 'noindex' } }),
     ...forPages(['/q/**', '/care/**'], { headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } }),
@@ -56,7 +47,6 @@ export default defineNuxtConfig({
 
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
-    storage: { cache: { driver: 'lru-cache', max: 2000 } },
   },
 
   vite: {

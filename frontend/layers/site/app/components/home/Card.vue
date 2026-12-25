@@ -7,7 +7,8 @@ const { public: { siteUrl } } = useRuntimeConfig()
 const kind = ref<'dog' | 'cat'>('dog')
 const lost = ref(false)
 
-const picture = (name: string) => ({ id: name, url: `/brand/${name}.webp`, thumb_url: null, mime: 'image/webp', width: 560, height: 560, name: null })
+const { picture: pictureOf } = useSetup()
+const picture = (name: 'dog' | 'cat') => ({ id: name, url: pictureOf(name), thumb_url: null, mime: 'image/webp', width: 560, height: 560, name: null })
 const sample = computed<PetSummary>(() => ({
   id: kind.value,
   slug: kind.value,

@@ -1,6 +1,25 @@
-/** Works out who is really calling once, so inner calls during server rendering keep the visitor's address. */
-export default defineEventHandler((event) => {
-  event.context.clientIp ??= getRequestIP(event, { xForwardedFor: useRuntimeConfig(event).trustProxy })
+import type { H3Event } from 'h3'
+
+declare module 'h3' {
+  interface H3EventContext {
+    clientIp?: string
+    /** This server asks itself for a page to keep. */
+    drawing?: boolean
+  }
+}
+
+const NO_PAGE = /^\/(?:api|_nuxt|brand)\//
+
+/** An error page is drawn at its own address and names the one that failed. */
+const addressOf = (event: H3Event) => event.path.startsWith('/__nuxt_error') ? String(getQuery(event).url ?? '/') : event.path
+
+/** Works out who is calling and what the team chose, once for everything that follows. */
+export default defineEventHandler(async (event) => {
+  event.context.drawing = getRequestHeader(event, 'x-drawing') === DRAWING
+  event.context.clientIp ??= event.context.drawing
+    ? getRequestHeader(event, 'x-drawing-for')
+    : getRequestIP(event, { xForwardedFor: useRuntimeConfig(event).trustProxy })
+  if (!NO_PAGE.test(event.path)) event.context.setup ??= await readSetup(/^\/en(?=[/?]|$)/.test(addressOf(event)) ? 'en' : 'ar')
 
   if (getRequestProtocol(event, { xForwardedProto: true }) === 'https') setResponseHeader(event, 'Strict-Transport-Security', 'max-age=31536000')
   setResponseHeaders(event, {

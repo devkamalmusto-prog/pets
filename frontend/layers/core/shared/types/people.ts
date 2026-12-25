@@ -13,7 +13,7 @@ export interface PersonProfile extends Person {
 }
 
 export type Permission = 'pets.manage' | 'community.write' | 'medical.sign' | 'admin.view' | 'users.manage' | 'roles.manage'
-  | 'directory.review' | 'reference.manage' | 'content.manage' | 'community.moderate' | 'emergency.monitor' | 'audit.view' | 'billing.manage' | 'messaging.manage'
+  | 'directory.review' | 'reference.manage' | 'content.manage' | 'community.moderate' | 'emergency.monitor' | 'audit.view' | 'billing.manage' | 'messaging.manage' | 'platform.manage'
 
 export interface Account extends Person {
   email: string | null

@@ -19,21 +19,21 @@ defineProps<{ icon?: string, title: string, sub?: string | null, when?: string |
         <component
           :is="to ? UiLink : 'b'"
           :to="to"
-          class="block truncate text-[17px] font-bold leading-snug"
+          class="block truncate text-[1.0625rem] font-bold leading-snug"
           :class="{ 'hover:text-brand-2 hover:underline': to }"
         >
           {{ title }}
         </component>
         <p
           v-if="sub"
-          class="truncate text-[14.5px] text-mute"
+          class="truncate text-[0.90625rem] text-mute"
         >
           {{ sub }}
         </p>
       </div>
       <span
         v-if="when"
-        class="text-[14.5px] text-mute tabular-nums @2xl:flex-1 @2xl:text-base"
+        class="text-[0.90625rem] text-mute tabular-nums @2xl:flex-1 @2xl:text-base"
       >{{ when }}</span>
       <div
         v-if="$slots.state"

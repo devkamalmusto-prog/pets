@@ -11,7 +11,7 @@ defineProps<{ steps: { label: string, icon: string }[], at: number }>()
       v-for="(step, index) in steps"
       :key="step.label"
       :aria-current="index === at ? 'step' : undefined"
-      class="flex items-center gap-2 border-t-[5px] pt-3 text-sm font-bold md:gap-2.5 md:text-[15px]"
+      class="flex items-center gap-2 border-t-[5px] pt-3 text-sm font-bold md:gap-2.5 md:text-[0.9375rem]"
       :class="index < at ? 'border-mint text-mint-ink' : index === at ? 'border-brand text-brand' : 'border-well text-mute'"
     >
       <UiIcon

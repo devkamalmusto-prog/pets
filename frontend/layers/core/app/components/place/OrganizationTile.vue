@@ -29,7 +29,7 @@ const main = computed(() => props.row.branches.find(branch => branch.is_main) ??
             {{ row.name }}
           </UiLink>
         </h3>
-        <p class="text-[14.5px] text-mute">
+        <p class="text-[0.90625rem] text-mute">
           {{ $t(`directory.kind.${row.kind}`) }}
         </p>
       </div>

@@ -11,8 +11,7 @@ final class SiteTextList extends ContentList
 {
     /** Places on the site that show a text from here. */
     public const array KEYS = [
-        'hero_title', 'hero_subtitle', 'about_title', 'about_body', 'closing_title', 'closing_subtitle',
-        'contact_phone', 'contact_email', 'seo_title', 'seo_description',
+        'hero_title', 'hero_subtitle', 'seo_title', 'seo_description',
     ];
 
     public function key(): string

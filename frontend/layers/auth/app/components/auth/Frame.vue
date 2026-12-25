@@ -1,5 +1,6 @@
 <script setup lang="ts">
 defineProps<{ title: string, sub?: string, picture?: 'dog' | 'cat' }>()
+const { picture: pictureOf } = useSetup()
 </script>
 
 <template>
@@ -19,7 +20,7 @@ defineProps<{ title: string, sub?: string, picture?: 'dog' | 'cat' }>()
       <slot />
     </div>
     <img
-      :src="`/brand/${picture ?? 'dog'}.webp`"
+      :src="pictureOf(picture ?? 'dog')"
       alt=""
       width="560"
       height="560"

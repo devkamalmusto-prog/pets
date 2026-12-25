@@ -34,7 +34,7 @@ async function undo() {
       <button
         v-if="toast.undo"
         type="button"
-        class="flex min-h-11 shrink-0 items-center gap-2 px-2 font-extrabold text-[#8fe5c9]"
+        class="flex min-h-11 shrink-0 items-center gap-2 px-2 font-extrabold text-mint-2"
         @click="undo"
       >
         <UiIcon

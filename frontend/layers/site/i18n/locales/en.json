@@ -17,7 +17,13 @@
       "shelters": "Shelters",
       "stores": "Pet shops",
       "adopt": "Adoption",
-      "community": "Community"
+      "community": "Community",
+      "pharmacies": "Pharmacies",
+      "grooming": "Grooming",
+      "hotels": "Hotels",
+      "training": "Training",
+      "lost": "Lost pets",
+      "occasions": "Occasions"
     },
     "card": {
       "title": "Everything about your pet on one card",
@@ -65,6 +71,12 @@
       "title": "Its code, the way you like it",
       "body": "A bone, a heart, a medal or a full band. You pick the colours, we print it and send it to you.",
       "start": "Design its code"
+    },
+    "app": {
+      "title": "Get the app on your phone",
+      "body": "Your pets' cards, appointments and codes with you everywhere, and they open at once.",
+      "android": "Android app",
+      "ios": "iPhone app"
     }
   },
   "search": {

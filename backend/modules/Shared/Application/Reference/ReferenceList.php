@@ -81,6 +81,16 @@ abstract class ReferenceList
         return $this->query();
     }
 
+    /**
+     * The pictures a row names, so its form can show them.
+     *
+     * @return array<string, mixed>
+     */
+    public function pictures(Model $row): array
+    {
+        return [];
+    }
+
     /** @return array<string, mixed> */
     public function rules(?string $id): array
     {

@@ -3,6 +3,7 @@ import type { QrDesign } from '#layers/core/shared/types/tags'
 
 /** One code, as many looks as the owner likes. The main look is the one on the card. */
 definePageMeta({ needs: 'account' })
+const { plain } = useQrColors()
 const id = String(useRoute().params.id)
 const { t } = useI18n()
 const act = useAct()
@@ -51,7 +52,7 @@ const save = (event: MouseEvent, name: string) => {
       >
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           <li
-            v-for="row in designs?.length ? designs : [{ id: '', name: $t('tag.default'), look: DEFAULT_LOOK, is_main: true }]"
+            v-for="row in designs?.length ? designs : [{ id: '', name: $t('tag.default'), look: plain, is_main: true }]"
             :key="row.id"
             class="flex flex-col gap-3 rounded-panel bg-card p-4 line-inset"
           >

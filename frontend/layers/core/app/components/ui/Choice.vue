@@ -40,7 +40,7 @@ function pick(choice: string) {
         :key="choice.value"
         type="button"
         :aria-pressed="value === choice.value"
-        class="flex items-center justify-center gap-1.5 rounded-[18px] bg-page px-1.5 text-[15px] font-bold shadow-[inset_0_0_0_2px_transparent] hover:shadow-[inset_0_0_0_2px_var(--color-line)] aria-pressed:bg-well aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_2.5px_var(--color-brand)]"
+        class="flex items-center justify-center gap-1.5 rounded-[18px] bg-page px-1.5 text-[0.9375rem] font-bold shadow-[inset_0_0_0_2px_transparent] hover:shadow-[inset_0_0_0_2px_var(--color-line)] aria-pressed:bg-well aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_2.5px_var(--color-brand)]"
         :class="small ? 'min-h-13.5' : 'flex-col pb-2.5 pt-3'"
         @click="pick(choice.value)"
       >
@@ -59,7 +59,7 @@ function pick(choice: string) {
       <button
         v-if="folded"
         type="button"
-        class="flex flex-col items-center justify-center gap-1.5 rounded-[18px] bg-well px-1.5 pb-2.5 pt-3 text-[15px] font-bold text-brand hover:bg-well-2"
+        class="flex flex-col items-center justify-center gap-1.5 rounded-[18px] bg-well px-1.5 pb-2.5 pt-3 text-[0.9375rem] font-bold text-brand hover:bg-well-2"
         @click="all = true"
       >
         <UiIcon

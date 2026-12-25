@@ -31,7 +31,7 @@ const { id, value } = useField<boolean>(props, emit)
     </span>
     <span
       class="flex h-8 w-14 items-center rounded-full p-1 transition-colors"
-      :class="value ? 'justify-end bg-[#1d8f6d]' : 'justify-start bg-edge'"
+      :class="value ? 'justify-end bg-mint-deep' : 'justify-start bg-edge'"
     ><span class="size-6 rounded-full bg-white" /></span>
   </button>
 </template>

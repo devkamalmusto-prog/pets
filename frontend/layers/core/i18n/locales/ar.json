@@ -52,7 +52,11 @@
     "add_photo": "إضافة صورة",
     "remove_photo": "إزالة",
     "less": "أقل",
-    "more": "أكثر"
+    "more": "أكثر",
+    "move_up": "تقديم {name}",
+    "move_down": "تأخير {name}",
+    "hide_part": "إخفاء {name}",
+    "show_part": "إظهار {name}"
   },
   "errors": {
     "unknown": "حدث خطأ غير متوقع. حاول مرة ثانية.",
@@ -63,7 +67,9 @@
     "missing_title": "لم نجد هذه الصفحة",
     "missing_body": "ربما تغيّر الرابط أو حُذف المحتوى.",
     "broken_title": "الصفحة لا تعمل الآن",
-    "broken_body": "حاول بعد قليل."
+    "broken_body": "حاول بعد قليل.",
+    "closed_title": "نعود بعد قليل",
+    "closed_body": "المنصة متوقفة مؤقتاً للصيانة. بياناتك محفوظة."
   },
   "time": {
     "now": "الآن",
@@ -132,7 +138,16 @@
     "payments": "المدفوعات",
     "pricing": "الباقات",
     "printing": "الطباعة",
-    "messaging": "الإشعارات"
+    "messaging": "الإشعارات",
+    "control": "التحكم",
+    "contact": {
+      "whatsapp": "واتساب",
+      "facebook": "فيسبوك",
+      "instagram": "إنستغرام",
+      "telegram": "تيليغرام",
+      "youtube": "يوتيوب",
+      "phone": "الهاتف"
+    }
   },
   "pet": {
     "unknown": "غير محدد",

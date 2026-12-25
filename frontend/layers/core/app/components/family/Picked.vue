@@ -17,12 +17,12 @@ defineEmits<{ climb: [] }>()
     />
     <div class="min-w-36 flex-1">
       <b class="block text-lg leading-tight">{{ node?.name ?? role }}</b>
-      <p class="text-[15px] text-mute">
+      <p class="text-[0.9375rem] text-mute">
         {{ node ? [role, node.breed, node.birth_year].filter(Boolean).join(' · ') : $t('family.empty_place') }}
       </p>
       <p
         v-if="node?.note"
-        class="text-[15px]"
+        class="text-[0.9375rem]"
       >
         {{ node.note }}
       </p>

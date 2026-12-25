@@ -4,7 +4,7 @@ import type { FamilyNode } from '#layers/core/shared/types/family'
 /** One face of the tree, sized by the room the tree has. An empty place is a dashed ring. */
 defineProps<{ node?: FamilyNode | null, role?: string, icon: string, active?: boolean, small?: boolean, tight?: boolean, waiting?: boolean, open?: boolean }>()
 defineEmits<{ choose: [] }>()
-const RINGS = { male: 'ring-[#7fc4ff]', female: 'ring-[#ff9dc2]', none: 'ring-white/70' }
+const RINGS = { male: 'ring-male', female: 'ring-female', none: 'ring-white/70' }
 </script>
 
 <template>
@@ -39,14 +39,14 @@ const RINGS = { male: 'ring-[#7fc4ff]', female: 'ring-[#ff9dc2]', none: 'ring-wh
       />
       <span
         v-if="node && !node.written"
-        class="absolute -bottom-1 -end-1 grid size-6.5 place-items-center rounded-full bg-mint text-[#17042b] @2xl:size-8"
+        class="absolute -bottom-1 -end-1 grid size-6.5 place-items-center rounded-full bg-mint text-deep @2xl:size-8"
       ><UiIcon
         name="qr-code"
         :size="17"
       /></span>
     </span>
     <span class="w-full min-w-0 leading-tight">
-      <b class="block truncate text-[14px] @2xl:text-base">{{ node?.name ?? role }}</b>
+      <b class="block truncate text-[0.875rem] @2xl:text-base">{{ node?.name ?? role }}</b>
       <small
         v-if="node"
         class="block truncate text-xs text-white/75 @2xl:text-sm"

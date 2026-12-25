@@ -31,7 +31,7 @@ const { usd, syp, date } = useFormat()
       <p class="flex flex-wrap items-baseline gap-x-2">
         <b
           class="font-extrabold leading-none tabular-nums"
-          :class="size === 'lg' ? 'text-5xl' : 'text-[27px]'"
+          :class="size === 'lg' ? 'text-5xl' : 'text-[1.6875rem]'"
         >{{ usd(price.usd) }}</b>
         <span
           v-if="per"

@@ -46,7 +46,7 @@ const cancel = (row: Payment) => act({
           </UiTag>
           <span
             v-if="row.note"
-            class="text-[14.5px] text-mute"
+            class="text-[0.90625rem] text-mute"
           >{{ row.note }}</span>
         </template>
         <UiButton

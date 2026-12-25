@@ -8,6 +8,7 @@ const { area } = useNav()
       href="#main"
       class="sr-only z-50 rounded-control bg-brand p-3 font-bold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
     >{{ $t('nav.skip') }}</a>
+    <ShellBanner />
     <ShellTop />
     <main
       id="main"

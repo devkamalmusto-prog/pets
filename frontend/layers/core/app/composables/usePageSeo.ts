@@ -14,7 +14,8 @@ export interface PageSeo {
 export function usePageSeo(page: () => PageSeo | null) {
   const { public: { siteUrl } } = useRuntimeConfig()
   const localePath = useLocalePath()
-  const image = () => page()?.image ?? `${siteUrl}/icon-512.png`
+  const { brand, address } = useSetup()
+  const image = () => page()?.image ?? address('share')
   const description = () => page()?.description?.slice(0, 160)
 
   useSeoMeta({
@@ -29,7 +30,7 @@ export function usePageSeo(page: () => PageSeo | null) {
   })
   const trail = ({ title, within }: PageSeo) => within && {
     '@type': 'BreadcrumbList',
-    'itemListElement': [{ name: 'Pety', path: '/' }, { name: within.label, path: within.path }, { name: title }]
+    'itemListElement': [{ name: brand.value, path: '/' }, { name: within.label, path: within.path }, { name: title }]
       .map(({ name, path }, at) => ({ '@type': 'ListItem', 'position': at + 1, name, ...(path && { item: siteUrl + localePath(path) }) })),
   }
   useHead({
