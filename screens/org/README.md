@@ -1,45 +1,93 @@
 # لوحة المنظمة
 
-[كل الأقسام](../README.md)
+[كل الواجهات](../README.md)
 
-## منظماتي
+<a id="501"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/work.webp"><img src="web/work.webp" width="520" alt=""></a> | <a href="tablet/work.webp"><img src="tablet/work.webp" width="300" alt=""></a> | <a href="mobile/work.webp"><img src="mobile/work.webp" width="170" alt=""></a> |
+## 501 · منظماتي
 
-## تسجيل منظمة
+الصفحة: [`/app/work`](../../frontend/layers/org/app/pages/app/work.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/new.webp"><img src="web/new.webp" width="520" alt=""></a> | <a href="tablet/new.webp"><img src="tablet/new.webp" width="300" alt=""></a> | <a href="mobile/new.webp"><img src="mobile/new.webp" width="170" alt=""></a> |
+| <a href="web/501-work.webp"><img src="web/501-work.webp" width="520" alt=""></a> | <a href="tablet/501-work.webp"><img src="tablet/501-work.webp" width="300" alt=""></a> | <a href="mobile/501-work.webp"><img src="mobile/501-work.webp" width="170" alt=""></a> |
 
-## إدارة المنظمة: التعريف
+<a id="502"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/manage.webp"><img src="web/manage.webp" width="520" alt=""></a> | <a href="tablet/manage.webp"><img src="tablet/manage.webp" width="300" alt=""></a> | <a href="mobile/manage.webp"><img src="mobile/manage.webp" width="170" alt=""></a> |
+## 502 · تسجيل منظمة
 
-## إدارة المنظمة: الفروع والموقع
+الصفحة: [`/org/new`](../../frontend/layers/org/app/pages/org/new.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/manage-2.webp"><img src="web/manage-2.webp" width="520" alt=""></a> | <a href="tablet/manage-2.webp"><img src="tablet/manage-2.webp" width="300" alt=""></a> | <a href="mobile/manage-2.webp"><img src="mobile/manage-2.webp" width="170" alt=""></a> |
+| <a href="web/502-new.webp"><img src="web/502-new.webp" width="520" alt=""></a> | <a href="tablet/502-new.webp"><img src="tablet/502-new.webp" width="300" alt=""></a> | <a href="mobile/502-new.webp"><img src="mobile/502-new.webp" width="170" alt=""></a> |
 
-## إدارة المنظمة: الفريق
+<a id="503"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/manage-3.webp"><img src="web/manage-3.webp" width="520" alt=""></a> | <a href="tablet/manage-3.webp"><img src="tablet/manage-3.webp" width="300" alt=""></a> | <a href="mobile/manage-3.webp"><img src="mobile/manage-3.webp" width="170" alt=""></a> |
+## 503 · إدارة المنظمة: التعريف
 
-## إدارة المنظمة: الحيوانات
+الصفحة: [`/org/[id]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/manage-4.webp"><img src="web/manage-4.webp" width="520" alt=""></a> | <a href="tablet/manage-4.webp"><img src="tablet/manage-4.webp" width="300" alt=""></a> | <a href="mobile/manage-4.webp"><img src="mobile/manage-4.webp" width="170" alt=""></a> |
+| <a href="web/503-manage.webp"><img src="web/503-manage.webp" width="520" alt=""></a> | <a href="tablet/503-manage.webp"><img src="tablet/503-manage.webp" width="300" alt=""></a> | <a href="mobile/503-manage.webp"><img src="mobile/503-manage.webp" width="170" alt=""></a> |
 
-## إدارة المنظمة: المنشورات
+<a id="503.2"></a>
+
+## 503.2 · إدارة المنظمة: الفروع والموقع
+
+الصفحة: [`/org/[id]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/manage-5.webp"><img src="web/manage-5.webp" width="520" alt=""></a> | <a href="tablet/manage-5.webp"><img src="tablet/manage-5.webp" width="300" alt=""></a> | <a href="mobile/manage-5.webp"><img src="mobile/manage-5.webp" width="170" alt=""></a> |
+| <a href="web/503.2-manage.webp"><img src="web/503.2-manage.webp" width="520" alt=""></a> | <a href="tablet/503.2-manage.webp"><img src="tablet/503.2-manage.webp" width="300" alt=""></a> | <a href="mobile/503.2-manage.webp"><img src="mobile/503.2-manage.webp" width="170" alt=""></a> |
+
+<a id="503.3"></a>
+
+## 503.3 · إدارة المنظمة: الفريق
+
+الصفحة: [`/org/[id]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/503.3-manage.webp"><img src="web/503.3-manage.webp" width="520" alt=""></a> | <a href="tablet/503.3-manage.webp"><img src="tablet/503.3-manage.webp" width="300" alt=""></a> | <a href="mobile/503.3-manage.webp"><img src="mobile/503.3-manage.webp" width="170" alt=""></a> |
+
+<a id="503.4"></a>
+
+## 503.4 · إدارة المنظمة: الحيوانات
+
+الصفحة: [`/org/[id]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/503.4-manage.webp"><img src="web/503.4-manage.webp" width="520" alt=""></a> | <a href="tablet/503.4-manage.webp"><img src="tablet/503.4-manage.webp" width="300" alt=""></a> | <a href="mobile/503.4-manage.webp"><img src="mobile/503.4-manage.webp" width="170" alt=""></a> |
+
+<a id="503.5"></a>
+
+## 503.5 · إدارة المنظمة: المنشورات
+
+الصفحة: [`/org/[id]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/503.5-manage.webp"><img src="web/503.5-manage.webp" width="520" alt=""></a> | <a href="tablet/503.5-manage.webp"><img src="tablet/503.5-manage.webp" width="300" alt=""></a> | <a href="mobile/503.5-manage.webp"><img src="mobile/503.5-manage.webp" width="170" alt=""></a> |
+
+<a id="504"></a>
+
+## 504 · إضافة فرع
+
+الصفحة: [`/org/[id]/branches/[branch]`](../../frontend/layers/org/app/pages/org/%5Bid%5D/branches/%5Bbranch%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/504-branch.webp"><img src="web/504-branch.webp" width="520" alt=""></a> | <a href="tablet/504-branch.webp"><img src="tablet/504-branch.webp" width="300" alt=""></a> | <a href="mobile/504-branch.webp"><img src="mobile/504-branch.webp" width="170" alt=""></a> |
+
+<a id="505"></a>
+
+## 505 · دعوة عضو إلى الفريق
+
+الصفحة: [`/org/[id]/team/invite`](../../frontend/layers/org/app/pages/org/%5Bid%5D/team/invite.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/505-invite.webp"><img src="web/505-invite.webp" width="520" alt=""></a> | <a href="tablet/505-invite.webp"><img src="tablet/505-invite.webp" width="300" alt=""></a> | <a href="mobile/505-invite.webp"><img src="mobile/505-invite.webp" width="170" alt=""></a> |

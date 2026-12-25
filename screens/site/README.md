@@ -1,183 +1,413 @@
 # الموقع العام
 
-[كل الأقسام](../README.md)
+[كل الواجهات](../README.md)
 
-## الصفحة الرئيسية
+<a id="101"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/home.webp"><img src="web/home.webp" width="520" alt=""></a> | <a href="tablet/home.webp"><img src="tablet/home.webp" width="300" alt=""></a> | <a href="mobile/home.webp"><img src="mobile/home.webp" width="170" alt=""></a> |
+## 101 · الصفحة الرئيسية
 
-## بطاقة الحيوان: التعريف
+الصفحة: [`/`](../../frontend/layers/site/app/pages/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/pet-card.webp"><img src="web/pet-card.webp" width="520" alt=""></a> | <a href="tablet/pet-card.webp"><img src="tablet/pet-card.webp" width="300" alt=""></a> | <a href="mobile/pet-card.webp"><img src="mobile/pet-card.webp" width="170" alt=""></a> |
+| <a href="web/101-home.webp"><img src="web/101-home.webp" width="520" alt=""></a> | <a href="tablet/101-home.webp"><img src="tablet/101-home.webp" width="300" alt=""></a> | <a href="mobile/101-home.webp"><img src="mobile/101-home.webp" width="170" alt=""></a> |
 
-## بطاقة الحيوان: الصحة
+<a id="102"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/pet-card-2.webp"><img src="web/pet-card-2.webp" width="520" alt=""></a> | <a href="tablet/pet-card-2.webp"><img src="tablet/pet-card-2.webp" width="300" alt=""></a> | <a href="mobile/pet-card-2.webp"><img src="mobile/pet-card-2.webp" width="170" alt=""></a> |
+## 102 · بطاقة الحيوان: التعريف
 
-## بطاقة الحيوان: المنشورات
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/pet-card-3.webp"><img src="web/pet-card-3.webp" width="520" alt=""></a> | <a href="tablet/pet-card-3.webp"><img src="tablet/pet-card-3.webp" width="300" alt=""></a> | <a href="mobile/pet-card-3.webp"><img src="mobile/pet-card-3.webp" width="170" alt=""></a> |
+| <a href="web/102-pet-card.webp"><img src="web/102-pet-card.webp" width="520" alt=""></a> | <a href="tablet/102-pet-card.webp"><img src="tablet/102-pet-card.webp" width="300" alt=""></a> | <a href="mobile/102-pet-card.webp"><img src="mobile/102-pet-card.webp" width="170" alt=""></a> |
 
-## صفحة مسح رمز QR
+<a id="102.2"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/qr-scan.webp"><img src="web/qr-scan.webp" width="520" alt=""></a> | <a href="tablet/qr-scan.webp"><img src="tablet/qr-scan.webp" width="300" alt=""></a> | <a href="mobile/qr-scan.webp"><img src="mobile/qr-scan.webp" width="170" alt=""></a> |
+## 102.2 · بطاقة الحيوان: الصحة
 
-## مسح رمز حيوان مفقود
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/qr-scan-lost.webp"><img src="web/qr-scan-lost.webp" width="520" alt=""></a> | <a href="tablet/qr-scan-lost.webp"><img src="tablet/qr-scan-lost.webp" width="300" alt=""></a> | <a href="mobile/qr-scan-lost.webp"><img src="mobile/qr-scan-lost.webp" width="170" alt=""></a> |
+| <a href="web/102.2-pet-card.webp"><img src="web/102.2-pet-card.webp" width="520" alt=""></a> | <a href="tablet/102.2-pet-card.webp"><img src="tablet/102.2-pet-card.webp" width="300" alt=""></a> | <a href="mobile/102.2-pet-card.webp"><img src="mobile/102.2-pet-card.webp" width="170" alt=""></a> |
 
-## التبني
+<a id="102.3"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/adopt.webp"><img src="web/adopt.webp" width="520" alt=""></a> | <a href="tablet/adopt.webp"><img src="tablet/adopt.webp" width="300" alt=""></a> | <a href="mobile/adopt.webp"><img src="mobile/adopt.webp" width="170" alt=""></a> |
+## 102.3 · بطاقة الحيوان: العائلة
 
-## بطاقة حيوان للتبني
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/adopt-pet.webp"><img src="web/adopt-pet.webp" width="520" alt=""></a> | <a href="tablet/adopt-pet.webp"><img src="tablet/adopt-pet.webp" width="300" alt=""></a> | <a href="mobile/adopt-pet.webp"><img src="mobile/adopt-pet.webp" width="170" alt=""></a> |
+| <a href="web/102.3-pet-card.webp"><img src="web/102.3-pet-card.webp" width="520" alt=""></a> | <a href="tablet/102.3-pet-card.webp"><img src="tablet/102.3-pet-card.webp" width="300" alt=""></a> | <a href="mobile/102.3-pet-card.webp"><img src="mobile/102.3-pet-card.webp" width="170" alt=""></a> |
 
-## المفقودات
+<a id="102.4"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/lost.webp"><img src="web/lost.webp" width="520" alt=""></a> | <a href="tablet/lost.webp"><img src="tablet/lost.webp" width="300" alt=""></a> | <a href="mobile/lost.webp"><img src="mobile/lost.webp" width="170" alt=""></a> |
+## 102.4 · بطاقة الحيوان: المنشورات
 
-## بلاغ فقدان
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/lost-pet.webp"><img src="web/lost-pet.webp" width="520" alt=""></a> | <a href="tablet/lost-pet.webp"><img src="tablet/lost-pet.webp" width="300" alt=""></a> | <a href="mobile/lost-pet.webp"><img src="mobile/lost-pet.webp" width="170" alt=""></a> |
+| <a href="web/102.4-pet-card.webp"><img src="web/102.4-pet-card.webp" width="520" alt=""></a> | <a href="tablet/102.4-pet-card.webp"><img src="tablet/102.4-pet-card.webp" width="300" alt=""></a> | <a href="mobile/102.4-pet-card.webp"><img src="mobile/102.4-pet-card.webp" width="170" alt=""></a> |
 
-## دليل الأماكن
+<a id="103"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/places.webp"><img src="web/places.webp" width="520" alt=""></a> | <a href="tablet/places.webp"><img src="tablet/places.webp" width="300" alt=""></a> | <a href="mobile/places.webp"><img src="mobile/places.webp" width="170" alt=""></a> |
+## 103 · صفحة مسح رمز QR: كيف تساعده
 
-## الأماكن على الخريطة
+الصفحة: [`/q/[code]`](../../frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/places-map.webp"><img src="web/places-map.webp" width="520" alt=""></a> | <a href="tablet/places-map.webp"><img src="tablet/places-map.webp" width="300" alt=""></a> | <a href="mobile/places-map.webp"><img src="mobile/places-map.webp" width="170" alt=""></a> |
+| <a href="web/103-qr-scan.webp"><img src="web/103-qr-scan.webp" width="520" alt=""></a> | <a href="tablet/103-qr-scan.webp"><img src="tablet/103-qr-scan.webp" width="300" alt=""></a> | <a href="mobile/103-qr-scan.webp"><img src="mobile/103-qr-scan.webp" width="170" alt=""></a> |
 
-## صفحة منظمة: التعريف
+<a id="103.2"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/place.webp"><img src="web/place.webp" width="520" alt=""></a> | <a href="tablet/place.webp"><img src="tablet/place.webp" width="300" alt=""></a> | <a href="mobile/place.webp"><img src="mobile/place.webp" width="170" alt=""></a> |
+## 103.2 · صفحة مسح رمز QR: تطعيماته
 
-## صفحة منظمة: الفروع والموقع
+الصفحة: [`/q/[code]`](../../frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/place-2.webp"><img src="web/place-2.webp" width="520" alt=""></a> | <a href="tablet/place-2.webp"><img src="tablet/place-2.webp" width="300" alt=""></a> | <a href="mobile/place-2.webp"><img src="mobile/place-2.webp" width="170" alt=""></a> |
+| <a href="web/103.2-qr-scan.webp"><img src="web/103.2-qr-scan.webp" width="520" alt=""></a> | <a href="tablet/103.2-qr-scan.webp"><img src="tablet/103.2-qr-scan.webp" width="300" alt=""></a> | <a href="mobile/103.2-qr-scan.webp"><img src="mobile/103.2-qr-scan.webp" width="170" alt=""></a> |
 
-## صفحة منظمة: الفريق
+<a id="103.3"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/place-3.webp"><img src="web/place-3.webp" width="520" alt=""></a> | <a href="tablet/place-3.webp"><img src="tablet/place-3.webp" width="300" alt=""></a> | <a href="mobile/place-3.webp"><img src="mobile/place-3.webp" width="170" alt=""></a> |
+## 103.3 · صفحة مسح رمز QR: عائلته
 
-## صفحة منظمة: الحيوانات
+الصفحة: [`/q/[code]`](../../frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/place-4.webp"><img src="web/place-4.webp" width="520" alt=""></a> | <a href="tablet/place-4.webp"><img src="tablet/place-4.webp" width="300" alt=""></a> | <a href="mobile/place-4.webp"><img src="mobile/place-4.webp" width="170" alt=""></a> |
+| <a href="web/103.3-qr-scan.webp"><img src="web/103.3-qr-scan.webp" width="520" alt=""></a> | <a href="tablet/103.3-qr-scan.webp"><img src="tablet/103.3-qr-scan.webp" width="300" alt=""></a> | <a href="mobile/103.3-qr-scan.webp"><img src="mobile/103.3-qr-scan.webp" width="170" alt=""></a> |
 
-## صفحة منظمة: المنشورات
+<a id="104"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/place-5.webp"><img src="web/place-5.webp" width="520" alt=""></a> | <a href="tablet/place-5.webp"><img src="tablet/place-5.webp" width="300" alt=""></a> | <a href="mobile/place-5.webp"><img src="mobile/place-5.webp" width="170" alt=""></a> |
+## 104 · بطاقة حيوان مفقود
 
-## الأطباء
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/vets.webp"><img src="web/vets.webp" width="520" alt=""></a> | <a href="tablet/vets.webp"><img src="tablet/vets.webp" width="300" alt=""></a> | <a href="mobile/vets.webp"><img src="mobile/vets.webp" width="170" alt=""></a> |
+| <a href="web/104-qr-scan-lost.webp"><img src="web/104-qr-scan-lost.webp" width="520" alt=""></a> | <a href="tablet/104-qr-scan-lost.webp"><img src="tablet/104-qr-scan-lost.webp" width="300" alt=""></a> | <a href="mobile/104-qr-scan-lost.webp"><img src="mobile/104-qr-scan-lost.webp" width="170" alt=""></a> |
 
-## صفحة طبيب: التعريف
+<a id="105"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/vet.webp"><img src="web/vet.webp" width="520" alt=""></a> | <a href="tablet/vet.webp"><img src="tablet/vet.webp" width="300" alt=""></a> | <a href="mobile/vet.webp"><img src="mobile/vet.webp" width="170" alt=""></a> |
+## 105 · التبني
 
-## صفحة طبيب: المنشورات
+الصفحة: [`/adopt`](../../frontend/layers/site/app/pages/adopt.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/vet-2.webp"><img src="web/vet-2.webp" width="520" alt=""></a> | <a href="tablet/vet-2.webp"><img src="tablet/vet-2.webp" width="300" alt=""></a> | <a href="mobile/vet-2.webp"><img src="mobile/vet-2.webp" width="170" alt=""></a> |
+| <a href="web/105-adopt.webp"><img src="web/105-adopt.webp" width="520" alt=""></a> | <a href="tablet/105-adopt.webp"><img src="tablet/105-adopt.webp" width="300" alt=""></a> | <a href="mobile/105-adopt.webp"><img src="mobile/105-adopt.webp" width="170" alt=""></a> |
 
-## المجتمع: الجميع
+<a id="106"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/community.webp"><img src="web/community.webp" width="520" alt=""></a> | <a href="tablet/community.webp"><img src="tablet/community.webp" width="300" alt=""></a> | <a href="mobile/community.webp"><img src="mobile/community.webp" width="170" alt=""></a> |
+## 106 · بطاقة حيوان للتبني
 
-## المجتمع: من أتابعهم
+الصفحة: [`/pets/[slug]`](../../frontend/layers/site/app/pages/pets/%5Bslug%5D.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/community-2.webp"><img src="web/community-2.webp" width="520" alt=""></a> | <a href="tablet/community-2.webp"><img src="tablet/community-2.webp" width="300" alt=""></a> | <a href="mobile/community-2.webp"><img src="mobile/community-2.webp" width="170" alt=""></a> |
+| <a href="web/106-adopt-pet.webp"><img src="web/106-adopt-pet.webp" width="520" alt=""></a> | <a href="tablet/106-adopt-pet.webp"><img src="tablet/106-adopt-pet.webp" width="300" alt=""></a> | <a href="mobile/106-adopt-pet.webp"><img src="mobile/106-adopt-pet.webp" width="170" alt=""></a> |
 
-## منشور
+<a id="107"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/post.webp"><img src="web/post.webp" width="520" alt=""></a> | <a href="tablet/post.webp"><img src="tablet/post.webp" width="300" alt=""></a> | <a href="mobile/post.webp"><img src="mobile/post.webp" width="170" alt=""></a> |
+## 107 · المفقودات
 
-## المجموعات
+الصفحة: [`/lost`](../../frontend/layers/site/app/pages/lost/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/groups.webp"><img src="web/groups.webp" width="520" alt=""></a> | <a href="tablet/groups.webp"><img src="tablet/groups.webp" width="300" alt=""></a> | <a href="mobile/groups.webp"><img src="mobile/groups.webp" width="170" alt=""></a> |
+| <a href="web/107-lost.webp"><img src="web/107-lost.webp" width="520" alt=""></a> | <a href="tablet/107-lost.webp"><img src="tablet/107-lost.webp" width="300" alt=""></a> | <a href="mobile/107-lost.webp"><img src="mobile/107-lost.webp" width="170" alt=""></a> |
 
-## مجموعة
+<a id="108"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/group.webp"><img src="web/group.webp" width="520" alt=""></a> | <a href="tablet/group.webp"><img src="tablet/group.webp" width="300" alt=""></a> | <a href="mobile/group.webp"><img src="mobile/group.webp" width="170" alt=""></a> |
+## 108 · بلاغ فقدان
 
-## صفحة شخص: الحيوانات
+الصفحة: [`/lost/[id]`](../../frontend/layers/site/app/pages/lost/%5Bid%5D/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/person.webp"><img src="web/person.webp" width="520" alt=""></a> | <a href="tablet/person.webp"><img src="tablet/person.webp" width="300" alt=""></a> | <a href="mobile/person.webp"><img src="mobile/person.webp" width="170" alt=""></a> |
+| <a href="web/108-lost-pet.webp"><img src="web/108-lost-pet.webp" width="520" alt=""></a> | <a href="tablet/108-lost-pet.webp"><img src="tablet/108-lost-pet.webp" width="300" alt=""></a> | <a href="mobile/108-lost-pet.webp"><img src="mobile/108-lost-pet.webp" width="170" alt=""></a> |
 
-## صفحة شخص: المنشورات
+<a id="109"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/person-2.webp"><img src="web/person-2.webp" width="520" alt=""></a> | <a href="tablet/person-2.webp"><img src="tablet/person-2.webp" width="300" alt=""></a> | <a href="mobile/person-2.webp"><img src="mobile/person-2.webp" width="170" alt=""></a> |
+## 109 · دليل الأماكن
 
-## البحث الموسّع
+الصفحة: [`/directory`](../../frontend/layers/site/app/pages/directory/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/search.webp"><img src="web/search.webp" width="520" alt=""></a> | <a href="tablet/search.webp"><img src="tablet/search.webp" width="300" alt=""></a> | <a href="mobile/search.webp"><img src="mobile/search.webp" width="170" alt=""></a> |
+| <a href="web/109-places.webp"><img src="web/109-places.webp" width="520" alt=""></a> | <a href="tablet/109-places.webp"><img src="tablet/109-places.webp" width="300" alt=""></a> | <a href="mobile/109-places.webp"><img src="mobile/109-places.webp" width="170" alt=""></a> |
 
-## صفحة غير موجودة
+<a id="110"></a>
 
-| ويب | تابلت | موبايل |
-|:---:|:---:|:---:|
-| <a href="web/not-found.webp"><img src="web/not-found.webp" width="520" alt=""></a> | <a href="tablet/not-found.webp"><img src="tablet/not-found.webp" width="300" alt=""></a> | <a href="mobile/not-found.webp"><img src="mobile/not-found.webp" width="170" alt=""></a> |
+## 110 · الأماكن على الخريطة
 
-## الصفحة الرئيسية بالإنكليزية
+الصفحة: [`/directory`](../../frontend/layers/site/app/pages/directory/index.vue)
 
 | ويب | تابلت | موبايل |
 |:---:|:---:|:---:|
-| <a href="web/home-en.webp"><img src="web/home-en.webp" width="520" alt=""></a> | <a href="tablet/home-en.webp"><img src="tablet/home-en.webp" width="300" alt=""></a> | <a href="mobile/home-en.webp"><img src="mobile/home-en.webp" width="170" alt=""></a> |
+| <a href="web/110-places-map.webp"><img src="web/110-places-map.webp" width="520" alt=""></a> | <a href="tablet/110-places-map.webp"><img src="tablet/110-places-map.webp" width="300" alt=""></a> | <a href="mobile/110-places-map.webp"><img src="mobile/110-places-map.webp" width="170" alt=""></a> |
+
+<a id="111"></a>
+
+## 111 · صفحة منظمة: التعريف
+
+الصفحة: [`/directory/[slug]`](../../frontend/layers/site/app/pages/directory/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/111-place.webp"><img src="web/111-place.webp" width="520" alt=""></a> | <a href="tablet/111-place.webp"><img src="tablet/111-place.webp" width="300" alt=""></a> | <a href="mobile/111-place.webp"><img src="mobile/111-place.webp" width="170" alt=""></a> |
+
+<a id="111.2"></a>
+
+## 111.2 · صفحة منظمة: الفروع والموقع
+
+الصفحة: [`/directory/[slug]`](../../frontend/layers/site/app/pages/directory/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/111.2-place.webp"><img src="web/111.2-place.webp" width="520" alt=""></a> | <a href="tablet/111.2-place.webp"><img src="tablet/111.2-place.webp" width="300" alt=""></a> | <a href="mobile/111.2-place.webp"><img src="mobile/111.2-place.webp" width="170" alt=""></a> |
+
+<a id="111.3"></a>
+
+## 111.3 · صفحة منظمة: الفريق
+
+الصفحة: [`/directory/[slug]`](../../frontend/layers/site/app/pages/directory/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/111.3-place.webp"><img src="web/111.3-place.webp" width="520" alt=""></a> | <a href="tablet/111.3-place.webp"><img src="tablet/111.3-place.webp" width="300" alt=""></a> | <a href="mobile/111.3-place.webp"><img src="mobile/111.3-place.webp" width="170" alt=""></a> |
+
+<a id="111.4"></a>
+
+## 111.4 · صفحة منظمة: الحيوانات
+
+الصفحة: [`/directory/[slug]`](../../frontend/layers/site/app/pages/directory/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/111.4-place.webp"><img src="web/111.4-place.webp" width="520" alt=""></a> | <a href="tablet/111.4-place.webp"><img src="tablet/111.4-place.webp" width="300" alt=""></a> | <a href="mobile/111.4-place.webp"><img src="mobile/111.4-place.webp" width="170" alt=""></a> |
+
+<a id="111.5"></a>
+
+## 111.5 · صفحة منظمة: المنشورات
+
+الصفحة: [`/directory/[slug]`](../../frontend/layers/site/app/pages/directory/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/111.5-place.webp"><img src="web/111.5-place.webp" width="520" alt=""></a> | <a href="tablet/111.5-place.webp"><img src="tablet/111.5-place.webp" width="300" alt=""></a> | <a href="mobile/111.5-place.webp"><img src="mobile/111.5-place.webp" width="170" alt=""></a> |
+
+<a id="112"></a>
+
+## 112 · الأطباء
+
+الصفحة: [`/vets`](../../frontend/layers/site/app/pages/vets/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/112-vets.webp"><img src="web/112-vets.webp" width="520" alt=""></a> | <a href="tablet/112-vets.webp"><img src="tablet/112-vets.webp" width="300" alt=""></a> | <a href="mobile/112-vets.webp"><img src="mobile/112-vets.webp" width="170" alt=""></a> |
+
+<a id="113"></a>
+
+## 113 · صفحة طبيب: التعريف
+
+الصفحة: [`/vets/[slug]`](../../frontend/layers/site/app/pages/vets/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/113-vet.webp"><img src="web/113-vet.webp" width="520" alt=""></a> | <a href="tablet/113-vet.webp"><img src="tablet/113-vet.webp" width="300" alt=""></a> | <a href="mobile/113-vet.webp"><img src="mobile/113-vet.webp" width="170" alt=""></a> |
+
+<a id="113.2"></a>
+
+## 113.2 · صفحة طبيب: المنشورات
+
+الصفحة: [`/vets/[slug]`](../../frontend/layers/site/app/pages/vets/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/113.2-vet.webp"><img src="web/113.2-vet.webp" width="520" alt=""></a> | <a href="tablet/113.2-vet.webp"><img src="tablet/113.2-vet.webp" width="300" alt=""></a> | <a href="mobile/113.2-vet.webp"><img src="mobile/113.2-vet.webp" width="170" alt=""></a> |
+
+<a id="114"></a>
+
+## 114 · المجتمع: الجميع
+
+الصفحة: [`/community`](../../frontend/layers/site/app/pages/community/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/114-community.webp"><img src="web/114-community.webp" width="520" alt=""></a> | <a href="tablet/114-community.webp"><img src="tablet/114-community.webp" width="300" alt=""></a> | <a href="mobile/114-community.webp"><img src="mobile/114-community.webp" width="170" alt=""></a> |
+
+<a id="114.2"></a>
+
+## 114.2 · المجتمع: من أتابعهم
+
+الصفحة: [`/community`](../../frontend/layers/site/app/pages/community/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/114.2-community.webp"><img src="web/114.2-community.webp" width="520" alt=""></a> | <a href="tablet/114.2-community.webp"><img src="tablet/114.2-community.webp" width="300" alt=""></a> | <a href="mobile/114.2-community.webp"><img src="mobile/114.2-community.webp" width="170" alt=""></a> |
+
+<a id="115"></a>
+
+## 115 · منشور
+
+الصفحة: [`/community/[id]`](../../frontend/layers/site/app/pages/community/%5Bid%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/115-post.webp"><img src="web/115-post.webp" width="520" alt=""></a> | <a href="tablet/115-post.webp"><img src="tablet/115-post.webp" width="300" alt=""></a> | <a href="mobile/115-post.webp"><img src="mobile/115-post.webp" width="170" alt=""></a> |
+
+<a id="116"></a>
+
+## 116 · المجموعات
+
+الصفحة: [`/community/groups`](../../frontend/layers/site/app/pages/community/groups/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/116-groups.webp"><img src="web/116-groups.webp" width="520" alt=""></a> | <a href="tablet/116-groups.webp"><img src="tablet/116-groups.webp" width="300" alt=""></a> | <a href="mobile/116-groups.webp"><img src="mobile/116-groups.webp" width="170" alt=""></a> |
+
+<a id="117"></a>
+
+## 117 · مجموعة
+
+الصفحة: [`/community/groups/[slug]`](../../frontend/layers/site/app/pages/community/groups/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/117-group.webp"><img src="web/117-group.webp" width="520" alt=""></a> | <a href="tablet/117-group.webp"><img src="tablet/117-group.webp" width="300" alt=""></a> | <a href="mobile/117-group.webp"><img src="mobile/117-group.webp" width="170" alt=""></a> |
+
+<a id="118"></a>
+
+## 118 · صفحة شخص: الحيوانات
+
+الصفحة: [`/people/[slug]`](../../frontend/layers/site/app/pages/people/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/118-person.webp"><img src="web/118-person.webp" width="520" alt=""></a> | <a href="tablet/118-person.webp"><img src="tablet/118-person.webp" width="300" alt=""></a> | <a href="mobile/118-person.webp"><img src="mobile/118-person.webp" width="170" alt=""></a> |
+
+<a id="118.2"></a>
+
+## 118.2 · صفحة شخص: المنشورات
+
+الصفحة: [`/people/[slug]`](../../frontend/layers/site/app/pages/people/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/118.2-person.webp"><img src="web/118.2-person.webp" width="520" alt=""></a> | <a href="tablet/118.2-person.webp"><img src="tablet/118.2-person.webp" width="300" alt=""></a> | <a href="mobile/118.2-person.webp"><img src="mobile/118.2-person.webp" width="170" alt=""></a> |
+
+<a id="119"></a>
+
+## 119 · البحث الموسّع
+
+الصفحة: [`/search`](../../frontend/layers/site/app/pages/search.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/119-search.webp"><img src="web/119-search.webp" width="520" alt=""></a> | <a href="tablet/119-search.webp"><img src="tablet/119-search.webp" width="300" alt=""></a> | <a href="mobile/119-search.webp"><img src="mobile/119-search.webp" width="170" alt=""></a> |
+
+<a id="120"></a>
+
+## 120 · صفحة غير موجودة
+
+الصفحة: `/nothing-here`
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/120-not-found.webp"><img src="web/120-not-found.webp" width="520" alt=""></a> | <a href="tablet/120-not-found.webp"><img src="tablet/120-not-found.webp" width="300" alt=""></a> | <a href="mobile/120-not-found.webp"><img src="mobile/120-not-found.webp" width="170" alt=""></a> |
+
+<a id="121"></a>
+
+## 121 · الصفحة الرئيسية بالإنكليزية
+
+الصفحة: [`/`](../../frontend/layers/site/app/pages/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/121-home-en.webp"><img src="web/121-home-en.webp" width="520" alt=""></a> | <a href="tablet/121-home-en.webp"><img src="tablet/121-home-en.webp" width="300" alt=""></a> | <a href="mobile/121-home-en.webp"><img src="mobile/121-home-en.webp" width="170" alt=""></a> |
+
+<a id="122"></a>
+
+## 122 · الباقات والأسعار
+
+الصفحة: [`/pricing`](../../frontend/layers/site/app/pages/pricing.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/122-pricing.webp"><img src="web/122-pricing.webp" width="520" alt=""></a> | <a href="tablet/122-pricing.webp"><img src="tablet/122-pricing.webp" width="300" alt=""></a> | <a href="mobile/122-pricing.webp"><img src="mobile/122-pricing.webp" width="170" alt=""></a> |
+
+<a id="123"></a>
+
+## 123 · المناسبات
+
+الصفحة: [`/occasions`](../../frontend/layers/site/app/pages/occasions/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/123-occasions.webp"><img src="web/123-occasions.webp" width="520" alt=""></a> | <a href="tablet/123-occasions.webp"><img src="tablet/123-occasions.webp" width="300" alt=""></a> | <a href="mobile/123-occasions.webp"><img src="mobile/123-occasions.webp" width="170" alt=""></a> |
+
+<a id="124"></a>
+
+## 124 · صفحة مناسبة
+
+الصفحة: [`/occasions/[slug]`](../../frontend/layers/site/app/pages/occasions/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/124-occasion.webp"><img src="web/124-occasion.webp" width="520" alt=""></a> | <a href="tablet/124-occasion.webp"><img src="tablet/124-occasion.webp" width="300" alt=""></a> | <a href="mobile/124-occasion.webp"><img src="mobile/124-occasion.webp" width="170" alt=""></a> |
+
+<a id="125"></a>
+
+## 125 · إرسال موقع حيوان وُجد
+
+الصفحة: [`/q/[code]/place`](../../frontend/layers/site/app/pages/q/%5Bcode%5D/place.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/125-qr-place.webp"><img src="web/125-qr-place.webp" width="520" alt=""></a> | <a href="tablet/125-qr-place.webp"><img src="tablet/125-qr-place.webp" width="300" alt=""></a> | <a href="mobile/125-qr-place.webp"><img src="mobile/125-qr-place.webp" width="170" alt=""></a> |
+
+<a id="126"></a>
+
+## 126 · الإبلاغ عن مشاهدة
+
+الصفحة: [`/lost/[id]/seen`](../../frontend/layers/site/app/pages/lost/%5Bid%5D/seen.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/126-lost-seen.webp"><img src="web/126-lost-seen.webp" width="520" alt=""></a> | <a href="tablet/126-lost-seen.webp"><img src="tablet/126-lost-seen.webp" width="300" alt=""></a> | <a href="mobile/126-lost-seen.webp"><img src="mobile/126-lost-seen.webp" width="170" alt=""></a> |
+
+<a id="127"></a>
+
+## 127 · بطاقة الراعي المؤقت
+
+الصفحة: [`/care/[token]`](../../frontend/layers/site/app/pages/care/%5Btoken%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/127-care.webp"><img src="web/127-care.webp" width="520" alt=""></a> | <a href="tablet/127-care.webp"><img src="tablet/127-care.webp" width="300" alt=""></a> | <a href="mobile/127-care.webp"><img src="mobile/127-care.webp" width="170" alt=""></a> |
+
+<a id="128"></a>
+
+## 128 · صفحة محتوى
+
+الصفحة: [`/pages/[slug]`](../../frontend/layers/site/app/pages/pages/%5Bslug%5D.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/128-page.webp"><img src="web/128-page.webp" width="520" alt=""></a> | <a href="tablet/128-page.webp"><img src="tablet/128-page.webp" width="300" alt=""></a> | <a href="mobile/128-page.webp"><img src="mobile/128-page.webp" width="170" alt=""></a> |
+
+<a id="129"></a>
+
+## 129 · مسح رمز حيوان مفقود
+
+الصفحة: [`/q/[code]`](../../frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue)
+
+| ويب | تابلت | موبايل |
+|:---:|:---:|:---:|
+| <a href="web/129-qr-found-lost.webp"><img src="web/129-qr-found-lost.webp" width="520" alt=""></a> | <a href="tablet/129-qr-found-lost.webp"><img src="tablet/129-qr-found-lost.webp" width="300" alt=""></a> | <a href="mobile/129-qr-found-lost.webp"><img src="mobile/129-qr-found-lost.webp" width="170" alt=""></a> |

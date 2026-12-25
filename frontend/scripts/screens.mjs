@@ -139,7 +139,7 @@ async function shoot(area, screen, sizeKey) {
 
 const numberOf = name => name.split('-')[0]
 const picture = (name, [key, size], folder = '') => `<a href="${folder}${key}/${name}.webp"><img src="${folder}${key}/${name}.webp" width="${size.width}" alt=""></a>`
-const link = ({ page, path }, up) => page ? `[\`${page.route}\`](${up}${relative(join(OUT, '..'), join(APP, page.file))})` : `\`${path}\``
+const link = ({ page, path }, up) => page ? `[\`${page.route}\`](${up}${encodeURI(relative(join(OUT, '..'), join(APP, page.file)))})` : `\`${path}\``
 
 /** One area: each screen with its number, its address and its three pictures. */
 function gallery(area) {
