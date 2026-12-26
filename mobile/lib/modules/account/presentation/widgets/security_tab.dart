@@ -78,6 +78,7 @@ class _SecurityTabState extends State<SecurityTab> {
             UiText(name: 'current_password', kind: TextKind.password, icon: 'lock', autofill: const [AutofillHints.password], label: t('account.current_password')),
             UiText(
               name: 'password',
+              last: true,
               kind: TextKind.password,
               icon: 'key-round',
               autofill: const [AutofillHints.newPassword],

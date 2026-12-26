@@ -47,7 +47,7 @@ class _UiReaderState extends State<UiReader> {
                 padding: const EdgeInsets.all(44),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    border: Border.all(color: Shade.card, width: 4),
+                    border: Border.all(color: Shade.mint, width: 5),
                     borderRadius: Shade.round(24),
                   ),
                 ),

@@ -133,7 +133,7 @@ class VetOpenPage extends StatelessWidget {
               builder: (context, form) => [
                 UiButton(t('phone.scan'), icon: 'scan-line', size: ButtonSize.lg, wide: true, tone: ButtonTone.mint, onTap: () => _scan(context, form)),
                 UiText(name: 'code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('pet.code'), hint: t('vet.code_hint')),
-                UiText(name: 'pin', kind: TextKind.code, icon: 'key-round', length: 6, label: t('vet.pin'), hint: t('vet.pin_hint')),
+                UiText(name: 'pin', last: true, kind: TextKind.code, icon: 'key-round', length: 6, label: t('vet.pin'), hint: t('vet.pin_hint')),
               ],
             ),
           ],

@@ -7,6 +7,7 @@ import '../kit/ui_words.dart';
 import '../theme/letter.dart';
 import '../theme/shade.dart';
 import 'field.dart';
+import 'form.dart' show FormScope;
 
 enum TextKind { text, email, phone, password, whole, decimal, link, search, code }
 
@@ -25,6 +26,7 @@ class UiText extends StatefulWidget {
     this.value,
     this.onChanged,
     this.onDone,
+    this.last = false,
     this.locked = false,
     this.autofill,
     this.trailing,
@@ -41,6 +43,9 @@ class UiText extends StatefulWidget {
   final Object? value;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onDone;
+
+  /// The last input of a short form: the keyboard's own button sends it.
+  final bool last;
   final bool locked;
   final Iterable<String>? autofill;
   final Widget? trailing;
@@ -135,10 +140,12 @@ class _UiTextState extends State<UiText> {
                         ? TextInputAction.search
                         : many
                         ? TextInputAction.newline
+                        : widget.last || widget.onDone != null
+                        ? TextInputAction.done
                         : TextInputAction.next,
                     inputFormatters: [if (ltr && widget.kind != TextKind.password) const _LatinDigits()],
                     onChanged: link.change,
-                    onSubmitted: widget.onDone,
+                    onSubmitted: widget.last ? (_) => FormScope.maybeOf(context)?.submit() : widget.onDone,
                     onTapOutside: (_) => _focus.unfocus(),
                     style: Letter.body,
                     decoration: InputDecoration(

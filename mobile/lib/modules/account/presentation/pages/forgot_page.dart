@@ -58,6 +58,7 @@ class _ForgotPageState extends State<ForgotPage> {
         builder: (context, _) => [
           UiText(
             name: 'login',
+            last: true,
             kind: _byEmail ? TextKind.email : TextKind.phone,
             icon: _byEmail ? 'at-sign' : 'phone',
             label: t(_byEmail ? 'auth.email' : 'auth.phone'),
@@ -85,6 +86,7 @@ class _ForgotPageState extends State<ForgotPage> {
           UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('auth.code'), autofill: const [AutofillHints.oneTimeCode]),
           UiText(
             name: 'password',
+            last: true,
             kind: TextKind.password,
             icon: 'key-round',
             label: t('auth.new_password'),

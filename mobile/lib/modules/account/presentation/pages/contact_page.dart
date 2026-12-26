@@ -48,6 +48,7 @@ class _ContactPageState extends State<ContactPage> {
               UiText(name: 'login', kind: widget.phone ? TextKind.phone : TextKind.email, icon: icon, label: t('account.new_$kind')),
               UiText(
                 name: 'password',
+                last: true,
                 kind: TextKind.password,
                 icon: 'lock',
                 autofill: const [AutofillHints.password],
@@ -70,7 +71,7 @@ class _ContactPageState extends State<ContactPage> {
               kernel.navigation.leave(_back);
             },
             builder: (context, _) => [
-              UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('account.code'), autofill: const [AutofillHints.oneTimeCode]),
+              UiText(name: 'code', last: true, kind: TextKind.code, icon: 'shield-check', length: 6, label: t('account.code'), autofill: const [AutofillHints.oneTimeCode]),
             ],
           ),
           UiButton(t('common.back'), tone: ButtonTone.line, wide: true, onTap: () => setState(() => _sent = null)),

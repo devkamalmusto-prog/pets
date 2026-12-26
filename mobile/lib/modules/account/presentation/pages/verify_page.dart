@@ -47,7 +47,7 @@ class _VerifyPageState extends State<VerifyPage> {
                 welcome(kernel, next: widget.next);
               },
               builder: (context, _) => [
-                UiText(name: 'code', kind: TextKind.code, icon: 'shield-check', length: 6, label: t('auth.code'), autofill: const [AutofillHints.oneTimeCode]),
+                UiText(name: 'code', last: true, kind: TextKind.code, icon: 'shield-check', length: 6, label: t('auth.code'), autofill: const [AutofillHints.oneTimeCode]),
               ],
             ),
           ],

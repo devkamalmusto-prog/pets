@@ -32,7 +32,7 @@ class LoginPage extends StatelessWidget {
               },
               builder: (context, _) => [
                 UiText(name: 'login', kind: TextKind.email, icon: 'user', label: t('auth.login'), autofill: const [AutofillHints.username]),
-                UiText(name: 'password', kind: TextKind.password, icon: 'key-round', label: t('auth.password'), autofill: const [AutofillHints.password]),
+                UiText(name: 'password', last: true, kind: TextKind.password, icon: 'key-round', label: t('auth.password'), autofill: const [AutofillHints.password]),
               ],
             ),
           ],
