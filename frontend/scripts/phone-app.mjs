@@ -39,6 +39,8 @@ export class PhoneApp {
     await this.#start(page, '/login')
     for (const [type, text] of [['text', `${as}@pety.test`], ['password', this.password]]) {
       await page.locator(`input[type=${type}]`).first().click()
+      // The keyboard takes a moment to join the field, and drops what comes before.
+      await this.#settle(page)
       await page.keyboard.type(text, { delay: 10 })
       await this.#settle(page)
     }
