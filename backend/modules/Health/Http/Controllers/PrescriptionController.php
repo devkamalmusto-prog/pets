@@ -55,7 +55,7 @@ final class PrescriptionController
             'specialty' => $vet->specialty ? (string) $vet->specialty->name : null,
             'photo' => MediaResource::of($vet->user->avatar),
             'logo' => MediaResource::of($organization?->logo),
-            'area' => implode('، ', array_filter([(string) $vet->governorate?->name, (string) $vet->city?->name])),
+            'area' => $vet->areaLine(),
         ];
     }
 }

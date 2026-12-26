@@ -123,7 +123,7 @@ const flags = computed(() => (Object.keys(FLAGS) as Flag[]).filter(has).map(name
         icon="building-2"
         :parent="filters.governorate_id"
         needs-parent
-        :placeholder="$t('place.city')"
+        :placeholder="$t('place.town')"
       />
       <UiSelect
         v-if="has('species_id')"

@@ -114,7 +114,7 @@ class _UiFiltersState extends State<UiFilters> {
     final active = widget.filters.values.any((value) => value != null && value != '');
     final choices = [
       if (_has('governorate_id')) _select('governorate_id', 'map', t('place.governorate'), list: 'governorates'),
-      if (_has('city_id')) _select('city_id', 'building-2', t('place.city'), list: 'cities', under: 'governorate_id'),
+      if (_has('city_id')) _select('city_id', 'building-2', t('place.town'), list: 'cities', under: 'governorate_id'),
       if (_has('species_id')) _select('species_id', 'paw-print', t('filters.species'), list: 'species'),
       if (_has('breed_id')) _select('breed_id', 'dna', t('filters.breed'), list: 'breeds', under: 'species_id'),
       if (_has('service_id')) _select('service_id', 'list-checks', t('filters.service'), list: 'services'),

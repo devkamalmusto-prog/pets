@@ -25,7 +25,7 @@ final class AlertCardSection implements CardSection
             'last_seen_at' => $alert->last_seen_at,
             'notes' => $alert->notes,
             'reward' => $alert->reward,
-            'area' => implode('، ', array_filter([(string) $alert->governorate?->name, (string) $alert->city?->name, $alert->district])),
+            'area' => $alert->areaLine($alert->district),
             'location' => $alert->location?->toArray(),
         ];
     }

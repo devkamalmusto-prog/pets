@@ -9,4 +9,5 @@ return [
     'sent' => 'Sent.',
     'brand' => 'Pety · بيتي',
     'open' => 'Open in Pety',
+    'comma' => ', ',
 ];

@@ -7,8 +7,7 @@ namespace Modules\Hosting\Domain;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Modules\Geo\Domain\City;
-use Modules\Geo\Domain\Governorate;
+use Modules\Geo\Domain\HasArea;
 use Modules\Identity\Domain\User;
 use Modules\Pets\Domain\CareStay;
 use Modules\Pets\Domain\Pet;
@@ -26,8 +25,6 @@ use Modules\Shared\Domain\Model;
  * @property string|null $message
  * @property int|null $price_per_day
  * @property StayStatus $status
- * @property string|null $governorate_id
- * @property string|null $city_id
  * @property string|null $care_stay_id
  * @property string|null $conversation_id
  * @property int|null $offers_count
@@ -35,11 +32,11 @@ use Modules\Shared\Domain\Model;
  * @property-read User $owner
  * @property-read User|null $host
  * @property-read CareStay|null $careStay
- * @property-read Governorate|null $governorate
- * @property-read City|null $city
  */
 final class HostStay extends Model
 {
+    use HasArea;
+
     protected function casts(): array
     {
         return ['starts_on' => 'immutable_date', 'ends_on' => 'immutable_date', 'status' => StayStatus::class];
@@ -78,17 +75,5 @@ final class HostStay extends Model
     public function careStay(): BelongsTo
     {
         return $this->belongsTo(CareStay::class);
-    }
-
-    /** @return BelongsTo<Governorate, $this> */
-    public function governorate(): BelongsTo
-    {
-        return $this->belongsTo(Governorate::class);
-    }
-
-    /** @return BelongsTo<City, $this> */
-    public function city(): BelongsTo
-    {
-        return $this->belongsTo(City::class);
     }
 }

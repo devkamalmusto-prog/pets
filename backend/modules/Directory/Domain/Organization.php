@@ -89,7 +89,7 @@ final class Organization extends Model implements HasDependents, Rated
             title: $this->name,
             link: "/directory/{$this->slug}",
             icon: $this->kind->icon(),
-            subtitle: $branch === null ? null : implode('، ', array_filter([(string) $branch->governorate?->name, (string) $branch->city?->name])),
+            subtitle: $branch?->areaLine(),
             imageId: $this->logo_id,
             words: [__("directory::enums.kind.{$this->kind->value}", locale: 'ar'), __("directory::enums.kind.{$this->kind->value}", locale: 'en'), $this->about],
             governorateId: $branch?->governorate_id,

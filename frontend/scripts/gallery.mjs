@@ -11,7 +11,7 @@ import { createRequire } from 'node:module'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  ArrowLeft, ArrowRight, Building2, FileCode, Globe, KeyRound, LayoutDashboard, LayoutGrid, Monitor, MonitorSmartphone,
+  ArrowLeft, ArrowRight, Building2, CalendarCheck, FileCode, Globe, KeyRound, LayoutDashboard, LayoutGrid, Monitor, MonitorSmartphone,
   PawPrint, Search, Smartphone, Stethoscope, Tablet, TabletSmartphone, X,
 } from '@lucide/vue'
 import { h } from 'vue'
@@ -37,11 +37,11 @@ export const KINDS = {
   flutter: { title: 'التطبيق', frame: 'phone', width: 390, height: 664, small: 440 },
 }
 
-const AREAS = { site: 'الموقع العام', auth: 'الدخول', owner: 'المالك', vet: 'الطبيب', org: 'المنظمة', admin: 'الإدارة' }
+const AREAS = { site: 'الموقع العام', auth: 'الدخول', owner: 'المالك', vet: 'الطبيب', org: 'المنظمة', admin: 'الإدارة', desk: 'العيادة' }
 
 /** Areas and kinds use their key as the name of their icon. */
 const ICONS = {
-  site: Globe, auth: KeyRound, owner: PawPrint, vet: Stethoscope, org: Building2, admin: LayoutDashboard, every: LayoutGrid,
+  site: Globe, auth: KeyRound, owner: PawPrint, vet: Stethoscope, org: Building2, admin: LayoutDashboard, desk: CalendarCheck, every: LayoutGrid,
   web: Monitor, tablet: Tablet, mobile: Smartphone, flutter: TabletSmartphone, all: MonitorSmartphone,
   search: Search, close: X, next: ArrowLeft, back: ArrowRight, source: FileCode,
 }

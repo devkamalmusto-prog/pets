@@ -74,7 +74,7 @@ final class SendReminders extends Command
             ->chunkById(200, function (Collection $pets) use ($notify): void {
                 $names = Medicine::query()->current()->where('starts_on', '<=', today())->whereIn('pet_id', $pets->modelKeys())->get(['pet_id', 'name'])->groupBy('pet_id');
                 foreach ($pets as $pet) {
-                    $list = $names->get($pet->id)?->pluck('name')->join('، ');
+                    $list = $names->get($pet->id)?->pluck('name')->join(__('shared::messages.comma', locale: $pet->owner->locale));
                     $notify->handle($pet->owner, 'health::notifications.medicines', ['pet' => $pet->name, 'list' => (string) $list], "/app/pets/{$pet->id}", 'pill');
                 }
             });

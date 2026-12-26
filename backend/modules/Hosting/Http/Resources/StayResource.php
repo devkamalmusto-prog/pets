@@ -38,7 +38,7 @@ final class StayResource extends JsonResource
             'message' => $stay->message,
             'price_per_day' => $stay->price_per_day,
             'total' => $stay->price_per_day === null ? null : $stay->price_per_day * $stay->days(),
-            'area' => implode('، ', array_filter([(string) $stay->governorate?->name, (string) $stay->city?->name])),
+            'area' => $stay->areaLine(),
             'conversation_id' => $me !== null && in_array($me, [$stay->owner_id, $stay->host_id], true) ? $stay->conversation_id : null,
             // Everything the pet needs, for the days it is with the host.
             'guide' => $agreed && $stay->careStay?->isOpen() ? "/care/{$stay->careStay->token}" : null,

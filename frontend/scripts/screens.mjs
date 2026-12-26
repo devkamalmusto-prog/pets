@@ -1,25 +1,30 @@
 /**
- * Exports every screen as a picture in three sizes to /screens. Each one has a number, its address, the file that
- * draws it, and a gallery page for its area. Then it builds the page that shows them all: gallery.mjs.
+ * Exports every screen as a picture to /screens: the site in three sizes, and the phone app. Each one has a number, its
+ * address, the file that draws it, and a gallery page for its area. Then it builds the page that shows them all: gallery.mjs.
  *
- *   node scripts/screens.mjs [area ...]
+ *   node scripts/screens.mjs [area or kind ...]    for example: owner, or: owner flutter
  *
- * Needs the app running on SCREENS_URL (http://localhost:3000), the demo data, and Playwright with Chromium.
+ * Needs the site running on SCREENS_URL (http://localhost:3000), the web build of the phone app on PHONE_URL
+ * (http://localhost:4000), the demo data, and Playwright with Chromium.
  */
 import { glob, mkdir, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildGallery, KINDS } from './gallery.mjs'
+import { PhoneApp } from './phone-app.mjs'
 import { screens } from './screens.list.mjs'
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright')
 
 const SITE = process.env.SCREENS_URL ?? 'http://localhost:3000'
+const PHONE = process.env.PHONE_URL ?? 'http://localhost:4000'
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(APP, '../screens')
 const PASSWORD = 'Password1'
 const TOGETHER = 8
+/** Phones open at once, each for one account. */
+const PHONES = 4
 const PAUSE = 10_000
 const QUALITY = 78
 const SHARPNESS = 2
@@ -29,7 +34,9 @@ const SIZES = {
   web: { title: KINDS.web.title, width: 520, device: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 } },
   tablet: { title: KINDS.tablet.title, width: 300, device: devices['iPad (gen 7)'] },
   mobile: { title: KINDS.mobile.title, width: 170, device: devices['iPhone 14'] },
+  flutter: { title: KINDS.flutter.title, width: 170 },
 }
+const BROWSER_SIZES = Object.keys(SIZES).filter(key => SIZES[key].device)
 
 const browser = await chromium.launch()
 const sessions = new Map()
@@ -64,7 +71,7 @@ async function routes() {
   const found = []
   for await (const file of glob('layers/*/app/pages/**/*.vue', { cwd: APP })) {
     const route = `/${file.split('/pages/').slice(1).join('/pages/').replace(/(^|\/)index\.vue$|\.vue$/, '')}`
-    const pattern = new RegExp(`^${route.replace(/\[[^\]]+\]/g, '[^/]+')}$`)
+    const pattern = new RegExp(`^${route.replace(/\[[^\]]+\]/g, '[^/]+').replace('/[^/]+]', '(?:/[^/]+)?')}$`)
     found.push({ file, route, pattern, open: (route.match(/\[/g) ?? []).length })
   }
   return found.sort((a, b) => a.open - b.open)
@@ -148,7 +155,7 @@ const numberOf = name => name.split('-')[0]
 const picture = (name, [key, size], folder = '') => `<a href="${folder}${key}/${name}.webp"><img src="${folder}${key}/${name}.webp" width="${size.width}" alt=""></a>`
 const link = ({ page, path }, up) => page ? `[\`${page.route}\`](${up}${encodeURI(relative(join(OUT, '..'), join(APP, page.file)))})` : `\`${path}\``
 
-/** One area: each screen with its number, its address and its three pictures. */
+/** One area: each screen with its number, its address and its pictures. */
 function gallery(area) {
   const sizes = Object.entries(SIZES)
   return [
@@ -164,11 +171,11 @@ function gallery(area) {
 /** The numbered list of everything. */
 function index(areas) {
   return [
-    '# واجهات بيتي', '', 'كل واجهة لها رقم ثابت، ورابط صفحتها، وتصميمها بثلاثة قياسات: ويب 1440، تابلت 810، موبايل 390.',
+    '# واجهات بيتي', '', 'كل واجهة لها رقم ثابت، ورابط صفحتها، وتصميمها بأربعة أشكال: ويب 1440، تابلت 810، موبايل 390، وتطبيق الموبايل.',
     'اضغط على الرقم لترى الواجهة مع كل تبويباتها، وعلى الصفحة لترى ملفها.',
     'لتراها كلها معاً افتح [`index.html`](index.html) بالمتصفح.', '',
     ...areas.flatMap(area => [
-      `## ${area.title}`, '', `| الرقم | الواجهة | الصفحة | ${Object.values(SIZES).map(size => size.title).join(' | ')} |`, '|:---:|---|---|:---:|:---:|:---:|',
+      `## ${area.title}`, '', `| الرقم | الواجهة | الصفحة | ${Object.values(SIZES).map(size => size.title).join(' | ')} |`, `|:---:|---|---|${Object.keys(SIZES).map(() => ':---:|').join('')}`,
       ...area.screens.map(screen => `| [${screen.number}](${area.key}/README.md#${screen.number}) | ${screen.title} | ${link(screen, '../')} | ${Object.entries(SIZES).map(([key, size]) => `[${size.title}](${area.key}/${key}/${screen.file}.webp)`).join(' | ')} |`),
       '',
     ]),
@@ -189,19 +196,29 @@ const shown = new Set(areas.flatMap(area => area.screens.map(screen => screen.pa
 for (const page of pages.filter(page => !shown.has(page))) console.warn(`no screen shows ${page.file}`)
 
 const wanted = process.argv.slice(2)
+const some = keys => keys.some(key => wanted.includes(key)) ? keys.filter(key => wanted.includes(key)) : keys
+const sizes = some(Object.keys(SIZES))
+const chosen = areas.filter(({ key }) => some(areas.map(area => area.key)).includes(key))
 const jobs = []
-for (const area of areas.filter(({ key }) => !wanted.length || wanted.includes(key))) {
-  for (const size of Object.keys(SIZES)) {
+const calls = []
+for (const area of chosen) {
+  for (const size of sizes) {
     await rm(join(OUT, area.key, size), { recursive: true, force: true })
     await mkdir(join(OUT, area.key, size), { recursive: true })
   }
   area.found = []
   area.screens.forEach((screen, order) => {
-    for (const size of Object.keys(SIZES)) jobs.push({ area, screen, size, order })
+    for (const size of BROWSER_SIZES.filter(size => sizes.includes(size))) jobs.push({ area, screen, size, order })
+    if (sizes.includes('flutter') && !screen.siteOnly) calls.push({ area, screen, order, as: screen.as ?? area.as ?? null })
   })
 }
 
 let failed = 0
+const fail = (area, screen, size, error) => {
+  failed++
+  console.error(`${area.key}/${screen.name} (${size}): ${error.message.split('\n')[0]}`)
+}
+
 await Promise.all(Array.from({ length: TOGETHER }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     const { area, screen, size, order } = job
@@ -215,16 +232,34 @@ await Promise.all(Array.from({ length: TOGETHER }, async () => {
       else if (size === 'web') area.found[order] = shots
     }
     catch (error) {
-      failed++
-      console.error(`${area.key}/${screen.name} (${size}): ${error.message.split('\n')[0]}`)
+      fail(area, screen, size, error)
     }
   }
 }))
 await browser.close()
 
-for (const area of areas.filter(({ found }) => found)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
+/** The phone app: every phone belongs to one account, and pages pass over it one after another. */
+if (calls.length) {
+  const app = new PhoneApp({ chromium, url: PHONE, password: PASSWORD, tallest: TALLEST, sharpness: SHARPNESS, quality: QUALITY })
+  await Promise.all(Array.from({ length: PHONES }, async () => {
+    while (calls.length) {
+      // The account with the most pages waiting is next, for twenty of them at a time.
+      const [as] = Object.entries(Object.groupBy(calls, call => `${call.as}`)).sort(([, one], [, other]) => other.length - one.length)[0]
+      const mine = calls.filter(call => `${call.as}` === as).slice(0, 20)
+      for (const call of mine) calls.splice(calls.indexOf(call), 1)
+      const page = await app.phone(mine[0].as)
+      for (const { area, screen } of mine) {
+        await app.shoot(page, screen, (picture, at) => writeFile(join(OUT, area.key, 'flutter', `${at ? `${screen.number}.${at + 1}-${screen.name}` : screen.file}.webp`), picture)).catch(error => fail(area, screen, 'flutter', error))
+      }
+      await page.context().close()
+    }
+  }))
+  await app.close()
+}
+
+for (const area of chosen.filter(({ found }) => found.length)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
 await writeFile(join(OUT, 'README.md'), index(areas))
 await buildGallery()
 const done = areas.flatMap(({ found }) => found ?? []).flat().length
-console.log(`${done} screens in ${Object.keys(SIZES).length} sizes, ${failed} failed`)
+console.log(`${done} screens in ${sizes.length} kinds, ${failed} failed`)
 process.exitCode = failed ? 1 : 0

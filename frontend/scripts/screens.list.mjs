@@ -11,20 +11,29 @@
 export async function screens(get, post) {
   const seg = encodeURIComponent
   const open = path => get(null, `public/${path}`)
-  const [pets, adoptable, clinics, vets, posts, groups, lost, plans, occasions, mine, work, lists] = await Promise.all([
+  const [pets, adoptable, clinics, vets, posts, groups, lost, plans, occasions, mine, work, lists, settings, hosts, desks] = await Promise.all([
     open('pets'), open('pets?status=for_adoption'), open('organizations?kind=clinic'), open('vets'), open('feed'), open('groups'), open('lost-pets'), open('plans'), open('occasions'),
-    get('owner', 'owner/pets'), get('org', 'org'), get('admin', 'admin/reference'),
+    get('owner', 'owner/pets'), get('org', 'org'), get('admin', 'admin/reference'), get('admin', 'admin/settings'), open('hosts'), get('org', 'desk'),
   ])
-  const active = mine.find(pet => pet.status !== 'lost')
+  // The pet that has been here longest has the most to show.
+  const active = mine.filter(pet => pet.status !== 'lost').sort((one, other) => one.id.localeCompare(other.id))[0]
   const missing = mine.find(pet => pet.status === 'lost')
   const shelter = work.map(item => item.organization ?? item).find(item => item.kind === 'shelter') ?? work[0]
   const available = adoptable[0] ?? pets[0]
   const own = `owner/pets/${active.id}`
-  const [file, chart, designs, visits, medicines, records, doctors, stays, parties, requests, feed, payments, orders, people, waiting, rows] = await Promise.all([
+  const [file, chart, designs, visits, medicines, records, doctors, stays, parties, requests, feed, payments, orders, people, waiting, rows, chats, coming, past, bills, hosting, matings] = await Promise.all([
     get('owner', own), get('owner', `${own}/pedigree`), get('owner', `${own}/designs`), get('owner', `${own}/appointments`), get('owner', `${own}/medicines`), get('owner', `${own}/records`),
     get('owner', `${own}/doctors`), get('owner', `${own}/care`), get('owner', 'owner/occasions'), get('owner', 'owner/adoption-requests'), get('owner', 'public/feed'),
     get('admin', 'admin/payments'), get('admin', 'admin/print-orders'), get('admin', 'admin/users'), get('admin', 'admin/reviews/organizations'), get('admin', 'admin/reference/plans'),
+    get('owner', 'chat'), get('owner', 'owner/bookings'), get('owner', 'owner/bookings?status=past'), get('owner', 'owner/bills'), get('owner', 'hosting/stays?status=sent'), get('owner', 'owner/matings'),
   ])
+  const front = desks[0]
+  const place = work.map(item => item.organization ?? item).find(item => item.id === front.profile_id) ?? shelter
+  const [bookings, papers, offers, patients, rooms, team] = await Promise.all([
+    ...['bookings', 'bills', 'offers', 'patients'].map(part => get('org', `desk/${front.id}/${part}`)), get('org', `chat?desk=${front.id}`), get('org', `org/${place.id}/members`),
+  ])
+  const helper = team.find(one => one.role !== 'manager') ?? team[0]
+  const prescribed = records.find(one => one.rx_url)
   const code = url => new URL(url).pathname.split('/').pop()
   const tag = code(file.qr.url)
   const relative = Object.values(chart.ancestors).find(node => node.written)
@@ -33,6 +42,7 @@ export async function screens(get, post) {
   const sealed = records.find(one => one.sealed) ?? records[0]
   const written_record = records.find(one => !one.sealed) ?? records[0]
   const pet = `/app/pets/${active.id}`
+  const desk = `/desk/${front.id}`
 
   // A vet opens the file the way it happens at a visit: the owner issues a number for it.
   const pin = await post('owner', `${own}/vet-pin`)
@@ -62,7 +72,7 @@ export async function screens(get, post) {
         { name: 'person', title: 'صفحة شخص', path: '/people/owner', tabs: true },
         { name: 'search', title: 'البحث الموسّع', path: `/search?q=${seg(active.name)}` },
         { name: 'not-found', title: 'صفحة غير موجودة', path: '/nothing-here', missing: true },
-        { name: 'home-en', title: 'الصفحة الرئيسية بالإنكليزية', path: '/en' },
+        { name: 'home-en', title: 'الصفحة الرئيسية بالإنكليزية', path: '/en', siteOnly: true },
         { name: 'pricing', title: 'الباقات والأسعار', path: '/pricing' },
         { name: 'occasions', title: 'المناسبات', path: '/occasions' },
         { name: 'occasion', title: 'صفحة مناسبة', path: `/occasions/${seg(occasions[0].slug)}` },
@@ -71,6 +81,9 @@ export async function screens(get, post) {
         { name: 'care', title: 'بطاقة الراعي المؤقت', path: new URL(stays[0].url).pathname },
         { name: 'page', title: 'صفحة محتوى', path: '/pages/privacy' },
         { name: 'qr-found-lost', title: 'مسح رمز حيوان مفقود', path: `/q/${code((await get('owner', `owner/pets/${missing.id}`)).qr.url)}`, tabs: true },
+        { name: 'hosts', title: 'من يستضيف حيوانك', path: '/hosts', tabs: true },
+        { name: 'host', title: 'صفحة مضيف', path: `/hosts/${seg(hosts[0].person.slug)}`, tabs: true },
+        { name: 'prescription', title: 'وصفة طبية برمزها', path: new URL(prescribed.rx_url).pathname },
       ],
     },
     {
@@ -132,6 +145,23 @@ export async function screens(get, post) {
         { name: 'account-menu', title: 'قائمة الحساب', path: '/app', press: 'القائمة' },
         { name: 'question', title: 'رسالة التأكيد قبل أي عملية', path: `${pet}?tab=card`, press: 'حذف' },
         { name: 'contact-change', title: 'تغيير رقم الهاتف أو البريد برمز', path: '/app/profile/contact?kind=phone' },
+        { name: 'chats', title: 'المحادثات', path: '/chat' },
+        { name: 'chat', title: 'محادثة مباشرة', path: `/chat/${chats[0].id}` },
+        { name: 'chat-stickers', title: 'الملصقات في المحادثة', path: `/chat/${chats.at(-1).id}`, press: 'الملصقات' },
+        { name: 'bookings', title: 'حجوزاتي وفواتيري', path: '/app/bookings', tabs: true },
+        { name: 'book', title: 'حجز موعد في عيادة', path: `/app/book/organizations/${seg(place.slug)}` },
+        { name: 'booking', title: 'تفاصيل حجز', path: `/app/bookings/${coming[0].id}` },
+        { name: 'booking-move', title: 'تغيير موعد الحجز', path: `/app/bookings/move/${coming[0].id}` },
+        { name: 'booking-rate', title: 'زيارة انتهت وتقييمها', path: `/app/bookings/${past[0].id}` },
+        { name: 'bill', title: 'فاتورة', path: `/app/bills/${bills[0].id}` },
+        { name: 'stays', title: 'الاستضافة', path: '/app/stays', tabs: true },
+        { name: 'stay', title: 'طلب استضافة', path: `/app/stays/${hosting[0].id}` },
+        { name: 'stay-new', title: 'اطلب استضافة عند شخص', path: `/app/stays/new?host=${seg((hosts.find(one => one.person.slug !== 'owner') ?? hosts[0]).person.slug)}` },
+        { name: 'host-home', title: 'أستضيف في بيتي', path: '/app/stays/home' },
+        { name: 'people', title: 'من أتابع ومن حظرت', path: '/app/people', tabs: true },
+        { name: 'mating', title: 'تسجيل تزاوج', path: `${pet}/family/mating` },
+        { name: 'child', title: 'ربط ابن أو ابنة', path: `${pet}/family/child` },
+        { name: 'litter', title: 'تسجيل ولادة من تزاوج', path: `${pet}/family/litter?mating=${matings[0].id}` },
       ],
     },
     {
@@ -153,6 +183,7 @@ export async function screens(get, post) {
         { name: 'manage', title: 'إدارة المنظمة', path: `/org/${shelter.id}`, tabs: true },
         { name: 'branch', title: 'إضافة فرع', path: `/org/${shelter.id}/branches/new` },
         { name: 'invite', title: 'دعوة عضو إلى الفريق', path: `/org/${shelter.id}/team/invite` },
+        { name: 'member', title: 'صلاحيات عضو في الفريق', path: `/org/${place.id}/team/${helper.id}` },
       ],
     },
     {
@@ -168,7 +199,7 @@ export async function screens(get, post) {
         { name: 'orders', title: 'طلبات الطباعة', path: '/admin/orders' },
         { name: 'order', title: 'تجهيز طلب طباعة', path: `/admin/orders/${(orders.find(one => one.status === 'paid') ?? orders[0]).id}` },
         { name: 'row', title: 'تعديل باقة', path: `/admin/lists/plans/${rows[1].id}` },
-        ...lists.filter(list => list.key !== 'site_blocks').map(list => ({ name: `list-${list.key.replaceAll('_', '-')}`, title: `قائمة ${LISTS[list.key] ?? list.key}`, path: `/admin/lists?list=${list.key}` })),
+        ...lists.filter(list => list.key in LISTS).map(listed),
         { name: 'account-menu', title: 'قائمة الحساب', path: '/admin', press: 'القائمة' },
         { name: 'messaging', title: 'الرسائل والإشعارات', path: '/admin/messaging', tabs: true },
         { name: 'broadcast-new', title: 'إشعار جديد', path: '/admin/messaging/new' },
@@ -177,16 +208,43 @@ export async function screens(get, post) {
         { name: 'look', title: 'الألوان والمقاسات', path: '/admin/control/look', tabs: true },
         { name: 'home', title: 'أقسام الصفحة الأولى وترتيبها', path: '/admin/control/home', tabs: true },
         { name: 'menus', title: 'القوائم', path: '/admin/control/menus', tabs: true },
-        ...Object.entries(GROUPS).map(([key, title]) => ({ name: `control-${key.replaceAll('_', '-')}`, title, path: `/admin/control/${key}` })),
+        ...Object.entries(GROUPS).map(grouped),
         { name: 'words', title: 'كل نصوص المنصة', path: '/admin/control/words', tabs: true },
         { name: 'word', title: 'تعديل نص', path: '/admin/control/words/edit?scope=ui&key=nav.logout_ask' },
         { name: 'caches', title: 'التحكم بالكاش', path: '/admin/control/caches' },
         { name: 'releases', title: 'نسخ تطبيق الموبايل', path: '/admin/control/releases', tabs: true },
         { name: 'release-new', title: 'نشر نسخة', path: '/admin/control/releases/new' },
+        ...lists.filter(list => !(list.key in LISTS) && list.key !== 'site_blocks').map(listed),
+        ...settings.filter(({ key }) => key in LATER).map(({ key }) => grouped([key, LATER[key]])),
+      ],
+    },
+    {
+      key: 'desk', title: 'استقبال العيادة', as: 'org', from: 701, screens: [
+        { name: 'desks', title: 'أماكن عملي', path: '/desk' },
+        { name: 'day', title: 'يوم العيادة', path: desk },
+        { name: 'bookings', title: 'الحجوزات', path: `${desk}/bookings`, tabs: true },
+        { name: 'booking-new', title: 'حجز يكتبه الاستقبال', path: `${desk}/bookings/new`, tabs: true },
+        { name: 'booking', title: 'إدارة حجز', path: `${desk}/bookings/${bookings.find(one => one.status === 'requested')?.id ?? bookings[0].id}` },
+        { name: 'booking-move', title: 'نقل حجز إلى وقت آخر', path: `${desk}/bookings/${bookings.find(one => one.status === 'confirmed')?.id ?? bookings[0].id}/move` },
+        { name: 'patients', title: 'المرضى', path: `${desk}/patients` },
+        { name: 'patient', title: 'ملف مريض', path: `${desk}/patients/${patients[0].id}`, tabs: true },
+        { name: 'bills', title: 'الفواتير', path: `${desk}/bills`, tabs: true },
+        { name: 'bill', title: 'فاتورة ودفعاتها', path: `${desk}/bills/${papers[0].id}` },
+        { name: 'bill-new', title: 'فاتورة جديدة', path: `${desk}/bills/new` },
+        { name: 'chats', title: 'محادثات العملاء', path: `${desk}/chat` },
+        { name: 'chat', title: 'محادثة مع عميل', path: `${desk}/chat/${rooms[0].id}` },
+        { name: 'services', title: 'الخدمات والأسعار', path: `${desk}/services` },
+        { name: 'service', title: 'تعديل خدمة', path: `${desk}/services/${offers[0].id}` },
+        { name: 'report', title: 'تقرير العيادة', path: `${desk}/report` },
+        { name: 'settings', title: 'الدوام وقواعد الحجز', path: `${desk}/settings` },
+        { name: 'bill-edit', title: 'تعديل فاتورة', path: `${desk}/bills/${(papers.find(one => one.state === 'due') ?? papers[0]).id}/edit` },
       ],
     },
   ]
 }
+
+const listed = ({ key }) => ({ name: `list-${key.replaceAll('_', '-')}`, title: `قائمة ${LISTS[key] ?? NEWER_LISTS[key] ?? key}`, path: `/admin/lists?list=${key}` })
+const grouped = ([key, title]) => ({ name: `control-${key.replaceAll('_', '-')}`, title, path: `/admin/control/${key}` })
 
 /** Groups of settings that share one form in the control center. */
 const GROUPS = {
@@ -198,3 +256,7 @@ const LISTS = {
   countries: 'الدول', governorates: 'المحافظات', cities: 'المدن والمناطق', roles: 'الأدوار', species: 'الأنواع', breeds: 'السلالات', specialties: 'الاختصاصات',
   services: 'الخدمات', protocols: 'جدول التطعيم', pages: 'الصفحات', faqs: 'الأسئلة الشائعة', site_texts: 'نصوص الموقع', plans: 'الباقات', payment_methods: 'طرق الدفع', print_products: 'منتجات الطباعة',
 }
+
+/** Lists and groups that came later stand at the end of their area, so no number moves. */
+const NEWER_LISTS = { search_synonyms: 'مرادفات البحث', sticker_packs: 'مجموعات الملصقات', stickers: 'الملصقات' }
+const LATER = { clinic: 'حدود الحجز في العيادات', chat: 'حدود المحادثات', feed: 'ترتيب المنشورات', app_links: 'فتح الروابط بالتطبيق' }

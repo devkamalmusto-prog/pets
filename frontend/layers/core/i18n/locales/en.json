@@ -99,7 +99,8 @@
     "pinned": "The spot is set.",
     "here": "My location",
     "open": "opens",
-    "close": "closes"
+    "close": "closes",
+    "town": "City"
   },
   "nav": {
     "main": "Main navigation",
