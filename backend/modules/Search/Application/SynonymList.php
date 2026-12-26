@@ -25,6 +25,16 @@ final class SynonymList extends ReferenceList
         return 'content.manage';
     }
 
+    public function label(): string
+    {
+        return 'words';
+    }
+
+    public function isPublic(): bool
+    {
+        return false;
+    }
+
     public function fields(): array
     {
         return [Field::text('words', 300)->required()];

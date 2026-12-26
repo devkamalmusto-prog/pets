@@ -22,7 +22,8 @@ const menu = ref(false)
           :to="item.to"
           :aria-current="isOpen(item) ? 'page' : undefined"
           :title="item.label"
-          class="group flex h-13 items-center gap-2 rounded-2xl px-3 text-[0.96875rem] font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+          class="group flex h-13 items-center gap-2 rounded-2xl text-[0.96875rem] font-bold text-mute hover:bg-page hover:text-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+          :class="items.length > 7 ? 'px-2' : 'px-3'"
         >
           <UiIcon
             :name="item.icon"
@@ -31,7 +32,7 @@ const menu = ref(false)
           <!-- Where there is no room for every label, only the open page keeps its own. -->
           <span
             class="whitespace-nowrap group-aria-[current=page]:not-sr-only"
-            :class="items.length > 8 ? 'sr-only' : items.length > 6 ? 'max-[84rem]:sr-only' : 'max-lg:sr-only'"
+            :class="items.length > 8 ? 'sr-only' : items.length > 7 ? 'max-[89rem]:sr-only' : items.length > 6 ? 'max-[84rem]:sr-only' : 'max-lg:sr-only'"
           >{{ item.label }}</span>
         </UiLink>
       </nav>

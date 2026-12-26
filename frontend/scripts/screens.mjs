@@ -151,6 +151,8 @@ async function shoot(area, screen, sizeKey) {
   return busy ? null : shots
 }
 
+/** A few screens are for the site alone. */
+const shows = (screen, kind) => kind !== 'flutter' || !screen.siteOnly
 const numberOf = name => name.split('-')[0]
 const picture = (name, [key, size], folder = '') => `<a href="${folder}${key}/${name}.webp"><img src="${folder}${key}/${name}.webp" width="${size.width}" alt=""></a>`
 const link = ({ page, path }, up) => page ? `[\`${page.route}\`](${up}${encodeURI(relative(join(OUT, '..'), join(APP, page.file)))})` : `\`${path}\``
@@ -163,7 +165,7 @@ function gallery(area) {
     ...area.screens.flatMap((screen, order) => (area.found[order] ?? []).flatMap(({ name, title }) => [
       `<a id="${numberOf(name)}"></a>`, '', `## ${numberOf(name)} · ${title}`, '', `الصفحة: ${link(screen, '../../')}`, '',
       `| ${sizes.map(([, size]) => size.title).join(' | ')} |`, `|${sizes.map(() => ':---:').join('|')}|`,
-      `| ${sizes.map(size => picture(name, size)).join(' | ')} |`, '',
+      `| ${sizes.map(size => shows(screen, size[0]) ? picture(name, size) : '').join(' | ')} |`, '',
     ])),
   ].join('\n')
 }
@@ -176,7 +178,7 @@ function index(areas) {
     'لتراها كلها معاً افتح [`index.html`](index.html) بالمتصفح.', '',
     ...areas.flatMap(area => [
       `## ${area.title}`, '', `| الرقم | الواجهة | الصفحة | ${Object.values(SIZES).map(size => size.title).join(' | ')} |`, `|:---:|---|---|${Object.keys(SIZES).map(() => ':---:|').join('')}`,
-      ...area.screens.map(screen => `| [${screen.number}](${area.key}/README.md#${screen.number}) | ${screen.title} | ${link(screen, '../')} | ${Object.entries(SIZES).map(([key, size]) => `[${size.title}](${area.key}/${key}/${screen.file}.webp)`).join(' | ')} |`),
+      ...area.screens.map(screen => `| [${screen.number}](${area.key}/README.md#${screen.number}) | ${screen.title} | ${link(screen, '../')} | ${Object.entries(SIZES).map(([key, size]) => !shows(screen, key) ? '' : `[${size.title}](${area.key}/${key}/${screen.file}.webp)`).join(' | ')} |`),
       '',
     ]),
     'التصدير من جديد: `pnpm screens` من مجلد `frontend`.', '',
@@ -209,7 +211,7 @@ for (const area of chosen) {
   area.found = []
   area.screens.forEach((screen, order) => {
     for (const size of BROWSER_SIZES.filter(size => sizes.includes(size))) jobs.push({ area, screen, size, order })
-    if (sizes.includes('flutter') && !screen.siteOnly) calls.push({ area, screen, order, as: screen.as ?? area.as ?? null })
+    if (sizes.includes('flutter') && shows(screen, 'flutter')) calls.push({ area, screen, order, as: screen.as ?? area.as ?? null })
   })
 }
 

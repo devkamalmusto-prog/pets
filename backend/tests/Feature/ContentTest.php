@@ -19,6 +19,15 @@ it('shows edited copy at once', function () {
     $this->getJson('api/v1/public/site', ['Accept-Language' => 'en'])->assertJsonPath('data.texts.hero_title', 'New title');
 });
 
+it('opens and searches every managed list', function () {
+    signedIn(Role::ADMIN);
+    foreach ($this->getJson('api/v1/admin/reference')->assertOk()->json('data.*.key') as $key) {
+        foreach (['', '?q=a', '?trashed=1'] as $query) {
+            expect($this->getJson("api/v1/admin/reference/{$key}{$query}")->status())->toBe(200, $key.$query);
+        }
+    }
+});
+
 it('publishes a page only when it is ready', function () {
     signedIn(Role::ADMIN);
     $page = ['title' => ['ar' => 'الخصوصية', 'en' => 'Privacy'], 'body' => ['ar' => 'نص', 'en' => 'Text'], 'is_published' => false];

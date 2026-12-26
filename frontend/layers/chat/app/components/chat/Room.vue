@@ -22,6 +22,13 @@ const look = () => {
 const down = () => nextTick(() => scroller.value?.scrollTo({ top: scroller.value.scrollHeight }))
 watch(() => rows.value.at(-1)?.key, () => (atEnd.value || rows.value.at(-1)?.state) && down())
 watch(typing, on => on && atEnd.value && down())
+/** Stickers, a picture or a keyboard leave less room. The newest message stays above them. */
+watch(scroller, (box, _, stop) => {
+  if (!box) return
+  const size = new ResizeObserver(() => atEnd.value && box.scrollTo({ top: box.scrollHeight }))
+  size.observe(box)
+  stop(() => size.disconnect())
+})
 
 async function older() {
   const box = scroller.value!

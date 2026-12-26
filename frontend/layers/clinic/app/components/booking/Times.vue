@@ -56,7 +56,7 @@ watch(() => [props.offer, props.doctor], () => picked.value = null)
         class="flex min-h-18 flex-col items-center justify-center rounded-2xl bg-page font-bold disabled:text-hint disabled:opacity-60 aria-pressed:bg-brand aria-pressed:text-white"
         @click="day = one.on"
       >
-        <small class="max-w-full truncate text-xs md:text-sm">{{ one.name }}</small>
+        <small class="max-w-full truncate text-[0.6875rem] md:text-sm">{{ one.name }}</small>
         <span class="text-xl tabular-nums">{{ one.number }}</span>
       </button>
     </div>

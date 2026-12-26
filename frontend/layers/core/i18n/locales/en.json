@@ -160,9 +160,9 @@
     "day": "Today",
     "patients": "Patients",
     "bills": "Bills",
-    "services": "Services and prices",
+    "services": "Services",
     "report": "Report",
-    "desk_settings": "Hours and settings",
+    "desk_settings": "Settings",
     "book": "New booking"
   },
   "pet": {

@@ -1,5 +1,6 @@
 import { globSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { DOOR_LINKS, MENU_LINKS } from '../layers/core/app/utils/links'
 
 type Words = { [key: string]: string | Words }
 
@@ -19,6 +20,11 @@ const slots = (text: string) => [...new Set(text.match(/\{\w+\}/g))].sort()
 const sources = globSync('{layers,app}/**/*.{vue,ts}').map(file => ({ file, code: readFileSync(file, 'utf8') }))
 
 describe('words', () => {
+  it('names every place a menu or the first page can show', () => {
+    const places = [...Object.keys(DOOR_LINKS).map(key => `home.doors.${key}`), ...Object.values(MENU_LINKS).flatMap(menu => Object.keys(menu)).map(key => `nav.${key}`)]
+    expect(places.filter(key => !ar.has(key))).toEqual([])
+  })
+
   it('has every message in both languages', () => {
     expect([...ar.keys()].sort()).toEqual([...en.keys()].sort())
   })
