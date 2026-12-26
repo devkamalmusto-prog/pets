@@ -49,6 +49,6 @@ export function useFormat() {
     due: (days: number) => days < 0 ? t('time.late', { n: -days }, -days) : days === 0 ? t('time.today') : t('time.in_days', { n: days }, days),
     join,
     area: (address: Address | null | undefined) => join([address?.governorate?.name, address?.city?.name, address?.district]),
-    weekday: (day: number) => new Intl.DateTimeFormat(tag.value, { weekday: 'long' }).format(new Date(Date.UTC(2024, 0, day, 12))),
+    weekday: (day: number, length: 'long' | 'short' = 'long') => new Intl.DateTimeFormat(tag.value, { weekday: length }).format(new Date(Date.UTC(2024, 0, day, 12))),
   }
 }

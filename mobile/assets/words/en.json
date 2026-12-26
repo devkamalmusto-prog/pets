@@ -1880,7 +1880,7 @@
 "admin.audit":"Activity log",
 "admin.report.open":"Open",
 "admin.report.removed":"Removed",
-"admin.report.dismissed":"Dismissed",
+"admin.report.dismissed":"Cleared",
 "admin.no_reports":"No reports",
 "admin.gone":"The content is gone",
 "admin.remove":"Remove",

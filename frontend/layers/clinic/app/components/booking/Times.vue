@@ -12,7 +12,7 @@ const times = useQuery(() => bookingApi.times(props.practice), {
 })
 const days = computed(() => Array.from({ length: WEEK_LONG }, (_, index) => {
   const on = dayFrom(week.value * WEEK_LONG + index)
-  return { on, name: weekday(new Date(`${on}T12:00:00Z`).getUTCDay()), number: parts(on).day, times: times.data.value?.[on] ?? [] }
+  return { on, name: weekday(new Date(`${on}T12:00:00Z`).getUTCDay(), 'short'), number: parts(on).day, times: times.data.value?.[on] ?? [] }
 }))
 const day = ref<string | null>(null)
 const open = computed(() => days.value.find(one => one.on === day.value && one.times.length) ?? days.value.find(one => one.times.length))

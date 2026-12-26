@@ -53,7 +53,7 @@
     "report": {
       "open": "Open",
       "removed": "Removed",
-      "dismissed": "Dismissed"
+      "dismissed": "Cleared"
     },
     "no_reports": "No reports",
     "gone": "The content is gone",

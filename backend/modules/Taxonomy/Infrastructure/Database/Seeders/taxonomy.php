@@ -69,7 +69,7 @@ return [
         بلدي = Local Chicken, براهما = Brahma, كوشين = Cochin, سيلكي = Silkie, لوغهورن = Leghorn, رود آيلاند أحمر = Rhode Island Red, بلايموث روك = Plymouth Rock, ساسكس = Sussex, أوربينغتون = Orpington, أسترالورب = Australorp
         واياندوت = Wyandotte, ماران = Marans, أميراوكانا = Ameraucana, فيومي = Fayoumi, بانتام = Bantam, سيبرايت = Sebright, بولندي = Polish, فينيكس = Phoenix, هندي مقاتل = Asil, شامو = Shamo, هامبورغ = Hamburg, منوركا = Minorca, فروج = Broiler
         LIST],
-    'waterfowl' => ['بط وإوز وحبش', 'Ducks, geese and turkeys', 'egg', <<<'LIST'
+    'waterfowl' => ['بط وإوز وحبش', 'Ducks, geese, turkeys', 'egg', <<<'LIST'
         بط بلدي = Local Duck, بط بكيني = Pekin Duck, بط مسكوفي = Muscovy Duck, بط برّي = Mallard, بط عدّاء هندي = Indian Runner Duck, بط خاكي = Khaki Campbell, بط ماندرين = Mandarin Duck, بط روان = Rouen Duck
         إوز بلدي = Local Goose, إوز صيني = Chinese Goose, إوز تولوز = Toulouse Goose, إوز إمدن = Embden Goose, حبش بلدي = Local Turkey, حبش برونزي = Bronze Turkey, حبش أبيض = White Turkey
         دجاج فرعون = Guineafowl, طاووس هندي = Indian Peafowl, طاووس أبيض = White Peafowl, تدرج ذهبي = Golden Pheasant, تدرج شائع = Common Pheasant, بجع = Mute Swan

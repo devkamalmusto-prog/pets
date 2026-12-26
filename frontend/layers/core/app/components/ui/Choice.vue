@@ -41,7 +41,7 @@ function pick(choice: string) {
         type="button"
         :aria-pressed="value === choice.value"
         class="flex items-center justify-center gap-1.5 rounded-[18px] bg-page px-1.5 text-[0.9375rem] font-bold shadow-[inset_0_0_0_2px_transparent] hover:shadow-[inset_0_0_0_2px_var(--color-line)] aria-pressed:bg-well aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_2.5px_var(--color-brand)]"
-        :class="small ? 'min-h-13.5' : 'flex-col pb-2.5 pt-3'"
+        :class="small ? ['min-h-13.5', { 'max-md:text-sm': columns > 2 }] : 'flex-col pb-2.5 pt-3'"
         @click="pick(choice.value)"
       >
         <UiAvatar

@@ -22,7 +22,7 @@ export class PhoneApp {
 
   /** One phone that stays open while many pages pass over it, as in a hand. */
   async phone(as) {
-    const context = await (await this.browser).newContext({ viewport: SIZE, deviceScaleFactor: this.sharpness, locale: 'ar', hasTouch: true, isMobile: true, storageState: as ? await this.#session(as) : undefined })
+    const context = await (await this.browser).newContext({ viewport: SIZE, deviceScaleFactor: this.sharpness, locale: 'ar', hasTouch: true, storageState: as ? await this.#session(as) : undefined })
     const page = await context.newPage()
     await this.#start(page, '/')
     return page
@@ -91,13 +91,19 @@ export class PhoneApp {
     }, screen.path)
     await this.#settle(page)
     if (screen.press) {
+      await this.#grow(page)
       const one = PRESSABLE.map(role => page.getByRole(role, { name: screen.press, exact: true })).reduce((all, role) => all.or(role)).first()
       await one.evaluate(part => part.click())
+      await page.setViewportSize(SIZE)
       await this.#settle(page)
+      // A window over the page is seen as on a phone, and closed again before the next page.
+      await save(await this.#picture(page, SIZE.height), 0)
+      await page.keyboard.press('Escape')
+      return
     }
     const tabs = page.getByRole('tab')
     const count = screen.tabs ? await tabs.count() : 0
-    if (count < 2) return save(await this.#picture(page, !!screen.press), 0)
+    if (count < 2) return save(await this.#picture(page), 0)
     for (let at = 0; at < count; at++) {
       await tabs.nth(at).evaluate(part => part.click())
       await this.#settle(page)
@@ -105,11 +111,11 @@ export class PhoneApp {
     }
   }
 
-  /** The whole page, however long, with the bar at its foot. A window over the page stays the size of the phone. */
-  async #picture(page, asItIs = false) {
+  /** Makes the phone as tall as the page on it, and says how tall. What is far below is only drawn then. */
+  async #grow(page) {
     let height = SIZE.height
     // A long list tells its length better once more of it is drawn.
-    for (let look = 0; look < 3 && !asItIs; look++) {
+    for (let look = 0; look < 3; look++) {
       const hidden = await page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('flt-semantics')]
         .filter(part => getComputedStyle(part).overflowY === 'scroll').map(part => part.scrollHeight - part.clientHeight)))
       if (hidden < 2 || height >= this.tallest) break
@@ -117,10 +123,26 @@ export class PhoneApp {
       await page.setViewportSize({ ...SIZE, height })
       await this.#settle(page)
     }
-    const cdp = await page.context().newCDPSession(page)
-    const { data } = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: this.quality, clip: { x: 0, y: 0, ...SIZE, height, scale: this.sharpness } })
-    await cdp.detach()
+    return height
+  }
+
+  /** The page at this height. Without one: the whole page, however long, with the bar at its foot. */
+  async #picture(page, tall) {
+    const height = tall ?? await this.#grow(page)
+    const png = await page.screenshot()
     if (height !== SIZE.height) await page.setViewportSize(SIZE)
-    return Buffer.from(data, 'base64')
+    return this.#shrink(png)
+  }
+
+  /** The browser takes its own pictures as PNG only, and draws them again as WebP. */
+  async #shrink(png) {
+    this.desk ??= (await this.browser).newPage()
+    const webp = await (await this.desk).evaluate(async ({ data, quality }) => {
+      const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob())
+      const canvas = new OffscreenCanvas(picture.width, picture.height)
+      canvas.getContext('2d').drawImage(picture, 0, 0)
+      return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality })).arrayBuffer()).toBase64()
+    }, { data: png.toString('base64'), quality: this.quality / 100 })
+    return Buffer.from(webp, 'base64')
   }
 }
