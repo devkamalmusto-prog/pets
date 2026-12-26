@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>واجهات بيتي</title>
+<meta name="description" content="195 واجهة من بيتي على الويب والتابلت والموبايل وبتطبيق الموبايل.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e0a69">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face { font-family: Jakarta; src: url(assets/jakarta.woff2); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Tajawal; src: url(assets/tajawal-500.woff2); font-weight: 500; font-display: swap; }
+@font-face { font-family: Tajawal; src: url(assets/tajawal-700.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Tajawal; src: url(assets/tajawal-800.woff2); font-weight: 800; font-display: swap; }
+
+/* The palette of the platform: frontend/layers/core/app/assets/main.css */
+:root {
+  color-scheme: light;
+  --brand: #3e0a69; --brand-2: #5c1a8c; --ink: #2a0b45; --mute: #66547a;
+  --page: #f8f4ff; --well: #efe3fa; --well-2: #e2cff4; --line: #e3d6f0; --edge: #a893bd;
+  --mint: #4dc09c; --mint-ink: #0b5f47; --mint-well: #dcf4ec;
+  --red: #c4204a; --red-2: #a3173c; --red-well: #fde6ec;
+  --amber: #f0a23c; --amber-ink: #7d4300; --amber-well: #ffeed6;
+  --shadow: 0 14px 34px rgb(32 6 56 / .16);
+  --bezel: var(--ink);
+  --side: max(16px, (100vw - 1408px) / 2);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; background: var(--brand); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 500 16px/1.5 Jakarta, Tajawal, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+h1, h2 { font-weight: 800; line-height: 1.2; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg[hidden], [hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The top */
+.hero { position: relative; display: grid; gap: 40px; padding: 48px var(--side) 0; overflow: hidden; background: var(--brand); color: #fff; }
+.hero::before { content: ""; position: absolute; inset: 62% -50% -30% -20%; border-radius: 50%; background: var(--brand-2); }
+.intro { position: relative; }
+.intro img { width: auto; height: 96px; }
+.intro h1 { margin-top: 24px; font-size: clamp(40px, 5.4vw, 72px); }
+.intro p { margin-top: 8px; font-size: clamp(20px, 2vw, 26px); color: var(--well); }
+.intro dl { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-top: 32px; }
+.intro dl div { display: flex; flex-direction: column-reverse; }
+.intro dt { color: var(--well); }
+.intro dd { font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; line-height: 1.1; color: var(--mint); }
+.poster { position: relative; display: grid; align-items: end; margin-bottom: -28px; }
+.poster .shot { grid-area: 1 / 1; }
+.poster .shot:nth-child(1) { width: 90%; margin-bottom: 9%; }
+.poster .shot:nth-child(2) { justify-self: end; width: 36%; }
+.poster .shot:nth-child(3) { justify-self: end; width: 19%; margin-inline-end: 29%; margin-bottom: -4%; }
+
+/* Search, areas and sizes */
+.tools { position: sticky; z-index: 2; top: -72px; display: grid; gap: 0 24px; padding-inline: var(--side); border-bottom: 1px solid var(--line); background: #fff; }
+form { display: flex; align-items: center; gap: 12px; height: 52px; margin-top: 14px; padding-inline: 18px; border-radius: 26px; background: var(--page); box-shadow: inset 0 0 0 1px var(--edge); color: var(--mute); }
+form:focus-within { box-shadow: inset 0 0 0 2px var(--brand); }
+form input { flex: 1; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: 500 17px Jakarta, Tajawal, sans-serif; }
+form input:focus-visible { outline: 0; }
+form input::placeholder { color: var(--mute); opacity: 1; }
+.areas, .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.areas { margin-inline: calc(var(--side) * -1); padding: 8px var(--side); }
+.areas button, .sizes button { display: grid; flex: 1 0 auto; justify-items: center; align-content: center; gap: 3px; height: 64px; padding-inline: 8px; border-radius: 18px; color: var(--mute); font-size: 14px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.areas button { min-width: 76px; }
+.sizes button { flex: 1 1 76px; padding-inline: 2px; }
+.areas svg, .sizes svg { width: 28px; height: 28px; }
+.areas [aria-pressed=true] { background: var(--tint, var(--well)); color: var(--tone, var(--brand)); box-shadow: inset 0 0 0 2px; }
+.sizes { display: flex; gap: 4px; }
+.sizes [aria-pressed=true] { background: var(--brand); color: #fff; }
+.tools .sizes { position: fixed; z-index: 2; inset: auto 0 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+
+/* The areas, each in its own colours */
+[data-area=site] { --tint: var(--well); --tone: var(--brand); }
+[data-area=auth] { --tint: var(--amber-well); --tone: var(--amber-ink); }
+[data-area=owner] { --tint: var(--page); --tone: var(--brand-2); }
+[data-area=vet] { --tint: var(--mint-well); --tone: var(--mint-ink); }
+[data-area=org] { --tint: var(--red-well); --tone: var(--red-2); }
+[data-area=admin] { --tint: var(--ink); --tone: var(--mint); }
+main { scroll-margin-top: 80px; }
+section { padding: clamp(40px, 5vw, 72px) var(--side); background: var(--tint); }
+section[data-area=admin] { --mute: var(--well-2); --bezel: var(--brand-2); color: #fff; }
+section header { display: flex; align-items: center; gap: 20px; margin-bottom: clamp(28px, 3vw, 44px); }
+section header svg { width: 80px; height: 80px; padding: 18px; border-radius: 24px; background: var(--tone); color: var(--tint); }
+section h2 { font-size: clamp(30px, 3.4vw, 44px); }
+section header p { font-size: 18px; color: var(--mute); }
+
+/* The grid. Each size sets how narrow a card may get. */
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card)), 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 1.8vw, 26px); list-style: none; }
+main { --card: clamp(150px, 16vw, 230px); }
+main[data-frame=browser] { --card: clamp(290px, 29vw, 420px); }
+main[data-frame=tablet] { --card: clamp(150px, 21vw, 310px); }
+main[data-frame=all] { --card: clamp(600px, 46vw, 660px); }
+:is([data-frame=browser], [data-frame=all]) .more bdi { display: none; }
+.card { display: block; border-radius: 20px; outline-offset: 8px; }
+.shots { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+.shots .shot { flex: calc(var(--ratio) * 10) 1 calc(var(--ratio) * 150px); }
+.name { display: flex; align-items: start; gap: 10px; margin-top: 16px; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.name b, #number { padding: 3px 10px; border-radius: 10px; background: var(--tone); color: var(--tint); font-size: 15px; font-weight: 700; line-height: 1.5; }
+.more { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; font-size: 15px; color: var(--mute); }
+bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.none { padding: 96px var(--side) 160px; text-align: center; font-size: 20px; }
+.none button { display: block; margin: 24px auto 0; padding: 14px 28px; border-radius: 16px; background: var(--brand); color: #fff; font-weight: 700; }
+
+/* The devices. Everything grows with the width of the picture. */
+.shot { container-type: inline-size; }
+.device { position: relative; display: flex; flex-direction: column; background: var(--bezel); box-shadow: var(--shadow); transition: transform .18s ease-out; }
+.screen { display: block; box-sizing: content-box; aspect-ratio: var(--ratio); overflow: hidden; background: var(--page); }
+.screen img { width: 100%; height: auto; }
+.browser { overflow: hidden; border-radius: clamp(10px, 3cqw, 18px); background: #fff; }
+.bar { display: flex; flex: none; align-items: center; gap: clamp(3px, 1.3cqw, 7px); height: clamp(22px, 8.5cqw, 42px); padding-inline: clamp(8px, 3cqw, 16px); direction: ltr; }
+.bar i { flex: none; width: clamp(5px, 2.3cqw, 11px); aspect-ratio: 1; border-radius: 50%; background: var(--red); }
+.bar i + i { background: var(--amber); }
+.bar i + i + i { background: var(--mint); }
+.bar bdi { flex: 1; margin-inline-start: 2cqw; padding: 0 clamp(8px, 3cqw, 16px); border-radius: 99px; background: var(--well); color: var(--ink); font-size: clamp(9px, 3.4cqw, 14px); line-height: 1.75; }
+.tablet { padding: 4.5cqw; border-radius: 8cqw; }
+.tablet .screen { border-radius: 4cqw; }
+.phone { padding: 4cqw; border-radius: 15cqw; }
+.phone .screen { border: solid #fff; border-width: 10cqw 0 7cqw; border-bottom-color: var(--page); clip-path: inset(0 round 11.5cqw); }
+.phone::before, .phone::after { content: ""; position: absolute; z-index: 1; left: 50%; translate: -50%; border-radius: 99px; background: var(--ink); }
+.phone::before { top: 7cqw; width: 26cqw; height: 5cqw; }
+.phone::after { bottom: 6.5cqw; width: 30cqw; height: 1.2cqw; }
+
+/* One screen, whole */
+dialog { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--brand); color: #fff; --bezel: #1c0533; --tone: var(--mint); --tint: var(--ink); }
+dialog[open] { display: grid; grid-template: "close about source" auto "tabs tabs tabs" auto "stage stage stage" minmax(0, 1fr) "back sizes next" auto / auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.round { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--brand-2); }
+.round:disabled { opacity: .35; cursor: default; }
+.about { grid-area: about; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.about h2 { font-size: 19px; }
+.about bdi { width: 100%; text-align: right; font-size: 15px; color: var(--well-2); }
+.source { grid-area: source; display: flex; align-items: center; gap: 8px; height: 52px; padding-inline: 14px; border-radius: 26px; background: var(--brand-2); font-weight: 700; }
+.tabs { grid-area: tabs; margin-inline: -16px; padding: 3px 16px; }
+.tabs button { flex: none; padding: 10px 18px; border-radius: 14px; background: var(--brand-2); font-weight: 700; }
+.tabs [aria-pressed=true] { background: var(--mint); color: var(--ink); }
+.stage { grid-area: stage; align-self: stretch; display: flex; justify-content: safe center; align-items: center; gap: 28px; margin: -6px -16px; padding: 6px 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; container-type: size; }
+.stage .shot { flex: 0 0 min(var(--most), var(--fit)); scroll-snap-align: center; --most: 100cqw; --fit: 1200px; }
+.stage .shot:has(+ .shot), .stage .shot + .shot { --most: 88cqw; }
+.stage .shot:has(.tablet) { --fit: 76cqh; }
+.stage .shot:has(.phone) { --fit: 55cqh; }
+.stage .screen { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; outline: 0; }
+.stage .device:has(.screen:focus-visible) { outline: 3px solid var(--mint); outline-offset: 3px; }
+.stage .browser { height: 100cqh; }
+.stage .browser .screen { flex: 1; aspect-ratio: auto; }
+dialog .sizes { grid-area: sizes; justify-content: center; }
+dialog .sizes button { flex: 0 1 64px; color: var(--well); }
+dialog .sizes [aria-pressed=true] { background: #fff; color: var(--brand); }
+[data-close] { grid-area: close; }
+[data-step="-1"] { grid-area: back; }
+[data-step="1"] { grid-area: next; }
+
+@media (hover: hover) {
+  .card:hover .device { transform: translateY(-6px); }
+  button:not([aria-pressed=true]):hover, .source:hover { background: var(--well); color: var(--brand); }
+}
+
+@media (max-width: 53.99rem) {
+  body { padding-bottom: calc(81px + env(safe-area-inset-bottom)); }
+  .source span { display: none; }
+  dialog .sizes { gap: 0; }
+  dialog .sizes button { font-size: 13px; }
+}
+
+@media (min-width: 54rem) {
+  :root { --side: max(24px, (100vw - 1408px) / 2); }
+  .hero { grid-template-columns: 5fr 7fr; align-items: center; padding-top: 56px; }
+  .hero::before { inset: 45% -10% -60% 30%; }
+  .intro { padding-bottom: 48px; }
+  .tools { top: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  .tools .sizes { position: static; padding: 8px 0; border: 0; }
+  .sizes button { min-width: 72px; }
+  form { margin-block: 14px; }
+  .areas { grid-row: 2; grid-column: 1 / -1; margin: 0; padding: 0 0 8px; }
+  main { scroll-margin-top: 150px; }
+  dialog { padding: 16px 24px; }
+  dialog[open] { grid-template: "close about sizes source back next" auto "tabs tabs tabs tabs tabs tabs" auto "stage stage stage stage stage stage" minmax(0, 1fr) / auto minmax(0, 1fr) auto minmax(0, auto) auto auto; }
+  .stage { margin-inline: -24px; padding-inline: 24px; }
+  .stage .shot + .shot { --most: 32cqw; }
+  .stage .shot + .shot:has(.phone) { --most: 23cqw; }
+  .stage .shot:has(.browser) { flex-shrink: 1; min-width: 40cqw; }
+  .about h2 { font-size: 24px; }
+  .tabs { justify-content: safe center; }
+}
+
+@media (min-width: 82rem) {
+  .tools { grid-template-columns: minmax(0, 1fr) auto auto; gap: 32px; }
+  .areas { grid-row: 1; grid-column: 2; padding: 8px 0; }
+  main { scroll-margin-top: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg hidden>
+<symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol>
+<symbol id="i-auth" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol>
+<symbol id="i-owner" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"></path></symbol>
+<symbol id="i-vet" viewBox="0 0 24 24"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></symbol>
+<symbol id="i-org" viewBox="0 0 24 24"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></symbol>
+<symbol id="i-admin" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></symbol>
+<symbol id="i-every" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol>
+<symbol id="i-flutter" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-4.4"></path><path d="M7 18h.01"></path><rect x="3" y="8" width="8" height="14" rx="2"></rect></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><path d="M10 14v4"></path><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7"></path><path d="M7 18h4"></path><rect x="15" y="9" width="7" height="12" rx="2"></rect></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+<symbol id="i-source" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></symbol>
+</svg>
+
+<header class="hero">
+  <div class="intro">
+    <img src="assets/logo.webp" width="320" height="302" alt="">
+    <h1>واجهات بيتي</h1>
+    <p>لكل حيوان هوية</p>
+    <dl>
+      <div><dt>واجهة</dt><dd>195</dd></div>
+      <div><dt>شاشة مع التبويبات</dt><dd>286</dd></div>
+      <div><dt>صورة</dt><dd>1143</dd></div>
+    </dl>
+  </div>
+  <div class="poster" id="poster" aria-hidden="true"></div>
+</header>
+
+<div class="tools" id="tools">
+  <form id="search" role="search">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="query" type="search" placeholder="رقم أو اسم أو عنوان" aria-label="ابحث عن واجهة" autocomplete="off" enterkeyhint="go">
+  </form>
+  <div class="areas" id="areas" role="group" aria-label="القسم"></div>
+  <div class="sizes" role="group" aria-label="القياس"></div>
+</div>
+
+<main id="main"></main>
+<p class="none" id="none" hidden>لا توجد واجهة بهذا الاسم أو الرقم. <button type="button" data-clear>اعرض كل الواجهات</button></p>
+<p class="quiet" id="status" role="status"></p>
+
+<dialog id="viewer" aria-labelledby="title">
+  <button type="button" class="round" data-close aria-label="إغلاق"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="about">
+    <b id="number"></b>
+    <h2 id="title"></h2>
+    <bdi id="path" dir="ltr"></bdi>
+  </div>
+  <a class="source" id="source" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-source"/></svg><span>ملف الصفحة</span></a>
+  <div class="tabs" id="tabs" role="group" aria-label="التبويبات"></div>
+  <div class="stage" id="stage"></div>
+  <button type="button" class="round" data-step="-1" aria-label="الواجهة السابقة"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+  <div class="sizes" role="group" aria-label="القياس"></div>
+  <button type="button" class="round" data-step="1" aria-label="الواجهة التالية"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+</dialog>
+
+<script id="data" type="application/json">{"source":"https://github.com/devkamalmusto-prog/pets/blob/main/","small":true,"kinds":[{"key":"web","title":"ويب","frame":"browser","width":1440,"height":900},{"key":"tablet","title":"تابلت","frame":"tablet","width":810,"height":1080},{"key":"mobile","title":"موبايل","frame":"phone","width":390,"height":664},{"key":"flutter","title":"التطبيق","frame":"phone","width":390,"height":664}],"areas":[{"key":"site","title":"الموقع العام","screens":[{"number":"101","title":"الصفحة الرئيسية","path":"/","source":"frontend/layers/site/app/pages/index.vue","tabs":[{"file":"101-home","sizes":{"flutter":[780,8000],"mobile":[780,8000],"tablet":[1620,8000],"web":[2880,8000]}}]},{"number":"102","title":"بطاقة الحيوان","path":"/pets/[slug]","source":"frontend/layers/site/app/pages/pets/%5Bslug%5D.vue","tabs":[{"title":"التعريف","file":"102-pet-card","sizes":{"flutter":[780,1922],"mobile":[780,2162],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الصحة","file":"102.2-pet-card","sizes":{"flutter":[780,1882],"mobile":[780,2172],"tablet":[1620,2160],"web":[2880,1888]}},{"title":"العائلة","file":"102.3-pet-card","sizes":{"flutter":[780,3506],"mobile":[780,3884],"tablet":[1620,4450],"web":[2880,3592]}},{"title":"المنشورات","file":"102.4-pet-card","sizes":{"flutter":[780,2792],"mobile":[780,3004],"tablet":[1620,2706],"web":[2880,2188]}}]},{"number":"103","title":"صفحة مسح رمز QR","path":"/q/[code]","source":"frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue","tabs":[{"title":"كيف تساعده","file":"103-qr-scan","sizes":{"flutter":[780,2188],"mobile":[780,2072],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"تطعيماته","file":"103.2-qr-scan","sizes":{"flutter":[780,2322],"mobile":[780,2202],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"عائلته","file":"103.3-qr-scan","sizes":{"flutter":[780,5586],"mobile":[780,3944],"tablet":[1620,4578],"web":[2880,3076]}}]},{"number":"104","title":"بطاقة حيوان مفقود","path":"/pets/[slug]","source":"frontend/layers/site/app/pages/pets/%5Bslug%5D.vue","tabs":[{"file":"104-qr-scan-lost","sizes":{"flutter":[780,2886],"mobile":[780,3128],"tablet":[1620,2664],"web":[2880,2314]}}]},{"number":"105","title":"التبني","path":"/adopt","source":"frontend/layers/site/app/pages/adopt.vue","tabs":[{"file":"105-adopt","sizes":{"flutter":[780,1688],"mobile":[780,1836],"tablet":[1620,2160],"web":[2880,1890]}}]},{"number":"106","title":"بطاقة حيوان للتبني","path":"/pets/[slug]","source":"frontend/layers/site/app/pages/pets/%5Bslug%5D.vue","tabs":[{"file":"106-adopt-pet","sizes":{"flutter":[780,1894],"mobile":[780,2104],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"107","title":"المفقودات","path":"/lost","source":"frontend/layers/site/app/pages/lost/index.vue","tabs":[{"file":"107-lost","sizes":{"flutter":[780,1688],"mobile":[780,1810],"tablet":[1620,2160],"web":[2880,1816]}}]},{"number":"108","title":"بلاغ فقدان","path":"/lost/[id]","source":"frontend/layers/site/app/pages/lost/%5Bid%5D/index.vue","tabs":[{"file":"108-lost-pet","sizes":{"flutter":[780,2718],"mobile":[780,3046],"tablet":[1620,2700],"web":[2880,1802]}}]},{"number":"109","title":"دليل الأماكن","path":"/directory","source":"frontend/layers/site/app/pages/directory/index.vue","tabs":[{"file":"109-places","sizes":{"flutter":[780,2464],"mobile":[780,3618],"tablet":[1620,2392],"web":[2880,1868]}}]},{"number":"110","title":"الأماكن على الخريطة","path":"/directory","source":"frontend/layers/site/app/pages/directory/index.vue","tabs":[{"file":"110-places-map","sizes":{"flutter":[780,1928],"mobile":[780,2394],"tablet":[1620,2686],"web":[2880,2458]}}]},{"number":"111","title":"صفحة منظمة","path":"/directory/[slug]","source":"frontend/layers/site/app/pages/directory/%5Bslug%5D.vue","tabs":[{"title":"التعريف","file":"111-place","sizes":{"flutter":[780,1770],"mobile":[780,2340],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الفروع والموقع","file":"111.2-place","sizes":{"flutter":[780,2098],"mobile":[780,2680],"tablet":[1620,2230],"web":[2880,1800]}},{"title":"الفريق","file":"111.3-place","sizes":{"flutter":[780,1688],"mobile":[780,2240],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الحيوانات","file":"111.4-place","sizes":{"flutter":[780,1766],"mobile":[780,2332],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المنشورات","file":"111.5-place","sizes":{"flutter":[780,1766],"mobile":[780,2332],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التقييمات","file":"111.6-place","sizes":{"flutter":[780,1782],"mobile":[780,2342],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"البطاقة","file":"111.7-place","sizes":{"flutter":[780,2000],"mobile":[780,2658],"tablet":[1620,2384],"web":[2880,2028]}}]},{"number":"112","title":"الأطباء","path":"/vets","source":"frontend/layers/site/app/pages/vets/index.vue","tabs":[{"file":"112-vets","sizes":{"flutter":[780,1688],"mobile":[780,2446],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"113","title":"صفحة طبيب","path":"/vets/[slug]","source":"frontend/layers/site/app/pages/vets/%5Bslug%5D.vue","tabs":[{"title":"التعريف","file":"113-vet","sizes":{"flutter":[780,2354],"mobile":[780,2736],"tablet":[1620,2450],"web":[2880,1984]}},{"title":"المنشورات","file":"113.2-vet","sizes":{"flutter":[780,1688],"mobile":[780,2080],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التقييمات","file":"113.3-vet","sizes":{"flutter":[780,1734],"mobile":[780,2150],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"البطاقة","file":"113.4-vet","sizes":{"flutter":[780,1894],"mobile":[780,2406],"tablet":[1620,2384],"web":[2880,2028]}}]},{"number":"114","title":"المجتمع","path":"/community","source":"frontend/layers/site/app/pages/community/index.vue","tabs":[{"title":"لك","file":"114-community","sizes":{"flutter":[780,5266],"mobile":[780,5716],"tablet":[1620,5044],"web":[2880,2882]}},{"title":"الأحدث","file":"114.2-community","sizes":{"flutter":[780,5266],"mobile":[780,5716],"tablet":[1620,5044],"web":[2880,2882]}},{"title":"الأكثر تفاعلاً","file":"114.3-community","sizes":{"flutter":[780,5266],"mobile":[780,5716],"tablet":[1620,5044],"web":[2880,1818]}},{"title":"من أتابعهم","file":"114.4-community","sizes":{"flutter":[780,1688],"mobile":[780,2250],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المحفوظة","file":"114.5-community","sizes":{"flutter":[780,1688],"mobile":[780,2250],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"115","title":"منشور","path":"/community/[id]","source":"frontend/layers/site/app/pages/community/%5Bid%5D.vue","tabs":[{"file":"115-post","sizes":{"flutter":[780,1756],"mobile":[780,2482],"tablet":[1620,2348],"web":[2880,1800]}}]},{"number":"116","title":"المجموعات","path":"/community/groups","source":"frontend/layers/site/app/pages/community/groups/index.vue","tabs":[{"file":"116-groups","sizes":{"flutter":[780,1688],"mobile":[780,1716],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"117","title":"مجموعة","path":"/community/groups/[slug]","source":"frontend/layers/site/app/pages/community/groups/%5Bslug%5D.vue","tabs":[{"file":"117-group","sizes":{"flutter":[780,1688],"mobile":[780,1862],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"118","title":"صفحة شخص","path":"/people/[slug]","source":"frontend/layers/site/app/pages/people/%5Bslug%5D.vue","tabs":[{"title":"الحيوانات","file":"118-person","sizes":{"flutter":[780,2544],"mobile":[780,3040],"tablet":[1620,2160],"web":[2880,1888]}},{"title":"المنشورات","file":"118.2-person","sizes":{"flutter":[780,2558],"mobile":[780,2926],"tablet":[1620,2526],"web":[2880,1800]}},{"title":"البطاقة","file":"118.3-person","sizes":{"flutter":[780,1970],"mobile":[780,2496],"tablet":[1620,2370],"web":[2880,2006]}}]},{"number":"119","title":"البحث الموسّع","path":"/search","source":"frontend/layers/site/app/pages/search.vue","tabs":[{"file":"119-search","sizes":{"flutter":[780,1688],"mobile":[780,1916],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"120","title":"صفحة غير موجودة","path":"/nothing-here","tabs":[{"file":"120-not-found","sizes":{"flutter":[780,1688],"mobile":[780,1768],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"121","title":"الصفحة الرئيسية بالإنكليزية","path":"/","source":"frontend/layers/site/app/pages/index.vue","tabs":[{"file":"121-home-en","sizes":{"mobile":[780,8000],"tablet":[1620,8000],"web":[2880,8000]}}]},{"number":"122","title":"الباقات والأسعار","path":"/pricing","source":"frontend/layers/site/app/pages/pricing.vue","tabs":[{"file":"122-pricing","sizes":{"flutter":[780,5964],"mobile":[780,5388],"tablet":[1620,5172],"web":[2880,3608]}}]},{"number":"123","title":"المناسبات","path":"/occasions","source":"frontend/layers/site/app/pages/occasions/index.vue","tabs":[{"file":"123-occasions","sizes":{"flutter":[780,1688],"mobile":[780,2164],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"124","title":"صفحة مناسبة","path":"/occasions/[slug]","source":"frontend/layers/site/app/pages/occasions/%5Bslug%5D.vue","tabs":[{"file":"124-occasion","sizes":{"flutter":[780,2330],"mobile":[780,2988],"tablet":[1620,2734],"web":[2880,1824]}}]},{"number":"125","title":"إرسال موقع حيوان وُجد","path":"/q/[code]/place","source":"frontend/layers/site/app/pages/q/%5Bcode%5D/place.vue","tabs":[{"file":"125-qr-place","sizes":{"flutter":[780,1802],"mobile":[780,1664],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"126","title":"الإبلاغ عن مشاهدة","path":"/lost/[id]/seen","source":"frontend/layers/site/app/pages/lost/%5Bid%5D/seen.vue","tabs":[{"file":"126-lost-seen","sizes":{"flutter":[780,2328],"mobile":[780,3070],"tablet":[1620,2946],"web":[2880,2466]}}]},{"number":"127","title":"بطاقة الراعي المؤقت","path":"/care/[token]","source":"frontend/layers/site/app/pages/care/%5Btoken%5D.vue","tabs":[{"file":"127-care","sizes":{"flutter":[780,1788],"mobile":[780,1566],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"128","title":"صفحة محتوى","path":"/pages/[slug]","source":"frontend/layers/site/app/pages/pages/%5Bslug%5D.vue","tabs":[{"file":"128-page","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"129","title":"مسح رمز حيوان مفقود","path":"/q/[code]","source":"frontend/layers/site/app/pages/q/%5Bcode%5D/index.vue","tabs":[{"file":"129-qr-found-lost","sizes":{"flutter":[780,4626],"mobile":[780,2596],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"130","title":"من يستضيف حيوانك","path":"/hosts","source":"frontend/layers/hosting/app/pages/hosts/index.vue","tabs":[{"title":"المضيفون","file":"130-hosts","sizes":{"flutter":[780,1780],"mobile":[780,2462],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"يبحثون عن مضيف","file":"130.2-hosts","sizes":{"flutter":[780,1688],"mobile":[780,2016],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"131","title":"صفحة مضيف","path":"/hosts/[slug]","source":"frontend/layers/hosting/app/pages/hosts/%5Bslug%5D.vue","tabs":[{"title":"التعريف","file":"131-host","sizes":{"flutter":[780,1768],"mobile":[780,2452],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التقييمات","file":"131.2-host","sizes":{"flutter":[780,1688],"mobile":[780,2150],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"البطاقة","file":"131.3-host","sizes":{"flutter":[780,1766],"mobile":[780,2406],"tablet":[1620,2384],"web":[2880,2028]}}]},{"number":"132","title":"وصفة طبية برمزها","path":"/rx/[code]","source":"frontend/layers/site/app/pages/rx/%5Bcode%5D.vue","tabs":[{"file":"132-prescription","sizes":{"flutter":[780,2816],"mobile":[780,3654],"tablet":[1620,2876],"web":[2880,2236]}}]}]},{"key":"auth","title":"الدخول","screens":[{"number":"201","title":"تسجيل الدخول","path":"/login","source":"frontend/layers/auth/app/pages/login.vue","tabs":[{"file":"201-login","sizes":{"flutter":[780,1908],"mobile":[780,2202],"tablet":[1620,2160],"web":[2880,2056]}}]},{"number":"202","title":"إنشاء حساب","path":"/register","source":"frontend/layers/auth/app/pages/register.vue","tabs":[{"file":"202-register","sizes":{"flutter":[780,2064],"mobile":[780,2342],"tablet":[1620,2254],"web":[2880,2056]}}]},{"number":"203","title":"استعادة كلمة المرور","path":"/forgot","source":"frontend/layers/auth/app/pages/forgot.vue","tabs":[{"file":"203-forgot","sizes":{"flutter":[780,1718],"mobile":[780,1916],"tablet":[1620,2160],"web":[2880,2056]}}]},{"number":"204","title":"تأكيد البريد أو الهاتف","path":"/verify","source":"frontend/layers/auth/app/pages/verify.vue","tabs":[{"file":"204-verify","sizes":{"flutter":[780,1908],"mobile":[780,2202],"tablet":[1620,2160],"web":[2880,2056]}}]}]},{"key":"owner","title":"المالك","screens":[{"number":"301","title":"الرئيسية","path":"/app","source":"frontend/layers/owner/app/pages/app/index.vue","tabs":[{"file":"301-home","sizes":{"flutter":[780,3928],"mobile":[780,3732],"tablet":[1620,3282],"web":[2880,2290]}}]},{"number":"302","title":"حيواناتي","path":"/app/pets","source":"frontend/layers/owner/app/pages/app/pets/index.vue","tabs":[{"title":"الحالية","file":"302-pets","sizes":{"flutter":[780,2092],"mobile":[780,2206],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المحذوفة","file":"302.2-pets","sizes":{"flutter":[780,1688],"mobile":[780,1334],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"303","title":"إضافة حيوان","path":"/app/pets/new","source":"frontend/layers/owner/app/pages/app/pets/new.vue","tabs":[{"file":"303-pet-new","sizes":{"flutter":[780,3482],"mobile":[780,3690],"tablet":[1620,3616],"web":[2880,2126]}}]},{"number":"304","title":"ملف الحيوان","path":"/app/pets/[id]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/index.vue","tabs":[{"title":"المواعيد","file":"304-pet","sizes":{"flutter":[780,3872],"mobile":[780,3700],"tablet":[1620,2912],"web":[2880,2306]}},{"title":"الأدوية","file":"304.2-pet","sizes":{"flutter":[780,2278],"mobile":[780,2152],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"السجل الطبي","file":"304.3-pet","sizes":{"flutter":[780,3248],"mobile":[780,3042],"tablet":[1620,2418],"web":[2880,1900]}},{"title":"شجرة العائلة","file":"304.4-pet","sizes":{"flutter":[780,4980],"mobile":[780,5276],"tablet":[1620,5480],"web":[2880,3898]}},{"title":"الأطباء","file":"304.5-pet","sizes":{"flutter":[780,2158],"mobile":[780,2176],"tablet":[1620,2176],"web":[2880,1800]}},{"title":"الرعاية","file":"304.6-pet","sizes":{"flutter":[780,2264],"mobile":[780,2140],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"البطاقة","file":"304.7-pet","sizes":{"flutter":[780,3894],"mobile":[780,3710],"tablet":[1620,3486],"web":[2880,2144]}}]},{"number":"305","title":"تعديل الحيوان","path":"/app/pets/[id]/edit","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/edit.vue","tabs":[{"file":"305-pet-edit","sizes":{"flutter":[780,3452],"mobile":[780,3690],"tablet":[1620,3616],"web":[2880,2120]}}]},{"number":"306","title":"بلاغ فقدان","path":"/app/pets/[id]/lost","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/lost.vue","tabs":[{"file":"306-pet-lost","sizes":{"flutter":[780,2546],"mobile":[780,2708],"tablet":[1620,2672],"web":[2880,2154]}}]},{"number":"307","title":"طباعة البطاقة والجواز","path":"/app/pets/[id]/print","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/print.vue","tabs":[{"title":"الطوق والبطاقة","file":"307-pet-print","sizes":{"flutter":[780,3284],"mobile":[780,1534],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"جواز السفر","file":"307.2-pet-print","sizes":{"flutter":[780,2210],"mobile":[780,2128],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"308","title":"ملف حيوان مفقود","path":"/app/pets/[id]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/index.vue","tabs":[{"file":"308-pet-missing","sizes":{"flutter":[780,3846],"mobile":[780,3650],"tablet":[1620,2912],"web":[2880,2306]}}]},{"number":"309","title":"الطلبات","path":"/app/requests","source":"frontend/layers/owner/app/pages/app/requests/index.vue","tabs":[{"title":"التبني","file":"309-requests","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"نقل الملكية","file":"309.2-requests","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التزاوج","file":"309.3-requests","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"النسب","file":"309.4-requests","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"310","title":"الإشعارات","path":"/app/notifications","source":"frontend/layers/owner/app/pages/app/notifications.vue","tabs":[{"file":"310-notifications","sizes":{"flutter":[780,4068],"mobile":[780,2998],"tablet":[1620,2998],"web":[2880,2934]}}]},{"number":"311","title":"حسابي","path":"/app/profile","source":"frontend/layers/owner/app/pages/app/profile/index.vue","tabs":[{"title":"بياناتي","file":"311-profile","sizes":{"flutter":[780,2936],"mobile":[780,3336],"tablet":[1620,3216],"web":[2880,2100]}},{"title":"الأمان","file":"311.2-profile","sizes":{"flutter":[780,2296],"mobile":[780,2566],"tablet":[1620,2176],"web":[2880,1800]}},{"title":"الإشعارات","file":"311.3-profile","sizes":{"flutter":[780,1688],"mobile":[780,1396],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"ملف الطبيب","file":"311.4-profile","sizes":{"flutter":[780,3988],"mobile":[780,4326],"tablet":[1620,4160],"web":[2880,2862]}},{"title":"منشوراتي","file":"311.5-profile","sizes":{"flutter":[780,2162],"mobile":[780,2140],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"312","title":"الأجندة","path":"/app/agenda","source":"frontend/layers/owner/app/pages/app/agenda.vue","tabs":[{"title":"الزيارات","file":"312-agenda","sizes":{"flutter":[780,1688],"mobile":[780,1428],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الأدوية","file":"312.2-agenda","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التطعيمات والروتين","file":"312.3-agenda","sizes":{"flutter":[780,5966],"mobile":[780,5518],"tablet":[1620,3492],"web":[2880,3434]}}]},{"number":"313","title":"حجز زيارة","path":"/app/pets/[id]/visits/[visit]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/visits/%5Bvisit%5D.vue","tabs":[{"file":"313-visit-new","sizes":{"flutter":[780,1960],"mobile":[780,2296],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"314","title":"تعديل موعد","path":"/app/pets/[id]/visits/[visit]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/visits/%5Bvisit%5D.vue","tabs":[{"file":"314-visit","sizes":{"flutter":[780,1960],"mobile":[780,2296],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"315","title":"إضافة دواء","path":"/app/pets/[id]/medicines/[medicine]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/medicines/%5Bmedicine%5D.vue","tabs":[{"file":"315-medicine-new","sizes":{"flutter":[780,2096],"mobile":[780,2450],"tablet":[1620,2306],"web":[2880,1800]}}]},{"number":"316","title":"تعديل دواء","path":"/app/pets/[id]/medicines/[medicine]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/medicines/%5Bmedicine%5D.vue","tabs":[{"file":"316-medicine","sizes":{"flutter":[780,2096],"mobile":[780,2450],"tablet":[1620,2306],"web":[2880,1800]}}]},{"number":"317","title":"إضافة سجل طبي","path":"/app/pets/[id]/records/new","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/records/new.vue","tabs":[{"file":"317-record-new","sizes":{"flutter":[780,2004],"mobile":[780,2294],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"318","title":"سجل طبي مختوم","path":"/app/pets/[id]/records/[record]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/records/%5Brecord%5D/index.vue","tabs":[{"file":"318-record","sizes":{"flutter":[780,2244],"mobile":[780,2530],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"319","title":"تعديل سجل طبي","path":"/app/pets/[id]/records/[record]/edit","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/records/%5Brecord%5D/edit.vue","tabs":[{"file":"319-record-edit","sizes":{"flutter":[780,2004],"mobile":[780,2294],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"320","title":"رمز للطبيب","path":"/app/pets/[id]/pin","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/pin.vue","tabs":[{"file":"320-vet-pin","sizes":{"flutter":[780,1708],"mobile":[780,1862],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"321","title":"إضافة طبيب","path":"/app/pets/[id]/doctors/[doctor]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/doctors/%5Bdoctor%5D.vue","tabs":[{"file":"321-doctor-new","sizes":{"flutter":[780,1688],"mobile":[780,1980],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"322","title":"تعديل طبيب","path":"/app/pets/[id]/doctors/[doctor]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/doctors/%5Bdoctor%5D.vue","tabs":[{"file":"322-doctor","sizes":{"flutter":[780,1688],"mobile":[780,1980],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"323","title":"تسليم لراعٍ مؤقت","path":"/app/pets/[id]/care/new","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/care/new.vue","tabs":[{"file":"323-care-new","sizes":{"flutter":[780,1726],"mobile":[780,2056],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"324","title":"نقل الملكية","path":"/app/pets/[id]/transfer","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/transfer.vue","tabs":[{"file":"324-transfer","sizes":{"flutter":[780,1688],"mobile":[780,1366],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"325","title":"ربط أب أو أم","path":"/app/pets/[id]/family/parent","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/parent.vue","tabs":[{"file":"325-tree-parent","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"326","title":"إضافة قريب من خارج المنصة","path":"/app/pets/[id]/family/relatives/[relative]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/relatives/%5Brelative%5D.vue","tabs":[{"file":"326-tree-relative-new","sizes":{"flutter":[780,1846],"mobile":[780,2224],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"327","title":"تعديل قريب","path":"/app/pets/[id]/family/relatives/[relative]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/relatives/%5Brelative%5D.vue","tabs":[{"file":"327-tree-relative","sizes":{"flutter":[780,1846],"mobile":[780,2224],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"328","title":"تسجيل ولادة","path":"/app/pets/[id]/family/litter","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/litter.vue","tabs":[{"file":"328-tree-litter","sizes":{"flutter":[780,1688],"mobile":[780,1716],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"329","title":"أشكال رمز QR","path":"/app/pets/[id]/qr","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/qr/index.vue","tabs":[{"file":"329-qr-looks","sizes":{"flutter":[780,4690],"mobile":[780,4998],"tablet":[1620,2770],"web":[2880,1928]}}]},{"number":"330","title":"تصميم شكل الرمز","path":"/app/pets/[id]/qr/[design]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/qr/%5Bdesign%5D.vue","tabs":[{"title":"القالب","file":"330-qr-studio","sizes":{"flutter":[780,2982],"mobile":[780,3326],"tablet":[1620,3310],"web":[2880,2474]}},{"title":"النقاط","file":"330.2-qr-studio","sizes":{"flutter":[780,2622],"mobile":[780,2806],"tablet":[1620,2902],"web":[2880,2308]}},{"title":"الألوان","file":"330.3-qr-studio","sizes":{"flutter":[780,2770],"mobile":[780,3346],"tablet":[1620,3108],"web":[2880,2506]}},{"title":"الصور","file":"330.4-qr-studio","sizes":{"flutter":[780,2486],"mobile":[780,2866],"tablet":[1620,2684],"web":[2880,1918]}},{"title":"الكلام","file":"330.5-qr-studio","sizes":{"flutter":[780,1964],"mobile":[780,2234],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"331","title":"طلب طباعة الرمز","path":"/app/pets/[id]/qr/order","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/qr/order.vue","tabs":[{"file":"331-qr-order","sizes":{"flutter":[780,3230],"mobile":[780,2962],"tablet":[1620,2914],"web":[2880,2108]}}]},{"number":"332","title":"طلبات الطباعة","path":"/app/orders","source":"frontend/layers/owner/app/pages/app/orders.vue","tabs":[{"file":"332-orders","sizes":{"flutter":[780,1688],"mobile":[780,1448],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"333","title":"اشتراكي","path":"/app/billing","source":"frontend/layers/owner/app/pages/app/billing/index.vue","tabs":[{"title":"الباقات","file":"333-billing","sizes":{"flutter":[780,4930],"mobile":[780,2204],"tablet":[1620,2160],"web":[2880,1996]}},{"title":"المدفوعات","file":"333.2-billing","sizes":{"flutter":[780,1968],"mobile":[780,1816],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"334","title":"دفع باقة","path":"/app/billing/[plan]","source":"frontend/layers/owner/app/pages/app/billing/%5Bplan%5D.vue","tabs":[{"file":"334-billing-pay","sizes":{"flutter":[780,1784],"mobile":[780,2210],"tablet":[1620,2210],"web":[2880,1800]}}]},{"number":"335","title":"مناسباتي","path":"/app/occasions","source":"frontend/layers/owner/app/pages/app/occasions/index.vue","tabs":[{"file":"335-occasions","sizes":{"flutter":[780,1688],"mobile":[780,1396],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"336","title":"مناسبة جديدة","path":"/app/occasions/new","source":"frontend/layers/owner/app/pages/app/occasions/new.vue","tabs":[{"file":"336-occasion-new","sizes":{"flutter":[780,1824],"mobile":[780,1910],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"337","title":"إدارة مناسبة","path":"/app/occasions/[id]","source":"frontend/layers/owner/app/pages/app/occasions/%5Bid%5D/index.vue","tabs":[{"file":"337-occasion","sizes":{"flutter":[780,2742],"mobile":[780,3152],"tablet":[1620,2840],"web":[2880,1818]}}]},{"number":"338","title":"تعديل مناسبة","path":"/app/occasions/[id]/edit","source":"frontend/layers/owner/app/pages/app/occasions/%5Bid%5D/edit.vue","tabs":[{"file":"338-occasion-edit","sizes":{"flutter":[780,2738],"mobile":[780,2902],"tablet":[1620,2902],"web":[2880,2154]}}]},{"number":"339","title":"دعوة حيوان","path":"/app/occasions/[id]/invite","source":"frontend/layers/owner/app/pages/app/occasions/%5Bid%5D/invite.vue","tabs":[{"file":"339-occasion-invite","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"340","title":"طلب الانضمام إلى مناسبة","path":"/app/occasions/[id]/join","source":"frontend/layers/owner/app/pages/app/occasions/%5Bid%5D/join.vue","tabs":[{"file":"340-occasion-join","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"341","title":"منشور جديد","path":"/app/posts/new","source":"frontend/layers/owner/app/pages/app/posts/new.vue","tabs":[{"file":"341-post-new","sizes":{"flutter":[780,1726],"mobile":[780,1872],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"342","title":"تعديل منشور","path":"/app/posts/[id]","source":"frontend/layers/owner/app/pages/app/posts/%5Bid%5D.vue","tabs":[{"file":"342-post-edit","sizes":{"flutter":[780,1696],"mobile":[780,1872],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"343","title":"مجموعة جديدة","path":"/app/groups/new","source":"frontend/layers/owner/app/pages/app/groups/new.vue","tabs":[{"file":"343-group-new","sizes":{"flutter":[780,1856],"mobile":[780,2088],"tablet":[1620,2160],"web":[2880,1812]}}]},{"number":"344","title":"الإبلاغ عن محتوى","path":"/app/report/[type]/[id]","source":"frontend/layers/owner/app/pages/app/report/%5Btype%5D/%5Bid%5D.vue","tabs":[{"file":"344-report","sizes":{"flutter":[780,1688],"mobile":[780,1586],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"345","title":"طلب تبني","path":"/app/adopt/[slug]","source":"frontend/layers/owner/app/pages/app/adopt/%5Bslug%5D.vue","tabs":[{"file":"345-adopt","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"346","title":"تفاصيل طلب تبني","path":"/app/requests/[id]","source":"frontend/layers/owner/app/pages/app/requests/%5Bid%5D.vue","tabs":[{"file":"346-adoption-request","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"347","title":"قائمة الحساب","path":"/app","source":"frontend/layers/owner/app/pages/app/index.vue","tabs":[{"file":"347-account-menu","sizes":{"flutter":[780,1688],"mobile":[780,3732],"tablet":[1620,3282],"web":[2880,2290]}}]},{"number":"348","title":"رسالة التأكيد قبل أي عملية","path":"/app/pets/[id]","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/index.vue","tabs":[{"file":"348-question","sizes":{"flutter":[780,1688],"mobile":[780,3710],"tablet":[1620,3486],"web":[2880,2144]}}]},{"number":"349","title":"تغيير رقم الهاتف أو البريد برمز","path":"/app/profile/contact","source":"frontend/layers/owner/app/pages/app/profile/contact.vue","tabs":[{"file":"349-contact-change","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"350","title":"المحادثات","path":"/chat/[[chat]]","source":"frontend/layers/chat/app/pages/chat/%5B%5Bchat%5D%5D.vue","tabs":[{"file":"350-chats","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"351","title":"محادثة مباشرة","path":"/chat/[[chat]]","source":"frontend/layers/chat/app/pages/chat/%5B%5Bchat%5D%5D.vue","tabs":[{"file":"351-chat","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"352","title":"الملصقات في المحادثة","path":"/chat/[[chat]]","source":"frontend/layers/chat/app/pages/chat/%5B%5Bchat%5D%5D.vue","tabs":[{"file":"352-chat-stickers","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"353","title":"حجوزاتي وفواتيري","path":"/app/bookings","source":"frontend/layers/clinic/app/pages/app/bookings/index.vue","tabs":[{"title":"القادمة","file":"353-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"السابقة","file":"353.2-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الفواتير","file":"353.3-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"354","title":"حجز موعد في عيادة","path":"/app/book/[type]/[slug]","source":"frontend/layers/clinic/app/pages/app/book/%5Btype%5D/%5Bslug%5D.vue","tabs":[{"file":"354-book","sizes":{"flutter":[780,1768],"mobile":[780,1688],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"355","title":"تفاصيل حجز","path":"/app/bookings/[id]","source":"frontend/layers/clinic/app/pages/app/bookings/%5Bid%5D.vue","tabs":[{"file":"355-booking","sizes":{"flutter":[780,1786],"mobile":[780,1666],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"356","title":"تغيير موعد الحجز","path":"/app/bookings/move/[id]","source":"frontend/layers/clinic/app/pages/app/bookings/move/%5Bid%5D.vue","tabs":[{"file":"356-booking-move","sizes":{"flutter":[780,1688],"mobile":[780,1546],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"357","title":"زيارة انتهت وتقييمها","path":"/app/bookings/[id]","source":"frontend/layers/clinic/app/pages/app/bookings/%5Bid%5D.vue","tabs":[{"file":"357-booking-rate","sizes":{"flutter":[780,2180],"mobile":[780,2292],"tablet":[1620,2160],"web":[2880,1836]}}]},{"number":"358","title":"فاتورة","path":"/app/bills/[id]","source":"frontend/layers/clinic/app/pages/app/bills/%5Bid%5D.vue","tabs":[{"file":"358-bill","sizes":{"flutter":[780,1786],"mobile":[780,1948],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"359","title":"الاستضافة","path":"/app/stays","source":"frontend/layers/hosting/app/pages/app/stays/index.vue","tabs":[{"title":"حيواناتي","file":"359-stays","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"عندي","file":"359.2-stays","sizes":{"flutter":[780,1688],"mobile":[780,1446],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"360","title":"طلب استضافة","path":"/app/stays/[id]","source":"frontend/layers/hosting/app/pages/app/stays/%5Bid%5D.vue","tabs":[{"file":"360-stay","sizes":{"flutter":[780,1704],"mobile":[780,1950],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"361","title":"اطلب استضافة عند شخص","path":"/app/stays/new","source":"frontend/layers/hosting/app/pages/app/stays/new.vue","tabs":[{"file":"361-stay-new","sizes":{"flutter":[780,2132],"mobile":[780,2438],"tablet":[1620,2336],"web":[2880,1820]}}]},{"number":"362","title":"أستضيف في بيتي","path":"/app/stays/home","source":"frontend/layers/hosting/app/pages/app/stays/home.vue","tabs":[{"file":"362-host-home","sizes":{"flutter":[780,2340],"mobile":[780,2384],"tablet":[1620,2218],"web":[2880,1800]}}]},{"number":"363","title":"من أتابع ومن حظرت","path":"/app/people","source":"frontend/layers/owner/app/pages/app/people.vue","tabs":[{"title":"مقترحون","file":"363-people","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"بحث","file":"363.2-people","sizes":{"flutter":[780,1688],"mobile":[780,1350],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"تتابعهم","file":"363.3-people","sizes":{"flutter":[780,1688],"mobile":[780,1442],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"يتابعونك","file":"363.4-people","sizes":{"flutter":[780,1688],"mobile":[780,1442],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"364","title":"تسجيل تزاوج","path":"/app/pets/[id]/family/mating","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/mating.vue","tabs":[{"file":"364-mating","sizes":{"flutter":[780,1688],"mobile":[780,1746],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"365","title":"ربط ابن أو ابنة","path":"/app/pets/[id]/family/child","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/child.vue","tabs":[{"file":"365-child","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"366","title":"تسجيل ولادة من تزاوج","path":"/app/pets/[id]/family/litter","source":"frontend/layers/owner/app/pages/app/pets/%5Bid%5D/family/litter.vue","tabs":[{"file":"366-litter","sizes":{"flutter":[780,1688],"mobile":[780,1642],"tablet":[1620,2160],"web":[2880,1800]}}]}]},{"key":"vet","title":"الطبيب","screens":[{"number":"401","title":"الرئيسية","path":"/vet","source":"frontend/layers/vet/app/pages/vet/index.vue","tabs":[{"title":"ملفات مفتوحة","file":"401-home","sizes":{"flutter":[780,1688],"mobile":[780,1748],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"زيارات محجوزة","file":"401.2-home","sizes":{"flutter":[780,1688],"mobile":[780,1542],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"تطعيمات قادمة","file":"401.3-home","sizes":{"flutter":[780,1688],"mobile":[780,1470],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"402","title":"فتح ملف حيوان","path":"/vet/open","source":"frontend/layers/vet/app/pages/vet/open.vue","tabs":[{"file":"402-open","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"403","title":"ملف الحيوان عند الطبيب","path":"/vet/pets/[id]","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/index.vue","tabs":[{"title":"السجل الطبي","file":"403-pet","sizes":{"flutter":[780,2880],"mobile":[780,2462],"tablet":[1620,2160],"web":[2880,1912]}},{"title":"الزيارات","file":"403.2-pet","sizes":{"flutter":[780,2244],"mobile":[780,1952],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الأدوية","file":"403.3-pet","sizes":{"flutter":[780,2390],"mobile":[780,2022],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"بيانات الحيوان","file":"403.4-pet","sizes":{"flutter":[780,1954],"mobile":[780,1624],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"404","title":"ختم سجل طبي","path":"/vet/pets/[id]/records/new","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/records/new.vue","tabs":[{"file":"404-record-new","sizes":{"flutter":[780,2004],"mobile":[780,2294],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"405","title":"سجل مختوم","path":"/vet/pets/[id]/records/[record]","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/records/%5Brecord%5D.vue","tabs":[{"file":"405-record","sizes":{"flutter":[780,2368],"mobile":[780,2530],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"406","title":"موعد مراجعة","path":"/vet/pets/[id]/visits/[visit]","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/visits/%5Bvisit%5D.vue","tabs":[{"file":"406-visit-new","sizes":{"flutter":[780,1768],"mobile":[780,2066],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"407","title":"وصف دواء","path":"/vet/pets/[id]/medicines/[medicine]","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/medicines/%5Bmedicine%5D.vue","tabs":[{"file":"407-medicine-new","sizes":{"flutter":[780,2096],"mobile":[780,2450],"tablet":[1620,2306],"web":[2880,1800]}}]},{"number":"408","title":"توثيق العمر","path":"/vet/pets/[id]/age","source":"frontend/layers/vet/app/pages/vet/pets/%5Bid%5D/age.vue","tabs":[{"file":"408-age","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]}]},{"key":"org","title":"المنظمة","screens":[{"number":"501","title":"منظماتي","path":"/app/work","source":"frontend/layers/org/app/pages/app/work.vue","tabs":[{"file":"501-work","sizes":{"flutter":[780,2152],"mobile":[780,2350],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"502","title":"تسجيل منظمة","path":"/org/new","source":"frontend/layers/org/app/pages/org/new.vue","tabs":[{"file":"502-new","sizes":{"flutter":[780,2884],"mobile":[780,3074],"tablet":[1620,3074],"web":[2880,2182]}}]},{"number":"503","title":"إدارة المنظمة","path":"/org/[id]","source":"frontend/layers/org/app/pages/org/%5Bid%5D/index.vue","tabs":[{"title":"التعريف","file":"503-manage","sizes":{"flutter":[780,4086],"mobile":[780,4482],"tablet":[1620,4362],"web":[2880,3004]}},{"title":"الفروع والموقع","file":"503.2-manage","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الفريق","file":"503.3-manage","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الحيوانات","file":"503.4-manage","sizes":{"flutter":[780,1688],"mobile":[780,1482],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المنشورات","file":"503.5-manage","sizes":{"flutter":[780,1688],"mobile":[780,2746],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"504","title":"إضافة فرع","path":"/org/[id]/branches/[branch]","source":"frontend/layers/org/app/pages/org/%5Bid%5D/branches/%5Bbranch%5D.vue","tabs":[{"file":"504-branch","sizes":{"flutter":[780,2738],"mobile":[780,2902],"tablet":[1620,2902],"web":[2880,2154]}}]},{"number":"505","title":"دعوة عضو إلى الفريق","path":"/org/[id]/team/invite","source":"frontend/layers/org/app/pages/org/%5Bid%5D/team/invite.vue","tabs":[{"file":"505-invite","sizes":{"flutter":[780,2322],"mobile":[780,2236],"tablet":[1620,2188],"web":[2880,1800]}}]},{"number":"506","title":"صلاحيات عضو في الفريق","path":"/org/[id]/team/[member]","source":"frontend/layers/org/app/pages/org/%5Bid%5D/team/%5Bmember%5D.vue","tabs":[{"file":"506-member","sizes":{"flutter":[780,2066],"mobile":[780,1984],"tablet":[1620,2160],"web":[2880,1800]}}]}]},{"key":"admin","title":"الإدارة","screens":[{"number":"601","title":"نظرة عامة","path":"/admin","source":"frontend/layers/admin/app/pages/admin/index.vue","tabs":[{"title":"النمو","file":"601-overview","sizes":{"flutter":[780,3430],"mobile":[780,4114],"tablet":[1620,3974],"web":[2880,2960]}},{"title":"حسب المحافظة","file":"601.2-overview","sizes":{"flutter":[780,2334],"mobile":[780,2406],"tablet":[1620,2310],"web":[2880,1800]}}]},{"number":"602","title":"المراجعات","path":"/admin/reviews","source":"frontend/layers/admin/app/pages/admin/reviews/index.vue","tabs":[{"title":"منظمات","file":"602-reviews","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"أطباء","file":"602.2-reviews","sizes":{"flutter":[780,1688],"mobile":[780,1398],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"603","title":"الإشراف","path":"/admin/moderation","source":"frontend/layers/admin/app/pages/admin/moderation.vue","tabs":[{"title":"بلاغات المحتوى","file":"603-moderation","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التقييمات","file":"603.2-moderation","sizes":{"flutter":[780,1688],"mobile":[780,1478],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المفقودة","file":"603.3-moderation","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"سجل العمليات","file":"603.4-moderation","sizes":{"flutter":[780,3546],"mobile":[780,3316],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"604","title":"المستخدمون","path":"/admin/users","source":"frontend/layers/admin/app/pages/admin/users/index.vue","tabs":[{"file":"604-users","sizes":{"flutter":[780,3586],"mobile":[780,2850],"tablet":[1620,2160],"web":[2880,1874]}}]},{"number":"605","title":"مراجعة طلب","path":"/admin/reviews/[kind]/[id]","source":"frontend/layers/admin/app/pages/admin/reviews/%5Bkind%5D/%5Bid%5D.vue","tabs":[{"file":"605-review","sizes":{"flutter":[780,1688],"mobile":[780,1590],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"606","title":"حساب مستخدم","path":"/admin/users/[id]","source":"frontend/layers/admin/app/pages/admin/users/%5Bid%5D.vue","tabs":[{"file":"606-user","sizes":{"flutter":[780,1688],"mobile":[780,1838],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"607","title":"المدفوعات وسعر الصرف","path":"/admin/payments","source":"frontend/layers/admin/app/pages/admin/payments/index.vue","tabs":[{"title":"المدفوعات","file":"607-payments","sizes":{"flutter":[780,1688],"mobile":[780,1370],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"سعر الصرف","file":"607.2-payments","sizes":{"flutter":[780,1826],"mobile":[780,1898],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"608","title":"مراجعة دفعة","path":"/admin/payments/[id]","source":"frontend/layers/admin/app/pages/admin/payments/%5Bid%5D.vue","tabs":[{"file":"608-payment","sizes":{"flutter":[780,2288],"mobile":[780,2230],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"609","title":"طلبات الطباعة","path":"/admin/orders","source":"frontend/layers/admin/app/pages/admin/orders/index.vue","tabs":[{"file":"609-orders","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"610","title":"تجهيز طلب طباعة","path":"/admin/orders/[id]","source":"frontend/layers/admin/app/pages/admin/orders/%5Bid%5D.vue","tabs":[{"file":"610-order","sizes":{"flutter":[780,2126],"mobile":[780,2166],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"611","title":"تعديل باقة","path":"/admin/lists/[list]/[row]","source":"frontend/layers/admin/app/pages/admin/lists/%5Blist%5D/%5Brow%5D.vue","tabs":[{"file":"611-row","sizes":{"flutter":[780,3836],"mobile":[780,3792],"tablet":[1620,3792],"web":[2880,2190]}}]},{"number":"612","title":"قائمة الدول","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"612-list-countries","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"613","title":"قائمة المحافظات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"613-list-governorates","sizes":{"flutter":[780,4178],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"614","title":"قائمة المدن والمناطق","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"614-list-cities","sizes":{"flutter":[780,4218],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"615","title":"قائمة الأدوار","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"615-list-roles","sizes":{"flutter":[780,2202],"mobile":[780,1742],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"616","title":"قائمة الباقات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"616-list-plans","sizes":{"flutter":[780,2194],"mobile":[780,1742],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"617","title":"قائمة طرق الدفع","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"617-list-payment-methods","sizes":{"flutter":[780,1938],"mobile":[780,1588],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"618","title":"قائمة الأنواع","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"618-list-species","sizes":{"flutter":[780,4098],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"619","title":"قائمة السلالات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"619-list-breeds","sizes":{"flutter":[780,4194],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"620","title":"قائمة الاختصاصات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"620-list-specialties","sizes":{"flutter":[780,4130],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"621","title":"قائمة الخدمات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"621-list-services","sizes":{"flutter":[780,1688],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"622","title":"قائمة منتجات الطباعة","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"622-list-print-products","sizes":{"flutter":[780,2730],"mobile":[780,2050],"tablet":[1620,2160],"web":[2880,1874]}}]},{"number":"623","title":"قائمة جدول التطعيم","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"623-list-protocols","sizes":{"flutter":[780,4308],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"624","title":"قائمة الصفحات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"624-list-pages","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"625","title":"قائمة الأسئلة الشائعة","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"625-list-faqs","sizes":{"flutter":[780,1846],"mobile":[780,1588],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"626","title":"قائمة نصوص الموقع","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"626-list-site-texts","sizes":{"flutter":[780,1746],"mobile":[780,1588],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"627","title":"قائمة الحساب","path":"/admin","source":"frontend/layers/admin/app/pages/admin/index.vue","tabs":[{"file":"627-account-menu","sizes":{"flutter":[780,1688],"mobile":[780,4114],"tablet":[1620,3974],"web":[2880,2960]}}]},{"number":"628","title":"الرسائل والإشعارات","path":"/admin/messaging","source":"frontend/layers/admin/app/pages/admin/messaging/index.vue","tabs":[{"title":"المرسلة","file":"628-messaging","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الإشعارات التلقائية","file":"628.2-messaging","sizes":{"flutter":[780,2502],"mobile":[780,2854],"tablet":[1620,2160],"web":[2880,1886]}},{"title":"خادم Firebase","file":"628.3-messaging","sizes":{"flutter":[780,4704],"mobile":[780,4544],"tablet":[1620,4196],"web":[2880,2320]}},{"title":"خادم البريد SMTP","file":"628.4-messaging","sizes":{"flutter":[780,3392],"mobile":[780,3632],"tablet":[1620,3446],"web":[2880,1866]}},{"title":"الرسائل القصيرة","file":"628.5-messaging","sizes":{"flutter":[780,3564],"mobile":[780,3814],"tablet":[1620,3466],"web":[2880,1866]}}]},{"number":"629","title":"إشعار جديد","path":"/admin/messaging/new","source":"frontend/layers/admin/app/pages/admin/messaging/new.vue","tabs":[{"file":"629-broadcast-new","sizes":{"flutter":[780,2470],"mobile":[780,2488],"tablet":[1620,2452],"web":[2880,1800]}}]},{"number":"630","title":"قائمة أقسام الصفحة الأولى","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"630-list-site-blocks","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"631","title":"مركز التحكم","path":"/admin/control","source":"frontend/layers/admin/app/pages/admin/control/index.vue","tabs":[{"title":"الشكل","file":"631-control","sizes":{"flutter":[780,2410],"mobile":[780,2506],"tablet":[1620,2398],"web":[2880,1800]}},{"title":"النصوص والمحتوى","file":"631.2-control","sizes":{"flutter":[780,1830],"mobile":[780,1874],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"التشغيل","file":"631.3-control","sizes":{"flutter":[780,1926],"mobile":[780,1916],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الحدود والحماية","file":"631.4-control","sizes":{"flutter":[780,3240],"mobile":[780,3340],"tablet":[1620,3246],"web":[2880,1976]}}]},{"number":"632","title":"الألوان والمقاسات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"title":"الهوية","file":"632-look","sizes":{"flutter":[780,2740],"mobile":[780,3162],"tablet":[1620,2938],"web":[2880,1800]}},{"title":"الخلفيات والنصوص","file":"632.2-look","sizes":{"flutter":[780,3156],"mobile":[780,3622],"tablet":[1620,3398],"web":[2880,1800]}},{"title":"الحالات","file":"632.3-look","sizes":{"flutter":[780,3562],"mobile":[780,4084],"tablet":[1620,3858],"web":[2880,1948]}},{"title":"المقاسات","file":"632.4-look","sizes":{"flutter":[780,2516],"mobile":[780,2702],"tablet":[1620,2476],"web":[2880,1800]}}]},{"number":"633","title":"أقسام الصفحة الأولى وترتيبها","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"title":"الأقسام","file":"633-home","sizes":{"flutter":[780,2146],"mobile":[780,2204],"tablet":[1620,2204],"web":[2880,2146]}},{"title":"الأبواب السريعة","file":"633.2-home","sizes":{"flutter":[780,2508],"mobile":[780,2576],"tablet":[1620,2576],"web":[2880,2518]}}]},{"number":"634","title":"القوائم","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"title":"الموقع","file":"634-menus","sizes":{"flutter":[780,2174],"mobile":[780,2242],"tablet":[1620,2204],"web":[2880,2146]}},{"title":"صاحب الحيوان","file":"634.2-menus","sizes":{"flutter":[780,2546],"mobile":[780,2614],"tablet":[1620,2576],"web":[2880,2518]}},{"title":"الطبيب","file":"634.3-menus","sizes":{"flutter":[780,1688],"mobile":[780,1746],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"أسفل الموقع","file":"634.4-menus","sizes":{"flutter":[780,2174],"mobile":[780,2242],"tablet":[1620,2204],"web":[2880,2146]}}]},{"number":"635","title":"الاسم والصور","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"635-control-brand","sizes":{"flutter":[780,3184],"mobile":[780,3366],"tablet":[1620,3330],"web":[2880,1958]}}]},{"number":"636","title":"الشريط الإعلاني","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"636-control-banner","sizes":{"flutter":[780,1688],"mobile":[780,1422],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"637","title":"بيانات التواصل","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"637-control-contact","sizes":{"flutter":[780,2170],"mobile":[780,2352],"tablet":[1620,2314],"web":[2880,1800]}}]},{"number":"638","title":"الخريطة","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"638-control-map","sizes":{"flutter":[780,1906],"mobile":[780,1846],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"639","title":"ألوان الرموز","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"639-control-tag-colors","sizes":{"flutter":[780,8000],"mobile":[780,8000],"tablet":[1620,8000],"web":[2880,5252]}}]},{"number":"640","title":"وضع الصيانة","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"640-control-service","sizes":{"flutter":[780,1688],"mobile":[780,1602],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"641","title":"حماية الطلبات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"641-control-security","sizes":{"flutter":[780,1688],"mobile":[780,1394],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"642","title":"الحسابات والدخول","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"642-control-accounts","sizes":{"flutter":[780,1974],"mobile":[780,1854],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"643","title":"زيارات الأطباء","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"643-control-visits","sizes":{"flutter":[780,1718],"mobile":[780,1624],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"644","title":"بلاغات الفقدان","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"644-control-alerts","sizes":{"flutter":[780,1688],"mobile":[780,1394],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"645","title":"الصور والملفات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"645-control-files","sizes":{"flutter":[780,1974],"mobile":[780,1890],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"646","title":"حدود المجتمع","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"646-control-community","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"647","title":"حدود تصاميم الرموز","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"647-control-tags","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"648","title":"حدود شجرة العائلة","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"648-control-family","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"649","title":"تذكير الاشتراكات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"649-control-billing","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"650","title":"كل نصوص المنصة","path":"/admin/control/words","source":"frontend/layers/admin/app/pages/admin/control/words/index.vue","tabs":[{"title":"الشاشات","file":"650-words","sizes":{"flutter":[780,4144],"mobile":[780,3916],"tablet":[1620,3880],"web":[2880,3822]}},{"title":"الرسائل والإشعارات","file":"650.2-words","sizes":{"flutter":[780,4770],"mobile":[780,3916],"tablet":[1620,3880],"web":[2880,3822]}},{"title":"ما عدّلته","file":"650.3-words","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"651","title":"تعديل نص","path":"/admin/control/words/edit","source":"frontend/layers/admin/app/pages/admin/control/words/edit.vue","tabs":[{"file":"651-word","sizes":{"flutter":[780,1688],"mobile":[780,1452],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"652","title":"التحكم بالكاش","path":"/admin/control/caches","source":"frontend/layers/admin/app/pages/admin/control/caches.vue","tabs":[{"file":"652-caches","sizes":{"flutter":[780,4918],"mobile":[780,4620],"tablet":[1620,4400],"web":[2880,2532]}}]},{"number":"653","title":"نسخ تطبيق الموبايل","path":"/admin/control/releases","source":"frontend/layers/admin/app/pages/admin/control/releases/index.vue","tabs":[{"title":"أندرويد","file":"653-releases","sizes":{"flutter":[780,1688],"mobile":[780,1646],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"آيفون","file":"653.2-releases","sizes":{"flutter":[780,1688],"mobile":[780,1646],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"654","title":"نشر نسخة","path":"/admin/control/releases/[id]","source":"frontend/layers/admin/app/pages/admin/control/releases/%5Bid%5D.vue","tabs":[{"file":"654-release-new","sizes":{"flutter":[780,2526],"mobile":[780,2532],"tablet":[1620,2496],"web":[2880,1800]}}]},{"number":"655","title":"قائمة مرادفات البحث","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"655-list-search-synonyms","sizes":{"flutter":[780,3686],"mobile":[780,2940],"tablet":[1620,2828],"web":[2880,2764]}}]},{"number":"656","title":"قائمة مجموعات الملصقات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"656-list-sticker-packs","sizes":{"flutter":[780,1906],"mobile":[780,1588],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"657","title":"قائمة الملصقات","path":"/admin/lists","source":"frontend/layers/admin/app/pages/admin/lists/index.vue","tabs":[{"file":"657-list-stickers","sizes":{"flutter":[780,4170],"mobile":[780,3036],"tablet":[1620,2924],"web":[2880,2860]}}]},{"number":"658","title":"حدود الحجز في العيادات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"658-control-clinic","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"659","title":"ترتيب المنشورات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"659-control-feed","sizes":{"flutter":[780,3298],"mobile":[780,3088],"tablet":[1620,3006],"web":[2880,1800]}}]},{"number":"660","title":"حدود المحادثات","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"660-control-chat","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"661","title":"فتح الروابط بالتطبيق","path":"/admin/control/[group]","source":"frontend/layers/admin/app/pages/admin/control/%5Bgroup%5D.vue","tabs":[{"file":"661-control-app-links","sizes":{"flutter":[780,1688],"mobile":[780,1512],"tablet":[1620,2160],"web":[2880,1800]}}]}]},{"key":"desk","title":"العيادة","screens":[{"number":"701","title":"أماكن عملي","path":"/desk","source":"frontend/layers/clinic/app/pages/desk/index.vue","tabs":[{"file":"701-desks","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"702","title":"يوم العيادة","path":"/desk/[desk]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/index.vue","tabs":[{"file":"702-day","sizes":{"flutter":[780,1688],"mobile":[780,1586],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"703","title":"الحجوزات","path":"/desk/[desk]/bookings","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bookings/index.vue","tabs":[{"title":"القادمة","file":"703-bookings","sizes":{"flutter":[780,2466],"mobile":[780,2236],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"بانتظار ردك","file":"703.2-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"السابقة","file":"703.3-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1518],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"لم يحضروا","file":"703.4-bookings","sizes":{"flutter":[780,1688],"mobile":[780,1398],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"704","title":"حجز يكتبه الاستقبال","path":"/desk/[desk]/bookings/new","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bookings/new.vue","tabs":[{"title":"له بطاقة في المنصة","file":"704-booking-new","sizes":{"flutter":[780,1698],"mobile":[780,1854],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"عميل بلا حساب","file":"704.2-booking-new","sizes":{"flutter":[780,2048],"mobile":[780,2314],"tablet":[1620,2314],"web":[2880,1800]}}]},{"number":"705","title":"إدارة حجز","path":"/desk/[desk]/bookings/[booking]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bookings/%5Bbooking%5D/index.vue","tabs":[{"file":"705-booking","sizes":{"flutter":[780,2072],"mobile":[780,2238],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"706","title":"نقل حجز إلى وقت آخر","path":"/desk/[desk]/bookings/[booking]/move","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bookings/%5Bbooking%5D/move.vue","tabs":[{"file":"706-booking-move","sizes":{"flutter":[780,1688],"mobile":[780,1546],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"707","title":"المرضى","path":"/desk/[desk]/patients","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/patients/index.vue","tabs":[{"file":"707-patients","sizes":{"flutter":[780,1688],"mobile":[780,1654],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"708","title":"ملف مريض","path":"/desk/[desk]/patients/[pet]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/patients/%5Bpet%5D.vue","tabs":[{"title":"الزيارات","file":"708-patient","sizes":{"flutter":[780,1758],"mobile":[780,1982],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"السجلات والوصفات","file":"708.2-patient","sizes":{"flutter":[780,1994],"mobile":[780,2248],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الفواتير","file":"708.3-patient","sizes":{"flutter":[780,1920],"mobile":[780,2130],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"709","title":"الفواتير","path":"/desk/[desk]/bills","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bills/index.vue","tabs":[{"title":"لم تُسدد","file":"709-bills","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"المدفوعة","file":"709.2-bills","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}},{"title":"الكل","file":"709.3-bills","sizes":{"flutter":[780,1688],"mobile":[780,1468],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"710","title":"فاتورة ودفعاتها","path":"/desk/[desk]/bills/[bill]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bills/%5Bbill%5D/index.vue","tabs":[{"file":"710-bill","sizes":{"flutter":[780,2284],"mobile":[780,2406],"tablet":[1620,2246],"web":[2880,2188]}}]},{"number":"711","title":"فاتورة جديدة","path":"/desk/[desk]/bills/new","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bills/new.vue","tabs":[{"file":"711-bill-new","sizes":{"flutter":[780,2252],"mobile":[780,2318],"tablet":[1620,2318],"web":[2880,1800]}}]},{"number":"712","title":"محادثات العملاء","path":"/desk/[desk]/chat/[[chat]]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/chat/%5B%5Bchat%5D%5D.vue","tabs":[{"file":"712-chats","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"713","title":"محادثة مع عميل","path":"/desk/[desk]/chat/[[chat]]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/chat/%5B%5Bchat%5D%5D.vue","tabs":[{"file":"713-chat","sizes":{"flutter":[780,1688],"mobile":[780,1328],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"714","title":"الخدمات والأسعار","path":"/desk/[desk]/services","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/services/index.vue","tabs":[{"file":"714-services","sizes":{"flutter":[780,2228],"mobile":[780,1754],"tablet":[1620,2160],"web":[2880,1800]}}]},{"number":"715","title":"تعديل خدمة","path":"/desk/[desk]/services/[offer]","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/services/%5Boffer%5D.vue","tabs":[{"file":"715-service","sizes":{"flutter":[780,2104],"mobile":[780,2190],"tablet":[1620,2190],"web":[2880,1800]}}]},{"number":"716","title":"تقرير العيادة","path":"/desk/[desk]/report","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/report.vue","tabs":[{"file":"716-report","sizes":{"flutter":[780,2158],"mobile":[780,3554],"tablet":[1620,3154],"web":[2880,2094]}}]},{"number":"717","title":"الدوام وقواعد الحجز","path":"/desk/[desk]/settings","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/settings.vue","tabs":[{"file":"717-settings","sizes":{"flutter":[780,5374],"mobile":[780,3118],"tablet":[1620,2496],"web":[2880,1898]}}]},{"number":"718","title":"تعديل فاتورة","path":"/desk/[desk]/bills/[bill]/edit","source":"frontend/layers/clinic/app/pages/desk/%5Bdesk%5D/bills/%5Bbill%5D/edit.vue","tabs":[{"file":"718-bill-edit","sizes":{"flutter":[780,2252],"mobile":[780,2318],"tablet":[1620,2318],"web":[2880,1800]}}]}]}]}</script>
+<script type="module">
+const $ = id => document.getElementById(id)
+const { source, small, kinds, areas } = JSON.parse($('data').textContent)
+const [main, viewer, stage, query] = ['main', 'viewer', 'stage', 'query'].map($)
+
+const FORMS = {
+  screen: { one: 'واجهة واحدة', two: 'واجهتان', few: 'واجهات', other: 'واجهة' },
+  tab: { two: 'تبويبان', few: 'تبويبات', other: 'تبويبًا' },
+}
+const plural = new Intl.PluralRules('ar')
+const count = (n, forms) => n < 3 && n ? forms[plural.select(n)] : `${n} ${forms[plural.select(n)] ?? forms.other}`
+
+const safe = text => text.replace(/[&<>"]/g, letter => `&#${letter.charCodeAt()};`)
+const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`
+/** The same word however it is typed: without marks, with one form of each letter, in 0-9. */
+const plain = text => text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, digit => digit.charCodeAt() - 0x660)
+
+const screens = areas.flatMap(area => area.screens.map((screen) => {
+  const words = plain(`${screen.number} ${screen.title} ${screen.path}`)
+  return { ...screen, area: area.key, words, tabs: screen.tabs.map((tab, at) => ({ ...tab, words: `${words} ${plain(`${screen.number}.${at + 1} ${tab.title ?? ''}`)}` })) }
+}))
+
+/* What is on show. The address keeps it: #owner-tablet-q-طبيب for the grid, #304-2-mobile for one screen. */
+const state = { area: '', size: '', query: '', screen: null, tab: 0 }
+let list = screens
+let fromGrid = false
+
+const size = () => state.size || (matchMedia('(max-width: 640px)').matches ? 'mobile' : 'web')
+
+function read() {
+  const [, place, words] = location.hash.slice(1).match(/^(.*?)(?:(?:^|-)q-(.*))?$/)
+  const parts = place.split(/[-.]/)
+  state.size = parts.find(part => part === 'all' || kinds.some(kind => kind.key === part)) ?? state.size
+  state.screen = screens.find(screen => screen.number === parts[0]) ?? null
+  if (state.screen) {
+    state.tab = state.screen.tabs[parts[1] - 1] ? parts[1] - 1 : 0
+    return
+  }
+  state.area = areas.find(area => area.key === parts[0])?.key ?? ''
+  try {
+    state.query = decodeURIComponent(words ?? '')
+  }
+  catch {
+    state.query = ''
+  }
+}
+
+const address = () => `#${(state.screen
+  ? [state.screen.number, state.tab && state.tab + 1, state.size]
+  : [state.area, state.size, state.query && `q-${encodeURIComponent(state.query)}`]).filter(Boolean).join('-')}`
+
+function change(next) {
+  Object.assign(state, next)
+  history.replaceState(null, '', address())
+  render()
+}
+
+/* The devices */
+const device = (kind, path, inside) => `<span class="shot" style="--ratio: ${kind.width / kind.height}"><span class="device ${kind.frame}">${
+  kind.frame === 'browser' ? `<span class="bar"><i></i><i></i><i></i><bdi dir="ltr">${safe(path)}</bdi></span>` : ''}${inside}</span></span>`
+
+const picture = (screen, tab, kind) => `${screen.area}/${kind.key}/${tab.file}.webp`
+/** The top of a screen, from the small pictures when the page came with them. */
+const top = (screen, kind) => `${small ? 'assets/small/' : ''}${picture(screen, screen.tabs[0], kind)}`
+const cover = (screen, kind, loading) => device(kind, screen.path,
+  `<span class="screen"><img src="${top(screen, kind)}" width="${kind.width}" height="${kind.height}" loading="${loading}" decoding="async" alt=""></span>`)
+
+/** The kinds of a tab in the chosen size, or all it has when that one is missing. */
+function shown(tab) {
+  const has = kinds.filter(kind => tab.sizes[kind.key])
+  const chosen = has.filter(kind => kind.key === size())
+  return chosen.length ? chosen : has
+}
+
+/* The grid */
+const card = screen => `<li><a class="card" data-number="${screen.number}">
+  <span class="shots" aria-hidden="true">${shown(screen.tabs[0]).map(kind => cover(screen, kind, 'lazy')).join('')}</span>
+  <span class="name"><b>${screen.number}</b>${safe(screen.title)}</span>
+  <span class="more"><bdi dir="ltr">${safe(screen.path)}</bdi><span data-tab></span></span>
+</a></li>`
+
+/** Draws the whole grid in the chosen size, and keeps the card under the eye where it is. */
+function draw() {
+  const edge = $('tools').getBoundingClientRect().bottom
+  const seen = main.getBoundingClientRect().top < edge && [...main.querySelectorAll('li:not([hidden])')].find(item => item.getBoundingClientRect().bottom > edge)
+  const number = seen && seen.firstChild.dataset.number
+
+  main.dataset.size = size()
+  main.dataset.frame = kinds.find(kind => kind.key === size())?.frame ?? 'all'
+  main.innerHTML = areas.map(area => `<section data-area="${area.key}" aria-label="${area.title}">
+    <header>${icon(area.key)}<div><h2>${area.title}</h2><p></p></div></header>
+    <ul>${screens.filter(screen => screen.area === area.key).map(card).join('')}</ul>
+  </section>`).join('')
+  filter()
+
+  if (number) scrollBy({ top: main.querySelector(`[data-number="${number}"]`).getBoundingClientRect().top - edge - 24, behavior: 'instant' })
+}
+
+/** Which tab of a screen answers the search: the first when the screen itself does, -1 when the grid leaves it out. */
+function find(screen, words) {
+  if (state.area && screen.area !== state.area) return -1
+  if (size() !== 'all' && !screen.tabs[0].sizes[size()]) return -1
+  if (words.every(word => screen.words.includes(word))) return 0
+  return screen.tabs.findIndex(tab => words.every(word => tab.words.includes(word)))
+}
+
+function filter() {
+  const words = plain(state.query).split(/\s+/).filter(Boolean)
+  list = []
+  for (const screen of screens) {
+    const link = main.querySelector(`[data-number="${screen.number}"]`)
+    const tab = find(screen, words)
+    link.parentElement.hidden = tab < 0
+    if (tab < 0) continue
+    list.push(screen)
+    link.href = `#${screen.number}${tab ? `-${tab + 1}` : ''}`
+    link.querySelector('[data-tab]').textContent = tab ? screen.tabs[tab].title : screen.tabs.length > 1 ? count(screen.tabs.length, FORMS.tab) : ''
+  }
+  for (const section of main.children) {
+    const found = list.filter(screen => screen.area === section.dataset.area).length
+    section.hidden = !found
+    section.querySelector('p').textContent = count(found, FORMS.screen)
+  }
+  $('none').hidden = list.length > 0
+  $('status').textContent = list.length ? count(list.length, FORMS.screen) : ''
+}
+
+/* One screen */
+function view() {
+  const { screen } = state
+  if (!screen) {
+    viewer.close()
+    return
+  }
+  const tab = screen.tabs[state.tab]
+  $('number').textContent = state.tab ? `${screen.number}.${state.tab + 1}` : screen.number
+  $('title').textContent = screen.title
+  $('path').textContent = screen.path
+  $('source').hidden = !screen.source
+  $('source').href = source + screen.source
+  $('tabs').hidden = screen.tabs.length < 2
+  $('tabs').innerHTML = screen.tabs.map((one, order) => `<button type="button" data-tab="${order}" aria-pressed="${one === tab}">${safe(one.title ?? '')}</button>`).join('')
+  stage.innerHTML = shown(tab).map((kind) => {
+    const [width, height] = tab.sizes[kind.key]
+    return device(kind, screen.path, `<span class="screen" tabindex="0" role="region" aria-label="${kind.title}"><img src="${picture(screen, tab, kind)}" width="${width}" height="${height}" decoding="async" alt="${safe(`${screen.title}، ${kind.title}`)}"${
+      state.tab ? '' : ` style="background: url('${top(screen, kind)}') top / 100% auto no-repeat"`}></span>`)
+  }).join('')
+  for (const button of viewer.querySelectorAll('[data-step]')) button.disabled = !beside(Number(button.dataset.step))
+
+  if (!viewer.open) viewer.showModal()
+  if (!viewer.contains(document.activeElement) || document.activeElement.matches('dialog, [data-close]')) stage.querySelector('.screen').focus({ preventScroll: true })
+  center($('tabs'))
+}
+
+/** Brings the chosen button of a long row into sight without moving the page. */
+function center(row) {
+  const [box, chosen] = [row, row.querySelector('[aria-pressed=true]')].map(one => one.getBoundingClientRect())
+  row.scrollBy({ left: chosen.left - box.left + (chosen.width - box.width) / 2, behavior: 'instant' })
+}
+
+/** The screen before or after this one, among those of the grid when it is one of them. */
+function beside(by) {
+  const row = list.includes(state.screen) ? list : screens
+  return row[row.indexOf(state.screen) + by]
+}
+
+/** Has the next picture ready before it is asked for. */
+function ahead() {
+  const next = state.screen && beside(1)
+  if (next) for (const kind of shown(next.tabs[0])) new Image().src = picture(next, next.tabs[0], kind)
+}
+
+function step(by) {
+  const screen = beside(by)
+  if (screen) change({ screen, tab: 0 })
+}
+
+/** Closing goes back in history when the grid is there, so the back button never meets the same page twice. */
+function close() {
+  const card = main.querySelector(`[data-number="${state.screen.number}"]`)
+  const back = fromGrid
+  change({ screen: null, tab: 0 })
+  card.focus()
+  if (back) history.back()
+}
+
+function render() {
+  if (main.dataset.size === size()) filter()
+  else draw()
+  if (query.value.trim() !== state.query) query.value = state.query
+  for (const button of document.querySelectorAll('button[data-size]')) button.setAttribute('aria-pressed', button.dataset.size === size())
+  for (const button of $('areas').children) button.setAttribute('aria-pressed', button.dataset.area === state.area)
+  center($('areas'))
+  document.title = state.screen ? `${state.screen.number} · ${state.screen.title}` : 'واجهات بيتي'
+  view()
+}
+
+/* The fixed parts */
+for (const place of document.querySelectorAll('.sizes')) {
+  place.innerHTML = [...kinds, { key: 'all', title: 'معًا' }].map(kind => `<button type="button" data-size="${kind.key}">${icon(kind.key)}${kind.title}</button>`).join('')
+}
+$('areas').innerHTML = [{ key: '', title: 'الكل' }, ...areas].map(area => `<button type="button" data-area="${area.key}">${icon(area.key || 'every')}${area.title}</button>`).join('')
+$('poster').innerHTML = kinds.filter((kind, at) => kinds.findIndex(one => one.frame === kind.frame) === at).map(kind => cover(screens[0], kind, 'eager')).join('')
+
+const presses = {
+  size: size => change({ size }),
+  area: (area) => {
+    change({ area })
+    if (main.getBoundingClientRect().top < 0) main.scrollIntoView()
+  },
+  tab: tab => change({ tab: Number(tab) }),
+  step: by => step(Number(by)),
+  close,
+  clear: () => change({ area: '', query: '' }),
+}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button')
+  for (const name in button?.dataset) presses[name]?.(button.dataset[name])
+})
+
+$('search').addEventListener('submit', (event) => {
+  event.preventDefault()
+  main.querySelector('li:not([hidden]) a')?.click()
+})
+query.addEventListener('input', () => change({ query: query.value.trim() }))
+
+viewer.addEventListener('cancel', (event) => {
+  event.preventDefault()
+  close()
+})
+viewer.addEventListener('keydown', (event) => {
+  const by = { ArrowLeft: 1, ArrowRight: -1 }[event.key]
+  if (!by || event.altKey || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  step(by)
+})
+stage.addEventListener('load', ahead, { capture: true })
+
+addEventListener('hashchange', () => {
+  const { screen, size } = state
+  read()
+  // The size may have changed since the grid's own address was written.
+  if (fromGrid && !state.screen) state.size = size
+  fromGrid = !screen && Boolean(state.screen)
+  change()
+})
+
+read()
+render()
+</script>
+</body>
+</html>
