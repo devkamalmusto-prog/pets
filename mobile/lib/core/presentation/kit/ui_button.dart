@@ -98,6 +98,12 @@ class UiButton extends StatelessWidget {
     );
     final picture = busy ? 'loader-circle' : icon;
     final drawn = picture == null ? null : UiIcon(picture, size: text == null ? size.icon + 3 : size.icon, color: color, spin: busy);
+    // Several words may take two lines. One word is never broken, it gets smaller.
+    final words = Text(
+      text ?? '',
+      textAlign: TextAlign.center,
+      style: Letter.label.copyWith(fontSize: size.letters, color: color, height: 1.25),
+    );
     return Semantics(
       container: true,
       button: true,
@@ -127,11 +133,7 @@ class UiButton extends StatelessWidget {
                       children: [
                         ?drawn,
                         Flexible(
-                          child: Text(
-                            text!,
-                            textAlign: TextAlign.center,
-                            style: Letter.label.copyWith(fontSize: size.letters, color: color, height: 1.25),
-                          ),
+                          child: text!.contains(' ') ? words : FittedBox(fit: BoxFit.scaleDown, child: words),
                         ),
                       ],
                     ),

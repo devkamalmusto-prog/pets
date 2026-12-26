@@ -43,11 +43,13 @@ class _UiMapState extends State<UiMap> {
     return (_spot(home.center), home.zoom);
   }
 
+  /// Several places are all in sight.
+  CameraFit? get _fit => _seen.length < 2 ? null : CameraFit.coordinates(coordinates: _seen, padding: const EdgeInsets.fromLTRB(36, 68, 36, 24), maxZoom: 14);
+
   void _frame() {
     if (!_ready) return;
-    final seen = _seen;
-    if (seen.length > 1) {
-      _map.fitCamera(CameraFit.coordinates(coordinates: seen, padding: const EdgeInsets.all(48), maxZoom: 14));
+    if (_fit case final fit?) {
+      _map.fitCamera(fit);
     } else {
       _map.move(_view.$1, _view.$2);
     }
@@ -72,19 +74,18 @@ class _UiMapState extends State<UiMap> {
           options: MapOptions(
             initialCenter: _view.$1,
             initialZoom: _view.$2,
+            initialCameraFit: _fit,
             maxZoom: 19,
             backgroundColor: Shade.well,
             interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
-            onMapReady: () {
-              _ready = true;
-              if (_seen.length > 1) _frame();
-            },
+            onMapReady: () => setState(() => _ready = true),
             onTap: widget.onPick == null
                 ? null
                 : (_, at) => widget.onPick!(GeoPoint.at(double.parse(at.latitude.toStringAsFixed(6)), double.parse(at.longitude.toStringAsFixed(6)))),
           ),
           children: [
-            TileLayer(urlTemplate: context.kernel.platform.map.tiles, maxNativeZoom: 19, tileProvider: _KeptTiles(), userAgentPackageName: 'app.pety'),
+            // The map finds its frame first, so no tile of another place is asked for.
+            if (_ready || _fit == null) TileLayer(urlTemplate: context.kernel.platform.map.tiles, maxNativeZoom: 19, tileProvider: _KeptTiles(), userAgentPackageName: 'app.pety'),
             MarkerLayer(
               markers: [for (final pin in widget.pins) _marker(pin.at, pin.tone, pin.label, pin.to), if (widget.picked != null) _marker(widget.picked!, Tone.brand, '', null)],
             ),

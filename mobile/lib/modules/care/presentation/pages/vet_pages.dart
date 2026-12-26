@@ -1,5 +1,7 @@
 import '../../../../core/presentation/ui.dart';
 import '../../../pets/domain/pet.dart';
+import '../../../pets/domain/seen_code.dart';
+import '../../../pets/presentation/widgets/code_reader.dart';
 import '../../../pets/presentation/widgets/pet_passport.dart';
 import '../../application/care_api.dart';
 import '../../domain/care.dart';
@@ -105,6 +107,14 @@ class VetOpenPage extends StatelessWidget {
 
   final String? code;
 
+  /// The tag on the collar holds the code of the card. The owner's number is still asked for.
+  Future<void> _scan(BuildContext context, FormController form) async {
+    final page = await readCode(context, byHand: false);
+    final seen = page == null ? null : SeenCode.card(page);
+    if (seen != null) return form.change('code', seen);
+    if (page != null && context.mounted) context.kernel.voice.say(context.t('phone.scan_other'), bad: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.t;
@@ -120,7 +130,8 @@ class VetOpenPage extends StatelessWidget {
               send: t('vet.open_file'),
               sendIcon: 'key-round',
               onSaved: (envelope, _) => context.open('/vet/pets/${envelope.need('data', OpenFile.new).petId}'),
-              builder: (context, _) => [
+              builder: (context, form) => [
+                UiButton(t('phone.scan'), icon: 'scan-line', size: ButtonSize.lg, wide: true, tone: ButtonTone.mint, onTap: () => _scan(context, form)),
                 UiText(name: 'code', kind: TextKind.code, icon: 'qr-code', length: 8, label: t('pet.code'), hint: t('vet.code_hint')),
                 UiText(name: 'pin', kind: TextKind.code, icon: 'key-round', length: 6, label: t('vet.pin'), hint: t('vet.pin_hint')),
               ],

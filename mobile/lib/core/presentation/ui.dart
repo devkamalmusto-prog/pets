@@ -36,6 +36,7 @@ export 'kit/ui_lines.dart';
 export 'kit/ui_map.dart';
 export 'kit/ui_page.dart';
 export 'kit/ui_paper.dart';
+export 'kit/ui_reader.dart';
 export 'kit/ui_shot.dart';
 export 'kit/ui_stick.dart';
 export 'kit/ui_tap.dart';

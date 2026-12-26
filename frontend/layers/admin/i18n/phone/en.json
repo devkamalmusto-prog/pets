@@ -37,7 +37,7 @@
     "scan_body": "It is on the collar, the card or the bracelet",
     "scan_other": "This code is not from Pety",
     "scan_denied": "The camera is blocked. Allow it in the phone's settings.",
-    "scan_write": "Type the code",
+    "scan_none": "There is no camera here. Write the code.",
     "scan_code": "Card code",
     "push_missing": "This device does not support them",
     "push_denied": "You blocked them on this phone. Allow them in its settings.",

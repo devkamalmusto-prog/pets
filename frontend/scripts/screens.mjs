@@ -2,7 +2,7 @@
  * Exports every screen as a picture to /screens: the site in three sizes, and the phone app. Each one has a number, its
  * address, the file that draws it, and a gallery page for its area. Then it builds the page that shows them all: gallery.mjs.
  *
- *   node scripts/screens.mjs [area or kind ...]    for example: owner, or: owner flutter
+ *   node scripts/screens.mjs [area, kind or number ...]    for example: owner, or: owner flutter, or: 109 110
  *
  * Needs the site running on SCREENS_URL (http://localhost:3000), the web build of the phone app on PHONE_URL
  * (http://localhost:4000), the demo data, and Playwright with Chromium.
@@ -201,15 +201,19 @@ const wanted = process.argv.slice(2)
 const some = keys => keys.some(key => wanted.includes(key)) ? keys.filter(key => wanted.includes(key)) : keys
 const sizes = some(Object.keys(SIZES))
 const chosen = areas.filter(({ key }) => some(areas.map(area => area.key)).includes(key))
+/** Numbers of screens to take again. The other pictures stay as they are. */
+const only = new Set(wanted.map(Number).filter(Number.isInteger))
+const asked = chosen.flatMap(area => area.screens).filter(screen => !only.size || only.has(screen.number))
 const jobs = []
 const calls = []
 for (const area of chosen) {
   for (const size of sizes) {
-    await rm(join(OUT, area.key, size), { recursive: true, force: true })
+    if (!only.size) await rm(join(OUT, area.key, size), { recursive: true, force: true })
     await mkdir(join(OUT, area.key, size), { recursive: true })
   }
   area.found = []
   area.screens.forEach((screen, order) => {
+    if (!asked.includes(screen)) return
     for (const size of BROWSER_SIZES.filter(size => sizes.includes(size))) jobs.push({ area, screen, size, order })
     if (sizes.includes('flutter') && shows(screen, 'flutter')) calls.push({ area, screen, order, as: screen.as ?? area.as ?? null })
   })
@@ -259,9 +263,8 @@ if (calls.length) {
   await app.close()
 }
 
-for (const area of chosen.filter(({ found }) => found.length)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
+for (const area of chosen.filter(({ found }) => found.length && !only.size)) await writeFile(join(OUT, area.key, 'README.md'), gallery(area))
 await writeFile(join(OUT, 'README.md'), index(areas))
 await buildGallery()
-const done = areas.flatMap(({ found }) => found ?? []).flat().length
-console.log(`${done} screens in ${sizes.length} kinds, ${failed} failed`)
+console.log(`${asked.length} screens in ${sizes.length} kinds, ${failed} failed`)
 process.exitCode = failed ? 1 : 0

@@ -1,4 +1,5 @@
 import '../../../../core/presentation/ui.dart';
+import '../../../pets/presentation/widgets/code_reader.dart';
 import '../../application/directory_api.dart';
 import '../../domain/directory.dart';
 
@@ -17,12 +18,22 @@ class _SearchPageState extends State<SearchPage> {
 
   Json _counts = const {};
 
+  Future<void> _scan(BuildContext context) async {
+    final page = await readCode(context);
+    if (page != null && context.mounted) context.open(page);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     return UiPage(
       children: [
-        UiHead(t('nav.search'), icon: 'search', back: '/'),
+        UiHead(
+          t('nav.search'),
+          icon: 'search',
+          back: '/',
+          actions: [UiButton(t('phone.scan'), icon: 'scan-line', tone: ButtonTone.soft, onTap: () => _scan(context))],
+        ),
         Kinds(
           open: widget.start('type'),
           kinds: [
