@@ -86,8 +86,9 @@ class AppNavigation implements Navigation {
   }
 
   /// Pages of the bars change at once, like tabs. The rest slide in shortly, and an iPhone keeps its swipe back.
+  /// A link to the open page with other filters builds it again.
   Page<void> _page(GoRouterState state, Widget page) {
-    final child = KeyedSubtree(key: ValueKey(state.uri.path), child: page);
+    final child = KeyedSubtree(key: ValueKey(state.uri), child: page);
     if (isRoot(state.uri.path)) return NoTransitionPage(key: state.pageKey, child: child);
     if (defaultTargetPlatform == TargetPlatform.iOS) return MaterialPage(key: state.pageKey, child: child);
     return CustomTransitionPage(
