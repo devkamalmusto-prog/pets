@@ -168,6 +168,12 @@ final class Field
         return $this->default;
     }
 
+    /** Key of the list a drop-down is fed by. */
+    public function list(): ?string
+    {
+        return $this->options;
+    }
+
     /** @return array<string, mixed> */
     public function rules(): array
     {

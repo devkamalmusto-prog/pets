@@ -47,7 +47,7 @@ final class ReferenceController
             ->orderByDesc('id')
             ->cursorPaginate($request->perPage());
 
-        ReferenceResource::using($definition);
+        ReferenceResource::using($definition, $this->registry->above($definition, $page->items()));
 
         return ApiResponse::page($page, ReferenceResource::class);
     }

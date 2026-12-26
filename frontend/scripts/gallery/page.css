@@ -52,6 +52,7 @@ svg[hidden], [hidden] { display: none !important; }
 form { display: flex; align-items: center; gap: 12px; height: 52px; margin-top: 14px; padding-inline: 18px; border-radius: 26px; background: var(--page); box-shadow: inset 0 0 0 1px var(--edge); color: var(--mute); }
 form:focus-within { box-shadow: inset 0 0 0 2px var(--brand); }
 form input { flex: 1; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: 500 17px Jakarta, Tajawal, sans-serif; }
+form input:focus-visible { outline: 0; }
 form input::placeholder { color: var(--mute); opacity: 1; }
 .areas, .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .areas { margin-inline: calc(var(--side) * -1); padding: 8px var(--side); }

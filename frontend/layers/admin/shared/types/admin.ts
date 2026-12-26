@@ -37,7 +37,7 @@ export type FieldType = 'text' | 'translated' | 'translated_long' | 'number' | '
 /** The API describes each field, so one form edits every list and every group of settings. */
 export interface ReferenceField { name: string, type: FieldType, required: boolean, options?: string, choices?: string[], between?: [number, number], default?: unknown }
 export interface ReferenceList { key: string, label: string, parent: string | null, fields: ReferenceField[] }
-export interface ReferenceRow { id: string, label: string, deleted_at: string | null, pictures?: Record<string, Media>, [field: string]: unknown }
+export interface ReferenceRow { id: string, label: string, above?: string | null, deleted_at: string | null, pictures?: Record<string, Media>, [field: string]: unknown }
 
 export type ManagedAccount = Account
 

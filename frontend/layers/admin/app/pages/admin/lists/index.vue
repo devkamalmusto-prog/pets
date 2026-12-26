@@ -76,7 +76,7 @@ usePageSeo(() => ({ title: t('nav.lists'), hidden: true }))
             :key="row.id"
             :icon="typeof row.icon === 'string' ? row.icon : LIST_ICONS[name]"
             :title="name === 'site_texts' ? $t(`admin.key.${row.key}`) : row.label"
-            :sub="(row.name as { en?: string } | undefined)?.en"
+            :sub="[row.above, (row.name as { en?: string } | undefined)?.en].filter(Boolean).join(' · ')"
           >
             <template
               v-if="row.pictures"

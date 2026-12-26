@@ -220,7 +220,7 @@ export async function screens(get, post) {
     },
     {
       key: 'desk', title: 'استقبال العيادة', as: 'org', from: 701, screens: [
-        { name: 'desks', title: 'أماكن عملي', path: '/desk' },
+        { name: 'desks', title: 'أماكن عملي', path: '/desk', as: 'vet' },
         { name: 'day', title: 'يوم العيادة', path: desk },
         { name: 'bookings', title: 'الحجوزات', path: `${desk}/bookings`, tabs: true },
         { name: 'booking-new', title: 'حجز يكتبه الاستقبال', path: `${desk}/bookings/new`, tabs: true },

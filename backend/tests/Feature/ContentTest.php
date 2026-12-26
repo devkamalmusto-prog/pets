@@ -28,6 +28,13 @@ it('opens and searches every managed list', function () {
     }
 });
 
+it('says what each row of a list belongs to', function () {
+    signedIn(Role::ADMIN);
+    $this->getJson('api/v1/admin/reference/breeds')->assertOk()
+        ->assertJsonPath('data.0.above', fn (?string $name): bool => filled($name));
+    $this->getJson('api/v1/admin/reference/species')->assertOk()->assertJsonMissingPath('data.0.above');
+});
+
 it('publishes a page only when it is ready', function () {
     signedIn(Role::ADMIN);
     $page = ['title' => ['ar' => 'الخصوصية', 'en' => 'Privacy'], 'body' => ['ar' => 'نص', 'en' => 'Text'], 'is_published' => false];

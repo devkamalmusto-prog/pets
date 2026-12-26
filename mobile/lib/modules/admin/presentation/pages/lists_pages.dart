@@ -23,7 +23,7 @@ class ListsPage extends StatelessWidget {
       lead: row.picture == null ? null : UiAvatar(media: row.picture, size: 56, icon: 'image'),
       icon: row.icon ?? listIcons[list],
       title: _title(context, list, row),
-      sub: row.english,
+      sub: context.show.dots([row.above, row.english]),
       to: row.deletedAt == null ? '/admin/lists/$list/${row.id}' : null,
       actions: rowTools(
         context,

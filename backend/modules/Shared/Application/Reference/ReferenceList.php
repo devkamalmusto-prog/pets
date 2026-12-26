@@ -30,6 +30,18 @@ abstract class ReferenceList
         return null;
     }
 
+    /** Key of the list above it. */
+    public function above(): ?string
+    {
+        foreach ($this->fields() as $field) {
+            if ($field->name === $this->parent()) {
+                return $field->list();
+            }
+        }
+
+        return null;
+    }
+
     /** Whether anyone may read the list as drop-down options. */
     public function isPublic(): bool
     {

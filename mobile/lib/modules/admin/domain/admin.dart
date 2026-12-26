@@ -99,6 +99,9 @@ extension type const ReferenceRow(Json raw) {
   String? get slug => raw.maybe('slug');
   String? get icon => raw.maybe('icon');
 
+  /// What it belongs to, such as the species of a vaccine.
+  String? get above => raw.maybe('above');
+
   /// Its name in the other language, beside the label.
   String? get english => raw.one('name', (name) => name)?.maybe('en');
   Json get pictures => raw.one('pictures', (all) => all) ?? const {};

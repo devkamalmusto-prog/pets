@@ -17,9 +17,14 @@ final class ReferenceResource extends JsonResource
 {
     private static ReferenceList $list;
 
-    public static function using(ReferenceList $list): void
+    /** @var array<string, string> */
+    private static array $above = [];
+
+    /** @param array<string, string> $above names of what stands above the rows, by id */
+    public static function using(ReferenceList $list, array $above = []): void
     {
         self::$list = $list;
+        self::$above = $above;
     }
 
     /** @return array<string, mixed> */
@@ -42,6 +47,9 @@ final class ReferenceResource extends JsonResource
             };
         }
 
+        if (self::$above !== []) {
+            $row['above'] = self::$above[$this->resource->getAttribute((string) self::$list->parent())] ?? null;
+        }
         if ($pictures = self::$list->pictures($this->resource)) {
             $row['pictures'] = $pictures;
         }
